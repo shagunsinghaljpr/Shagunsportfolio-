@@ -735,7 +735,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Resort & Travel Social Case Study',
     contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“Where would I spend a quiet weekend?” An Instagram visual sequence pairing an aerial hillside resort view with a warm timber bedroom walkthrough for weekend getaway planners.',
@@ -942,7 +942,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Heritage Dining & Leisure Case Study',
     contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“What could a group do here beyond the meal?” Pairing a landmark red-arch Jaipur façade with an indoor billiards preview to encourage group dining evenings.',
@@ -1147,7 +1147,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Hospitality & Event Venue Case Study',
     contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“Can guests stay in the same place as the celebration?” Combining a circular multi-space overview with a chandelier banquet clip for event planners and families.',
@@ -1352,7 +1352,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Rooftop Dining Social Case Study',
     contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“What would an evening here feel like?” Setting the mood with amber rooftop lanterns and ornamental gold framing before revealing the courtyard arrival.',
@@ -1559,7 +1559,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Luxury Lounge Social Case Study',
     contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“Which details make the lounge feel special?” Moving from an ornate burgundy and gold bar ceiling reveal into an intimate ruby cocktail close-up.',
@@ -1766,7 +1766,7 @@ Save this post for your next brand refresh and tell me which colour you would ke
     projectTypeLabel: 'Beauty & Feed Strategy Case Study',
     contentFormat: '3 Instagram Screenshots · 3 Slides',
     platform: 'Instagram',
-    ctaLabel: 'Explore Case Study',
+    ctaLabel: 'View work',
     secondaryCtaLabel: 'View Carousel',
     shortDescription:
       '“How can someone choose a look before a salon visit?” Structuring profile proof grids, stylist work, and silky-hair educational posts for Jaipur salon clients.',
@@ -1989,6 +1989,1039 @@ Save this post for your next brand refresh and tell me which colour you would ke
         closingCtaLabel: 'Discuss a Social Media Project',
       },
     },
+  },
+  {
+    id: 'vilasa-jaipur',
+    slug: 'vilasa-jaipur',
+    order: 7,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+    title: 'Vilasa Jaipur — Whispers of Gold',
+    brandName: 'Vilasa Jaipur',
+    subtitle: 'Whispers of Gold · Luxury Bridal & Temple Jewellery',
+    industry: 'Luxury Bridal & Temple Jewellery',
+    mediaType: 'Instagram Feed Grids & Reels',
+    projectTypeLabel: 'Professional Creative Work',
+    contentFormat: 'Instagram Feed Grids & Reels',
+    platform: 'Instagram',
+    ctaLabel: 'View My Work',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      'Luxury bridal and temple jewellery storytelling for Vilasa Jaipur — bringing together heritage portraits, antique gold craftsmanship, editorial typography, cohesive Instagram feed compositions, and bridal reels.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management', 'Instagram Creatives', 'Reels & Video Content'],
+    skills: [
+      'Creative Stack',
+      'Instagram Feed Direction',
+      'Editorial Typography',
+      'Visual Storytelling',
+    ],
+    role: 'Creative Stack',
+    tools: ['Instagram', 'Adobe Photoshop', 'Canva', 'Editorial Art Direction'],
+    yearLabel: 'Professional Creative Work',
+    coverImageUrl: '/assets/aistudio/vilasa-jaipur/01-grid-sacred-gold-bridal.jpg',
+    coverAlt:
+      'Vilasa Jaipur Instagram feed grid showcasing bridal emerald chokers, antique gold portraits, and editorial typography quote posts',
+    coverArtworkKey: 'elite-swarn-mahal',
+    aspectRatioHint: '4:5',
+    gallery: [
+      {
+        id: 'vilasa-slide-01',
+        title: 'Bridal Emerald & Sacred Gold Feed Direction',
+        caption:
+          'A cohesive nine-post Instagram composition pairing dramatic emerald-and-gold bridal portraits with quiet serif quote cards.',
+        imageUrl: '/assets/aistudio/vilasa-jaipur/01-grid-sacred-gold-bridal.jpg',
+        aspectRatio: '3:4',
+      },
+      {
+        id: 'vilasa-slide-02',
+        title: 'Temple Jewellery Heritage & Storytelling Grid',
+        caption:
+          'Rich terracotta, deep bronze, and emerald tones framing heritage temple jewellery, vermilion bridal styling, and educational ornament callouts.',
+        imageUrl: '/assets/aistudio/vilasa-jaipur/02-grid-whispers-of-gold-heritage.jpg',
+        aspectRatio: '3:4',
+      },
+      {
+        id: 'vilasa-slide-03',
+        title: 'Craft Details, Flatlays & Bridal Styling Variety',
+        caption:
+          'Balancing close-up jewellery flatlays, playful illustrated transitions, bilingual editorial typography, and sunlit bridal portraits.',
+        imageUrl: '/assets/aistudio/vilasa-jaipur/03-grid-editorial-craft-flatlays.jpg',
+        aspectRatio: '3:4',
+      },
+    ],
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+    overview:
+      'Actual professional creative work for Vilasa Jaipur exploring luxury bridal and temple jewellery storytelling on Instagram.',
+    creativeWorkShowcase: {
+      brandName: 'Vilasa Jaipur',
+      creativeTitle: 'Whispers of Gold',
+      industry: 'Luxury Bridal & Temple Jewellery',
+      role: 'Creative Stack',
+      platform: 'Instagram',
+      projectType: 'Professional Creative Work',
+      shortIntro:
+        'A curated visual showcase of original Instagram feed compositions, editorial typography, and jewellery storytelling crafted for Vilasa Jaipur.',
+      creativeConceptParagraphs: [
+        'For Vilasa Jaipur, my creative approach focused on bringing together traditional Indian jewellery, bridal elegance, cultural heritage and contemporary visual storytelling.',
+        'Through carefully selected portraits, jewellery close-ups, editorial typography, Instagram feed compositions and video content, my intention was to communicate the beauty, craftsmanship and emotional significance of each piece.',
+        'The visual direction explores rich bridal colours, antique gold, emerald accents, soft lighting and luxury aesthetics to create a cohesive and recognisable brand presence.',
+      ],
+      visualDirectionSummary:
+        'Rich bridal colours, antique gold, emerald accents, and soft lighting balanced against quiet serif typography so craftsmanship always leads the frame.',
+      paletteSwatches: [
+        { label: 'Sacred Espresso', hex: '#4B2814' },
+        { label: 'Antique Gold', hex: '#A8894B' },
+        { label: 'Temple Emerald', hex: '#144B3A' },
+        { label: 'Bridal Terracotta', hex: '#8F4D2A' },
+      ],
+      creativePillars: [
+        {
+          title: 'Heritage Portraits',
+          detail:
+            'Intimate close-ups, veiled silhouettes, and mirror compositions that give traditional bridal jewellery emotional presence rather than looking like catalogue cutouts.',
+        },
+        {
+          title: 'Editorial Typography',
+          detail:
+            'Minimal serif quote cards and crisp brand signatures create visual breathing room across the nine-grid rhythm while reinforcing a calm luxury voice.',
+        },
+        {
+          title: 'Craft & Styling Variety',
+          detail:
+            'Mixing flatlay macro compositions, annotated ornament guides, silk-saree styling, and bilingual accents keeps each row visually distinct yet unmistakably Vilasa.',
+        },
+      ],
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Instagram Feed Grid',
+          src: '/assets/aistudio/vilasa-jaipur/01-grid-sacred-gold-bridal.jpg',
+          alt: 'Vilasa Jaipur nine-post Instagram feed grid featuring emerald and gold bridal choker portraits, veiled golden lehenga frames, and serif typography posts reading A Whisper of Sacred Gold and An Elegance Rooted in Reverence',
+          title: 'Bridal Emerald & Sacred Gold',
+          creativeNote:
+            'Warm ivory light and deep espresso-and-gold quote cards anchor dramatic emerald choker portraits, black Banarasi weaves, and a symmetrical mirror-reflection frame across one balanced grid.',
+          highlightTags: ['Feed Composition', 'Editorial Quotes', 'Bridal Styling'],
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'image',
+          formatLabel: 'Instagram Feed Grid',
+          src: '/assets/aistudio/vilasa-jaipur/02-grid-whispers-of-gold-heritage.jpg',
+          alt: 'Vilasa Jaipur nine-post Instagram feed grid featuring Whispers of Gold dual bridal portrait, Sanctified Radiance Reborn terracotta quote post, vermilion bridal portrait, and annotated temple jewellery guide',
+          title: 'Whispers of Gold & Sacred Heritage',
+          creativeNote:
+            'Terracotta, bronze, and teal silk palettes weave together evocative temple-jewellery quotes, intimate dual portraits, sunlit staircase framing, and an annotated guide naming traditional pieces.',
+          highlightTags: ['Temple Jewellery', 'Annotated Guide', 'Heritage Colour'],
+        },
+        {
+          slideNumber: 3,
+          mediaType: 'image',
+          formatLabel: 'Instagram Feed Grid',
+          src: '/assets/aistudio/vilasa-jaipur/03-grid-editorial-craft-flatlays.jpg',
+          alt: 'Vilasa Jaipur nine-post Instagram feed grid featuring ruby and gold necklace flatlay, tiger-painting bridal portrait, illustrated magnifying-glass necklace graphic, Vilasa flatlay, Abhushan teal necklace post, and red bridal veil portrait',
+          title: 'Craft Details, Flatlays & Editorial Play',
+          creativeNote:
+            'Alternating luminous portraits with jewel flatlays, an illustrated magnifying-glass reel frame, bilingual script accents, and deep teal contrast expands the brand’s storytelling texture.',
+          highlightTags: ['Flatlay Craft', 'Bilingual Accent', 'Visual Rhythm'],
+        },
+        {
+          slideNumber: 4,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/04-reel-ivory-gold-bridal.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/04-reel-ivory-gold-bridal-poster.jpg',
+          durationLabel: '24s',
+          alt: 'Vilasa Jaipur Instagram Reel featuring an ivory-gold veiled bride wearing pearl and polki matha patti, layered choker, statement earrings, bangles, and cocktail ring in soft sunlit window frames',
+          title: 'Ivory Gold & Pearl Bridal Reel',
+          creativeNote:
+            'A sunlit veil reveal opens into intimate macro cuts across pearl-drop chandbalis, layered polki necklaces, stacked bangles, and hair ornaments—closing softly on the Vilasa Jaipur wordmark.',
+          creativeDetails: {
+            creativeConcept:
+              'Pair quiet royal minimalism with luminous daylight so every pearl and gold detail feels heirloom-worthy.',
+            visualStorytelling:
+              'A slow veiled reveal builds anticipation before alternating full bridal poise with close-up craftsmanship vignettes and split-frame movement.',
+            jewelleryPresentation:
+              'Highlights full-set coordination—matha patti, chandbalis, layered choker, long necklace, bangles, and statement ring—styled over ivory and champagne tissue.',
+            intendedPurpose:
+              'Let prospective brides see how the complete bridal suite moves, catches natural light, and frames the silhouette from every angle.',
+            intendedBrandBenefit:
+              'Elevates Vilasa Jaipur as a refined destination for contemporary heirloom styling and cohesive bridal looks.',
+          },
+          highlightTags: ['Bridal Reel', 'Pearl & Polki', 'Daylight Editorial'],
+        },
+        {
+          slideNumber: 5,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/05-reel-black-emerald-bridal.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/05-reel-black-emerald-bridal-poster.jpg',
+          durationLabel: '32s',
+          alt: 'Vilasa Jaipur Instagram Reel showcasing a bride in black and silver Banarasi drape wearing an antique gold and emerald-drop bridal choker, matching chandbalis, passa, maang tikka, ruby-emerald cocktail ring, and stacked kadas',
+          title: 'Banarasi Noir & Emerald Bridal Reel',
+          creativeNote:
+            'Set against crisp white studio walls and drifting sheer black veil frames, dramatic emerald-drop chokers, ruby-accent rings, and pearl-strand side jhoomars command every beat.',
+          creativeDetails: {
+            creativeConcept:
+              'Contrast monochrome black-and-silver Banarasi texture with vivid emerald drops and antique gold warmth for unmistakable luxury drama.',
+            visualStorytelling:
+              'Blends full-length poised frames, sheer veil motion, rhythmic multi-panel splits, and crisp close-up reveals paced to a soulful soundtrack.',
+            jewelleryPresentation:
+              'Showcases the depth and finish of emerald-beaded polki chokers, statement chandbalis, pearl-strung ear chains, multi-stone cocktail rings, and stacked bridal kadas.',
+            intendedPurpose:
+              'Turn high-contrast festive and reception jewellery into scroll-stopping short-form video that invites closer inspection.',
+            intendedBrandBenefit:
+              'Reinforces a distinctive, editorial-grade brand identity that separates Vilasa Jaipur from routine jewellery catalogue reels.',
+          },
+          highlightTags: ['Emerald & Gold', 'Banarasi Contrast', 'Motion Lookbook'],
+        },
+        {
+          slideNumber: 6,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/06-reel-crimson-veil-sacred.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/06-reel-crimson-veil-sacred-poster.jpg',
+          durationLabel: '22s',
+          alt: 'Vilasa Jaipur Instagram Reel filmed through flowing crimson sheer drapes highlighting antique gold temple necklace, delicate nose ring, maang tikka, sculpted hand gestures, and soft sacred lighting',
+          title: 'Crimson Drape & Sacred Devotion Reel',
+          creativeNote:
+            'Warm crimson sheer curtains and sculptural backlit hand gestures frame antique gold temple jewellery in an atmospheric, devotional mood anchored by the Vilasa signature.',
+          creativeDetails: {
+            creativeConcept:
+              'Express the emotional and sacred soul of traditional Indian jewellery through crimson silk light, graceful mudra-inspired hands, and meditative pacing.',
+            visualStorytelling:
+              'Moves intimately from soft profile silhouettes behind red drapery to poetic hand framing and a slow final shimmer across the gold necklace.',
+            jewelleryPresentation:
+              'Spotlights intricate gold neckline artistry, statement ring, delicate bracelet, nose ring, and maang tikka bathed in warm golden-red luminescence.',
+            intendedPurpose:
+              'Build emotional resonance around heritage craftsmanship and establish mood-led storytelling beyond direct product close-ups.',
+            intendedBrandBenefit:
+              'Deepens cultural memorability and strengthens Vilasa Jaipur’s artistic voice across festive and bridal audiences.',
+          },
+          highlightTags: ['Sacred Heritage', 'Crimson Drape', 'Atmospheric Film'],
+        },
+        {
+          slideNumber: 7,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/07-reel-pastel-mint-polki.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/07-reel-pastel-mint-polki-poster.jpg',
+          durationLabel: '20s',
+          alt: 'Vilasa Jaipur Instagram Reel featuring a bride in pastel powder-blue embroidered attire styled with mint-emerald and pearl polki matha patti, choker, long pendant necklace, jhumkas, bajuband armband, hathphool hand harness, and bangle stack',
+          title: 'Pastel Sky & Mint Polki Bridal Reel',
+          creativeNote:
+            'Soft interior warmth frames a contemporary pastel bridal palette—spotlighting coordinated mint-emerald and pearl polki pieces from matha patti and choker down to bajuband and hathphool.',
+          creativeDetails: {
+            creativeConcept:
+              'Bring heritage Jaipur polki craftsmanship into a dreamy pastel bridal mood that feels fresh, youthful, and modern.',
+            visualStorytelling:
+              'Smooth portrait-to-hand pans glide calmly over the look so each delicate chain, pearl drop, and cabochon emerald stone lands with visual poise.',
+            jewelleryPresentation:
+              'Demonstrates full-body ornament harmony—headpiece, jhumkas, layered choker, pearl pendant mala, bajuband armband, cuff, and intricate hathphool.',
+            intendedPurpose:
+              'Help modern brides visualise how traditional mint-polki bridal sets elevate lighter pastel and daytime silhouettes.',
+            intendedBrandBenefit:
+              'Broadens Vilasa Jaipur’s appeal among contemporary brides seeking versatile, light-toned luxury statements.',
+          },
+          highlightTags: ['Pastel Bridal', 'Mint Polki', 'Full-Set Styling'],
+        },
+        {
+          slideNumber: 8,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/08-reel-navratna-garden-editorial.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/08-reel-navratna-garden-editorial-poster.jpg',
+          durationLabel: '23s',
+          alt: 'Vilasa Jaipur Instagram Reel filmed outdoors beneath a white-and-green Jaipur canopy umbrella featuring a model in an ivory lace tailored blazer styled with a multicolour gemstone and polki statement necklace',
+          title: 'Garden Courtyard & Multicolour Polki Reel',
+          creativeNote:
+            'Shot in bright courtyard daylight against floral greenery and a Jaipur canopy umbrella, a vibrant multicolour gemstone polki necklace transforms a sharp ivory lace pantsuit.',
+          creativeDetails: {
+            creativeConcept:
+              'Reimagine heirloom polki outside bridal lehengas by pairing joyful multicolour drops with crisp modern tailoring.',
+            visualStorytelling:
+              'Alternates poised outdoor portraits, floral foreground peeks, and symmetrical split-screen macro cuts so every faceted stone shimmers cleanly.',
+            jewelleryPresentation:
+              'Puts one statement polki collar centre stage, highlighting its pastel pink, emerald, sapphire-blue, and ruby-toned gemstone drops.',
+            intendedPurpose:
+              'Show versatility for cocktail gatherings, destination brunches, and fashion-forward styling beyond wedding ceremonies.',
+            intendedBrandBenefit:
+              'Positions Vilasa Jaipur as a contemporary luxury jewellery house equally suited for editorial fashion and classic bridal moments.',
+          },
+          highlightTags: ['Modern Fusion', 'Multicolour Polki', 'Outdoor Editorial'],
+        },
+        {
+          slideNumber: 9,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/09-reel-sacred-aarti-ritual.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/09-reel-sacred-aarti-ritual-poster.jpg',
+          durationLabel: '26s',
+          alt: 'Vilasa Jaipur Instagram Reel bathed in crimson drapery featuring a brass incense lamp, curling smoke, graceful hand mudras, flower-petal offerings, and close-up bridal portraits highlighting ruby-accented gold maang tikka, nath, and necklace',
+          title: 'Sacred Aarti & Crimson Ritual Reel',
+          creativeNote:
+            'Curling incense smoke, brass ritual offerings, and flowing crimson curtains frame ruby-accented gold jewellery in an evocative ceremonial mood closing on the Vilasa signature.',
+          creativeDetails: {
+            creativeConcept:
+              'Celebrate the sacred warmth of Indian jewellery by pairing devotional ritual elements—incense smoke, a brass lamp, and floral offerings—with crimson drapery.',
+            visualStorytelling:
+              'Opens on curling incense smoke before moving through backlit profiles, graceful hand mudras, delicate petal placement, an intense close-up behind incense sticks, and a raised lamp silhouette.',
+            jewelleryPresentation:
+              'Frames ruby-accented gold maang tikka, ornate nose ring, delicate bracelet, cocktail ring, and bridal neckline jewellery within intimate warm candlelight.',
+            intendedPurpose:
+              'Evoke the cultural reverence and emotional ceremony woven into heritage ornaments rather than presenting them purely as festive accessories.',
+            intendedBrandBenefit:
+              'Deepens Vilasa Jaipur’s artistic signature and reinforces a soulful, unforgettable narrative around heirloom craftsmanship.',
+          },
+          highlightTags: ['Sacred Ritual', 'Ruby & Gold', 'Cinematic Film'],
+        },
+        {
+          slideNumber: 10,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/10-reel-karigar-goldsmith-craft.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/10-reel-karigar-goldsmith-craft-poster.jpg',
+          durationLabel: '14s',
+          alt: 'Vilasa Jaipur Instagram Reel showing an artisan goldsmith hands carefully setting an emerald gemstone into gold on a workshop ball vise before dissolving into warm golden bokeh and the Vilasa wordmark',
+          title: 'Karigar Craftsmanship & Stone-Setting Film',
+          creativeNote:
+            'A quiet behind-the-scenes vignette spotlights an artisan’s steady hands setting a glowing emerald on a steel bench vise before melting into golden bokeh and the Vilasa mark.',
+          creativeDetails: {
+            creativeConcept:
+              'Shift the lens from finished bridal glamour to the quiet human mastery behind every ornament inside the jeweller’s workshop.',
+            visualStorytelling:
+              'A dramatic dark reveal focuses tightly on an artisan’s steady hands setting an emerald stone on a steel vise, dissolving softly into luminous golden bokeh and the Vilasa wordmark.',
+            jewelleryPresentation:
+              'Highlights precision hand-setting, fine gold bezel detail, and gemstone placement at macro scale to underscore authentic Jaipur craftsmanship.',
+            intendedPurpose:
+              'Build trust and appreciation for the time-honoured skill invested in each bespoke piece before it reaches the bridal trousseau.',
+            intendedBrandBenefit:
+              'Strengthens Vilasa Jaipur’s credibility as a true craft-led fine jewellery house with heritage authenticity.',
+          },
+          highlightTags: ['Karigar Craft', 'Stone Setting', 'Atelier Story'],
+        },
+        {
+          slideNumber: 11,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/11-reel-crimson-emerald-bride.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/11-reel-crimson-emerald-bride-poster.jpg',
+          durationLabel: '27s',
+          alt: 'Vilasa Jaipur Instagram Reel featuring a bride in a red embroidered lehenga styled with a polki sheeshpatti and maang tikka, statement nath, jhumkas, dense choker, layered emerald-and-pearl rani haar, studded bangles, and cocktail rings',
+          title: 'Crimson Heritage & Emerald Rani Haar Reel',
+          creativeNote:
+            'Rich scarlet bridal embroidery sets off a full heirloom suite—layered emerald-and-pearl rani haar, dense polki choker, jhumkas, sheeshpatti, nath, studded bangles, and statement rings.',
+          creativeDetails: {
+            creativeConcept:
+              'Capture classic Indian bridal opulence through the timeless union of scarlet embroidery, uncut polki sparkle, deep emeralds, and cascading pearl strands.',
+            visualStorytelling:
+              'Moves seamlessly between full-silhouette red lehenga frames, soft sheer veil reveals, expressive glances, and crisp macro cuts across layered necklaces, wrists, and rings.',
+            jewelleryPresentation:
+              'Showcases an entire heirloom bridal stack—sheeshpatti maang tikka, statement nath, jhumkas, dense polki choker, multi-strand emerald-and-pearl rani haar, studded bangles, and cocktail rings.',
+            intendedPurpose:
+              'Inspire traditional brides with a complete, balanced styling blueprint showing how heavy layered sets move gracefully against embroidered red silk.',
+            intendedBrandBenefit:
+              'Positions Vilasa Jaipur as a flagship destination for grand wedding trousseaus and classic royal bridal styling.',
+          },
+          highlightTags: ['Bridal Trousseau', 'Emerald Rani Haar', 'Heritage Red'],
+        },
+        {
+          slideNumber: 12,
+          mediaType: 'video',
+          formatLabel: 'Instagram Reel',
+          src: '/assets/aistudio/vilasa-jaipur/12-reel-silver-palace-staircase.mp4',
+          posterUrl: '/assets/aistudio/vilasa-jaipur/12-reel-silver-palace-staircase-poster.jpg',
+          durationLabel: '23s',
+          alt: 'Vilasa Jaipur Instagram Reel filmed on a Jaipur palace staircase with traditional painted wall murals featuring a model in a silver mirror-work lehenga styled with layered polki necklaces, chained nath, earrings, haathphool, kadas, ring, and kamarbandh',
+          title: 'Silver Mirror-Work & Palace Staircase Reel',
+          creativeNote:
+            'Framed along a mural-lined heritage staircase, metallic silver mirror-work meets layered polki necklaces, chained nath, haathphool, beaded kamarbandh, and a sweeping finale twirl.',
+          creativeDetails: {
+            creativeConcept:
+              'Pair contemporary metallic shimmer with Jaipur palace murals and heritage architecture for a striking, modern-meets-royal reception mood.',
+            visualStorytelling:
+              'Combines wide stairwell entrances, triptych editorial splits, slow veil framing, crisp waist-and-wrist macro pans, and a joyous twirl ending on the Vilasa logo.',
+            jewelleryPresentation:
+              'Highlights cool-toned versatility across a layered polki choker and long necklace, chained nath, statement earrings, haathphool hand harness, stacked kadas, cocktail ring, and beaded kamarbandh waist chain.',
+            intendedPurpose:
+              'Demonstrate how classic gold-and-polki ornaments complement modern silver, mirror-work, and sangeet silhouettes with effortless cohesion.',
+            intendedBrandBenefit:
+              'Expands Vilasa Jaipur’s appeal among younger reception and destination-wedding brides seeking bold, architectural aesthetics.',
+          },
+          highlightTags: ['Mirror-Work Silver', 'Palace Mural', 'Reception Look'],
+        },
+      ],
+    },
+  },
+  {
+    id: 'zero-wood-homes',
+    slug: 'zero-wood-homes',
+    order: 8,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+    title: 'Zero Wood Homes',
+    brandName: 'Polywood / Dhabriya Group',
+    subtitle: 'Polywood / Dhabriya Group · Six-Slide Instagram Carousel',
+    industry: 'Home interiors and building materials',
+    mediaType: 'Instagram Carousel · 6 Square Slides',
+    projectTypeLabel: 'Social Media Case Study',
+    contentFormat: 'One carousel · Six 1080 × 1080 slides',
+    platform: 'Instagram',
+    ctaLabel: 'View case study',
+    secondaryCtaLabel: 'View carousel',
+    shortDescription:
+      '“How do you show what a wood-free finish could look like in someone’s home?”',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management', 'Instagram Creatives'],
+    skills: [
+      'Carousel Storytelling',
+      'Visual Direction',
+      'Home Interiors Content',
+      'Brand Consistency',
+    ],
+    role: 'Creative Stack',
+    tools: ['Instagram', 'Adobe Photoshop', 'Editorial Typography'],
+    yearLabel: '',
+    coverImageUrl: '/assets/aistudio/zero-wood-homes/01-cover.jpg',
+    coverAssetFileName: '01-cover.webp',
+    coverAlt:
+      'Dhabriya Group and Polywood logos above a softly focused bedroom and the headline “Ways to make your Home Sustainable”.',
+    coverArtworkKey: 'zero-wood-homes',
+    aspectRatioHint: '1:1',
+    gallery: [],
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+    overview:
+      'A homeowner can picture a room more easily than a material specification. I built Zero Wood Homes as a six-slide Instagram post that moves from one question about sustainability to five familiar spaces. My aim was to give people planning a renovation a visual reference they could save, compare and discuss with a designer.',
+    zeroWoodHomesCaseStudy: {
+      projectTitle: 'Zero Wood Homes',
+      brandCredit: 'Polywood / Dhabriya Group',
+      portfolioAuthor: 'Shagun Singhal',
+      role: 'Creative Stack',
+      industry: 'Home interiors and building materials',
+      platformAndFormat: 'Instagram · One carousel · Six 1080 × 1080 slides',
+      campaignDuration: '',
+      overviewIntro:
+        'A homeowner can picture a room more easily than a material specification. I built Zero Wood Homes as a six-slide Instagram post that moves from one question about sustainability to five familiar spaces. My aim was to give people planning a renovation a visual reference they could save, compare and discuss with a designer.',
+      creativeDirection: {
+        summary:
+          'The green headline and leaf icon introduce the sustainability theme immediately on slide one, while orange, dark brown, cream, and graphite let each room demonstrate a different way to style a wood-free finish.',
+        coverContrastNote:
+          'The cover softly blurs the bedroom background behind a translucent panel so the headline leads first. Every slide that follows reveals the actual surface texture and furniture context clearly.',
+        typographyNote:
+          'Pairing crisp serif headlines with warm script emphasis and bold green cover text creates a calm balance between editorial interior inspiration and approachable environmental messaging.',
+        swatchDisclaimer:
+          'Suggested swatches inspired by the artwork—never official brand specifications.',
+        suggestedSwatches: [
+          { label: 'Leaf Green', hex: '#4C993F' },
+          { label: 'Forest', hex: '#106448' },
+          { label: 'Terracotta', hex: '#C55D1D' },
+          { label: 'Walnut', hex: '#594238' },
+          { label: 'Warm Ivory', hex: '#F5EFE5' },
+          { label: 'Graphite', hex: '#353434' },
+        ],
+        preservationNote:
+          'Original artwork is preserved without recolouring or regeneration. Portfolio theme accents remain separate from the campaign’s interior palette.',
+      },
+      strategy: {
+        label: 'Proposed distribution plan',
+        primaryAudience:
+          'Homeowners comparing interior finishes during a renovation.',
+        secondaryAudience:
+          'Interior designers and architects collecting visual references to discuss with clients.',
+        positioning:
+          'Introduce wood-free interior choices through the lived experience of a finished room rather than abstract product specs.',
+        contentPillars: [
+          'Room-by-room guide',
+          'Surface details',
+          'Practical design choices',
+        ],
+        calendar: [
+          {
+            dayLabel: 'Monday',
+            format: 'Story poll',
+            topic: '“Which room would you update first, the bedroom or the kitchen?”',
+            purpose: 'Identify the room people want to explore first.',
+          },
+          {
+            dayLabel: 'Wednesday',
+            format: 'One Instagram post (6 slides)',
+            topic: 'Publish all six slides as ONE Instagram post.',
+            purpose: 'Invite readers to save the room guide and share it with a designer.',
+            isPrimaryPost: true,
+          },
+          {
+            dayLabel: 'Friday',
+            format: 'Proposed Reel',
+            topic: 'Connect two contrasting interiors with a match cut on a panel edge.',
+            purpose: 'Ask viewers to choose between warm or cool finishes.',
+          },
+          {
+            dayLabel: 'Sunday',
+            format: 'Story Q&A',
+            topic: 'Ask which surface viewers want to see up close.',
+            purpose: 'Save useful answers into a “Room Guide” Highlight.',
+          },
+        ],
+      },
+      execution: {
+        completedWorkSummary:
+          'Six square (1080 × 1080) Instagram carousel creatives form the completed work for Zero Wood Homes.',
+        sequenceReasoning:
+          'The sequence moves intentionally from a question-led cover through warm, expressive rooms—entryway, study, fluted feature wall, and bedroom—before closing on a calm, cool-grey kitchen to prove visual range while keeping text placement restrained so finishes remain legible.',
+        supportingWorkNote:
+          'The accompanying Polywood / Dhabriya Group door artwork is supporting campaign material kept separate from the six-slide carousel.',
+        suggestedCaption:
+          'Where would you start a home refresh? Swipe from a bright entryway to a quiet study, a textured feature wall, a warm bedroom and a cool grey kitchen. Save this guide for your next design conversation. Which room would you change first?',
+        proposedReel: {
+          title: 'Proposed follow-up Reel',
+          duration: '15 seconds',
+          aspectRatio: '9:16',
+          coverLine: 'One finish or two?',
+          beats: [
+            {
+              timecode: '0–2 sec',
+              direction: 'Open on the bedroom wall with “Warm or cool?”',
+            },
+            {
+              timecode: '2–5 sec',
+              direction: 'Slide sideways across the raised lines of the entryway panel.',
+            },
+            {
+              timecode: '5–8 sec',
+              direction: 'Match the vertical edge to the wall behind the console.',
+            },
+            {
+              timecode: '8–12 sec',
+              direction: 'Cut from the orange bedroom to the grey kitchen on the same frame line.',
+            },
+            {
+              timecode: '12–15 sec',
+              direction: 'Hold both looks side by side and ask “Which would you save?”',
+            },
+          ],
+        },
+        shootDirection: [
+          'Capture a straight-on room view, a 45-degree detail, and a close-up with side light.',
+          'Keep camera height consistent to support clean match cuts between rooms.',
+          'Lock white balance, preserve true surface colours, and leave clear breathing room for captions.',
+        ],
+        storyboardNotice:
+          'Presented strictly as a proposed storyboard and Story concepts—video players, Reel covers, and behind-the-scenes galleries stay hidden until actual media exists.',
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          fileName: '01-cover.webp',
+          originalFileName: '1(7).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/01-cover.jpg',
+          title: 'Start with the homeowner',
+          alt: 'Dhabriya Group and Polywood logos above a softly focused bedroom and the headline “Ways to make your Home Sustainable”.',
+          creativeNote:
+            'The soft-focus bedroom puts the headline first. Green type and a leaf draw attention to the theme, and “Swipe Now” gives the reader a clear next step.',
+        },
+        {
+          slideNumber: 2,
+          fileName: '02-entryway.webp',
+          originalFileName: '2(5).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/02-entryway.jpg',
+          title: 'Show one wall in context',
+          alt: 'Orange entryway with a white bench and light vertical wall panels.',
+          creativeNote:
+            'The bench gives the panels a sense of scale. Warm orange walls frame the pale strips so readers can picture a feature wall in a small space.',
+        },
+        {
+          slideNumber: 3,
+          fileName: '03-study.webp',
+          originalFileName: '3(6).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/03-study.jpg',
+          title: 'Make room for everyday use',
+          alt: 'Fitted grey and dark cabinets, a desk and open shelving in a home study.',
+          creativeNote:
+            'Books, a plant and a worktop turn the finish into a practical decision. A reader planning storage can see how light and dark surfaces work together.',
+        },
+        {
+          slideNumber: 4,
+          fileName: '04-feature-wall.webp',
+          originalFileName: '4(6).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/04-feature-wall.jpg',
+          title: 'Let the light reveal texture',
+          alt: 'Side light on a fluted wall behind a pendant lamp, console and three vases.',
+          creativeNote:
+            'Light catches the ridges behind the console. The short headline sits above the furniture, leaving the texture visible for someone comparing finishes.',
+        },
+        {
+          slideNumber: 5,
+          fileName: '05-bedroom.webp',
+          originalFileName: '5(4).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/05-bedroom.jpg',
+          title: 'Bring the idea home',
+          alt: 'A bed with orange cushions and a throw against a dark panelled wall.',
+          creativeNote:
+            'The bedroom brings back the warm tones from the entrance. Seeing the finish beside fabric and artwork helps a reader imagine a complete room.',
+        },
+        {
+          slideNumber: 6,
+          fileName: '06-kitchen.webp',
+          originalFileName: '6(1).webp',
+          imageUrl: '/assets/aistudio/zero-wood-homes/06-kitchen.jpg',
+          title: 'Close with a change of palette',
+          alt: 'Grey kitchen cabinets, a dark backsplash and the line “Modern design, earth stays green.”',
+          creativeNote:
+            'The shift to grey shows a second design direction. The closing line returns to the environmental theme on the cover and gives the post a clear ending.',
+        },
+      ],
+      doorCampaign: {
+        heading: 'Door campaign',
+        oneSentenceIdea:
+          'The open doorway connects the product with the woodland setting, while the two brand versions keep the same scene recognisable.',
+        variants: [
+          {
+            id: 'door-composite',
+            fileName: 'door-composite.jpg',
+            label: 'Flat Photoshop composition',
+            description: 'A flat preview of the Photoshop composition, with an open door set among trees.',
+            alt: 'Open wood-tone door set in a sunlit green woodland clearing.',
+          },
+          {
+            id: 'door-polywood',
+            fileName: 'door-polywood.jpg',
+            label: 'Polywood version',
+            description: 'Polywood advertisement from page 1 of Zero wood homes.pdf.',
+            alt: 'Polywood branded eco-friendly door advertisement set in a woodland clearing.',
+          },
+          {
+            id: 'door-dhabriya',
+            fileName: 'door-dhabriya.jpg',
+            label: 'Dhabriya Group version',
+            description: 'Dhabriya Group advertisement from page 2 of Zero wood homes.pdf.',
+            alt: 'Dhabriya Group branded eco-friendly door advertisement set in a woodland clearing.',
+          },
+        ],
+      },
+      performance: {
+        statusMessage: 'Campaign analytics are unavailable for this project.',
+        whatIdMeasureHeading: 'What I’d measure',
+        whatIdMeasureCopy:
+          'I’d compare saves and shares with similar interior guides and review enquiries that mention a specific room.',
+      },
+      finalCaseStudy: {
+        challenge: 'Help a homeowner imagine a wood-free finish in a real room.',
+        strategy: 'Start with one question and show how the idea could work in five spaces.',
+        execution:
+          'Combine a branded cover, room-led images and short lines of copy in one swipeable post.',
+        outcome:
+          'The completed creative gives the brand a single room-by-room guide. Its intended benefit is to help people compare finishes and ask more specific questions.',
+        learnings:
+          'The most useful comparison is between two rooms with different moods. In a follow-up, I’d test a bedroom-versus-kitchen cover against the question-led cover and compare saves over equal periods.',
+      },
+    },
+  },
+  {
+    id: 'at-the-pass',
+    slug: 'at-the-pass',
+    order: 9,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    staticDetailHref: 'smm-food.html#at-the-pass',
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'At the Pass',
+    brandName: 'At the Pass',
+    subtitle: 'Chef-led dining · The Last Ten Seconds',
+    industry: 'Chef-led dining',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View concept',
+    shortDescription: 'Can you taste a dish before the fork reaches your mouth?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Food storytelling', 'Visual hierarchy', 'Hook writing'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'At the Pass — text-only self-initiated concept entry',
+    coverArtworkKey: 'mood-editorial-restaurant',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d open on a fork lifting noodles against a dark background. A few strands still trail back to the pan. A cut to the chef and a cloud of steam tells you just how hot that first bite might be.',
+    creativeConcept: 'The Last Ten Seconds',
+  },
+  {
+    id: 'after-hours',
+    slug: 'after-hours',
+    order: 10,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    staticDetailHref: 'smm-food.html#after-hours',
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'After Hours',
+    brandName: 'After Hours',
+    subtitle: 'Bar & shared dining · One Table, Three Tastes',
+    industry: 'Bar & shared dining',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View concept',
+    shortDescription: 'Three glasses land on the table. Which one would your best friend reach for?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Audience insight', 'Social copywriting', 'Feed planning'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'After Hours — text-only self-initiated concept entry',
+    coverArtworkKey: 'mood-cinematic-fb',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d start with three glasses in different colours and ask everyone to pick one. Then I’d pull back to the table they could share. The group gets a small decision to make together before anyone has to settle the whole evening.',
+    creativeConcept: 'One Table, Three Tastes',
+  },
+  {
+    id: 'the-velvet-booth',
+    slug: 'the-velvet-booth',
+    order: 11,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    staticDetailHref: 'smm-food.html#the-velvet-booth',
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The Velvet Booth',
+    brandName: 'The Velvet Booth',
+    subtitle: 'Intimate bistro · A Booth for Two',
+    industry: 'Intimate bistro',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View concept',
+    shortDescription: 'Would you choose this table before you’d even seen the menu?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Visual direction', 'Audience insight', 'Composition'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'The Velvet Booth — text-only self-initiated concept entry',
+    coverArtworkKey: 'mood-dark-luxury',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d set the camera at a seated guest’s eye level and frame the white plate against red velvet. Just as the sauce hits the plate, a second fork would enter from across the table. One small gesture puts someone in the opposite seat.',
+    creativeConcept: 'A Booth for Two',
+  },
+  {
+    id: 'dinner-light',
+    slug: 'dinner-light',
+    order: 12,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    staticDetailHref: 'smm-food.html#dinner-light',
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Dinner Light',
+    brandName: 'Dinner Light',
+    subtitle: 'Evening dining · The Golden Hour',
+    industry: 'Evening dining',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View concept',
+    shortDescription: 'If the light is part of dinner, what time should you book?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Feed planning', 'Typography', 'Call-to-action writing'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'Dinner Light — text-only self-initiated concept entry',
+    coverArtworkKey: 'mood-editorial-restaurant',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d keep the invitation in the centre and use the corners for opening hours, drinks and food. Between the headlines, the blue seats and softly lit table give guests a glimpse of where they could spend the evening.',
+    creativeConcept: 'The Golden Hour',
+  },
+  {
+    id: 'the-roast-room',
+    slug: 'the-roast-room',
+    order: 13,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    staticDetailHref: 'smm-food.html#the-roast-room',
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The Roast Room',
+    brandName: 'The Roast Room',
+    subtitle: 'Neighbourhood café · A Table for One',
+    industry: 'Neighbourhood café',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View concept',
+    shortDescription: 'Ever walked past a café because you couldn’t see where you’d sit alone?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Audience empathy', 'Café storytelling', 'Visual direction'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'The Roast Room — text-only self-initiated concept entry',
+    coverArtworkKey: 'brew-bite-cafe',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d begin with the empty chair beside the bookshelves. A cup landing on the table and the sound of a page turning would follow. For someone stepping into a café alone, that small ritual can make the room feel familiar.',
+    creativeConcept: 'A Table for One',
+  },
+  {
+    id: 'home-craves-menu',
+    slug: 'home-craves-menu',
+    order: 14,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Home Craves',
+    brandName: 'Home Craves',
+    subtitle: 'Snack menu & quick dining · The Menu You Can Hear',
+    industry: 'Snack menu & quick dining',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Video Concept',
+    platform: 'Instagram Reels',
+    ctaLabel: 'View concept',
+    shortDescription: 'What happens when a printed menu starts clicking like a cursor?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Hook writing', 'Sound-led pacing', 'Menu storytelling'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'Home Craves — text-only self-initiated video concept entry',
+    coverArtworkKey: 'brew-bite-cafe',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I’d keep the camera locked on the sunlit table and let the cursor move straight down the printed Home Craves menu while crisp clicking sounds punctuate each row. Keeping the golden cutlets and dipping sauce visible beside the board connects the choice directly to the food, before cutting to the bold purple brand mark.',
+    creativeConcept: 'The Menu You Can Hear',
+  },
+  {
+    id: 'the-s-lounge-dining',
+    slug: 'the-s-lounge-dining',
+    order: 15,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The S Lounge by Swagath',
+    brandName: 'The S Lounge by Swagath',
+    subtitle: 'Lounge & casual dining · No Occasion Needed',
+    industry: 'Lounge & casual dining',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Video Concept',
+    platform: 'Instagram Reels',
+    ctaLabel: 'View concept',
+    shortDescription: 'Who says a table full of sushi and a tall cocktail needs a special date?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Visual storytelling', 'Kinetic typography', 'Pacing & music'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'The S Lounge by Swagath — text-only self-initiated video concept entry',
+    coverArtworkKey: 'mood-editorial-restaurant',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'Opening on a guest sipping a layered red-to-green drink under bright amber lounge light sets an approachable mood straight away, underscored by upbeat music. As sushi plates glide onto the marble table, bold serif-and-yellow type reads “You Don’t Need An Occasion To Dine With Us”, ending on the Sector 18 Noida card.',
+    creativeConcept: 'No Occasion Needed',
+  },
+  {
+    id: 'the-colony-and-co-cocktails',
+    slug: 'the-colony-and-co-cocktails',
+    order: 16,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The Colony & Co.',
+    brandName: 'The Colony & Co.',
+    subtitle: 'Cocktail bar & café · Pick Your Pour',
+    industry: 'Cocktail bar & café',
+    mediaType: 'Self-initiated concept',
+    projectTypeLabel: 'Self-initiated concept',
+    contentFormat: 'Social Media Video Concept',
+    platform: 'Instagram Reels',
+    ctaLabel: 'View concept',
+    shortDescription: 'Which glass in the strip catches your eye first — discovery, craft or reverie?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Visual direction', 'Format design', 'Mood sequencing'],
+    role: 'Shagun Singhal · Social media concepts & copy',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'The Colony & Co. — text-only self-initiated video concept entry',
+    coverArtworkKey: 'mood-cinematic-fb',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'The clip floats a sleek horizontal thumbnail strip over each full-frame cocktail, lighting up words like ATMOSPHERE, DISCOVERY, CHARACTER, LINGER, ALCHEMY, CRAFT and REVERIE as soft shutter clicks advance the highlight box before settling on the Amar Colony reservation card.',
+    creativeConcept: 'Pick Your Pour',
+  },
+  {
+    id: 'omasra-at-the-waterline',
+    slug: 'omasra-at-the-waterline',
+    order: 17,
+    publishStatus: 'published',
+    featured: false,
+    isTextOnlyConcept: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'At the Waterline',
+    brandName: 'OMASRA Wellness Centre',
+    subtitle: 'OMASRA Wellness Centre · Jaipur · The Art of Slowing Down',
+    industry: 'OMASRA Wellness Centre · Jaipur',
+    mediaType: 'Self-initiated Concept',
+    projectTypeLabel: 'Self-initiated Concept',
+    contentFormat: 'Social Media Video Concept',
+    platform: 'Instagram',
+    ctaLabel: 'View Concept',
+    shortDescription: 'A face at the waterline. Did you hold your breath, too?',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: ['Social Media Management'],
+    skills: ['Social Media Strategy', 'Visual Storytelling', 'Audience Psychology'],
+    role: 'Shagun Singhal · Social media strategy & concept work',
+    tools: [],
+    yearLabel: '',
+
+    coverImageUrl: null,
+    coverAlt: 'At the Waterline — OMASRA Wellness Centre self-initiated concept entry',
+    coverArtworkKey: 'mood-dark-luxury',
+    gallery: [],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'I wanted to explore how a wellness brand could introduce its experience to people in Jaipur who are looking for a moment away from their everyday routine, helping them imagine their first visit before they even step inside.',
+    creativeConcept: 'The Art of Slowing Down',
   },
   {
     id: 'elite-hospitality',

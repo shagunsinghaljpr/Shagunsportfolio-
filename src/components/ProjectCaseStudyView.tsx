@@ -22,6 +22,7 @@ import {
   Tablet,
 } from 'lucide-react';
 import type { ProjectArtworkKey, ProjectCaseStudy, ProjectGalleryItem } from '../data/projectTemplates';
+import { getConceptPerformanceScenario } from '../data/conceptPerformanceData';
 import { getProjectNeighbors } from '../utils/projectRegistry';
 import { resolveUploadedAsset } from '../utils/uploadedAssets';
 import { AiWorkflowVisualizer } from './AiWorkflowVisualizer';
@@ -34,8 +35,10 @@ import { PerspectiveSwitcher } from './PerspectiveSwitcher';
 import { ProductMagnifierShowcase } from './ProductMagnifierShowcase';
 import { GalleryItemMedia, ProjectCoverMedia } from './ProjectArtwork';
 import { ProjectLightbox } from './ProjectLightbox';
+import { CreativeWorkShowcase } from './CreativeWorkShowcase';
 import { SingleBrandSocialCaseStudy } from './SingleBrandSocialCaseStudy';
 import { VerticalReelsGallery } from './VerticalReelsGallery';
+import { ZeroWoodHomesCaseStudy } from './ZeroWoodHomesCaseStudy';
 
 interface ProjectCaseStudyViewProps {
   project: ProjectCaseStudy;
@@ -43,6 +46,7 @@ interface ProjectCaseStudyViewProps {
   initialSection?: '01' | '05' | null;
   initialSlide?: number;
   onBackToProjects: () => void;
+  onBackToSocialMedia?: () => void;
   onSelectProject: (slug: string, options?: { section?: '01' | '05'; slide?: number }) => void;
   onLetsWorkTogether: () => void;
 }
@@ -53,6 +57,7 @@ export function ProjectCaseStudyView({
   initialSection = null,
   initialSlide = 1,
   onBackToProjects,
+  onBackToSocialMedia,
   onSelectProject,
   onLetsWorkTogether,
 }: ProjectCaseStudyViewProps) {
@@ -175,7 +180,7 @@ export function ProjectCaseStudyView({
       className="animate-case-study-enter min-h-screen overflow-x-clip bg-[#F7EFE2] text-[#422515]"
     >
       {/* Top Action Bar + Case Study Scroll Progress Line */}
-      <div className="sticky top-0 z-40 border-b border-[#A3713E]/35 bg-[#FBF6EE]/95">
+      <div className="sticky top-0 z-40 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
         <div
           aria-hidden="true"
           className="h-[2px] w-full bg-[#A3713E]/20"
@@ -242,23 +247,105 @@ export function ProjectCaseStudyView({
 
       {/* Case Study Editorial Header */}
       <header className="border-b border-[#A3713E]/35 bg-[#FBF6EE]">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
+        <div
+          className={`mx-auto max-w-6xl px-5 sm:px-8 ${
+            project.singleBrandCaseStudy ||
+            project.creativeWorkShowcase ||
+            project.zeroWoodHomesCaseStudy
+              ? 'py-4 sm:py-5'
+              : 'py-12 lg:py-16'
+          }`}
+        >
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div
+              className={
+                project.singleBrandCaseStudy ||
+                project.creativeWorkShowcase ||
+                project.zeroWoodHomesCaseStudy
+                  ? 'lg:col-span-12'
+                  : 'lg:col-span-6'
+              }
+            >
               <p className="text-xs font-semibold text-[#5C3924]">
-                {project.conceptStatus} · {project.industry} · {project.creditOrigin}
+                {project.creativeWorkShowcase
+                  ? `${project.creativeWorkShowcase.projectType} · ${project.industry} · ${project.creativeWorkShowcase.platform}`
+                  : project.zeroWoodHomesCaseStudy
+                    ? `${project.zeroWoodHomesCaseStudy.brandCredit} · ${project.industry} · ${project.platform}`
+                    : `${project.conceptStatus} · ${project.industry} · ${project.creditOrigin}`}
               </p>
-              <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#3A1014]">
-                {project.title}
-              </h1>
-              <p className="mt-2 font-serif text-xl italic text-[#5C3924]">
-                {project.subtitle}
-              </p>
-              <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-[#422515]">
-                {project.shortDescription}
-              </p>
+              <div
+                className={
+                  project.singleBrandCaseStudy ||
+                  project.creativeWorkShowcase ||
+                  project.zeroWoodHomesCaseStudy
+                    ? 'mt-1.5 flex flex-wrap items-baseline justify-between gap-3'
+                    : ''
+                }
+              >
+                <div>
+                  <h1
+                    className={`font-serif font-semibold leading-tight text-[#3A1014] ${
+                      project.singleBrandCaseStudy ||
+                      project.creativeWorkShowcase ||
+                      project.zeroWoodHomesCaseStudy
+                        ? 'mt-0 text-3xl sm:text-4xl'
+                        : 'mt-2 text-3xl sm:text-5xl'
+                    }`}
+                  >
+                    {project.title}
+                  </h1>
+                  {project.subtitle && (
+                    <p
+                      className={`font-serif italic text-[#5C3924] ${
+                        project.singleBrandCaseStudy ||
+                        project.creativeWorkShowcase ||
+                        project.zeroWoodHomesCaseStudy
+                          ? 'mt-0.5 text-lg'
+                          : 'mt-1.5 text-xl'
+                      }`}
+                    >
+                      {project.subtitle}
+                    </p>
+                  )}
+                </div>
+                {(project.singleBrandCaseStudy ||
+                  project.creativeWorkShowcase ||
+                  project.zeroWoodHomesCaseStudy) &&
+                  project.links.behanceUrl && (
+                  <a
+                    href={project.links.behanceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-2 border border-[#3A1014] bg-[#F7EFE2] px-4 py-1.5 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>View My Behance</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+              {project.shortDescription && (
+                <p
+                  className={`max-w-3xl leading-relaxed text-[#422515] ${
+                    project.singleBrandCaseStudy ||
+                    project.creativeWorkShowcase ||
+                    project.zeroWoodHomesCaseStudy
+                      ? 'mt-2 text-sm sm:text-base'
+                      : 'mt-3 text-base sm:text-[17px]'
+                  }`}
+                >
+                  {project.shortDescription}
+                </p>
+              )}
 
-              <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[#A3713E]/30 py-4 text-sm sm:grid-cols-2">
+              <dl
+                className={`grid grid-cols-1 gap-3 border-y border-[#A3713E]/30 text-sm sm:grid-cols-2 ${
+                  project.singleBrandCaseStudy ||
+                  project.creativeWorkShowcase ||
+                  project.zeroWoodHomesCaseStudy
+                    ? 'mt-3 py-2.5 lg:grid-cols-4'
+                    : 'mt-5 py-3.5'
+                }`}
+              >
                 {project.singleBrandCaseStudy ? (
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#5C3924]">
@@ -313,91 +400,136 @@ export function ProjectCaseStudyView({
               )}
 
               {/* Profile & Action Buttons */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {project.links.liveUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (project.links.inPageAnchor) {
-                        onBackToProjects();
-                        window.setTimeout(() => {
-                          document
-                            .querySelector(project.links.inPageAnchor!)
-                            ?.scrollIntoView({ behavior: 'smooth' });
-                        }, 80);
-                      } else {
-                        window.location.assign(project.links.liveUrl!);
-                      }
-                    }}
-                    className="inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Globe className="h-4 w-4" aria-hidden="true" />
-                    <span>View Live Website</span>
-                  </button>
-                )}
+              {(project.links.liveUrl ||
+                project.links.githubUrl ||
+                (!(project.singleBrandCaseStudy || project.creativeWorkShowcase) &&
+                  project.links.behanceUrl) ||
+                project.links.figmaUrl) && (
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {project.links.liveUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (project.links.inPageAnchor) {
+                          onBackToProjects();
+                          window.setTimeout(() => {
+                            document
+                              .querySelector(project.links.inPageAnchor!)
+                              ?.scrollIntoView({ behavior: 'smooth' });
+                          }, 80);
+                        } else {
+                          window.location.assign(project.links.liveUrl!);
+                        }
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Globe className="h-4 w-4" aria-hidden="true" />
+                      <span>View Live Website</span>
+                    </button>
+                  )}
 
-                {project.links.githubUrl && (
-                  <a
-                    href={project.links.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014] bg-[#E7CBA4] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                    <span>Explore My GitHub</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
+                  {project.links.githubUrl && (
+                    <a
+                      href={project.links.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014] bg-[#E7CBA4] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>Explore My GitHub</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
 
-                {project.links.behanceUrl && (
-                  <a
-                    href={project.links.behanceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014] bg-[#F7EFE2] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>View My Behance</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
+                  {!(
+                    project.singleBrandCaseStudy ||
+                    project.creativeWorkShowcase ||
+                    project.zeroWoodHomesCaseStudy
+                  ) &&
+                    project.links.behanceUrl && (
+                    <a
+                      href={project.links.behanceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014] bg-[#F7EFE2] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>View My Behance</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
 
-                {project.links.figmaUrl && (
-                  <a
-                    href={project.links.figmaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014]/40 bg-[#F7EFE2] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Figma className="h-4 w-4" aria-hidden="true" />
-                    <span>Figma Prototype</span>
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Hero Cover Plate */}
-            <div className="lg:col-span-6">
-              {project.aspectRatioHint === '4:5' ? (
-                <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[#A3713E]/50 bg-[#3A1014] shadow-md">
-                  <ProjectCoverMedia project={project} />
-                </div>
-              ) : (
-                <div
-                  className={`aspect-[4/3] overflow-hidden border border-[#A3713E]/50 bg-[#EFE0C9] shadow-md ${
-                    project.festiveLightReveal ? 'festive-diwali-aura' : ''
-                  }`}
-                >
-                  <ProjectCoverMedia project={project} />
+                  {project.links.figmaUrl && (
+                    <a
+                      href={project.links.figmaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#3A1014]/40 bg-[#F7EFE2] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Figma className="h-4 w-4" aria-hidden="true" />
+                      <span>Figma Prototype</span>
+                    </a>
+                  )}
                 </div>
               )}
             </div>
+
+            {/* Hero Cover Plate (omitted when carousel sits first without duplication) */}
+            {!(
+              project.singleBrandCaseStudy ||
+              project.creativeWorkShowcase ||
+              project.zeroWoodHomesCaseStudy
+            ) && (
+              <div className="lg:col-span-6">
+                {project.aspectRatioHint === '4:5' ? (
+                  <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[#A3713E]/50 bg-[#3A1014] shadow-md">
+                    <ProjectCoverMedia project={project} eager />
+                  </div>
+                ) : (
+                  <div
+                    className={`aspect-[4/3] overflow-hidden border border-[#A3713E]/50 bg-[#EFE0C9] shadow-md ${
+                      project.festiveLightReveal ? 'festive-diwali-aura' : ''
+                    }`}
+                  >
+                    <ProjectCoverMedia project={project} eager />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       {/* Main Case Study Body */}
-      <div className="mx-auto max-w-6xl space-y-12 px-5 py-14 sm:px-8 lg:py-20">
-        {project.singleBrandCaseStudy ? (
+      <div
+        className={`mx-auto max-w-6xl space-y-12 px-5 sm:px-8 ${
+          project.singleBrandCaseStudy ||
+          project.creativeWorkShowcase ||
+          project.zeroWoodHomesCaseStudy
+            ? 'py-5 sm:py-6 lg:py-7'
+            : 'py-14 lg:py-20'
+        }`}
+      >
+        {project.zeroWoodHomesCaseStudy ? (
+          <ZeroWoodHomesCaseStudy
+            key={project.slug}
+            data={project.zeroWoodHomesCaseStudy}
+            projectSlug={project.slug}
+            initialSection={initialSection}
+            initialSlide={initialSlide}
+            onBackToSocialMedia={onBackToSocialMedia ?? onBackToProjects}
+            onLetsWorkTogether={onLetsWorkTogether}
+          />
+        ) : project.creativeWorkShowcase ? (
+          <CreativeWorkShowcase
+            key={project.slug}
+            data={project.creativeWorkShowcase}
+            projectTitle={project.title}
+            projectSlug={project.slug}
+            initialSection={initialSection}
+            initialSlide={initialSlide}
+            onLetsWorkTogether={onLetsWorkTogether}
+          />
+        ) : project.singleBrandCaseStudy ? (
           <SingleBrandSocialCaseStudy
             key={project.slug}
             data={project.singleBrandCaseStudy}
@@ -411,6 +543,11 @@ export function ProjectCaseStudyView({
           <InstagramCarouselCaseStudy
             data={project.carouselCaseStudy}
             projectTitle={project.title}
+            performanceScenario={
+              project.conceptStatus === 'Self-Initiated Concept'
+                ? getConceptPerformanceScenario(project.slug) ?? undefined
+                : undefined
+            }
           />
         ) : (
           <>

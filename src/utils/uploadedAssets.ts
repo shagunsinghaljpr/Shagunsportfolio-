@@ -42,18 +42,39 @@ export function resolveUploadedAsset(fileName: string | null | undefined): Resol
     return { fileName: '', url: null, available: false };
   }
 
-  const target = normalizeFileName(fileName);
+  const target = normalizeFileName(fileName).replace(/^\/+/, '');
+  const matchByPath = target.includes('/');
   const pools = [UPLOADED_FILE_URLS, BUNDLED_IMAGE_URLS];
   for (const pool of pools) {
     for (const [fullPath, resolvedUrl] of Object.entries(pool)) {
-      const base = normalizeFileName(fullPath.split('/').pop() ?? '');
-      if (base === target) {
-        return { fileName, url: resolvedUrl, available: true };
+      const normalizedFull = normalizeFileName(fullPath);
+      if (matchByPath) {
+        if (normalizedFull.endsWith(`/${target}`)) {
+          return { fileName, url: resolvedUrl, available: true };
+        }
+      } else {
+        const base = normalizeFileName(normalizedFull.split('/').pop() ?? '');
+        if (base === target) {
+          return { fileName, url: resolvedUrl, available: true };
+        }
       }
     }
   }
 
   return { fileName, url: null, available: false };
+}
+
+export function resolveFirstAvailableAsset(
+  candidates: Array<string | null | undefined>,
+): ResolvedUploadAsset {
+  for (const candidate of candidates) {
+    const resolved = resolveUploadedAsset(candidate);
+    if (resolved.available) {
+      return resolved;
+    }
+  }
+  const primary = candidates.find((c) => Boolean(c && c.trim().length > 0)) ?? '';
+  return { fileName: primary, url: null, available: false };
 }
 
 export function listAvailableUploadNames(): string[] {

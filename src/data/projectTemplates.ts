@@ -65,7 +65,8 @@ export type ProjectArtworkKey =
   | 'brew-bite-cafe'
   | 'nexora-ecommerce'
   | 'aurelle-fashion'
-  | 'campus-pulse-ai';
+  | 'campus-pulse-ai'
+  | 'zero-wood-homes';
 
 export interface ProjectGalleryItem {
   id: string;
@@ -466,6 +467,125 @@ export interface SingleBrandCaseStudyData {
   };
 }
 
+export interface CreativeWorkMediaSlide {
+  slideNumber: number;
+  mediaType: 'image' | 'video';
+  formatLabel: 'Instagram Feed Grid' | 'Social Media Creative' | 'Instagram Reel' | 'Video Showcase';
+  src: string;
+  alt: string;
+  title: string;
+  creativeNote: string;
+  highlightTags?: string[];
+  posterUrl?: string;
+  durationLabel?: string;
+  creativeDetails?: {
+    creativeConcept: string;
+    visualStorytelling: string;
+    jewelleryPresentation: string;
+    intendedPurpose: string;
+    intendedBrandBenefit: string;
+  };
+}
+
+export interface CreativeWorkShowcaseData {
+  brandName: string;
+  creativeTitle: string;
+  industry: string;
+  role: string;
+  platform: string;
+  projectType: string;
+  shortIntro: string;
+  creativeConceptParagraphs: string[];
+  visualDirectionSummary: string;
+  paletteSwatches?: Array<{ label: string; hex: string }>;
+  creativePillars?: Array<{ title: string; detail: string }>;
+  slides: CreativeWorkMediaSlide[];
+}
+
+export interface ZeroWoodHomesSlide {
+  slideNumber: number;
+  fileName: string;
+  originalFileName: string;
+  imageUrl?: string;
+  title: string;
+  alt: string;
+  creativeNote: string;
+}
+
+export interface ZeroWoodHomesDoorVariant {
+  id: string;
+  fileName: string;
+  label: string;
+  description: string;
+  alt: string;
+}
+
+export interface ZeroWoodHomesCaseStudyData {
+  projectTitle: string;
+  brandCredit: string;
+  portfolioAuthor: string;
+  role: string;
+  industry: string;
+  platformAndFormat: string;
+  campaignDuration?: string;
+  overviewIntro: string;
+  creativeDirection: {
+    summary: string;
+    coverContrastNote: string;
+    typographyNote: string;
+    swatchDisclaimer: string;
+    suggestedSwatches: Array<{ label: string; hex: string }>;
+    preservationNote: string;
+  };
+  strategy: {
+    label: 'Proposed distribution plan';
+    primaryAudience: string;
+    secondaryAudience: string;
+    positioning: string;
+    contentPillars: string[];
+    calendar: Array<{
+      dayLabel: 'Monday' | 'Wednesday' | 'Friday' | 'Sunday';
+      format: string;
+      topic: string;
+      purpose: string;
+      isPrimaryPost?: boolean;
+    }>;
+  };
+  execution: {
+    completedWorkSummary: string;
+    sequenceReasoning: string;
+    supportingWorkNote: string;
+    suggestedCaption: string;
+    proposedReel: {
+      title: string;
+      duration: string;
+      aspectRatio: string;
+      coverLine: string;
+      beats: Array<{ timecode: string; direction: string }>;
+    };
+    shootDirection: string[];
+    storyboardNotice: string;
+  };
+  slides: ZeroWoodHomesSlide[];
+  doorCampaign: {
+    heading: string;
+    oneSentenceIdea: string;
+    variants: ZeroWoodHomesDoorVariant[];
+  };
+  performance: {
+    statusMessage: string;
+    whatIdMeasureHeading: string;
+    whatIdMeasureCopy: string;
+  };
+  finalCaseStudy: {
+    challenge: string;
+    strategy: string;
+    execution: string;
+    outcome: string;
+    learnings: string;
+  };
+}
+
 /**
  * Unified, extensible Project Case Study model supporting:
  * - Multi-category filtering without duplicate cards
@@ -495,6 +615,8 @@ export interface ProjectCaseStudy {
   platform?: string;
   ctaLabel?: string;
   secondaryCtaLabel?: string;
+  isTextOnlyConcept?: boolean;
+  staticDetailHref?: string;
   shortDescription: string;
   primaryCategoryLabel: string;
   categories: SelectableCategory[];
@@ -551,6 +673,8 @@ export interface ProjectCaseStudy {
   // Bespoke interactive project-specific experiences
   carouselCaseStudy?: EditorialCarouselCaseStudyData;
   singleBrandCaseStudy?: SingleBrandCaseStudyData;
+  creativeWorkShowcase?: CreativeWorkShowcaseData;
+  zeroWoodHomesCaseStudy?: ZeroWoodHomesCaseStudyData;
   hospitalityCollection?: HospitalityCollectionData;
   instagramFocusShowcase?: InstagramShowcaseData;
   productMagnifierShowcase?: ProductShowcaseData;

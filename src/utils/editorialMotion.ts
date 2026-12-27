@@ -144,6 +144,7 @@ export function useEditorialPageReveals() {
     const ctx = gsap.context(() => {
       const headings = gsap.utils.toArray<HTMLElement>('main section h2');
       for (const heading of headings) {
+        if (heading.closest('[data-no-reveal]')) continue;
         gsap.fromTo(
           heading,
           { opacity: 0, y: 8 },

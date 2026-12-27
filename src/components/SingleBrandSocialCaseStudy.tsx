@@ -211,6 +211,349 @@ export function SingleBrandSocialCaseStudy({
   return (
     <div className="space-y-12 sm:space-y-14">
       {/* ===================================================================== */}
+      {/* 05 · CONTENT GALLERY (ISOLATED PER-BRAND CAROUSEL — TOP PLACEMENT)    */}
+      {/* ===================================================================== */}
+      <section
+        ref={section05Ref}
+        id="section-05-gallery"
+        aria-labelledby="brand-sec-05"
+        className="scroll-mt-20 border border-[#5B0F1A]/40 bg-[#FBF6EE] p-5 sm:p-8 shadow-sm"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B79E8C]/40 pb-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B4E42]">
+              Content Gallery · Independent Carousel
+            </p>
+            <h2
+              id="brand-sec-05"
+              className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#5B0F1A]"
+            >
+              {data.brandName} · Media Carousel
+            </h2>
+          </div>
+
+          <p className="text-xs font-semibold text-[#6B4E42]">{data.contentScope}</p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* LEFT: INDEPENDENT SLIDE VIEWER */}
+          <div className="lg:col-span-6">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label={`${projectTitle} interactive media carousel`}
+              onKeyDown={handleViewerKeyDown}
+              className="border border-[#B79E8C]/60 bg-[#F7F3EE] focus:outline-2 focus:outline-[#5B0F1A]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B79E8C]/40 bg-[#FBF6EE] px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <span
+                    data-testid="brand-slide-counter"
+                    aria-live="polite"
+                    className="border border-[#5B0F1A]/30 bg-[#EFE0C9] px-2.5 py-1 text-xs font-semibold text-[#5B0F1A] tabular-nums"
+                  >
+                    {formatPaddedSlideCounter(activeIndex, totalSlides)}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6B4E42]">
+                    {activeSlide.mediaType === 'video' ? (
+                      <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span>{activeSlide.formatLabel}</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {activeSlide.mediaType === 'image' && (
+                    <button
+                      type="button"
+                      onClick={() => setInlineEnlarged((z) => nextZoomLevel(z))}
+                      aria-label={
+                        inlineEnlarged > 1
+                          ? `Zoom image (currently ${inlineEnlarged}x)`
+                          : 'Enlarge current slide for readability'
+                      }
+                      className="inline-flex min-h-[36px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-2.5 py-1 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] transition-colors"
+                    >
+                      {inlineEnlarged > 1 ? (
+                        <>
+                          <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{inlineEnlarged}×</span>
+                        </>
+                      ) : (
+                        <>
+                          <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Zoom</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                  <button
+                    ref={fullscreenTriggerRef}
+                    type="button"
+                    onClick={() => {
+                      pauseAllVideos();
+                      setFullscreenZoom(1);
+                      setIsFullscreenOpen(true);
+                    }}
+                    aria-label={`Open full-screen viewer on Slide ${activeSlide.slideNumber} of ${totalSlides}`}
+                    className="inline-flex min-h-[36px] items-center gap-1 bg-[#5B0F1A] px-3 py-1 text-xs font-semibold text-[#F7F3EE] hover:bg-[#3A1014] transition-colors"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Uncropped Portrait Media Stage */}
+              <div
+                data-testid="brand-slide-stage"
+                onTouchStart={(e) => {
+                  if (inlineEnlarged > 1 || e.touches.length !== 1) return;
+                  inlineSwipeStartRef.current = {
+                    x: e.touches[0].clientX,
+                    y: e.touches[0].clientY,
+                  };
+                }}
+                onTouchEnd={(e) => {
+                  if (inlineEnlarged > 1 || !inlineSwipeStartRef.current) return;
+                  const touch = e.changedTouches[0];
+                  const dir = resolveHorizontalSwipe(
+                    touch.clientX - inlineSwipeStartRef.current.x,
+                    touch.clientY - inlineSwipeStartRef.current.y,
+                  );
+                  inlineSwipeStartRef.current = null;
+                  if (dir) stepSlide(dir);
+                }}
+                onPointerDown={(e) => {
+                  if (inlineEnlarged > 1 || e.pointerType === 'touch') return;
+                  const target = e.target as HTMLElement;
+                  if (target.closest('video, button, a')) return;
+                  inlineSwipeStartRef.current = { x: e.clientX, y: e.clientY };
+                }}
+                onPointerUp={(e) => {
+                  if (
+                    inlineEnlarged > 1 ||
+                    e.pointerType === 'touch' ||
+                    !inlineSwipeStartRef.current
+                  ) {
+                    return;
+                  }
+                  const dir = resolveHorizontalSwipe(
+                    e.clientX - inlineSwipeStartRef.current.x,
+                    e.clientY - inlineSwipeStartRef.current.y,
+                  );
+                  inlineSwipeStartRef.current = null;
+                  if (dir) stepSlide(dir);
+                }}
+                className={`relative aspect-[9/14] max-h-[600px] w-full bg-[#241A16] select-none ${
+                  inlineEnlarged > 1 ? 'overflow-auto' : 'overflow-hidden touch-pan-y'
+                }`}
+              >
+                <div
+                  data-testid="brand-carousel-track"
+                  style={{
+                    transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
+                  }}
+                  className="flex h-full w-full transition-transform duration-300 ease-out motion-reduce:transition-none"
+                >
+                  {slides.map((slide, idx) => (
+                    <div
+                      key={`${projectSlug}-slide-${slide.slideNumber}`}
+                      aria-hidden={idx !== activeIndex}
+                      className="flex h-full w-full shrink-0 items-center justify-center bg-[#241A16]"
+                    >
+                      {slide.mediaType === 'video' ? (
+                        <video
+                          ref={(el) => {
+                            inlineVideoRefs.current[slide.slideNumber] = el;
+                          }}
+                          src={slide.src}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          aria-label={slide.alt}
+                          className="h-full w-full object-contain bg-[#241A16]"
+                        />
+                      ) : (
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          draggable={false}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          style={{
+                            transform:
+                              idx === activeIndex && inlineEnlarged > 1
+                                ? `scale(${inlineEnlarged})`
+                                : undefined,
+                            transformOrigin: 'center center',
+                          }}
+                          className="h-full w-full object-contain transition-transform duration-200 ease-out motion-reduce:transition-none"
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Clean Footer Controls */}
+              <div className="border-t border-[#B79E8C]/40 bg-[#FBF6EE] px-4 py-3.5">
+                <div
+                  role="tablist"
+                  aria-label={`Choose slide from 1 to ${totalSlides} for ${data.brandName}`}
+                  className="flex w-full items-center justify-center gap-2"
+                >
+                  {slides.map((slide, idx) => {
+                    const isCurrent = idx === activeIndex;
+                    return (
+                      <button
+                        key={slide.slideNumber}
+                        type="button"
+                        role="tab"
+                        aria-selected={isCurrent}
+                        aria-label={`Slide ${String(slide.slideNumber).padStart(2, '0')} of ${String(totalSlides).padStart(2, '0')}`}
+                        onClick={() => goToSlide(idx)}
+                        className="inline-flex h-8 w-8 items-center justify-center focus:outline-2 focus:outline-[#5B0F1A]"
+                      >
+                        <span
+                          className={`block rounded-full transition-all duration-150 ${
+                            isCurrent
+                              ? 'h-2.5 w-6 bg-[#5B0F1A]'
+                              : 'h-2 w-2 bg-[#B79E8C] hover:bg-[#5B0F1A]/75'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => stepSlide('prev')}
+                    disabled={activeIndex === 0}
+                    aria-label="Previous slide"
+                    className="inline-flex min-h-[42px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-4 py-2 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] disabled:cursor-not-allowed disabled:opacity-40 transition-colors"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Previous</span>
+                  </button>
+
+                  <span className="hidden sm:inline text-[11px] font-medium text-[#6B4E42]">
+                    Swipe or use left/right arrow keys
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => stepSlide('next')}
+                    disabled={activeIndex === totalSlides - 1}
+                    aria-label="Next slide"
+                    className="inline-flex min-h-[42px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-4 py-2 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] disabled:cursor-not-allowed disabled:opacity-40 transition-colors"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {inlineEnlarged > 1 && (
+                  <div className="mt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setInlineEnlarged(1)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B0F1A] underline underline-offset-2"
+                    >
+                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      <span>Reset zoom</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: ACTIVE SLIDE EDITORIAL NOTE & LOCAL SLIDE INDEX */}
+          <aside
+            aria-live="polite"
+            aria-label="Active slide notes"
+            className="lg:col-span-6 space-y-5"
+          >
+            <div className="border border-[#B79E8C]/50 bg-[#F7F3EE] p-6 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B79E8C]/40 pb-3.5">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B4E42] tabular-nums">
+                  Slide {formatPaddedSlideCounter(activeIndex, totalSlides)}
+                </span>
+                <span className="border border-[#5B0F1A]/30 bg-[#EFE0C9] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B0F1A]">
+                  {activeSlide.formatLabel}
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-serif text-2xl sm:text-3xl font-semibold text-[#5B0F1A]">
+                {data.brandName}
+              </h3>
+
+              <p
+                data-testid="active-slide-editorial-note"
+                className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#3B2A24]"
+              >
+                {activeSlide.editorialNote}
+              </p>
+
+              {activeSlide.videoDescription && (
+                <div className="mt-4 border-t border-[#B79E8C]/35 pt-3.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6B4E42]">
+                    Video Details
+                  </p>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3B2A24]">
+                    {activeSlide.videoDescription}
+                  </p>
+                </div>
+              )}
+
+              {activeSlide.snapshotNote && (
+                <div className="mt-4 border border-[#5B0F1A]/30 bg-[#FBF6EE] p-3.5">
+                  <p className="text-xs font-semibold text-[#5B0F1A]">
+                    {activeSlide.snapshotNote}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="border border-[#B79E8C]/45 bg-[#F7F3EE] p-4">
+              <p className="text-xs font-semibold text-[#6B4E42]">
+                Select Slide ({formatPaddedSlideCounter(activeIndex, totalSlides)})
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {slides.map((s, idx) => {
+                  const isActive = idx === activeIndex;
+                  const num = String(s.slideNumber).padStart(2, '0');
+                  return (
+                    <button
+                      key={s.slideNumber}
+                      type="button"
+                      onClick={() => goToSlide(idx)}
+                      aria-label={`Open Slide ${num}: ${s.formatLabel}`}
+                      className={`inline-flex min-h-[40px] items-center gap-2 border px-3.5 py-2 text-xs font-semibold tabular-nums transition-colors ${
+                        isActive
+                          ? 'border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE]'
+                          : 'border-[#B79E8C]/55 bg-[#FBF6EE] text-[#3B2A24] hover:border-[#5B0F1A] hover:text-[#5B0F1A]'
+                      }`}
+                    >
+                      <span>{num}</span>
+                      <span className="opacity-85">· {s.formatLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
       {/* 01 · PROJECT OVERVIEW                                                 */}
       {/* ===================================================================== */}
       <section
@@ -603,349 +946,6 @@ export function SingleBrandSocialCaseStudy({
             <li key={item}>— {item}</li>
           ))}
         </ul>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* 05 · CONTENT GALLERY (ISOLATED PER-BRAND CAROUSEL)                    */}
-      {/* ===================================================================== */}
-      <section
-        ref={section05Ref}
-        id="section-05-gallery"
-        aria-labelledby="brand-sec-05"
-        className="scroll-mt-20 border border-[#5B0F1A]/40 bg-[#FBF6EE] p-5 sm:p-8 shadow-sm"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B79E8C]/40 pb-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B4E42]">
-              05 · Content Gallery
-            </p>
-            <h2
-              id="brand-sec-05"
-              className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#5B0F1A]"
-            >
-              {data.brandName} · Media Carousel
-            </h2>
-          </div>
-
-          <p className="text-xs font-semibold text-[#6B4E42]">{data.contentScope}</p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* LEFT: INDEPENDENT SLIDE VIEWER */}
-          <div className="lg:col-span-6">
-            <div
-              tabIndex={0}
-              role="region"
-              aria-roledescription="carousel"
-              aria-label={`${projectTitle} interactive media carousel`}
-              onKeyDown={handleViewerKeyDown}
-              className="border border-[#B79E8C]/60 bg-[#F7F3EE] focus:outline-2 focus:outline-[#5B0F1A]"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B79E8C]/40 bg-[#FBF6EE] px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span
-                    data-testid="brand-slide-counter"
-                    aria-live="polite"
-                    className="border border-[#5B0F1A]/30 bg-[#EFE0C9] px-2.5 py-1 text-xs font-semibold text-[#5B0F1A] tabular-nums"
-                  >
-                    {formatPaddedSlideCounter(activeIndex, totalSlides)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6B4E42]">
-                    {activeSlide.mediaType === 'video' ? (
-                      <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>{activeSlide.formatLabel}</span>
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {activeSlide.mediaType === 'image' && (
-                    <button
-                      type="button"
-                      onClick={() => setInlineEnlarged((z) => nextZoomLevel(z))}
-                      aria-label={
-                        inlineEnlarged > 1
-                          ? `Zoom image (currently ${inlineEnlarged}x)`
-                          : 'Enlarge current slide for readability'
-                      }
-                      className="inline-flex min-h-[36px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-2.5 py-1 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] transition-colors"
-                    >
-                      {inlineEnlarged > 1 ? (
-                        <>
-                          <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{inlineEnlarged}×</span>
-                        </>
-                      ) : (
-                        <>
-                          <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Zoom</span>
-                        </>
-                      )}
-                    </button>
-                  )}
-
-                  <button
-                    ref={fullscreenTriggerRef}
-                    type="button"
-                    onClick={() => {
-                      pauseAllVideos();
-                      setFullscreenZoom(1);
-                      setIsFullscreenOpen(true);
-                    }}
-                    aria-label={`Open full-screen viewer on Slide ${activeSlide.slideNumber} of ${totalSlides}`}
-                    className="inline-flex min-h-[36px] items-center gap-1 bg-[#5B0F1A] px-3 py-1 text-xs font-semibold text-[#F7F3EE] hover:bg-[#3A1014] transition-colors"
-                  >
-                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Fullscreen</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Uncropped Portrait Media Stage */}
-              <div
-                data-testid="brand-slide-stage"
-                onTouchStart={(e) => {
-                  if (inlineEnlarged > 1 || e.touches.length !== 1) return;
-                  inlineSwipeStartRef.current = {
-                    x: e.touches[0].clientX,
-                    y: e.touches[0].clientY,
-                  };
-                }}
-                onTouchEnd={(e) => {
-                  if (inlineEnlarged > 1 || !inlineSwipeStartRef.current) return;
-                  const touch = e.changedTouches[0];
-                  const dir = resolveHorizontalSwipe(
-                    touch.clientX - inlineSwipeStartRef.current.x,
-                    touch.clientY - inlineSwipeStartRef.current.y,
-                  );
-                  inlineSwipeStartRef.current = null;
-                  if (dir) stepSlide(dir);
-                }}
-                onPointerDown={(e) => {
-                  if (inlineEnlarged > 1 || e.pointerType === 'touch') return;
-                  const target = e.target as HTMLElement;
-                  if (target.closest('video, button, a')) return;
-                  inlineSwipeStartRef.current = { x: e.clientX, y: e.clientY };
-                }}
-                onPointerUp={(e) => {
-                  if (
-                    inlineEnlarged > 1 ||
-                    e.pointerType === 'touch' ||
-                    !inlineSwipeStartRef.current
-                  ) {
-                    return;
-                  }
-                  const dir = resolveHorizontalSwipe(
-                    e.clientX - inlineSwipeStartRef.current.x,
-                    e.clientY - inlineSwipeStartRef.current.y,
-                  );
-                  inlineSwipeStartRef.current = null;
-                  if (dir) stepSlide(dir);
-                }}
-                className={`relative aspect-[9/14] max-h-[600px] w-full bg-[#241A16] select-none ${
-                  inlineEnlarged > 1 ? 'overflow-auto' : 'overflow-hidden touch-pan-y'
-                }`}
-              >
-                <div
-                  data-testid="brand-carousel-track"
-                  style={{
-                    transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
-                  }}
-                  className="flex h-full w-full transition-transform duration-300 ease-out motion-reduce:transition-none"
-                >
-                  {slides.map((slide, idx) => (
-                    <div
-                      key={`${projectSlug}-slide-${slide.slideNumber}`}
-                      aria-hidden={idx !== activeIndex}
-                      className="flex h-full w-full shrink-0 items-center justify-center bg-[#241A16]"
-                    >
-                      {slide.mediaType === 'video' ? (
-                        <video
-                          ref={(el) => {
-                            inlineVideoRefs.current[slide.slideNumber] = el;
-                          }}
-                          src={slide.src}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          aria-label={slide.alt}
-                          className="h-full w-full object-contain bg-[#241A16]"
-                        />
-                      ) : (
-                        <img
-                          src={slide.src}
-                          alt={slide.alt}
-                          draggable={false}
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          decoding="async"
-                          style={{
-                            transform:
-                              idx === activeIndex && inlineEnlarged > 1
-                                ? `scale(${inlineEnlarged})`
-                                : undefined,
-                            transformOrigin: 'center center',
-                          }}
-                          className="h-full w-full object-contain transition-transform duration-200 ease-out motion-reduce:transition-none"
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Clean Footer Controls */}
-              <div className="border-t border-[#B79E8C]/40 bg-[#FBF6EE] px-4 py-3.5">
-                <div
-                  role="tablist"
-                  aria-label={`Choose slide from 1 to ${totalSlides} for ${data.brandName}`}
-                  className="flex w-full items-center justify-center gap-2"
-                >
-                  {slides.map((slide, idx) => {
-                    const isCurrent = idx === activeIndex;
-                    return (
-                      <button
-                        key={slide.slideNumber}
-                        type="button"
-                        role="tab"
-                        aria-selected={isCurrent}
-                        aria-label={`Slide ${String(slide.slideNumber).padStart(2, '0')} of ${String(totalSlides).padStart(2, '0')}`}
-                        onClick={() => goToSlide(idx)}
-                        className="inline-flex h-8 w-8 items-center justify-center focus:outline-2 focus:outline-[#5B0F1A]"
-                      >
-                        <span
-                          className={`block rounded-full transition-all duration-150 ${
-                            isCurrent
-                              ? 'h-2.5 w-6 bg-[#5B0F1A]'
-                              : 'h-2 w-2 bg-[#B79E8C] hover:bg-[#5B0F1A]/75'
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => stepSlide('prev')}
-                    disabled={activeIndex === 0}
-                    aria-label="Previous slide"
-                    className="inline-flex min-h-[42px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-4 py-2 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] disabled:cursor-not-allowed disabled:opacity-40 transition-colors"
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Previous</span>
-                  </button>
-
-                  <span className="hidden sm:inline text-[11px] font-medium text-[#6B4E42]">
-                    Swipe or use left/right arrow keys
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => stepSlide('next')}
-                    disabled={activeIndex === totalSlides - 1}
-                    aria-label="Next slide"
-                    className="inline-flex min-h-[42px] items-center gap-1 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-4 py-2 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] disabled:cursor-not-allowed disabled:opacity-40 transition-colors"
-                  >
-                    <span>Next</span>
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                {inlineEnlarged > 1 && (
-                  <div className="mt-2 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => setInlineEnlarged(1)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B0F1A] underline underline-offset-2"
-                    >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                      <span>Reset zoom</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: ACTIVE SLIDE EDITORIAL NOTE & LOCAL SLIDE INDEX */}
-          <aside
-            aria-live="polite"
-            aria-label="Active slide notes"
-            className="lg:col-span-6 space-y-5"
-          >
-            <div className="border border-[#B79E8C]/50 bg-[#F7F3EE] p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B79E8C]/40 pb-3.5">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B4E42] tabular-nums">
-                  Slide {formatPaddedSlideCounter(activeIndex, totalSlides)}
-                </span>
-                <span className="border border-[#5B0F1A]/30 bg-[#EFE0C9] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B0F1A]">
-                  {activeSlide.formatLabel}
-                </span>
-              </div>
-
-              <h3 className="mt-4 font-serif text-2xl sm:text-3xl font-semibold text-[#5B0F1A]">
-                {data.brandName}
-              </h3>
-
-              <p
-                data-testid="active-slide-editorial-note"
-                className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#3B2A24]"
-              >
-                {activeSlide.editorialNote}
-              </p>
-
-              {activeSlide.videoDescription && (
-                <div className="mt-4 border-t border-[#B79E8C]/35 pt-3.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6B4E42]">
-                    Video Details
-                  </p>
-                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3B2A24]">
-                    {activeSlide.videoDescription}
-                  </p>
-                </div>
-              )}
-
-              {activeSlide.snapshotNote && (
-                <div className="mt-4 border border-[#5B0F1A]/30 bg-[#FBF6EE] p-3.5">
-                  <p className="text-xs font-semibold text-[#5B0F1A]">
-                    {activeSlide.snapshotNote}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="border border-[#B79E8C]/45 bg-[#F7F3EE] p-4">
-              <p className="text-xs font-semibold text-[#6B4E42]">
-                Select Slide ({formatPaddedSlideCounter(activeIndex, totalSlides)})
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {slides.map((s, idx) => {
-                  const isActive = idx === activeIndex;
-                  const num = String(s.slideNumber).padStart(2, '0');
-                  return (
-                    <button
-                      key={s.slideNumber}
-                      type="button"
-                      onClick={() => goToSlide(idx)}
-                      aria-label={`Open Slide ${num}: ${s.formatLabel}`}
-                      className={`inline-flex min-h-[40px] items-center gap-2 border px-3.5 py-2 text-xs font-semibold tabular-nums transition-colors ${
-                        isActive
-                          ? 'border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE]'
-                          : 'border-[#B79E8C]/55 bg-[#FBF6EE] text-[#3B2A24] hover:border-[#5B0F1A] hover:text-[#5B0F1A]'
-                      }`}
-                    >
-                      <span>{num}</span>
-                      <span className="opacity-85">· {s.formatLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </aside>
-        </div>
       </section>
 
       {/* ===================================================================== */}

@@ -66,6 +66,32 @@ export function BespokeProjectArtwork({
   title: string;
   assetLabel?: string;
 }) {
+  if (artworkKey === 'zero-wood-homes') {
+    return (
+      <svg viewBox="0 0 600 600" className="h-full w-full select-none" role="img" aria-label={title}>
+        <rect width="600" height="600" fill="#F5EFE5" />
+        <rect x="28" y="28" width="544" height="544" fill="none" stroke="#4C993F" strokeOpacity="0.45" strokeWidth="1.4" />
+        <rect x="44" y="44" width="512" height="512" fill="#EFE8DB" fillOpacity="0.6" stroke="#594238" strokeOpacity="0.18" />
+        <text x="300" y="168" textAnchor="middle" fill="#106448" fontFamily="'Montserrat', sans-serif" fontSize="11" fontWeight="600" letterSpacing="3">
+          POLYWOOD / DHABRIYA GROUP
+        </text>
+        <text x="300" y="268" textAnchor="middle" fill="#353434" fontFamily="'Playfair Display', Georgia, serif" fontSize="48" fontWeight="600">
+          Zero Wood
+        </text>
+        <text x="300" y="324" textAnchor="middle" fill="#4C993F" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontSize="46" fontWeight="600">
+          Homes
+        </text>
+        <line x1="215" y1="360" x2="385" y2="360" stroke="#C55D1D" strokeWidth="1.5" />
+        <text x="300" y="396" textAnchor="middle" fill="#594238" fontFamily="'Montserrat', sans-serif" fontSize="12" fontWeight="500" letterSpacing="1.6">
+          INSTAGRAM CAROUSEL · 6 SQUARE SLIDES
+        </text>
+        <text x="300" y="486" textAnchor="middle" fill="#594238" fillOpacity="0.72" fontFamily="'Montserrat', sans-serif" fontSize="10.5">
+          Awaiting upload: {assetLabel ?? '01-cover.webp'}
+        </text>
+      </svg>
+    );
+  }
+
   if (artworkKey === 'elite-swarn-mahal') {
     return (
       <svg viewBox="0 0 600 450" className="h-full w-full select-none" role="img" aria-label={title}>
@@ -85,7 +111,7 @@ export function BespokeProjectArtwork({
           strokeWidth="1.5"
         />
         <text x="300" y="138" textAnchor="middle" fill="#E7CBA4" fontFamily="'Montserrat', sans-serif" fontSize="11" letterSpacing="4">
-          ELITE HOSPITALITY · FEATURED COVER
+          LUXURY LOUNGE · FEATURED COVER
         </text>
         <text x="300" y="214" textAnchor="middle" fill="#E7CBA4" fontFamily="'Playfair Display', Georgia, serif" fontSize="38" fontWeight="600">
           Swarn Mahal
@@ -498,6 +524,7 @@ export function ProjectCoverMedia({
   project,
   className = '',
   hoverZoom = false,
+  eager = false,
 }: {
   project: Pick<
     ProjectCaseStudy,
@@ -505,6 +532,7 @@ export function ProjectCoverMedia({
   >;
   className?: string;
   hoverZoom?: boolean;
+  eager?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
   const uploaded = resolveUploadedAsset(project.coverAssetFileName);
@@ -516,7 +544,8 @@ export function ProjectCoverMedia({
         src={activeUrl}
         alt={project.coverAlt}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         onError={() => setImgError(true)}
         className={`h-full w-full object-contain ${
           hoverZoom

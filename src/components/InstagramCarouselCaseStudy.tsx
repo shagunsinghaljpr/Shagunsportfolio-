@@ -30,14 +30,19 @@ import {
   stepCarouselSlide,
 } from '../utils/carouselState';
 
+import type { ConceptPerformanceScenario } from '../utils/conceptPerformance';
+import { PerformanceAnalysisPanel } from './PerformanceAnalysisPanel';
+
 interface InstagramCarouselCaseStudyProps {
   data: EditorialCarouselCaseStudyData;
   projectTitle: string;
+  performanceScenario?: ConceptPerformanceScenario;
 }
 
 export function InstagramCarouselCaseStudy({
   data,
   projectTitle,
+  performanceScenario,
 }: InstagramCarouselCaseStudyProps) {
   const { slides } = data;
   const totalSlides = slides.length;
@@ -1296,6 +1301,8 @@ export function InstagramCarouselCaseStudy({
           </div>
         </div>
       </section>
+
+      {performanceScenario && <PerformanceAnalysisPanel scenario={performanceScenario} />}
 
       {/* ===================================================================== */}
       {/* FULLSCREEN & IMAGE ZOOM CAROUSEL MODAL (PRESERVES CURRENT SLIDE)      */}

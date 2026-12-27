@@ -49,6 +49,17 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'darbar',
       'swarn-mahal',
       'hair-masters-salon',
+      'vilasa-jaipur',
+      'zero-wood-homes',
+      'at-the-pass',
+      'after-hours',
+      'the-velvet-booth',
+      'dinner-light',
+      'the-roast-room',
+      'home-craves-menu',
+      'the-s-lounge-dining',
+      'the-colony-and-co-cocktails',
+      'omasra-at-the-waterline',
     ],
   );
 
@@ -99,9 +110,9 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 7);
-  assert.equal(publishedFiles.length, 0);
-  assert.equal(PROJECTS_REGISTRY.length, 20);
+  assert.equal(published.length, 18);
+  assert.deepEqual(publishedFiles, ['01-cover.webp']);
+  assert.equal(PROJECTS_REGISTRY.length, 31);
 
   for (const preservedFile of preservedAssets) {
     assert.ok(
@@ -157,10 +168,10 @@ test('multi-category filter returns unique cards without duplicates and search w
   assert.equal(wellnessSearch[0].slug, 'lyef-meta-rebalance');
 });
 
-test('paginateProjects slices cleanly across the seven published projects', () => {
+test('paginateProjects slices cleanly across the eighteen published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 8);
-  assert.equal(pageOne.visibleItems.length, 7);
+  const pageOne = paginateProjects(published, 18);
+  assert.equal(pageOne.visibleItems.length, 18);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
@@ -171,6 +182,17 @@ test('paginateProjects slices cleanly across the seven published projects', () =
       'darbar',
       'swarn-mahal',
       'hair-masters-salon',
+      'vilasa-jaipur',
+      'zero-wood-homes',
+      'at-the-pass',
+      'after-hours',
+      'the-velvet-booth',
+      'dinner-light',
+      'the-roast-room',
+      'home-craves-menu',
+      'the-s-lounge-dining',
+      'the-colony-and-co-cocktails',
+      'omasra-at-the-waterline',
     ],
   );
   assert.equal(pageOne.hasMore, false);
@@ -191,7 +213,7 @@ test('getProjectNeighbors computes circular previous/next and overlapping relate
 
   assert.equal(firstSlug, 'the-beige-edit-2025-aesthetic-shift');
   assert.equal(neighbors.current?.slug, firstSlug);
-  assert.equal(neighbors.previous?.slug, 'hair-masters-salon');
+  assert.equal(neighbors.previous?.slug, 'omasra-at-the-waterline');
   assert.equal(neighbors.next?.slug, 'hunky-dory');
   assert.equal(neighbors.related.length, 3);
 });
@@ -242,12 +264,57 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 7);
-  assert.equal(counts['Social Media Management'], 7);
-  assert.equal(counts['Instagram Creatives'], 7);
+  assert.equal(counts['All Projects'], 18);
+  assert.equal(counts['Social Media Management'], 18);
+  assert.equal(counts['Instagram Creatives'], 9);
   assert.equal(counts['Digital Marketing'], 7);
-  assert.equal(counts['Reels & Video Content'], 5);
+  assert.equal(counts['Reels & Video Content'], 6);
   assert.equal(counts['Graphic Design'], 1);
   assert.equal(counts['Web Development'], 0);
   assert.equal(counts['Moodboards'], 0);
+});
+
+test('nine standalone concept entries (including OMASRA At the Waterline) are published under SMM with no cover images and no empty Video 02 slot', () => {
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const expected = [
+    { slug: 'at-the-pass', title: 'At the Pass', skill: 'Hook writing', staticHref: 'smm-food.html#at-the-pass', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'after-hours', title: 'After Hours', skill: 'Social copywriting', staticHref: 'smm-food.html#after-hours', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-velvet-booth', title: 'The Velvet Booth', skill: 'Composition', staticHref: 'smm-food.html#the-velvet-booth', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'dinner-light', title: 'Dinner Light', skill: 'Call-to-action writing', staticHref: 'smm-food.html#dinner-light', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-roast-room', title: 'The Roast Room', skill: 'Café storytelling', staticHref: 'smm-food.html#the-roast-room', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'home-craves-menu', title: 'Home Craves', skill: 'Sound-led pacing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-s-lounge-dining', title: 'The S Lounge by Swagath', skill: 'Kinetic typography', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-colony-and-co-cocktails', title: 'The Colony & Co.', skill: 'Mood sequencing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'omasra-at-the-waterline', title: 'At the Waterline', skill: 'Audience Psychology', staticHref: undefined, typeLabel: 'Self-initiated Concept', ctaLabel: 'View Concept' },
+  ];
+
+  for (const item of expected) {
+    const byTitle = filterAndSearchProjects(published, {
+      category: 'Social Media Management',
+      query: item.title,
+    });
+    assert.equal(byTitle.length, 1, `Expected 1 result searching "${item.title}"`);
+    assert.equal(byTitle[0].slug, item.slug);
+    assert.equal(byTitle[0].isTextOnlyConcept, true);
+    assert.equal(byTitle[0].coverImageUrl, null);
+    assert.equal(byTitle[0].projectTypeLabel, item.typeLabel);
+    assert.equal(byTitle[0].ctaLabel, item.ctaLabel);
+    assert.equal(byTitle[0].staticDetailHref, item.staticHref);
+    assert.equal(byTitle[0].gallery.length, 0);
+
+    const bySkill = filterAndSearchProjects(published, {
+      category: 'All Projects',
+      query: item.skill,
+    });
+    assert.ok(
+      bySkill.some((p) => p.slug === item.slug),
+      `Expected skill "${item.skill}" to match ${item.slug}`,
+    );
+  }
+
+  const omasraProjects = published.filter((p) =>
+    `${p.brandName ?? ''} ${p.title} ${p.subtitle}`.toLowerCase().includes('omasra'),
+  );
+  assert.equal(omasraProjects.length, 1, 'Expected exactly one OMASRA project (no empty Video 02 entry)');
+  assert.equal(omasraProjects[0].brandName, 'OMASRA Wellness Centre');
 });

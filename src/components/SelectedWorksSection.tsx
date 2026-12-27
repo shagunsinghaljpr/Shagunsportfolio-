@@ -39,6 +39,7 @@ interface SelectedWorksSectionProps {
   onLoadMore: () => void;
   onResetAll: () => void;
   onOpenCaseStudy: (slug: string, options?: { section?: '01' | '05'; slide?: number }) => void;
+  onOpenConcept?: (slug: string) => void;
   onLetsWorkTogether: () => void;
 }
 
@@ -114,6 +115,7 @@ export function SelectedWorksSection({
   onLoadMore,
   onResetAll,
   onOpenCaseStudy,
+  onOpenConcept,
   onLetsWorkTogether,
 }: SelectedWorksSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -174,6 +176,16 @@ export function SelectedWorksSection({
         ? { visibleItems: galleryPool, hasMore: false, remainingCount: 0 }
         : paginateProjects(galleryPool, visibleCount),
     [galleryPool, visibleCount, isFiltered],
+  );
+
+  const visualItems = useMemo(
+    () => visibleItems.filter((p) => !p.isTextOnlyConcept),
+    [visibleItems],
+  );
+
+  const textConceptItems = useMemo(
+    () => visibleItems.filter((p) => p.isTextOnlyConcept),
+    [visibleItems],
   );
 
   const quickPreviewGallery = useMemo<ProjectGalleryItem[]>(() => {
@@ -587,18 +599,18 @@ export function SelectedWorksSection({
 
         {/* CURATED EDITORIAL PROJECT GALLERY */}
         {visibleItems.length > 0 ? (
-          <div
-            key={`${activeCategory}-${searchQuery}`}
-            className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12"
-          >
-            {visibleItems.map((project, index) => {
-              const hasOddLeadSpan = visibleItems.length % 2 === 1 && index === 0;
-              const isSingleResult = visibleItems.length === 1 || hasOddLeadSpan;
-              const pairIndex = visibleItems.length % 2 === 1 && visibleItems.length > 1 ? index - 1 : index;
-              const isWideRow = pairIndex % 4 === 0 || pairIndex % 4 === 3;
-              const colSpanClass = isSingleResult
-                ? 'md:col-span-2 lg:col-span-12'
-                : visibleItems.length === 2
+          <div key={`${activeCategory}-${searchQuery}`} data-archive-results>
+            {visualItems.length > 0 && (
+              <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12">
+                {visualItems.map((project, index) => {
+                  const hasOddLeadSpan = visualItems.length % 2 === 1 && index === 0;
+                  const isSingleResult = visualItems.length === 1 || hasOddLeadSpan;
+                  const pairIndex =
+                    visualItems.length % 2 === 1 && visualItems.length > 1 ? index - 1 : index;
+                  const isWideRow = pairIndex % 4 === 0 || pairIndex % 4 === 3;
+                  const colSpanClass = isSingleResult
+                    ? 'md:col-span-2 lg:col-span-12'
+                    : visualItems.length === 2
                   ? 'lg:col-span-6'
                   : isWideRow
                     ? 'lg:col-span-7'
@@ -631,7 +643,7 @@ export function SelectedWorksSection({
                             : `${aspectClass} bg-[#EFE0C9]`
                         }`}
                       >
-                        <ProjectCoverMedia project={project} hoverZoom />
+                        <ProjectCoverMedia project={project} hoverZoom eager />
                       </button>
                     </div>
 
@@ -768,7 +780,7 @@ export function SelectedWorksSection({
                           : `bg-[#EFE0C9] ${aspectClass}`
                       }`}
                     >
-                      <ProjectCoverMedia project={project} hoverZoom />
+                      <ProjectCoverMedia project={project} hoverZoom eager />
                     </button>
 
                     <div className="p-6">
@@ -786,12 +798,16 @@ export function SelectedWorksSection({
                           {project.title}
                         </button>
                       </h4>
-                      <p className="mt-1 text-xs font-semibold text-[#5C3924]">
-                        {project.subtitle}
-                      </p>
-                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#422515]">
-                        {project.shortDescription}
-                      </p>
+                      {project.subtitle && (
+                        <p className="mt-1 text-xs font-semibold text-[#5C3924]">
+                          {project.subtitle}
+                        </p>
+                      )}
+                      {project.shortDescription && (
+                        <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#422515]">
+                          {project.shortDescription}
+                        </p>
+                      )}
 
                       <dl className="mt-4 space-y-1.5 border-t border-[#A3713E]/25 pt-4 text-xs text-[#422515]">
                         <div>
@@ -861,6 +877,107 @@ export function SelectedWorksSection({
                 </InteractiveTiltCard>
               );
             })}
+              </div>
+            )}
+
+            {textConceptItems.length > 0 && (
+              <div
+                aria-label="Self-initiated social media concepts"
+                data-concept-archive-list
+                className={`${visualItems.length > 0 ? 'mt-10' : 'mt-8'} scroll-mt-24`}
+              >
+                <div className="max-w-3xl pb-4">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#5C3924]">
+                    Shagun Singhal · Social media concepts &amp; copy
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#422515]">
+                    Self-initiated concept work in food, café, dining and luxury wellness
+                    storytelling — text-only index entries opening their standalone concept page.
+                  </p>
+                </div>
+
+                <ul className="divide-y divide-[#A3713E]/35 border-y border-[#A3713E]/45">
+                  {textConceptItems.map((project) => {
+                    const href = `${import.meta.env.BASE_URL}?concept=${encodeURIComponent(project.slug)}`;
+                    const actionLabel = project.ctaLabel ?? 'View concept';
+                    const typeLabel = project.projectTypeLabel ?? 'Self-initiated concept';
+                    const handleConceptLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                      if (
+                        !onOpenConcept ||
+                        e.defaultPrevented ||
+                        e.button !== 0 ||
+                        e.metaKey ||
+                        e.ctrlKey ||
+                        e.shiftKey ||
+                        e.altKey
+                      ) {
+                        return;
+                      }
+                      e.preventDefault();
+                      onOpenConcept(project.slug);
+                    };
+                    return (
+                      <li
+                        key={project.id}
+                        data-concept-entry={project.slug}
+                        className="bg-[#FBF6EE] transition-colors hover:bg-[#F7EFE2]"
+                      >
+                        <div className="flex flex-col gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-6">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                              <span className="font-semibold text-[#3A1014]">{typeLabel}</span>
+                              <span className="inline-flex items-center gap-2 font-medium text-[#5C3924]">
+                                <span aria-hidden="true" className="text-[#A3713E]">
+                                  ·
+                                </span>
+                                <span>{project.industry}</span>
+                              </span>
+                              {project.creativeConcept && (
+                                <span className="inline-flex items-center gap-2 italic text-[#5C3924]">
+                                  <span aria-hidden="true" className="not-italic text-[#A3713E]">
+                                    ·
+                                  </span>
+                                  <span>{project.creativeConcept}</span>
+                                </span>
+                              )}
+                            </div>
+
+                            <h4 className="mt-1.5 font-serif text-2xl font-semibold text-[#3A1014]">
+                              <a
+                                href={href}
+                                onClick={handleConceptLinkClick}
+                                className="hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A1014]"
+                              >
+                                {project.title}
+                              </a>
+                            </h4>
+
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#422515]">
+                              {project.shortDescription}
+                            </p>
+
+                            <p className="mt-2 text-xs text-[#5C3924]">
+                              <span className="font-semibold text-[#3A1014]">Focus: </span>
+                              {project.skills.join(' · ')}
+                            </p>
+                          </div>
+
+                          <a
+                            href={href}
+                            onClick={handleConceptLinkClick}
+                            aria-label={`${actionLabel}: ${project.title}`}
+                            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 border border-[#3A1014] bg-[#3A1014] px-5 py-2.5 text-xs font-semibold text-[#E7CBA4] whitespace-nowrap transition-colors hover:bg-[#4E181D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A1014]"
+                          >
+                            <span>{actionLabel}</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </div>
         ) : isFiltered ? (
           <div className="mt-8 border border-[#A3713E]/45 bg-[#FBF6EE] p-10 text-center">

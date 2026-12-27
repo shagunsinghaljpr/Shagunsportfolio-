@@ -6,20 +6,31 @@ import { SelectedWorksSection } from './components/SelectedWorksSection';
 import { WorkShowcase } from './components/WorkShowcase';
 import { StrategyAndReporting } from './components/StrategyAndReporting';
 import { ProjectCaseStudyView } from './components/ProjectCaseStudyView';
+import { ConceptWorkDetailView } from './components/ConceptWorkDetailView';
+import {
+  CONCEPT_WORK_ENTRIES,
+  resolveConceptWorkEntries,
+} from './data/conceptWorkData';
 import { PROJECTS_REGISTRY } from './data/projectsData';
 import type { ProjectCategory } from './data/projectTemplates';
 import { useEditorialPageReveals } from './utils/editorialMotion';
 import { getPublishedProjects } from './utils/projectRegistry';
+import { resolveFirstAvailableAsset } from './utils/uploadedAssets';
 
 function readProjectRouteFromLocation(): {
   slug: string | null;
+  conceptSlug: string | null;
   section: '01' | '05' | null;
   slide: number;
 } {
   if (typeof window === 'undefined') {
-    return { slug: null, section: null, slide: 1 };
+    return { slug: null, conceptSlug: null, section: null, slide: 1 };
   }
   const params = new URLSearchParams(window.location.search);
+  const conceptSlug = params.get('concept');
+  if (conceptSlug && conceptSlug.trim().length > 0) {
+    return { slug: null, conceptSlug: conceptSlug.trim(), section: null, slide: 1 };
+  }
   const querySlug = params.get('project');
   const rawSection = params.get('section');
   const rawSlide = Number(params.get('slide'));
@@ -28,9 +39,9 @@ function readProjectRouteFromLocation(): {
   const slide = Number.isFinite(rawSlide) && rawSlide >= 1 ? Math.trunc(rawSlide) : 1;
 
   if (querySlug && querySlug.trim().length > 0) {
-    return { slug: querySlug.trim(), section, slide };
+    return { slug: querySlug.trim(), conceptSlug: null, section, slide };
   }
-  return { slug: null, section: null, slide: 1 };
+  return { slug: null, conceptSlug: null, section: null, slide: 1 };
 }
 
 export default function App() {
@@ -40,13 +51,21 @@ export default function App() {
   // Selected Works gallery state preserved across case study inspection
   const initialRoute = useMemo(() => readProjectRouteFromLocation(), []);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>(() =>
-    initialRoute.slug === 'six-brands-six-stories'
+    initialRoute.slug === 'six-brands-six-stories' || initialRoute.conceptSlug
       ? 'Social Media Management'
       : 'All Projects',
   );
+  const publishedProjects = useMemo(
+    () => getPublishedProjects(PROJECTS_REGISTRY),
+    [],
+  );
+
   const [searchQuery, setSearchQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(8);
+  const [visibleCount, setVisibleCount] = useState(() => publishedProjects.length);
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(initialRoute.slug);
+  const [activeConceptSlug, setActiveConceptSlug] = useState<string | null>(
+    initialRoute.conceptSlug,
+  );
   const [caseStudyTarget, setCaseStudyTarget] = useState<{
     section: '01' | '05' | null;
     slide: number;
@@ -58,11 +77,6 @@ export default function App() {
   const returnFocusElementRef = useRef<HTMLElement | null>(null);
   const pendingScrollRestoreRef = useRef<'saved' | 'projects' | null>(null);
 
-  const publishedProjects = useMemo(
-    () => getPublishedProjects(PROJECTS_REGISTRY),
-    [],
-  );
-
   const activeProject = useMemo(
     () =>
       activeProjectSlug
@@ -71,17 +85,44 @@ export default function App() {
     [activeProjectSlug, publishedProjects],
   );
 
+  const resolvedConcepts = useMemo(
+    () => resolveConceptWorkEntries(CONCEPT_WORK_ENTRIES, resolveFirstAvailableAsset),
+    [],
+  );
+
+  const activeConcept = useMemo(
+    () =>
+      activeConceptSlug
+        ? resolvedConcepts.availableEntries.find((c) => c.slug === activeConceptSlug) ?? null
+        : null,
+    [activeConceptSlug, resolvedConcepts.availableEntries],
+  );
+
   // Motion #06 & #07: Section headings 8px reveal + editorial divider draw on main view
   useEditorialPageReveals();
 
   // Safely redirect old/unpublished ?project= links back to the Selected Works section
   // Routing retired combined URL (?project=six-brands-six-stories) directly to Social Media Management
+  // and forwarding standalone concept slugs directly to the interactive ?concept=<slug> view.
   useEffect(() => {
-    if (activeProjectSlug && !activeProject && typeof window !== 'undefined') {
+    if (typeof window === 'undefined') return;
+    if (activeProject?.isTextOnlyConcept) {
+      const targetConcept = activeProject.slug;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('project');
+      url.searchParams.delete('section');
+      url.searchParams.delete('slide');
+      url.searchParams.set('concept', targetConcept);
+      window.history.replaceState({ conceptSlug: targetConcept }, '', url.toString());
+      setActiveProjectSlug(null);
+      setActiveConceptSlug(targetConcept);
+      return;
+    }
+    if (activeProjectSlug && !activeProject) {
       if (activeProjectSlug === 'six-brands-six-stories') {
         setActiveCategory('Social Media Management');
         setSearchQuery('');
-        setVisibleCount(8);
+        setVisibleCount(publishedProjects.length);
       }
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
@@ -92,11 +133,29 @@ export default function App() {
       setActiveProjectSlug(null);
       setCaseStudyTarget({ section: null, slide: 1 });
     }
-  }, [activeProjectSlug, activeProject]);
+  }, [activeProjectSlug, activeProject, publishedProjects.length]);
+
+  // Clean up unknown ?concept=<slug> links back to Social Media Management inside Curated Gallery Archive
+  useEffect(() => {
+    if (!activeConceptSlug || activeConcept || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('concept');
+    window.history.replaceState({}, '', url.toString());
+    setActiveCategory('Social Media Management');
+    setSearchQuery('');
+    setVisibleCount(publishedProjects.length);
+    pendingScrollRestoreRef.current = 'projects';
+    setActiveConceptSlug(null);
+  }, [activeConceptSlug, activeConcept, publishedProjects.length]);
 
   // Execute deferred scroll restoration once the main portfolio view is committed
   useEffect(() => {
-    if (activeProject || !pendingScrollRestoreRef.current || typeof window === 'undefined') {
+    if (
+      activeProject ||
+      activeConcept ||
+      !pendingScrollRestoreRef.current ||
+      typeof window === 'undefined'
+    ) {
       return;
     }
     const mode = pendingScrollRestoreRef.current;
@@ -116,16 +175,17 @@ export default function App() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [activeProject]);
+  }, [activeProject, activeConcept]);
 
   // Listen to browser Back / Forward navigation
   useEffect(() => {
     const handlePopState = () => {
       const route = readProjectRouteFromLocation();
-      if (!route.slug) {
+      if (!route.slug && !route.conceptSlug) {
         pendingScrollRestoreRef.current = 'saved';
       }
       setActiveProjectSlug(route.slug);
+      setActiveConceptSlug(route.conceptSlug);
       setCaseStudyTarget({ section: route.section, slide: route.slide });
     };
     window.addEventListener('popstate', handlePopState);
@@ -224,7 +284,7 @@ export default function App() {
     setCaseStudyTarget({ section: null, slide: 1 });
   }, []);
 
-  const handleLetsWorkTogether = useCallback(() => {
+  const handleBackToSocialMedia = useCallback(() => {
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
@@ -232,6 +292,65 @@ export default function App() {
       url.searchParams.delete('slide');
       window.history.pushState({}, '', url.toString());
     }
+    setActiveCategory('Social Media Management');
+    setSearchQuery('');
+    pendingScrollRestoreRef.current = 'projects';
+    setActiveProjectSlug(null);
+    setCaseStudyTarget({ section: null, slide: 1 });
+  }, []);
+
+  const handleOpenConcept = useCallback(
+    (conceptSlug: string) => {
+      if (typeof window !== 'undefined') {
+        if (!activeConceptSlug && !activeProjectSlug) {
+          savedScrollYRef.current = window.scrollY;
+          if (document.activeElement instanceof HTMLElement) {
+            returnFocusElementRef.current = document.activeElement;
+          }
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.delete('project');
+        url.searchParams.delete('section');
+        url.searchParams.delete('slide');
+        url.searchParams.set('concept', conceptSlug);
+        url.hash = '';
+        window.history.pushState({ conceptSlug }, '', url.toString());
+      }
+      setActiveProjectSlug(null);
+      setCaseStudyTarget({ section: null, slide: 1 });
+      setActiveConceptSlug(conceptSlug);
+    },
+    [activeConceptSlug, activeProjectSlug],
+  );
+
+  const handleBackToConceptWork = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('concept');
+      url.searchParams.delete('project');
+      url.searchParams.delete('section');
+      url.searchParams.delete('slide');
+      window.history.pushState({}, '', url.toString());
+    }
+    setActiveCategory('Social Media Management');
+    setSearchQuery('');
+    setVisibleCount(publishedProjects.length);
+    pendingScrollRestoreRef.current = 'projects';
+    setActiveConceptSlug(null);
+    setActiveProjectSlug(null);
+    setCaseStudyTarget({ section: null, slide: 1 });
+  }, [publishedProjects.length]);
+
+  const handleLetsWorkTogether = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('concept');
+      url.searchParams.delete('project');
+      url.searchParams.delete('section');
+      url.searchParams.delete('slide');
+      window.history.pushState({}, '', url.toString());
+    }
+    setActiveConceptSlug(null);
     setActiveProjectSlug(null);
     setCaseStudyTarget({ section: null, slide: 1 });
     window.setTimeout(() => {
@@ -243,7 +362,16 @@ export default function App() {
     }, 60);
   }, []);
 
-  if (activeProject) {
+  if (activeConcept) {
+    return (
+      <ConceptWorkDetailView
+        entry={activeConcept}
+        onBackToConceptWork={handleBackToConceptWork}
+      />
+    );
+  }
+
+  if (activeProject && !activeProject.isTextOnlyConcept) {
     return (
       <ProjectCaseStudyView
         project={activeProject}
@@ -251,6 +379,7 @@ export default function App() {
         initialSection={caseStudyTarget.section}
         initialSlide={caseStudyTarget.slide}
         onBackToProjects={handleBackToProjects}
+        onBackToSocialMedia={handleBackToSocialMedia}
         onSelectProject={handleOpenCaseStudy}
         onLetsWorkTogether={handleLetsWorkTogether}
       />
@@ -285,16 +414,17 @@ export default function App() {
           visibleCount={visibleCount}
           onCategoryChange={(cat) => {
             setActiveCategory(cat);
-            setVisibleCount(8);
+            setVisibleCount(publishedProjects.length);
           }}
           onSearchChange={setSearchQuery}
           onLoadMore={() => setVisibleCount((prev) => prev + 6)}
           onResetAll={() => {
             setActiveCategory('All Projects');
             setSearchQuery('');
-            setVisibleCount(8);
+            setVisibleCount(publishedProjects.length);
           }}
           onOpenCaseStudy={handleOpenCaseStudy}
+          onOpenConcept={handleOpenConcept}
           onLetsWorkTogether={handleLetsWorkTogether}
         />
         <WorkShowcase />

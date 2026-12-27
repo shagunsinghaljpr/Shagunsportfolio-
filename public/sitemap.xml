@@ -40,6 +40,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>/?project=vilasa-jaipur</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
   <!-- Temporarily unpublished:
   <url>
     <loc>/?project=elite-hospitality</loc>

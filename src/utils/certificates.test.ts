@@ -37,7 +37,10 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
   assert.ok(photoshopSkill, 'Expected Photoshop skill definition');
 
   const publishedMatches = findProjectsForSkill(published, photoshopSkill);
-  assert.deepEqual(publishedMatches.map((p) => p.slug), ['the-beige-edit-2025-aesthetic-shift']);
+  assert.deepEqual(
+    publishedMatches.map((p) => p.slug),
+    ['the-beige-edit-2025-aesthetic-shift', 'vilasa-jaipur', 'zero-wood-homes'],
+  );
 
   const rawPhotoshopMatches = findProjectsForSkill(PROJECTS_REGISTRY, photoshopSkill);
   assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'hangrr-india'));

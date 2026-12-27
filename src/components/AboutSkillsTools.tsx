@@ -222,27 +222,48 @@ export function AboutSkillsTools({
 
                 {matchingProjects.length > 0 ? (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {matchingProjects.map((match) => (
-                      <button
-                        key={match.id}
-                        type="button"
-                        onClick={() => onOpenCaseStudy?.(match.slug)}
-                        className="btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors"
-                      >
-                        <div className="min-w-0 pr-3">
-                          <p className="truncate font-serif text-base font-semibold text-[#3A1014]">
-                            {match.title.split('—')[0].trim()}
-                          </p>
-                          <p className="truncate text-[11px] font-medium text-[#5C3924]">
-                            {match.primaryCategoryLabel}
-                          </p>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-[#3A1014] transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ))}
+                    {matchingProjects.map((match) =>
+                      match.isTextOnlyConcept ? (
+                        <a
+                          key={match.id}
+                          href={`${import.meta.env.BASE_URL}?concept=${encodeURIComponent(match.slug)}`}
+                          className="btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors"
+                        >
+                          <div className="min-w-0 pr-3">
+                            <p className="truncate font-serif text-base font-semibold text-[#3A1014]">
+                              {match.title.split('—')[0].trim()}
+                            </p>
+                            <p className="truncate text-[11px] font-medium text-[#5C3924]">
+                              {match.projectTypeLabel ?? match.primaryCategoryLabel}
+                            </p>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-[#3A1014] transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <button
+                          key={match.id}
+                          type="button"
+                          onClick={() => onOpenCaseStudy?.(match.slug)}
+                          className="btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors"
+                        >
+                          <div className="min-w-0 pr-3">
+                            <p className="truncate font-serif text-base font-semibold text-[#3A1014]">
+                              {match.title.split('—')[0].trim()}
+                            </p>
+                            <p className="truncate text-[11px] font-medium text-[#5C3924]">
+                              {match.primaryCategoryLabel}
+                            </p>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-[#3A1014] transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ),
+                    )}
                   </div>
                 ) : (
                   <p className="mt-4 text-sm text-[#5C3924]">
