@@ -42,6 +42,8 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
   assert.deepEqual(
     published.map((p) => p.slug),
     [
+      'mobile-photography',
+      'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
       'hunky-dory',
       'the-kurki-heritage',
@@ -59,7 +61,12 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'home-craves-menu',
       'the-s-lounge-dining',
       'the-colony-and-co-cocktails',
-      'omasra-at-the-waterline',
+      'omasra-wellness-centre',
+      'sonatura',
+      'sana-barreja',
+      'shanti',
+      'koashee-by-shubhitaa',
+      'amit-aggarwal',
     ],
   );
 
@@ -71,7 +78,7 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
   const restoredPublished = getPublishedProjects(restored);
   assert.deepEqual(
     restoredPublished.filter((p) => p.featured).map((p) => p.slug),
-    ['hangrr-india', 'lyef-meta-rebalance'],
+    ['mobile-photography', 'image-editing', 'hangrr-india', 'lyef-meta-rebalance'],
   );
 });
 
@@ -110,9 +117,9 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 18);
+  assert.equal(published.length, 25);
   assert.deepEqual(publishedFiles, ['01-cover.webp']);
-  assert.equal(PROJECTS_REGISTRY.length, 31);
+  assert.equal(PROJECTS_REGISTRY.length, 38);
 
   for (const preservedFile of preservedAssets) {
     assert.ok(
@@ -168,13 +175,15 @@ test('multi-category filter returns unique cards without duplicates and search w
   assert.equal(wellnessSearch[0].slug, 'lyef-meta-rebalance');
 });
 
-test('paginateProjects slices cleanly across the eighteen published projects', () => {
+test('paginateProjects slices cleanly across the twenty-five published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 18);
-  assert.equal(pageOne.visibleItems.length, 18);
+  const pageOne = paginateProjects(published, 25);
+  assert.equal(pageOne.visibleItems.length, 25);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
+      'mobile-photography',
+      'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
       'hunky-dory',
       'the-kurki-heritage',
@@ -192,7 +201,12 @@ test('paginateProjects slices cleanly across the eighteen published projects', (
       'home-craves-menu',
       'the-s-lounge-dining',
       'the-colony-and-co-cocktails',
-      'omasra-at-the-waterline',
+      'omasra-wellness-centre',
+      'sonatura',
+      'sana-barreja',
+      'shanti',
+      'koashee-by-shubhitaa',
+      'amit-aggarwal',
     ],
   );
   assert.equal(pageOne.hasMore, false);
@@ -211,10 +225,10 @@ test('getProjectNeighbors computes circular previous/next and overlapping relate
   const firstSlug = published[0].slug;
   const neighbors = getProjectNeighbors(published, firstSlug, 3);
 
-  assert.equal(firstSlug, 'the-beige-edit-2025-aesthetic-shift');
+  assert.equal(firstSlug, 'mobile-photography');
   assert.equal(neighbors.current?.slug, firstSlug);
-  assert.equal(neighbors.previous?.slug, 'omasra-at-the-waterline');
-  assert.equal(neighbors.next?.slug, 'hunky-dory');
+  assert.equal(neighbors.previous?.slug, 'amit-aggarwal');
+  assert.equal(neighbors.next?.slug, 'image-editing');
   assert.equal(neighbors.related.length, 3);
 });
 
@@ -264,19 +278,21 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 18);
-  assert.equal(counts['Social Media Management'], 18);
+  assert.equal(counts['All Projects'], 25);
+  assert.equal(counts['Social Media Management'], 23);
+  assert.equal(counts['Image Editing'], 1);
+  assert.equal(counts['Mobile Photography'], 1);
   assert.equal(counts['Instagram Creatives'], 9);
   assert.equal(counts['Digital Marketing'], 7);
-  assert.equal(counts['Reels & Video Content'], 6);
-  assert.equal(counts['Graphic Design'], 1);
+  assert.equal(counts['Reels & Video Content'], 12);
+  assert.equal(counts['Graphic Design'], 3);
   assert.equal(counts['Web Development'], 0);
   assert.equal(counts['Moodboards'], 0);
 });
 
-test('nine standalone concept entries (including OMASRA At the Waterline) are published under SMM with no cover images and no empty Video 02 slot', () => {
+test('eight standalone dining concepts remain text-only and OMASRA appears as one unified Professional Brand Work card', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const expected = [
+  const expectedTextConcepts = [
     { slug: 'at-the-pass', title: 'At the Pass', skill: 'Hook writing', staticHref: 'smm-food.html#at-the-pass', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
     { slug: 'after-hours', title: 'After Hours', skill: 'Social copywriting', staticHref: 'smm-food.html#after-hours', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
     { slug: 'the-velvet-booth', title: 'The Velvet Booth', skill: 'Composition', staticHref: 'smm-food.html#the-velvet-booth', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
@@ -285,10 +301,9 @@ test('nine standalone concept entries (including OMASRA At the Waterline) are pu
     { slug: 'home-craves-menu', title: 'Home Craves', skill: 'Sound-led pacing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
     { slug: 'the-s-lounge-dining', title: 'The S Lounge by Swagath', skill: 'Kinetic typography', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
     { slug: 'the-colony-and-co-cocktails', title: 'The Colony & Co.', skill: 'Mood sequencing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'omasra-at-the-waterline', title: 'At the Waterline', skill: 'Audience Psychology', staticHref: undefined, typeLabel: 'Self-initiated Concept', ctaLabel: 'View Concept' },
   ];
 
-  for (const item of expected) {
+  for (const item of expectedTextConcepts) {
     const byTitle = filterAndSearchProjects(published, {
       category: 'Social Media Management',
       query: item.title,
@@ -315,6 +330,79 @@ test('nine standalone concept entries (including OMASRA At the Waterline) are pu
   const omasraProjects = published.filter((p) =>
     `${p.brandName ?? ''} ${p.title} ${p.subtitle}`.toLowerCase().includes('omasra'),
   );
-  assert.equal(omasraProjects.length, 1, 'Expected exactly one OMASRA project (no empty Video 02 entry)');
-  assert.equal(omasraProjects[0].brandName, 'OMASRA Wellness Centre');
+  assert.equal(omasraProjects.length, 1, 'Expected exactly one unified OMASRA project card');
+  const omasra = omasraProjects[0];
+  assert.equal(omasra.slug, 'omasra-wellness-centre');
+  assert.equal(omasra.isTextOnlyConcept, false);
+  assert.equal(omasra.conceptStatus, 'Client & Brand Portfolio');
+  assert.equal(omasra.projectTypeLabel, 'Professional Brand Work');
+  assert.equal(omasra.role, 'Social Media Manager');
+  assert.equal(omasra.brandName, 'OMASRA Wellness Centre');
+  assert.equal(omasra.ctaLabel, 'Video 01 · At the Waterline');
+  assert.equal(omasra.secondaryCtaLabel, 'Video 02 · A Page of Quiet');
+
+  const omasraClassificationText = [
+    omasra.conceptStatus,
+    omasra.projectTypeLabel,
+    omasra.title,
+    omasra.subtitle,
+    omasra.yearLabel,
+    omasra.shortDescription,
+    omasra.overview,
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  for (const forbidden of [
+    'dummy work',
+    'mock project',
+    'self-initiated concept',
+    'practice project',
+    'fictional brand',
+    'case study',
+  ]) {
+    assert.equal(
+      omasraClassificationText.includes(forbidden),
+      false,
+      `Did not expect forbidden label "${forbidden}" on OMASRA project`,
+    );
+  }
+
+  for (const brandSlug of ['sonatura', 'sana-barreja', 'koashee-by-shubhitaa', 'shanti', 'amit-aggarwal'] as const) {
+    const matches = published.filter((p) => p.slug === brandSlug);
+    assert.equal(matches.length, 1, `Expected one brand project for ${brandSlug}`);
+    const entry = matches[0];
+    assert.equal(entry.isTextOnlyConcept, false);
+    assert.equal(entry.smmBrandSeriesSlug, brandSlug);
+    assert.equal(entry.conceptStatus, 'Client & Brand Portfolio');
+    assert.equal(entry.projectTypeLabel, 'Professional Brand Work');
+    assert.equal(entry.role, 'Social Media Manager');
+    assert.ok(entry.categories.includes('Social Media Management'));
+    const combined = [
+      entry.title,
+      entry.subtitle,
+      entry.projectTypeLabel,
+      entry.shortDescription,
+      entry.overview,
+      entry.ctaLabel,
+      entry.secondaryCtaLabel,
+    ]
+      .join(' ')
+      .toLowerCase();
+    for (const forbidden of [
+      'concept work',
+      'dummy',
+      'mock project',
+      'self-initiated',
+      'practice project',
+      'fictional brand',
+      'case study',
+    ]) {
+      assert.equal(
+        combined.includes(forbidden),
+        false,
+        `Did not expect "${forbidden}" on ${brandSlug}`,
+      );
+    }
+  }
 });

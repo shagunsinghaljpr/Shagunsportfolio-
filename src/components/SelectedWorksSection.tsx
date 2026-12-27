@@ -28,6 +28,7 @@ import {
 } from '../utils/projectRegistry';
 import { MagneticActionWrap, ProjectCoverMedia } from './ProjectArtwork';
 import { ProjectLightbox } from './ProjectLightbox';
+import { getSmmBrandProjectVideos } from '../data/smmBrandVideosSeries';
 
 interface SelectedWorksSectionProps {
   projects: ProjectCaseStudy[];
@@ -38,7 +39,10 @@ interface SelectedWorksSectionProps {
   onSearchChange: (query: string) => void;
   onLoadMore: () => void;
   onResetAll: () => void;
-  onOpenCaseStudy: (slug: string, options?: { section?: '01' | '05'; slide?: number }) => void;
+  onOpenCaseStudy: (
+    slug: string,
+    options?: { section?: '01' | '05'; slide?: number; video?: string | null },
+  ) => void;
   onOpenConcept?: (slug: string) => void;
   onLetsWorkTogether: () => void;
 }
@@ -621,6 +625,333 @@ export function SelectedWorksSection({
                   ? 'aspect-[16/10]'
                   : 'aspect-[4/3]';
 
+              if (project.slug === 'omasra-wellness-centre') {
+                return (
+                  <InteractiveTiltCard
+                    key={project.id}
+                    delayMs={Math.min(index * 55, 280)}
+                    className={`flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE] ${colSpanClass}`}
+                  >
+                    <div>
+                      <div className="relative aspect-[21/9] w-full overflow-hidden border-b border-[#A3713E]/30 bg-[#1B1310] p-2 sm:p-3">
+                        <video
+                          muted
+                          playsInline
+                          preload="metadata"
+                          aria-label={project.coverAlt}
+                          src="/assets/aistudio/concepts/omasra-at-the-waterline.mp4#t=2"
+                          className="h-full w-full object-contain"
+                        />
+                        <span className="pointer-events-none absolute top-3 left-3 border border-[#A3713E]/60 bg-[#3A1014]/90 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7CBA4]">
+                          Video Content · 2 Independent Videos
+                        </span>
+                      </div>
+
+                      <div className="p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#5C3924]">
+                          <span>{project.primaryCategoryLabel}</span>
+                          <span className="text-[#3A1014]">{project.projectTypeLabel}</span>
+                        </div>
+
+                        <h4 className="mt-2 font-serif text-2xl font-semibold text-[#3A1014]">
+                          <button
+                            type="button"
+                            onClick={() => onOpenConcept?.('omasra-at-the-waterline')}
+                            className="text-left hover:underline underline-offset-4"
+                          >
+                            {project.title}
+                          </button>
+                        </h4>
+
+                        <p className="mt-1 text-xs font-semibold text-[#5C3924]">
+                          {project.industry} · Role: {project.role}
+                        </p>
+
+                        <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#422515]">
+                          {project.shortDescription}
+                        </p>
+
+                        <dl className="mt-4 space-y-1.5 border-t border-[#A3713E]/25 pt-4 text-xs text-[#422515]">
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Project Type: </dt>
+                            <dd className="inline">{project.projectTypeLabel}</dd>
+                          </div>
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Focus: </dt>
+                            <dd className="inline">{project.skills.join(' · ')}</dd>
+                          </div>
+                        </dl>
+
+                        <div className="mt-4 space-y-2 border-t border-[#A3713E]/25 pt-4">
+                          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C3924]">
+                            Video Content (Watch Independently)
+                          </p>
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <button
+                              type="button"
+                              onClick={() => onOpenConcept?.('omasra-at-the-waterline')}
+                              aria-label="Open Video 01: At the Waterline — OMASRA Wellness Centre"
+                              className="flex items-center justify-between gap-2 border border-[#3A1014] bg-[#3A1014] px-3.5 py-2.5 text-left text-xs font-semibold text-[#E7CBA4] transition-colors hover:bg-[#4E181D]"
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[10px] uppercase tracking-[0.1em] text-[#E7CBA4]/80">
+                                  Video 01 · 55.5s
+                                </span>
+                                <span className="block truncate">At the Waterline</span>
+                              </span>
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => onOpenConcept?.('omasra-a-page-of-quiet')}
+                              aria-label="Open Video 02: A Page of Quiet (Salt Therapy) — OMASRA Wellness Centre"
+                              className="flex items-center justify-between gap-2 border border-[#3A1014] bg-[#F7EFE2] px-3.5 py-2.5 text-left text-xs font-semibold text-[#3A1014] transition-colors hover:bg-[#E7CBA4]"
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[10px] uppercase tracking-[0.1em] text-[#5C3924]">
+                                  Video 02 · Salt Therapy
+                                </span>
+                                <span className="block truncate">A Page of Quiet</span>
+                              </span>
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </InteractiveTiltCard>
+                );
+              }
+
+              if (project.smmBrandSeriesSlug) {
+                const brandVideos = getSmmBrandProjectVideos(project.smmBrandSeriesSlug);
+                const leadVideo = brandVideos[0];
+                const isFourByFive = leadVideo?.aspectRatio === '4:5';
+                const previewSecond =
+                  leadVideo?.slug === 'a-shade-in-the-dark'
+                    ? 11
+                    : leadVideo?.slug === 'before-the-first-twirl'
+                      ? 3
+                      : leadVideo?.slug === 'pleat-by-pleat'
+                        ? 16
+                        : leadVideo?.slug === 'blush-in-motion'
+                          ? 5
+                          : leadVideo?.slug === 'a-second-look-at-the-flowers'
+                            ? 9
+                            : leadVideo?.slug === 'inside-the-carved-box'
+                              ? 20
+                              : leadVideo?.slug === 'follow-the-lines'
+                                ? 2
+                                : 2;
+                const brandHref = `${import.meta.env.BASE_URL}?project=${encodeURIComponent(project.slug)}`;
+                const videoHref = leadVideo
+                  ? `${import.meta.env.BASE_URL}?project=${encodeURIComponent(project.slug)}&video=${encodeURIComponent(leadVideo.slug)}`
+                  : brandHref;
+
+                return (
+                  <InteractiveTiltCard
+                    key={project.id}
+                    delayMs={Math.min(index * 55, 280)}
+                    className={`flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE] ${colSpanClass}`}
+                  >
+                    <div>
+                      <div className="relative flex h-[270px] w-full items-center justify-center overflow-hidden border-b border-[#A3713E]/30 bg-[#1B1310] p-3 sm:h-[290px] sm:p-4">
+                        <div
+                          className={`h-full overflow-hidden bg-black ${
+                            isFourByFive ? 'aspect-[4/5]' : 'aspect-[9/16]'
+                          }`}
+                        >
+                          {leadVideo && (
+                            <video
+                              muted
+                              playsInline
+                              preload="metadata"
+                              aria-label={project.coverAlt}
+                              src={`${leadVideo.assetPath}#t=${previewSecond}`}
+                              className="h-full w-full object-contain"
+                            />
+                          )}
+                        </div>
+                        <span className="pointer-events-none absolute top-3 left-3 border border-[#A3713E]/60 bg-[#3A1014]/90 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7CBA4]">
+                          Professional Brand Work · {brandVideos.length}{' '}
+                          {brandVideos.length === 1 ? 'Video' : 'Videos'}
+                        </span>
+                      </div>
+
+                      <div className="p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#5C3924]">
+                          <span>{project.primaryCategoryLabel}</span>
+                          <span className="text-[#3A1014]">
+                            Social Media Management — Shagun Singhal
+                          </span>
+                        </div>
+
+                        <h4 className="mt-2 font-serif text-2xl font-semibold text-[#3A1014]">
+                          <a
+                            href={brandHref}
+                            onClick={(e) => {
+                              if (
+                                e.defaultPrevented ||
+                                e.button !== 0 ||
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.altKey
+                              ) {
+                                return;
+                              }
+                              e.preventDefault();
+                              onOpenCaseStudy(project.slug);
+                            }}
+                            className="text-left hover:underline underline-offset-4"
+                          >
+                            {project.title}
+                          </a>
+                        </h4>
+
+                        <p className="mt-1 text-xs font-semibold text-[#5C3924]">
+                          {project.industry} · Role: {project.role}
+                        </p>
+
+                        <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#422515]">
+                          {project.shortDescription}
+                        </p>
+
+                        {leadVideo && (
+                          <p className="mt-3 border-l-2 border-[#A3713E] pl-3 font-serif text-sm italic text-[#3A1014]">
+                            “{leadVideo.title}” — {leadVideo.hook}
+                          </p>
+                        )}
+
+                        <dl className="mt-4 space-y-1.5 border-t border-[#A3713E]/25 pt-4 text-xs text-[#422515]">
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Focus: </dt>
+                            <dd className="inline">{project.skills.join(' · ')}</dd>
+                          </div>
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Format: </dt>
+                            <dd className="inline">{project.contentFormat ?? project.mediaType}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 border-t border-[#A3713E]/25 px-6 py-4">
+                      {brandVideos.length > 1 ? (
+                        <>
+                          {brandVideos.map((vid, vidIdx) => {
+                            const itemVideoHref = `${import.meta.env.BASE_URL}?project=${encodeURIComponent(project.slug)}&video=${encodeURIComponent(vid.slug)}`;
+                            return (
+                              <MagneticActionWrap key={vid.id}>
+                                <a
+                                  href={itemVideoHref}
+                                  onClick={(e) => {
+                                    if (
+                                      e.defaultPrevented ||
+                                      e.button !== 0 ||
+                                      e.metaKey ||
+                                      e.ctrlKey ||
+                                      e.shiftKey ||
+                                      e.altKey
+                                    ) {
+                                      return;
+                                    }
+                                    e.preventDefault();
+                                    onOpenCaseStudy(project.slug, { video: vid.slug });
+                                  }}
+                                  aria-label={`View video: ${vid.title} — ${project.brandName}`}
+                                  className={`inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                                    vidIdx === 0
+                                      ? 'bg-[#3A1014] text-[#E7CBA4] hover:bg-[#4E181D]'
+                                      : 'border border-[#3A1014] bg-[#F7EFE2] text-[#3A1014] hover:bg-[#E7CBA4]'
+                                  }`}
+                                >
+                                  <span>View video: {vid.title}</span>
+                                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                              </MagneticActionWrap>
+                            );
+                          })}
+                          <a
+                            href={brandHref}
+                            onClick={(e) => {
+                              if (
+                                e.defaultPrevented ||
+                                e.button !== 0 ||
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.altKey
+                              ) {
+                                return;
+                              }
+                              e.preventDefault();
+                              onOpenCaseStudy(project.slug);
+                            }}
+                            aria-label={`Open Brand Project: ${project.brandName}`}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#3A1014]/40 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] transition-colors hover:bg-[#E7CBA4] whitespace-nowrap shrink-0"
+                          >
+                            <span>Open Brand Project</span>
+                          </a>
+                        </>
+                      ) : (
+                        <>
+                          {leadVideo && (
+                            <MagneticActionWrap>
+                              <a
+                                href={videoHref}
+                                onClick={(e) => {
+                                  if (
+                                    e.defaultPrevented ||
+                                    e.button !== 0 ||
+                                    e.metaKey ||
+                                    e.ctrlKey ||
+                                    e.shiftKey ||
+                                    e.altKey
+                                  ) {
+                                    return;
+                                  }
+                                  e.preventDefault();
+                                  onOpenCaseStudy(project.slug, { video: leadVideo.slug });
+                                }}
+                                aria-label={`View video: ${leadVideo.title} — ${project.brandName}`}
+                                className="inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-4 py-2 text-xs font-semibold text-[#E7CBA4] transition-colors hover:bg-[#4E181D] whitespace-nowrap shrink-0"
+                              >
+                                <span>View video</span>
+                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </a>
+                            </MagneticActionWrap>
+                          )}
+
+                          <a
+                            href={brandHref}
+                            onClick={(e) => {
+                              if (
+                                e.defaultPrevented ||
+                                e.button !== 0 ||
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.altKey
+                              ) {
+                                return;
+                              }
+                              e.preventDefault();
+                              onOpenCaseStudy(project.slug);
+                            }}
+                            aria-label={`Open Brand Project: ${project.brandName}`}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#3A1014]/40 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] transition-colors hover:bg-[#E7CBA4] whitespace-nowrap shrink-0"
+                          >
+                            <span>Open Brand Project</span>
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  </InteractiveTiltCard>
+                );
+              }
+
               if (isSingleResult) {
                 const isPortrait45 = project.aspectRatioHint === '4:5';
                 return (
@@ -891,8 +1222,8 @@ export function SelectedWorksSection({
                     Shagun Singhal · Social media concepts &amp; copy
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#422515]">
-                    Self-initiated concept work in food, café, dining and luxury wellness
-                    storytelling — text-only index entries opening their standalone concept page.
+                    Self-initiated concept work in food, café and dining storytelling — text-only
+                    index entries opening their standalone concept page.
                   </p>
                 </div>
 

@@ -7,6 +7,9 @@ import { WorkShowcase } from './components/WorkShowcase';
 import { StrategyAndReporting } from './components/StrategyAndReporting';
 import { ProjectCaseStudyView } from './components/ProjectCaseStudyView';
 import { ConceptWorkDetailView } from './components/ConceptWorkDetailView';
+import { SmmBrandProjectView } from './components/SmmBrandProjectView';
+import { ImageEditingView } from './components/ImageEditingView';
+import { MobilePhotographyView } from './components/MobilePhotographyView';
 import {
   CONCEPT_WORK_ENTRIES,
   resolveConceptWorkEntries,
@@ -17,21 +20,51 @@ import { useEditorialPageReveals } from './utils/editorialMotion';
 import { getPublishedProjects } from './utils/projectRegistry';
 import { resolveFirstAvailableAsset } from './utils/uploadedAssets';
 
+function normalizeProjectSlugAlias(rawSlug: string): string {
+  const ascii = rawSlug
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+  if (ascii === 'koashee' || ascii === 'koashee-by-shubhitaa' || ascii === 'koashee by shubhitaa') {
+    return 'koashee-by-shubhitaa';
+  }
+  if (ascii === 'sana barreja' || ascii === 'sanabarreja' || ascii === 'sana-barreja-ahalya') {
+    return 'sana-barreja';
+  }
+  if (ascii === 'amit aggarwal' || ascii === 'amit-aggarwal' || ascii === 'amitaggarwal') {
+    return 'amit-aggarwal';
+  }
+  return rawSlug.trim();
+}
+
 function readProjectRouteFromLocation(): {
   slug: string | null;
+  videoSlug: string | null;
   conceptSlug: string | null;
   section: '01' | '05' | null;
   slide: number;
 } {
   if (typeof window === 'undefined') {
-    return { slug: null, conceptSlug: null, section: null, slide: 1 };
+    return { slug: null, videoSlug: null, conceptSlug: null, section: null, slide: 1 };
   }
   const params = new URLSearchParams(window.location.search);
   const conceptSlug = params.get('concept');
   if (conceptSlug && conceptSlug.trim().length > 0) {
-    return { slug: null, conceptSlug: conceptSlug.trim(), section: null, slide: 1 };
+    return { slug: null, videoSlug: null, conceptSlug: conceptSlug.trim(), section: null, slide: 1 };
   }
   const querySlug = params.get('project');
+  if (querySlug && querySlug.trim() === 'omasra-wellness-centre') {
+    const rawVideo = params.get('video');
+    const targetConcept =
+      rawVideo === '2' || rawVideo === '02'
+        ? 'omasra-a-page-of-quiet'
+        : 'omasra-at-the-waterline';
+    return { slug: null, videoSlug: null, conceptSlug: targetConcept, section: null, slide: 1 };
+  }
+  const rawVideoSlug = params.get('video');
+  const videoSlug =
+    rawVideoSlug && rawVideoSlug.trim().length > 0 ? rawVideoSlug.trim() : null;
   const rawSection = params.get('section');
   const rawSlide = Number(params.get('slide'));
   const section: '01' | '05' | null =
@@ -39,9 +72,15 @@ function readProjectRouteFromLocation(): {
   const slide = Number.isFinite(rawSlide) && rawSlide >= 1 ? Math.trunc(rawSlide) : 1;
 
   if (querySlug && querySlug.trim().length > 0) {
-    return { slug: querySlug.trim(), conceptSlug: null, section, slide };
+    return {
+      slug: normalizeProjectSlugAlias(querySlug),
+      videoSlug,
+      conceptSlug: null,
+      section,
+      slide,
+    };
   }
-  return { slug: null, conceptSlug: null, section: null, slide: 1 };
+  return { slug: null, videoSlug: null, conceptSlug: null, section: null, slide: 1 };
 }
 
 export default function App() {
@@ -63,6 +102,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(() => publishedProjects.length);
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(initialRoute.slug);
+  const [activeVideoSlug, setActiveVideoSlug] = useState<string | null>(initialRoute.videoSlug);
   const [activeConceptSlug, setActiveConceptSlug] = useState<string | null>(
     initialRoute.conceptSlug,
   );
@@ -106,12 +146,16 @@ export default function App() {
   // and forwarding standalone concept slugs directly to the interactive ?concept=<slug> view.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (activeProject?.isTextOnlyConcept) {
-      const targetConcept = activeProject.slug;
+    if (activeProject?.isTextOnlyConcept || activeProject?.slug === 'omasra-wellness-centre') {
+      const targetConcept =
+        activeProject.slug === 'omasra-wellness-centre'
+          ? 'omasra-at-the-waterline'
+          : activeProject.slug;
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
+      url.searchParams.delete('video');
       url.searchParams.set('concept', targetConcept);
       window.history.replaceState({ conceptSlug: targetConcept }, '', url.toString());
       setActiveProjectSlug(null);
@@ -128,9 +172,11 @@ export default function App() {
       url.searchParams.delete('project');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
+      url.searchParams.delete('video');
       window.history.replaceState({}, '', url.toString());
       pendingScrollRestoreRef.current = 'projects';
       setActiveProjectSlug(null);
+      setActiveVideoSlug(null);
       setCaseStudyTarget({ section: null, slide: 1 });
     }
   }, [activeProjectSlug, activeProject, publishedProjects.length]);
@@ -185,6 +231,7 @@ export default function App() {
         pendingScrollRestoreRef.current = 'saved';
       }
       setActiveProjectSlug(route.slug);
+      setActiveVideoSlug(route.videoSlug);
       setActiveConceptSlug(route.conceptSlug);
       setCaseStudyTarget({ section: route.section, slide: route.slide });
     };
@@ -239,9 +286,10 @@ export default function App() {
   }, []);
 
   const handleOpenCaseStudy = useCallback(
-    (slug: string, options?: { section?: '01' | '05'; slide?: number }) => {
+    (slug: string, options?: { section?: '01' | '05'; slide?: number; video?: string | null }) => {
       const nextSection = options?.section ?? null;
       const nextSlide = options?.slide ?? 1;
+      const nextVideo = options?.video ?? null;
       if (typeof window !== 'undefined') {
         if (!activeProjectSlug) {
           savedScrollYRef.current = window.scrollY;
@@ -251,6 +299,11 @@ export default function App() {
         }
         const url = new URL(window.location.href);
         url.searchParams.set('project', slug);
+        if (nextVideo) {
+          url.searchParams.set('video', nextVideo);
+        } else {
+          url.searchParams.delete('video');
+        }
         if (nextSection === '05') {
           url.searchParams.set('section', '05');
           url.searchParams.set('slide', String(nextSlide));
@@ -260,27 +313,62 @@ export default function App() {
         }
         url.hash = '';
         window.history.pushState(
-          { projectSlug: slug, section: nextSection, slide: nextSlide },
+          { projectSlug: slug, videoSlug: nextVideo, section: nextSection, slide: nextSlide },
           '',
           url.toString(),
         );
       }
       setCaseStudyTarget({ section: nextSection, slide: nextSlide });
+      setActiveVideoSlug(nextVideo);
       setActiveProjectSlug(slug);
     },
     [activeProjectSlug],
   );
 
+  const handleSelectBrandVideo = useCallback(
+    (brandSlug: string, videoSlug: string) => {
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('project', brandSlug);
+        url.searchParams.set('video', videoSlug);
+        url.searchParams.delete('section');
+        url.searchParams.delete('slide');
+        url.searchParams.delete('concept');
+        url.hash = '';
+        window.history.pushState({ projectSlug: brandSlug, videoSlug }, '', url.toString());
+      }
+      setActiveProjectSlug(brandSlug);
+      setActiveVideoSlug(videoSlug);
+    },
+    [],
+  );
+
+  const handleBackToBrandOverview = useCallback((brandSlug: string) => {
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('project', brandSlug);
+      url.searchParams.delete('video');
+      url.searchParams.delete('section');
+      url.searchParams.delete('slide');
+      url.hash = '';
+      window.history.pushState({ projectSlug: brandSlug, videoSlug: null }, '', url.toString());
+    }
+    setActiveProjectSlug(brandSlug);
+    setActiveVideoSlug(null);
+  }, []);
+
   const handleBackToProjects = useCallback(() => {
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
+      url.searchParams.delete('video');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
       window.history.pushState({}, '', url.toString());
     }
     pendingScrollRestoreRef.current = 'saved';
     setActiveProjectSlug(null);
+    setActiveVideoSlug(null);
     setCaseStudyTarget({ section: null, slide: 1 });
   }, []);
 
@@ -288,6 +376,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
+      url.searchParams.delete('video');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
       window.history.pushState({}, '', url.toString());
@@ -296,6 +385,7 @@ export default function App() {
     setSearchQuery('');
     pendingScrollRestoreRef.current = 'projects';
     setActiveProjectSlug(null);
+    setActiveVideoSlug(null);
     setCaseStudyTarget({ section: null, slide: 1 });
   }, []);
 
@@ -328,6 +418,7 @@ export default function App() {
       const url = new URL(window.location.href);
       url.searchParams.delete('concept');
       url.searchParams.delete('project');
+      url.searchParams.delete('video');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
       window.history.pushState({}, '', url.toString());
@@ -338,6 +429,7 @@ export default function App() {
     pendingScrollRestoreRef.current = 'projects';
     setActiveConceptSlug(null);
     setActiveProjectSlug(null);
+    setActiveVideoSlug(null);
     setCaseStudyTarget({ section: null, slide: 1 });
   }, [publishedProjects.length]);
 
@@ -346,12 +438,14 @@ export default function App() {
       const url = new URL(window.location.href);
       url.searchParams.delete('concept');
       url.searchParams.delete('project');
+      url.searchParams.delete('video');
       url.searchParams.delete('section');
       url.searchParams.delete('slide');
       window.history.pushState({}, '', url.toString());
     }
     setActiveConceptSlug(null);
     setActiveProjectSlug(null);
+    setActiveVideoSlug(null);
     setCaseStudyTarget({ section: null, slide: 1 });
     window.setTimeout(() => {
       const contactEl = document.getElementById('section-12-contact');
@@ -367,6 +461,43 @@ export default function App() {
       <ConceptWorkDetailView
         entry={activeConcept}
         onBackToConceptWork={handleBackToConceptWork}
+        onSelectConcept={handleOpenConcept}
+      />
+    );
+  }
+
+  if (activeProjectSlug === 'mobile-photography' || activeCategory === 'Mobile Photography') {
+    return (
+      <MobilePhotographyView
+        onBackToProjects={() => {
+          setActiveProjectSlug(null);
+          setActiveCategory('All Projects');
+        }}
+      />
+    );
+  }
+
+  if (activeProjectSlug === 'image-editing' || activeCategory === 'Image Editing') {
+    return (
+      <ImageEditingView
+        onBackToProjects={() => {
+          setActiveProjectSlug(null);
+          setActiveCategory('All Projects');
+        }}
+      />
+    );
+  }
+
+  if (activeProject && activeProject.smmBrandSeriesSlug) {
+    const brandSlug = activeProject.smmBrandSeriesSlug;
+    return (
+      <SmmBrandProjectView
+        brandSlug={brandSlug}
+        activeVideoSlug={activeVideoSlug}
+        onSelectVideo={(videoSlug) => handleSelectBrandVideo(brandSlug, videoSlug)}
+        onBackToBrand={() => handleBackToBrandOverview(brandSlug)}
+        onBackToSocialMedia={handleBackToSocialMedia}
+        onLetsWorkTogether={handleLetsWorkTogether}
       />
     );
   }

@@ -1,6 +1,8 @@
 export const PROJECT_CATEGORIES = [
   'All Projects',
   'Social Media Management',
+  'Image Editing',
+  'Mobile Photography',
   'Graphic Design',
   'Digital Marketing',
   'Instagram Creatives',
@@ -616,6 +618,7 @@ export interface ProjectCaseStudy {
   ctaLabel?: string;
   secondaryCtaLabel?: string;
   isTextOnlyConcept?: boolean;
+  smmBrandSeriesSlug?: 'sonatura' | 'sana-barreja' | 'koashee-by-shubhitaa' | 'shanti' | 'amit-aggarwal';
   staticDetailHref?: string;
   shortDescription: string;
   primaryCategoryLabel: string;

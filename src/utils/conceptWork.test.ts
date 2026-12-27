@@ -6,8 +6,8 @@ import {
   resolveConceptWorkEntries,
 } from '../data/conceptWorkData';
 
-test('nine independent Concept Work records have unique slugs, hashes, copy structure, three skills, three role bullets, and no internal labels', () => {
-  assert.equal(CONCEPT_WORK_ENTRIES.length, 9);
+test('ten independent entries (8 dining concepts + 2 OMASRA videos) have unique slugs, hashes, copy structure, three skills, three role bullets, and no internal labels', () => {
+  assert.equal(CONCEPT_WORK_ENTRIES.length, 10);
   assert.deepEqual(
     CONCEPT_WORK_ENTRIES.map((e) => e.slug),
     [
@@ -20,6 +20,7 @@ test('nine independent Concept Work records have unique slugs, hashes, copy stru
       'the-s-lounge-dining',
       'the-colony-and-co-cocktails',
       'omasra-at-the-waterline',
+      'omasra-a-page-of-quiet',
     ],
   );
   assert.equal(CONCEPT_WORK_META.entryLabel, 'Self-initiated concept');
@@ -54,6 +55,9 @@ test('nine independent Concept Work records have unique slugs, hashes, copy stru
       uniqueHashes.add(entry.contentHash);
       if (entry.slug === 'omasra-at-the-waterline') {
         assert.equal(entry.layoutMode, 'widescreen-feature');
+        assert.equal(entry.entryLabelOverride, 'Professional Brand Work');
+        assert.equal(entry.isOmasraBrandEntry, true);
+        assert.equal(entry.videoNumberLabel, 'Video 01 of 02');
         assert.equal(entry.videoWidth, 1920);
         assert.equal(entry.videoHeight, 818);
         assert.ok(entry.sourceCredit?.includes('Style ’n’ Scissors'));
@@ -61,6 +65,23 @@ test('nine independent Concept Work records have unique slugs, hashes, copy stru
         assert.equal(entry.editorialStrategy?.visualElementsReasoning.length, 10);
         assert.equal(entry.editorialStrategy?.creditClarification.notCreditedFor.length, 6);
         assert.equal(entry.editorialStrategy?.socialContentStrategy.proposedFormats.length, 7);
+      } else if (entry.slug === 'omasra-a-page-of-quiet') {
+        assert.equal(entry.layoutMode, 'widescreen-feature');
+        assert.equal(entry.entryLabelOverride, 'Professional Brand Work');
+        assert.equal(entry.isOmasraBrandEntry, true);
+        assert.equal(entry.videoNumberLabel, 'Video 02 of 02');
+        assert.equal(entry.videoWidth, 1920);
+        assert.equal(entry.videoHeight, 818);
+        assert.equal(entry.editorialStrategy?.strategicObjectives?.length, 6);
+        assert.equal(entry.editorialStrategy?.targetAudienceSegments.length, 6);
+        assert.equal(entry.editorialStrategy?.visualElementsReasoning.length, 5);
+        assert.equal(entry.editorialStrategy?.creditClarification.notCreditedFor.length, 7);
+        assert.equal(entry.editorialStrategy?.socialContentStrategy.proposedFormats.length, 5);
+        assert.equal(entry.editorialStrategy?.socialContentStrategy.alternativeHooks?.length, 4);
+        assert.deepEqual(entry.editorialStrategy?.socialContentStrategy.sampleStoryPoll?.options, [
+          'Reading a book',
+          'Enjoying the silence',
+        ]);
       } else {
         assert.ok(entry.sourceCredit?.includes('Source credit retained'));
       }
@@ -80,6 +101,7 @@ test('nine independent Concept Work records have unique slugs, hashes, copy stru
       toolInContext: entry.toolInContext,
       whatILearnt: entry.whatILearnt,
       sourceCredit: entry.sourceCredit ?? '',
+      entryLabelOverride: entry.entryLabelOverride ?? '',
     }).toLowerCase();
 
     assert.equal(visibleText.includes('dummy work'), false);
@@ -87,10 +109,36 @@ test('nine independent Concept Work records have unique slugs, hashes, copy stru
     assert.equal(visibleText.includes('.mp4'), false);
     assert.equal(visibleText.includes('whatsapp image'), false);
     assert.equal(visibleText.includes('whatsapp_video'), false);
+
+    if (entry.isOmasraBrandEntry) {
+      for (const forbidden of [
+        'self-initiated',
+        'mock project',
+        'dummy work',
+        'practice project',
+        'fictional brand',
+        'case study',
+      ]) {
+        assert.equal(
+          visibleText.includes(forbidden),
+          false,
+          `Did not expect "${forbidden}" in ${entry.slug}`,
+        );
+      }
+      if (entry.slug === 'omasra-a-page-of-quiet') {
+        for (const medicalClaim of ['cures', 'heals', 'treats', 'asthma', 'allergy', 'respiratory cure']) {
+          assert.equal(
+            visibleText.includes(medicalClaim),
+            false,
+            `Did not expect medical claim "${medicalClaim}" in Salt Therapy copy`,
+          );
+        }
+      }
+    }
   }
 });
 
-test('resolveConceptWorkEntries resolves all eight unique persistent assets, deduplicates by slug and contentHash, and skips missing entries', () => {
+test('resolveConceptWorkEntries resolves all ten unique persistent assets, deduplicates by slug and contentHash, and skips missing entries', () => {
   const renamedVideoDuplicate = {
     ...CONCEPT_WORK_ENTRIES[7],
     slug: 'the-colony-duplicate-upload',
@@ -107,14 +155,14 @@ test('resolveConceptWorkEntries resolves all eight unique persistent assets, ded
     url: null,
     available: false,
   }));
-  assert.equal(allResolved.availableEntries.length, 9);
+  assert.equal(allResolved.availableEntries.length, 10);
   assert.equal(allResolved.missingEntries.length, 0);
   assert.equal(allResolved.duplicateEntries.length, 2);
   assert.deepEqual(
     allResolved.duplicateEntries.map((d) => d.slug),
     ['at-the-pass', 'the-colony-duplicate-upload'],
   );
-  assert.equal(new Set(allResolved.availableEntries.map((e) => e.slug)).size, 9);
+  assert.equal(new Set(allResolved.availableEntries.map((e) => e.slug)).size, 10);
   assert.deepEqual(
     allResolved.availableEntries.map((e) =>
       e.mediaType === 'video' ? e.videoUrl : e.imageUrl,
@@ -129,6 +177,7 @@ test('resolveConceptWorkEntries resolves all eight unique persistent assets, ded
       '/assets/aistudio/concepts/the-s-lounge-dining.mp4',
       '/assets/aistudio/concepts/the-colony-and-co-cocktails.mp4',
       '/assets/aistudio/concepts/omasra-at-the-waterline.mp4',
+      '/assets/aistudio/concepts/omasra-a-page-of-quiet.mp4',
     ],
   );
 
@@ -141,5 +190,5 @@ test('resolveConceptWorkEntries resolves all eight unique persistent assets, ded
     available: false,
   }));
   assert.equal(noneAvailable.availableEntries.length, 0);
-  assert.equal(noneAvailable.missingEntries.length, 9);
+  assert.equal(noneAvailable.missingEntries.length, 10);
 });

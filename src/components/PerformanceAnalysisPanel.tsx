@@ -1,8 +1,9 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { BarChart3, ChevronDown, FlaskConical, Info, Lightbulb, Target } from 'lucide-react';
 import {
   HYPOTHETICAL_BADGE_LABEL,
   PERFORMANCE_DISCLOSURE,
+  computeDonutSlices,
   determineScenarioLeader,
   formatDecimal,
   formatPercent,
@@ -18,21 +19,21 @@ interface PerformanceAnalysisPanelProps {
   scenario: ConceptPerformanceScenario;
 }
 
-function SampleBadge({ compact = false }: { compact?: boolean }) {
+function SampleBadge({ compact = false, label }: { compact?: boolean; label?: string }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center border border-[#A3713E]/60 bg-[#F7EFE2] font-sans font-semibold uppercase tracking-[0.08em] text-[#5C3924] whitespace-nowrap ${
         compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[10px]'
       }`}
     >
-      {HYPOTHETICAL_BADGE_LABEL}
+      {label ?? HYPOTHETICAL_BADGE_LABEL}
     </span>
   );
 }
 
 /**
  * Reusable expandable "Performance Analysis · Hypothetical" panel for every
- * previous, current and future self-initiated social media concept.
+ * previous, current and future social media entry.
  * Default collapsed with a visible "Hypothetical" badge even when closed.
  */
 export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelProps) {
@@ -42,6 +43,13 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
   const [hoveredPrimaryBar, setHoveredPrimaryBar] = useState<ConceptFormatKey | null>(null);
   const panelId = useId();
   const headingId = useId();
+
+  useEffect(() => {
+    setIsOpen(false);
+    setSelectedFormat('reel');
+    setHoveredReachBar(null);
+    setHoveredPrimaryBar(null);
+  }, [scenario.slug]);
 
   const analysis = useMemo(() => determineScenarioLeader(scenario), [scenario]);
   const secondChart = useMemo(
@@ -199,18 +207,24 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
               id={headingId}
               className="font-serif text-xl font-semibold text-[#3A1014] sm:text-2xl"
             >
-              <span className="whitespace-nowrap">Performance Analysis</span>
-              <span aria-hidden="true"> · </span>
-              <span className="whitespace-nowrap">Hypothetical</span>
+              {scenario.extendedReport?.panelTitleOverride ? (
+                <span>{scenario.extendedReport.panelTitleOverride}</span>
+              ) : (
+                <>
+                  <span className="whitespace-nowrap">Performance Analysis</span>
+                  <span aria-hidden="true"> · </span>
+                  <span className="whitespace-nowrap">Hypothetical</span>
+                </>
+              )}
             </h2>
             <span className="inline-flex items-center border border-[#3A1014]/35 bg-[#3A1014] px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7CBA4]">
-              Hypothetical
+              {scenario.extendedReport?.headerLabel ?? 'Hypothetical'}
             </span>
           </div>
           <p className="mt-1 font-sans text-xs text-[#5C3924] sm:text-sm">
             {isOpen
-              ? 'Illustrative 7-day Reel vs Carousel evaluation for this concept.'
-              : 'Expand to view hypothetical metrics, Reel vs Carousel comparison, insights and next experiments.'}
+              ? 'Illustrative 7-day Reel vs Carousel evaluation with hypothetical figures only.'
+              : 'Expand to view hypothetical metrics, Reel vs Carousel comparison, visual charts and improvement suggestions.'}
           </p>
         </div>
         <span
@@ -622,6 +636,16 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
                       {scenario.extendedReport.extraObservations.opportunitiesForImprovement}
                     </dd>
                   </div>
+                  {scenario.extendedReport.extraObservations.strategicObservationQuote && (
+                    <div className="border-l-2 border-[#3A1014] bg-[#F7EFE2] p-4 md:col-span-2">
+                      <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5C3924]">
+                        Strategic observation
+                      </dt>
+                      <dd className="mt-1.5 font-serif text-base italic leading-relaxed text-[#3A1014]">
+                        {scenario.extendedReport.extraObservations.strategicObservationQuote}
+                      </dd>
+                    </div>
+                  )}
                 </>
               )}
             </dl>
@@ -704,20 +728,62 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
                         <dt className="inline font-semibold text-[#3A1014]">Local targeting: </dt>
                         <dd className="inline">{scenario.extendedReport.localAudienceTargeting}</dd>
                       </div>
+                      {scenario.extendedReport.engagementStrategyList ? (
+                        <div>
+                          <dt className="font-semibold text-[#3A1014]">
+                            Engagement strategy ({scenario.extendedReport.engagementStrategyList.length}):
+                          </dt>
+                          <dd>
+                            <ul className="mt-1 list-disc space-y-1 pl-4">
+                              {scenario.extendedReport.engagementStrategyList.map((pt) => (
+                                <li key={pt}>{pt}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      ) : (
+                        <div>
+                          <dt className="inline font-semibold text-[#3A1014]">
+                            Audience engagement:{' '}
+                          </dt>
+                          <dd className="inline">{scenario.experiments.conversationPrompt}</dd>
+                        </div>
+                      )}
+                      {scenario.extendedReport.futureContentList ? (
+                        <div>
+                          <dt className="font-semibold text-[#3A1014]">
+                            Future content recommendations (strategy notes only — not additional projects):
+                          </dt>
+                          <dd>
+                            <ul className="mt-1 list-disc space-y-1 pl-4">
+                              {scenario.extendedReport.futureContentList.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      ) : (
+                        <div>
+                          <dt className="inline font-semibold text-[#3A1014]">Future content: </dt>
+                          <dd className="inline">
+                            {scenario.extendedReport.futureContentRecommendations}
+                          </dd>
+                        </div>
+                      )}
+                    </>
+                  )}
+                  {!scenario.extendedReport && (
+                    <>
                       <div>
-                        <dt className="inline font-semibold text-[#3A1014]">Future content: </dt>
-                        <dd className="inline">{scenario.extendedReport.futureContentRecommendations}</dd>
+                        <dt className="inline font-semibold text-[#3A1014]">Audience engagement: </dt>
+                        <dd className="inline">{scenario.experiments.conversationPrompt}</dd>
+                      </div>
+                      <div>
+                        <dt className="inline font-semibold text-[#3A1014]">Follow-up post: </dt>
+                        <dd className="inline">{scenario.experiments.followUpPost}</dd>
                       </div>
                     </>
                   )}
-                  <div>
-                    <dt className="inline font-semibold text-[#3A1014]">Audience engagement: </dt>
-                    <dd className="inline">{scenario.experiments.conversationPrompt}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-[#3A1014]">Follow-up post: </dt>
-                    <dd className="inline">{scenario.experiments.followUpPost}</dd>
-                  </div>
                 </dl>
               </div>
             </div>
@@ -1042,78 +1108,180 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
 
             {scenario.extendedReport && (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                {/* Chart 3: Projected Engagement Breakdown (250 total interactions) */}
-                <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
-                        Projected Engagement Breakdown
-                      </h4>
-                      <p className="font-sans text-[11px] text-[#5C3924]">
-                        250 total interactions · 5.00% ER on 5,000 reach
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center border border-[#A3713E]/60 bg-[#FBF6EE] px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5C3924]">
-                      Hypothetical Projection
-                    </span>
-                  </div>
+                {/* Chart 3: Engagement Breakdown (Donut if enabled, else Horizontal Bar) */}
+                {scenario.extendedReport.useDonutBreakdown ? (
+                  (() => {
+                    const { total, slices } = computeDonutSlices(scenario.reel);
+                    return (
+                      <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
+                              Projected Engagement Breakdown (Doughnut)
+                            </h4>
+                            <p className="font-sans text-[11px] text-[#5C3924]">
+                              {formatWholeCount(total)} total interactions ·{' '}
+                              {formatPercent(analysis.reelMetrics.engagementRateByReach, 2)} ER on{' '}
+                              {formatWholeCount(scenario.reel.reach)} reach
+                            </p>
+                          </div>
+                          <SampleBadge compact label="Sample / Projected / Hypothetical Data" />
+                        </div>
 
-                  <svg
-                    role="img"
-                    aria-label="Horizontal bar chart of projected engagement breakdown: 180 Likes, 35 Saves, 20 Shares, 15 Comments"
-                    viewBox="0 0 420 185"
-                    className="mt-4 w-full"
-                  >
-                    {[
-                      { label: 'Likes', val: scenario.reel.likes, color: '#3A1014', y: 20 },
-                      { label: 'Saves', val: scenario.reel.saves, color: '#5B0F1A', y: 60 },
-                      { label: 'Shares', val: scenario.reel.shares, color: '#A3713E', y: 100 },
-                      { label: 'Comments', val: scenario.reel.comments, color: '#6B4E42', y: 140 },
-                    ].map((row) => {
-                      const barW = Math.max(8, (row.val / 200) * 235);
-                      return (
-                        <g key={row.label}>
-                          <text
-                            x="78"
-                            y={row.y + 16}
-                            textAnchor="end"
-                            fill="#3A1014"
-                            fontSize="11"
-                            fontWeight="600"
-                            fontFamily="sans-serif"
+                        <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row">
+                          <svg
+                            role="img"
+                            aria-label={`Doughnut chart of projected engagement breakdown totaling ${total} interactions: ${slices.map((s) => `${s.label} ${s.value} (${s.percent.toFixed(0)}%)`).join(', ')}`}
+                            viewBox="0 0 150 150"
+                            className="h-40 w-40 shrink-0"
                           >
-                            {row.label}
-                          </text>
-                          <rect
-                            x="90"
-                            y={row.y + 4}
-                            width="235"
-                            height="18"
-                            fill="#E7CBA4"
-                            fillOpacity="0.35"
-                          />
-                          <rect
-                            x="90"
-                            y={row.y + 4}
-                            width={barW}
-                            height="18"
-                            fill={row.color}
-                          />
-                          <text
-                            x={96 + barW}
-                            y={row.y + 17}
-                            fill="#3A1014"
-                            fontSize="11"
-                            fontWeight="600"
-                            fontFamily="sans-serif"
-                          >
-                            {row.val} ({((row.val / 250) * 100).toFixed(0)}%)
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
+                            <circle
+                              cx="75"
+                              cy="75"
+                              r="52"
+                              fill="none"
+                              stroke="#EFE0C9"
+                              strokeWidth="22"
+                            />
+                            <g transform="rotate(-90 75 75)">
+                              {slices.map((slice) => (
+                                <circle
+                                  key={slice.label}
+                                  cx="75"
+                                  cy="75"
+                                  r="52"
+                                  fill="none"
+                                  stroke={slice.color}
+                                  strokeWidth="22"
+                                  strokeDasharray={slice.strokeDasharray}
+                                  strokeDashoffset={slice.strokeDashoffset}
+                                />
+                              ))}
+                            </g>
+                            <text
+                              x="75"
+                              y="72"
+                              textAnchor="middle"
+                              fill="#3A1014"
+                              fontSize="18"
+                              fontWeight="700"
+                              fontFamily="serif"
+                            >
+                              {total}
+                            </text>
+                            <text
+                              x="75"
+                              y="88"
+                              textAnchor="middle"
+                              fill="#5C3924"
+                              fontSize="9"
+                              fontWeight="600"
+                              fontFamily="sans-serif"
+                            >
+                              INTERACTIONS
+                            </text>
+                          </svg>
+
+                          <ul className="w-full space-y-2 font-sans text-xs text-[#3A1014]">
+                            {slices.map((slice) => (
+                              <li
+                                key={slice.label}
+                                className="flex items-center justify-between gap-3 border-b border-[#A3713E]/20 pb-1.5"
+                              >
+                                <span className="inline-flex items-center gap-2 font-semibold">
+                                  <span
+                                    className="inline-block h-3 w-3 shrink-0"
+                                    style={{ backgroundColor: slice.color }}
+                                    aria-hidden="true"
+                                  />
+                                  {slice.label}
+                                </span>
+                                <span className="tabular-nums text-[#5C3924]">
+                                  <strong className="text-[#3A1014]">{slice.value}</strong> (
+                                  {slice.percent.toFixed(0)}%)
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    );
+                  })()
+                ) : (
+                  <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
+                          Projected Engagement Breakdown
+                        </h4>
+                        <p className="font-sans text-[11px] text-[#5C3924]">
+                          {formatWholeCount(analysis.reelMetrics.interactions)} total interactions ·{' '}
+                          {formatPercent(analysis.reelMetrics.engagementRateByReach, 2)} ER on{' '}
+                          {formatWholeCount(scenario.reel.reach)} reach
+                        </p>
+                      </div>
+                      <SampleBadge compact label="Sample / Projected / Hypothetical Data" />
+                    </div>
+
+                    <svg
+                      role="img"
+                      aria-label={`Horizontal bar chart of projected engagement breakdown: ${scenario.reel.likes} Likes, ${scenario.reel.saves} Saves, ${scenario.reel.shares} Shares, ${scenario.reel.comments} Comments`}
+                      viewBox="0 0 420 185"
+                      className="mt-4 w-full"
+                    >
+                      {[
+                        { label: 'Likes', val: scenario.reel.likes, color: '#3A1014', y: 20 },
+                        { label: 'Saves', val: scenario.reel.saves, color: '#5B0F1A', y: 60 },
+                        { label: 'Shares', val: scenario.reel.shares, color: '#A3713E', y: 100 },
+                        { label: 'Comments', val: scenario.reel.comments, color: '#6B4E42', y: 140 },
+                      ].map((row) => {
+                        const maxVal = Math.max(scenario.reel.likes, 100);
+                        const totalInt = Math.max(analysis.reelMetrics.interactions, 1);
+                        const barW = Math.max(8, (row.val / maxVal) * 215);
+                        return (
+                          <g key={row.label}>
+                            <text
+                              x="78"
+                              y={row.y + 16}
+                              textAnchor="end"
+                              fill="#3A1014"
+                              fontSize="11"
+                              fontWeight="600"
+                              fontFamily="sans-serif"
+                            >
+                              {row.label}
+                            </text>
+                            <rect
+                              x="90"
+                              y={row.y + 4}
+                              width="215"
+                              height="18"
+                              fill="#E7CBA4"
+                              fillOpacity="0.35"
+                            />
+                            <rect
+                              x="90"
+                              y={row.y + 4}
+                              width={barW}
+                              height="18"
+                              fill={row.color}
+                            />
+                            <text
+                              x={96 + barW}
+                              y={row.y + 17}
+                              fill="#3A1014"
+                              fontSize="11"
+                              fontWeight="600"
+                              fontFamily="sans-serif"
+                            >
+                              {row.val} ({((row.val / totalInt) * 100).toFixed(0)}%)
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
+                )}
 
                 {/* Chart 4: Content Performance Comparison across 5 Formats */}
                 <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5">
@@ -1123,12 +1291,10 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
                         Content Performance Comparison Chart
                       </h4>
                       <p className="font-sans text-[11px] text-[#5C3924]">
-                        Estimated reach across 5 proposed formats
+                        Estimated reach across {scenario.extendedReport.formatComparisons.length} recommended formats
                       </p>
                     </div>
-                    <span className="inline-flex items-center border border-[#A3713E]/60 bg-[#FBF6EE] px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5C3924]">
-                      Sample Data
-                    </span>
+                    <SampleBadge compact label="Sample / Projected / Hypothetical Data" />
                   </div>
 
                   <svg
@@ -1139,7 +1305,11 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
                   >
                     {scenario.extendedReport.formatComparisons.map((fmt, idx) => {
                       const rowY = 14 + idx * 46;
-                      const w = Math.max(10, (fmt.estimatedReach / 5500) * 196);
+                      const maxFmtReach = Math.max(
+                        ...scenario.extendedReport!.formatComparisons.map((f) => f.estimatedReach),
+                        1000,
+                      );
+                      const w = Math.max(10, (fmt.estimatedReach / (maxFmtReach * 1.1)) * 196);
                       const cleanName = fmt.formatName.replace(/^\d+\.\s*/, '');
                       const words = cleanName.split(' ');
                       let line1 = cleanName;
@@ -1190,68 +1360,204 @@ export function PerformanceAnalysisPanel({ scenario }: PerformanceAnalysisPanelP
                   </svg>
                 </div>
 
-                {/* Chart 5: Sample Audience Interaction Chart */}
-                <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5 lg:col-span-2">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
-                        Sample Audience Interaction Chart
-                      </h4>
-                      <p className="font-sans text-[11px] text-[#5C3924]">
-                        High-intent actions from 5,000 reached accounts (Total Interactions · Profile Visits · Saves · Net Follower Growth)
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center border border-[#A3713E]/60 bg-[#FBF6EE] px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5C3924]">
-                      Hypothetical Projection
-                    </span>
-                  </div>
+                {/* Chart 5: 7-Day Line Graph Trajectory (when dailySeries provided) */}
+                {scenario.extendedReport.dailySeries &&
+                  scenario.extendedReport.dailySeries.length > 0 &&
+                  (() => {
+                    const series = scenario.extendedReport!.dailySeries!;
+                    const maxImp = Math.max(...series.map((d) => d.impressions), 100);
+                    const yMax = Math.ceil(maxImp / 500) * 500;
+                    const xForIdx = (i: number) => 56 + (i / (series.length - 1)) * 540;
+                    const yForVal = (v: number) => 170 - (v / yMax) * 130;
+                    const impPath = series
+                      .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xForIdx(i)} ${yForVal(pt.impressions)}`)
+                      .join(' ');
+                    const reachPath = series
+                      .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xForIdx(i)} ${yForVal(pt.reach)}`)
+                      .join(' ');
 
-                  <svg
-                    role="img"
-                    aria-label="Sample audience interaction chart: 250 Total Interactions, 100 Profile Visits, 35 Saves, 20 Shares, 12 Net Follows"
-                    viewBox="0 0 640 155"
-                    className="mt-3 w-full"
-                  >
-                    {[
-                      { label: 'Total Interactions', val: 250, x: 50, color: '#5B0F1A' },
-                      { label: 'Profile Visits', val: 100, x: 170, color: '#3B2A24' },
-                      { label: 'Saves', val: 35, x: 290, color: '#A3713E' },
-                      { label: 'Shares', val: 20, x: 410, color: '#6B4E42' },
-                      { label: 'Net Follows', val: 12, x: 530, color: '#3A1014' },
-                    ].map((col) => {
-                      const h = Math.max(8, (col.val / 260) * 88);
-                      const y = 114 - h;
-                      return (
-                        <g key={col.label}>
-                          <rect x={col.x} y={y} width="54" height={h} fill={col.color} />
-                          <text
-                            x={col.x + 27}
-                            y={y - 6}
-                            textAnchor="middle"
-                            fill="#3A1014"
-                            fontSize="11"
-                            fontWeight="600"
-                            fontFamily="sans-serif"
-                          >
-                            {col.label === 'Net Follows' ? `+${col.val}` : col.val}
-                          </text>
-                          <text
-                            x={col.x + 27}
-                            y="135"
-                            textAnchor="middle"
-                            fill="#422515"
-                            fontSize="10"
-                            fontWeight="600"
-                            fontFamily="sans-serif"
-                          >
-                            {col.label}
-                          </text>
-                        </g>
-                      );
-                    })}
-                    <line x1="30" x2="610" y1="114" y2="114" stroke="#A3713E" strokeWidth="1" />
-                  </svg>
-                </div>
+                    return (
+                      <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5 lg:col-span-2">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
+                              7-Day Hypothetical Performance Trajectory (Line Graph)
+                            </h4>
+                            <p className="font-sans text-[11px] text-[#5C3924]">
+                              Illustrative daily pacing summing to {formatWholeCount(scenario.reel.reach)}{' '}
+                              reach, {formatWholeCount(scenario.reel.impressions)} impressions,{' '}
+                              {scenario.reel.profileVisits} profile visits and{' '}
+                              {formatSignedCount(analysis.reelMetrics.netFollowerGrowth)} net follows
+                            </p>
+                          </div>
+                          <SampleBadge compact label="Sample / Projected / Hypothetical Data" />
+                        </div>
+
+                        <svg
+                          role="img"
+                          aria-label={`7-day hypothetical line graph showing daily impressions and reach across Days 1 to 7`}
+                          viewBox="0 0 640 215"
+                          className="mt-3 w-full"
+                        >
+                          {[0, yMax * 0.5, yMax].map((tick) => {
+                            const ty = yForVal(tick);
+                            return (
+                              <g key={tick}>
+                                <line
+                                  x1="50"
+                                  x2="612"
+                                  y1={ty}
+                                  y2={ty}
+                                  stroke="#A3713E"
+                                  strokeOpacity={tick === 0 ? 0.65 : 0.25}
+                                />
+                                <text
+                                  x="44"
+                                  y={ty + 4}
+                                  textAnchor="end"
+                                  fill="#5C3924"
+                                  fontSize="10"
+                                  fontFamily="sans-serif"
+                                >
+                                  {Math.round(tick).toLocaleString('en-US')}
+                                </text>
+                              </g>
+                            );
+                          })}
+
+                          <path
+                            d={impPath}
+                            fill="none"
+                            stroke="#A3713E"
+                            strokeWidth="2.4"
+                            strokeDasharray="5 3"
+                          />
+                          <path d={reachPath} fill="none" stroke="#5B0F1A" strokeWidth="2.8" />
+
+                          {series.map((pt, i) => {
+                            const cx = xForIdx(i);
+                            const cyImp = yForVal(pt.impressions);
+                            const cyReach = yForVal(pt.reach);
+                            return (
+                              <g key={pt.dayLabel}>
+                                <circle cx={cx} cy={cyImp} r="3.5" fill="#A3713E" />
+                                <circle cx={cx} cy={cyReach} r="4" fill="#5B0F1A" />
+                                <text
+                                  x={cx}
+                                  y={cyImp - 7}
+                                  textAnchor="middle"
+                                  fill="#5C3924"
+                                  fontSize="9.5"
+                                  fontFamily="sans-serif"
+                                >
+                                  {pt.impressions}
+                                </text>
+                                <text
+                                  x={cx}
+                                  y="194"
+                                  textAnchor="middle"
+                                  fill="#3A1014"
+                                  fontSize="10"
+                                  fontWeight="600"
+                                  fontFamily="sans-serif"
+                                >
+                                  {pt.dayLabel}
+                                </text>
+                              </g>
+                            );
+                          })}
+                        </svg>
+
+                        <div className="mt-2 flex flex-wrap items-center gap-5 font-sans text-[11px] text-[#422515]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="inline-block h-1 w-4 bg-[#5B0F1A]" aria-hidden="true" />
+                            Daily Reach ({formatWholeCount(scenario.reel.reach)} total)
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span
+                              className="inline-block h-1 w-4 border-t-2 border-dashed border-[#A3713E]"
+                              aria-hidden="true"
+                            />
+                            Daily Impressions ({formatWholeCount(scenario.reel.impressions)} total)
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                {/* Chart 6: Sample Audience Interaction Chart (computed cleanly from scenario.reel) */}
+                {(() => {
+                  const totalInt = analysis.reelMetrics.interactions;
+                  const netFollows = analysis.reelMetrics.netFollowerGrowth;
+                  const maxBar = Math.max(totalInt, scenario.reel.profileVisits, 100);
+                  const cols = [
+                    { label: 'Total Interactions', val: totalInt, x: 50, color: '#5B0F1A' },
+                    {
+                      label: 'Profile Visits',
+                      val: scenario.reel.profileVisits,
+                      x: 170,
+                      color: '#3B2A24',
+                    },
+                    { label: 'Saves', val: scenario.reel.saves, x: 290, color: '#A3713E' },
+                    { label: 'Shares', val: scenario.reel.shares, x: 410, color: '#6B4E42' },
+                    { label: 'Net Follows', val: netFollows, x: 530, color: '#3A1014' },
+                  ];
+                  return (
+                    <div className="border border-[#A3713E]/45 bg-[#F7EFE2]/70 p-4 sm:p-5 lg:col-span-2">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <h4 className="font-serif text-lg font-semibold text-[#3A1014]">
+                            Sample Audience Interaction Chart
+                          </h4>
+                          <p className="font-sans text-[11px] text-[#5C3924]">
+                            High-intent actions from {formatWholeCount(scenario.reel.reach)} reached accounts (Total Interactions · Profile Visits · Saves · Shares · Net Follower Growth)
+                          </p>
+                        </div>
+                        <SampleBadge compact label="Sample / Projected / Hypothetical Data" />
+                      </div>
+
+                      <svg
+                        role="img"
+                        aria-label={`Sample audience interaction chart: ${totalInt} Total Interactions, ${scenario.reel.profileVisits} Profile Visits, ${scenario.reel.saves} Saves, ${scenario.reel.shares} Shares, ${netFollows} Net Follows`}
+                        viewBox="0 0 640 155"
+                        className="mt-3 w-full"
+                      >
+                        {cols.map((col) => {
+                          const h = Math.max(8, (col.val / (maxBar * 1.1)) * 88);
+                          const y = 114 - h;
+                          return (
+                            <g key={col.label}>
+                              <rect x={col.x} y={y} width="54" height={h} fill={col.color} />
+                              <text
+                                x={col.x + 27}
+                                y={y - 6}
+                                textAnchor="middle"
+                                fill="#3A1014"
+                                fontSize="11"
+                                fontWeight="600"
+                                fontFamily="sans-serif"
+                              >
+                                {col.label === 'Net Follows' ? `+${col.val}` : col.val}
+                              </text>
+                              <text
+                                x={col.x + 27}
+                                y="135"
+                                textAnchor="middle"
+                                fill="#422515"
+                                fontSize="10"
+                                fontWeight="600"
+                                fontFamily="sans-serif"
+                              >
+                                {col.label}
+                              </text>
+                            </g>
+                          );
+                        })}
+                        <line x1="30" x2="610" y1="114" y2="114" stroke="#A3713E" strokeWidth="1" />
+                      </svg>
+                    </div>
+                  );
+                })()}
               </div>
             )}
 

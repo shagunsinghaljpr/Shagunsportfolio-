@@ -11,17 +11,19 @@ import { PerformanceAnalysisPanel } from './PerformanceAnalysisPanel';
 interface ConceptWorkDetailViewProps {
   entry: ResolvedConceptWorkEntry;
   onBackToConceptWork: () => void;
+  onSelectConcept?: (slug: string) => void;
 }
 
 /**
- * Compact single-page editorial view for one independent Concept Work entry.
- * Displays strictly one complete uncropped image (with optional zoom on that same image),
+ * Compact single-page editorial view for one independent Video / Concept entry.
+ * Displays strictly one complete uncropped image or video at a time,
  * three recruiter-ready skills near the title, exact copy labels with no chapter numbers,
- * and a clear return link to the Concept Work list.
+ * and a clear return link to Social Media Management or Concept Work.
  */
 export function ConceptWorkDetailView({
   entry,
   onBackToConceptWork,
+  onSelectConcept,
 }: ConceptWorkDetailViewProps) {
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [isZoomedIn, setIsZoomedIn] = useState(false);
@@ -94,13 +96,29 @@ export function ConceptWorkDetailView({
     window.setTimeout(() => setCopiedLink(false), 1800);
   };
 
+  const backLabel = entry.backLabelOverride ?? CONCEPT_WORK_META.backLabel;
+  const omasraVideos = [
+    {
+      slug: 'omasra-at-the-waterline',
+      num: 'Video 01',
+      title: 'At the Waterline',
+      sub: 'The Art of Slowing Down · 55.5s',
+    },
+    {
+      slug: 'omasra-a-page-of-quiet',
+      num: 'Video 02',
+      title: 'A Page of Quiet',
+      sub: 'The Salt Therapy Experience · 33.83s',
+    },
+  ] as const;
+
   return (
     <div className="min-h-screen bg-[#F7F3EE] text-[#3B2A24]">
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[#B79E8C]/55 bg-[#F7F3EE]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
           <a
-            href="#concept-work"
+            href="#section-projects"
             onClick={(e) => {
               e.preventDefault();
               onBackToConceptWork();
@@ -108,7 +126,7 @@ export function ConceptWorkDetailView({
             className="inline-flex min-h-[40px] items-center gap-2 font-sans text-xs font-semibold text-[#5B0F1A] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>{CONCEPT_WORK_META.backLabel}</span>
+            <span>{backLabel}</span>
           </a>
 
           <button
@@ -139,6 +157,14 @@ export function ConceptWorkDetailView({
             <span className="font-semibold text-[#5B0F1A]">
               {entry.entryLabelOverride ?? CONCEPT_WORK_META.entryLabel}
             </span>
+            {entry.videoNumberLabel && (
+              <>
+                <span aria-hidden="true" className="text-[#B79E8C]">
+                  ·
+                </span>
+                <span className="font-semibold text-[#3B2A24]">{entry.videoNumberLabel}</span>
+              </>
+            )}
             <span aria-hidden="true" className="text-[#B79E8C]">
               ·
             </span>
@@ -151,6 +177,12 @@ export function ConceptWorkDetailView({
           >
             {entry.title}
           </h1>
+
+          {entry.roleSubtitle && (
+            <p className="mt-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#6B4E42]">
+              Role: {entry.roleSubtitle}
+            </p>
+          )}
 
           {/* Three recruiter-scannable skill tags near the title */}
           <ul
@@ -167,6 +199,76 @@ export function ConceptWorkDetailView({
             ))}
           </ul>
 
+          {entry.isOmasraBrandEntry && onSelectConcept && (
+            <nav
+              aria-label="OMASRA Wellness Centre video switcher"
+              className="mt-6 border border-[#B79E8C]/65 bg-[#FBF6EE] p-3.5 sm:p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+                <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B0F1A]">
+                  OMASRA Wellness Centre, Jaipur · Video Content (1 Video Shown at a Time)
+                </p>
+                <span className="font-sans text-[11px] font-medium text-[#6B4E42]">
+                  Professional Brand Work
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {omasraVideos.map((vid) => {
+                  const isActive = entry.slug === vid.slug;
+                  return (
+                    <button
+                      key={vid.slug}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => {
+                        if (!isActive) {
+                          if (videoRef.current) {
+                            videoRef.current.pause();
+                          }
+                          onSelectConcept(vid.slug);
+                        }
+                      }}
+                      className={`flex items-center justify-between gap-3 border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] ${
+                        isActive
+                          ? 'border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE]'
+                          : 'border-[#B79E8C] bg-[#F7F3EE] text-[#3B2A24] hover:border-[#5B0F1A] hover:bg-[#EFE9E1]'
+                      }`}
+                    >
+                      <span className="min-w-0">
+                        <span
+                          className={`block font-sans text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                            isActive ? 'text-[#E7CBA4]' : 'text-[#6B4E42]'
+                          }`}
+                        >
+                          {vid.num}
+                        </span>
+                        <span className="block font-serif text-base font-semibold">
+                          {vid.title}
+                        </span>
+                        <span
+                          className={`block font-sans text-[11px] ${
+                            isActive ? 'text-[#F7F3EE]/85' : 'text-[#6B4E42]'
+                          }`}
+                        >
+                          {vid.sub}
+                        </span>
+                      </span>
+                      <span
+                        className={`shrink-0 border px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                          isActive
+                            ? 'border-[#E7CBA4]/50 bg-[#3A1014] text-[#E7CBA4]'
+                            : 'border-[#B79E8C] text-[#5B0F1A]'
+                        }`}
+                      >
+                        {isActive ? 'Playing View' : 'Switch Video'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
+          )}
+
           <div className="mt-6 max-w-3xl">
             <p className="font-serif text-2xl font-medium italic text-[#3B2A24] sm:text-3xl">
               {entry.creativeHeadline}
@@ -180,7 +282,7 @@ export function ConceptWorkDetailView({
         {isWidescreen && isVideo ? (
           <>
             {/* Widescreen primary focal video player — preserves exact widescreen aspect ratio with zero cropping */}
-            <section className="mt-10" aria-label="Original concept video">
+            <section className="mt-10" aria-label="Original brand video">
               <figure>
                 <div
                   className="w-full border border-[#B79E8C]/75 bg-[#241A16] p-2 sm:p-3"
@@ -191,6 +293,7 @@ export function ConceptWorkDetailView({
                   }
                 >
                   <video
+                    key={entry.slug}
                     ref={videoRef}
                     controls
                     playsInline
@@ -213,26 +316,46 @@ export function ConceptWorkDetailView({
 
             {/* Structured strategic & creative explanation following the video */}
             <section className="mt-12 space-y-10">
-              {/* 03. The Goal & Target Audience */}
+              {/* 03. Project Objective, Strategic Objectives & Target Audience */}
               <div className="grid grid-cols-1 gap-8 border-b border-[#B79E8C]/50 pb-10 lg:grid-cols-12">
-                <div className="lg:col-span-5">
-                  <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#5B0F1A]">
-                    The goal
-                  </h2>
-                  <p className="mt-3 font-sans text-base leading-relaxed text-[#3B2A24] whitespace-pre-line">
-                    {entry.theGoal}
-                  </p>
+                <div className="lg:col-span-5 space-y-6">
+                  <div>
+                    <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#5B0F1A]">
+                      {entry.isOmasraBrandEntry ? 'Project objective' : 'The goal'}
+                    </h2>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-[#3B2A24] whitespace-pre-line">
+                      {entry.theGoal}
+                    </p>
+                  </div>
+
+                  {entry.editorialStrategy?.strategicObjectives && (
+                    <div className="border-t border-[#B79E8C]/40 pt-5">
+                      <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B0F1A]">
+                        Strategic Objectives ({entry.editorialStrategy.strategicObjectives.length})
+                      </h3>
+                      <ul className="mt-2.5 space-y-2 font-sans text-xs leading-relaxed text-[#3B2A24] sm:text-sm">
+                        {entry.editorialStrategy.strategicObjectives.map((obj, idx) => (
+                          <li key={obj} className="flex items-start gap-2">
+                            <span className="font-semibold text-[#5B0F1A] tabular-nums">
+                              0{idx + 1}.
+                            </span>
+                            <span>{obj}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 {entry.editorialStrategy && (
-                  <div className="lg:col-span-7">
+                  <div className="lg:col-span-7 space-y-4">
                     <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#5B0F1A]">
                       Target audience
                     </h2>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-[#6B4E42]">
+                    <p className="font-sans text-sm leading-relaxed text-[#6B4E42]">
                       {entry.editorialStrategy.targetAudienceIntro}
                     </p>
-                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {entry.editorialStrategy.targetAudienceSegments.map((seg) => (
                         <div
                           key={seg.audience}
@@ -247,6 +370,18 @@ export function ConceptWorkDetailView({
                         </div>
                       ))}
                     </div>
+
+                    {entry.editorialStrategy.audienceInsightQuote && (
+                      <blockquote className="border-l-2 border-[#5B0F1A] bg-[#FBF6EE] px-4 py-3 font-serif text-base italic text-[#3B2A24]">
+                        {entry.editorialStrategy.audienceInsightQuote}
+                      </blockquote>
+                    )}
+
+                    {entry.editorialStrategy.audienceDistinctionNote && (
+                      <p className="border border-[#B79E8C]/55 bg-[#F7EFE2] px-4 py-2.5 font-sans text-xs leading-relaxed text-[#5C3924]">
+                        {entry.editorialStrategy.audienceDistinctionNote}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -270,11 +405,12 @@ export function ConceptWorkDetailView({
                     >
                       <div>
                         <p className="font-serif text-lg font-semibold text-[#5B0F1A]">
-                          Strategic Reasoning Behind Visual Elements
+                          {entry.editorialStrategy.visualSectionHeading ??
+                            'Strategic Reasoning Behind Visual Elements'}
                         </p>
                         <p className="mt-0.5 font-sans text-xs text-[#6B4E42]">
                           {isVisualsOpen
-                            ? 'Showing communication rationale across 10 sensory & ritual cues.'
+                            ? `Showing communication rationale across ${entry.editorialStrategy.visualElementsReasoning.length} sensory & visual cues.`
                             : 'Expand to inspect what each visual element communicates and how it supports luxury positioning.'}
                         </p>
                       </div>
@@ -408,7 +544,7 @@ export function ConceptWorkDetailView({
                             className="border border-[#B79E8C]/45 bg-[#F7F3EE] p-3.5"
                           >
                             <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5B0F1A]">
-                              Proposed · {fmt.format}
+                              Recommended · {fmt.format}
                             </p>
                             <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#3B2A24]">
                               {fmt.idea}
@@ -419,11 +555,12 @@ export function ConceptWorkDetailView({
                     )}
                   </div>
 
-                  {/* Sample Caption, CTA & Story Poll */}
+                  {/* Sample Caption, CTA, Alternative Hooks & Story Poll */}
                   <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
                     <div className="border border-[#B79E8C]/55 bg-[#FBF6EE] p-5 lg:col-span-6">
                       <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B0F1A]">
-                        Proposed Sample Caption
+                        {entry.editorialStrategy.socialContentStrategy.captionSectionHeading ??
+                          'Proposed Sample Caption'}
                       </p>
                       <blockquote className="mt-2 font-sans text-sm leading-relaxed text-[#3B2A24] whitespace-pre-line">
                         “{entry.editorialStrategy.socialContentStrategy.sampleCaption}”
@@ -460,6 +597,24 @@ export function ConceptWorkDetailView({
                       </ul>
                     </div>
                   </div>
+
+                  {entry.editorialStrategy.socialContentStrategy.alternativeHooks && (
+                    <div className="mt-4 border border-[#B79E8C]/55 bg-[#FBF6EE] p-5">
+                      <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5B0F1A]">
+                        Alternative Communication Hooks ({entry.editorialStrategy.socialContentStrategy.alternativeHooks.length})
+                      </p>
+                      <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {entry.editorialStrategy.socialContentStrategy.alternativeHooks.map((h) => (
+                          <li
+                            key={h}
+                            className="border border-[#B79E8C]/45 bg-[#F7F3EE] px-3.5 py-2 font-sans text-xs leading-relaxed text-[#3B2A24]"
+                          >
+                            “{h}”
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -609,7 +764,7 @@ export function ConceptWorkDetailView({
         <footer className="mt-14 border-t border-[#B79E8C]/55 pt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <a
-              href="#concept-work"
+              href="#section-projects"
               onClick={(e) => {
                 e.preventDefault();
                 onBackToConceptWork();
@@ -617,11 +772,13 @@ export function ConceptWorkDetailView({
               className="inline-flex min-h-[44px] items-center gap-2 border border-[#5B0F1A] bg-[#5B0F1A] px-5 py-2.5 font-sans text-xs font-semibold text-[#F7F3EE] transition-colors hover:bg-[#3B2A24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>{CONCEPT_WORK_META.backLabel}</span>
+              <span>{backLabel}</span>
             </a>
 
             <p className="font-sans text-xs text-[#6B4E42]">
-              {CONCEPT_WORK_META.byline}
+              {entry.isOmasraBrandEntry
+                ? 'Shagun Singhal · Social Media Manager · OMASRA Wellness Centre, Jaipur'
+                : CONCEPT_WORK_META.byline}
             </p>
           </div>
         </footer>

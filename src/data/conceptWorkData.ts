@@ -26,13 +26,21 @@ export interface ConceptWorkEntry {
   sourceCredit?: string;
   subtitleLabel?: string;
   entryLabelOverride?: string;
+  backLabelOverride?: string;
+  isOmasraBrandEntry?: boolean;
+  videoNumberLabel?: string;
+  roleSubtitle?: string;
   layoutMode?: 'side-by-side' | 'widescreen-feature';
   editorialStrategy?: {
+    strategicObjectives?: string[];
+    visualSectionHeading?: string;
     targetAudienceIntro: string;
     targetAudienceSegments: Array<{
       audience: string;
       connection: string;
     }>;
+    audienceInsightQuote?: string;
+    audienceDistinctionNote?: string;
     visualElementsReasoning: Array<{
       element: string;
       explanation: string;
@@ -49,8 +57,10 @@ export interface ConceptWorkEntry {
         format: string;
         idea: string;
       }>;
+      captionSectionHeading?: string;
       sampleCaption: string;
       sampleCta: string;
+      alternativeHooks?: string[];
       sampleStoryPoll: {
         question: string;
         options: [string, string];
@@ -337,8 +347,12 @@ export const CONCEPT_WORK_ENTRIES: ConceptWorkEntry[] = [
     slug: 'omasra-at-the-waterline',
     title: 'At the Waterline',
     subtitleLabel: 'The Art of Slowing Down',
-    entryLabelOverride: 'Self-initiated Concept',
-    category: 'OMASRA Wellness Centre · Jaipur · Luxury Wellness & Experiential Storytelling',
+    entryLabelOverride: 'Professional Brand Work',
+    backLabelOverride: 'Back to Social Media Management',
+    isOmasraBrandEntry: true,
+    videoNumberLabel: 'Video 01 of 02',
+    roleSubtitle: 'Social Media Manager · Brand Experience & Wellness Storytelling',
+    category: 'OMASRA Wellness Centre · Jaipur · Luxury Wellness, Spa & Lifestyle',
     mediaType: 'video',
     layoutMode: 'widescreen-feature',
     videoUrl: '/assets/aistudio/concepts/omasra-at-the-waterline.mp4',
@@ -368,11 +382,11 @@ export const CONCEPT_WORK_ENTRIES: ConceptWorkEntry[] = [
     ],
     toolsHeading: 'Tools and process',
     toolInContext:
-      'This concept focuses purely on social media strategy, visual storytelling interpretation, audience communication and proposed Instagram content planning around the supplied film — without claiming filming, video editing or account operation.',
+      'This entry focuses strictly on Social Media Management, visual storytelling interpretation, audience communication and proposed Instagram content planning around the brand film — without claiming filming, video editing or camera production.',
     whatILearnt:
-      'This concept helped me understand how sensory storytelling can make an unfamiliar service feel more approachable.\n\nI learnt that pairing a service name with one clear visual gesture, such as a practitioner guiding a mallet around a bowl, can help audiences understand an experience more easily.\n\nIt also helped me explore how emotional communication can support the positioning of a premium wellness brand on social media.',
+      'This project helped me understand how sensory storytelling can make an unfamiliar service feel more approachable.\n\nI learnt that pairing a service name with one clear visual gesture, such as a practitioner guiding a mallet around a bowl, can help audiences understand an experience more easily.\n\nIt also helped me explore how emotional communication can support the positioning of a premium wellness brand on social media.',
     sourceCredit:
-      'Original brand credits preserved: OMASRA Wellness Centre (Queens Road, Vaishali Nagar, Jaipur) — A Venture from Style ’n’ Scissors. Self-initiated social media concept using supplied source footage; filming, video editing, colour grading and account management are not claimed.',
+      'Original brand credits preserved: OMASRA Wellness Centre (Queens Road, Vaishali Nagar, Jaipur) — A Venture from Style ’n’ Scissors. Professional Brand Work (Social Media Manager perspective); filming, video editing, colour grading and camera operation are not claimed.',
     editorialStrategy: {
       targetAudienceIntro:
         'Social media communication built around calm sensory pacing speaks to emotional fatigue rather than hard sales — inviting each audience segment in Jaipur to picture stillness, unhurried hospitality and tactile care before booking.',
@@ -515,6 +529,190 @@ export const CONCEPT_WORK_ENTRIES: ConceptWorkEntry[] = [
         sampleStoryPoll: {
           question: 'Which experience would you try first?',
           options: ['Sound Healing', 'Aqua Yoga'],
+        },
+      },
+    },
+  },
+  {
+    slug: 'omasra-a-page-of-quiet',
+    title: 'A Page of Quiet',
+    subtitleLabel: 'The Salt Therapy Experience',
+    entryLabelOverride: 'Professional Brand Work',
+    backLabelOverride: 'Back to Social Media Management',
+    isOmasraBrandEntry: true,
+    videoNumberLabel: 'Video 02 of 02',
+    roleSubtitle: 'Social Media Manager · Service Awareness & Sensory Storytelling',
+    category: 'OMASRA Wellness Centre · Jaipur · Salt Therapy · Luxury Wellness, Spa & Lifestyle',
+    mediaType: 'video',
+    layoutMode: 'widescreen-feature',
+    videoUrl: '/assets/aistudio/concepts/omasra-a-page-of-quiet.mp4',
+    videoWidth: 1920,
+    videoHeight: 818,
+    videoDurationLabel: '33.83s widescreen cinema clip (2.35:1) · Audio included',
+    contentHash: 'e6eda7b79809b3aca9c201c1c2a96208a2bcc4a227f04ee7de2beec11dfb8e50',
+    assetCandidates: [
+      'omasra-a-page-of-quiet.mp4',
+      'salt-therapyo-mp4_yP9GXYnb-no-watermark_e6eda7b7.mp4',
+      'concepts/omasra-a-page-of-quiet.mp4',
+    ],
+    imageAlt:
+      'Widescreen Salt Therapy film for OMASRA Wellness Centre opening on a bare footprint pressed into golden salt crystals with the SALT THERAPY title before showing fingers tracing salt grains, stacked dark balancing stones, crystal marble placement, glowing backlit salt brick walls, and guests reading a book and resting in warm amber light.',
+    skills: ['Social Media Strategy', 'Emotional Storytelling', 'Audience Understanding'],
+    creativeHeadline: 'A Page of Quiet',
+    hook: '“What would you do with a room full of quiet? Turn a page, close your eyes, or simply stay still?”',
+    theGoal:
+      'Introduce the Salt Therapy room at OMASRA Wellness Centre in Jaipur as an inviting, unhurried sensory sanctuary rather than an intimidating spa appointment — helping prospective guests picture forty quiet minutes inside the space without making medical claims or guaranteed health promises.',
+    theIdea:
+      'Titled “A Page of Quiet,” this direction builds service awareness around an everyday human gesture: resting in warm amber light with a book or simply closing your eyes.\n\nOpening on bare footprints in warm salt crystals, stacked dark stones and a guest turning pages of a burgundy hardcover book makes an unfamiliar salt room immediately understandable and emotionally approachable.\n\nInstead of clinical explanations or rushed cuts, slow visual pacing invites busy Jaipur residents to imagine unhurried stillness right inside Vaishali Nagar.',
+    roleHeading: 'My Approach',
+    myRole: [
+      'Lead with tactile sensory details (footprints in warm salt, fingers tracing crystals and stone balance) so viewers pause before reading explanatory text.',
+      'Demystify Salt Therapy through calm everyday habits — reading, resting in amber light and unplugged breathing — strictly avoiding unsupported medical promises.',
+      'Extend the film into saveable educational carousels, Story preference polls and Vaishali Nagar first-visit FAQs that answer practical guest hesitation.',
+    ],
+    toolsHeading: 'Tools and process',
+    toolInContext:
+      'This portfolio entry focuses strictly on Social Media Management, strategic positioning, sensory copywriting, Instagram planning and hypothetical analytics forecasting around the original Salt Therapy film.',
+    whatILearnt:
+      'Working across a second video for OMASRA showed me how a specific service film works alongside an overarching brand introduction: Video 01 invites viewers into the sanctuary as a whole, while Video 02 lets them linger inside one distinct room.\n\nI learnt how relatable human gestures — stepping barefoot into soft salt crystals, placing a translucent marble atop dark stones or turning a book page — build instant emotional trust without relying on inflated spa clichés.\n\nEqually important was maintaining ethical wellness messaging by communicating warmth, atmosphere and rest without making clinical promises or unverified health claims.',
+    sourceCredit:
+      'Original brand credits preserved: OMASRA Wellness Centre (Queens Road, Vaishali Nagar, Jaipur) — Luxury Wellness, Spa & Lifestyle. Professional Brand Work (Social Media Manager); filming, shooting, cinematography, editing, colour grading, camera handling and video production are not claimed.',
+    editorialStrategy: {
+      strategicObjectives: [
+        'Build clear service awareness for OMASRA’s Salt Therapy room across Jaipur luxury and mindful-living audiences.',
+        'Capture immediate 3-second scroll stops through warm golden salt lighting and bare footprints in sand-like crystals.',
+        'Demystify what happens inside a Salt Therapy session through calm reading, lounging and meditative stillness cues.',
+        'Maintain credible ethical copy focused on sensory relaxation with zero medical claims or guaranteed health outcomes.',
+        'Encourage high-intent guest actions — Saves, friend Shares, Story poll votes and profile visits for Vaishali Nagar enquiries.',
+        'Maintain unified visual identity and emotional tone alongside Video 01 (At the Waterline).',
+      ],
+      visualSectionHeading: 'Visual and Strategic Understanding',
+      targetAudienceIntro:
+        'Positioning Salt Therapy around quiet emotional relief speaks directly to people seeking calm refuge from constant notifications — focusing on atmosphere and comfort rather than clinical claims.',
+      targetAudienceSegments: [
+        {
+          audience: 'Stressed Working Professionals',
+          connection:
+            'Needs an accessible mental reset inside Jaipur after screen-heavy weeks — golden amber stillness signals an instant break from hurry without weekend travel.',
+        },
+        {
+          audience: 'Quiet Readers & Mindful Rest Seekers',
+          connection:
+            'Connects directly with the guest turning pages of a book inside the warm salt room — turning a wellness treatment into quiet uninterrupted personal time.',
+        },
+        {
+          audience: 'Curious First-Time Spa Visitors',
+          connection:
+            'Often hesitates because salt rooms sound unfamiliar; seeing wooden loungers and calm seated posture makes the first visit feel simple and welcoming.',
+        },
+        {
+          audience: 'Couples & Close Friends',
+          connection:
+            'Shown through two guests resting side by side in wooden chairs, encouraging shared weekend self-care bookings and friend-to-friend Shares.',
+        },
+        {
+          audience: 'Overstimulated Urban Audiences',
+          connection:
+            'Draws immediate relief from soft amber light and silent tactile progression that deliberately breaks away from hyper-edited feed noise.',
+        },
+        {
+          audience: 'Vaishali Nagar & Jaipur Luxury Seekers',
+          connection:
+            'Appreciates refined architectural salt walls, warm wood textures and elevated Style ’n’ Scissors hospitality close to home in Jaipur.',
+        },
+      ],
+      audienceInsightQuote:
+        '“People rarely ignore wellness experiences because they do not need rest — they hesitate when they cannot picture how natural and comfortable their first forty minutes inside the room will feel.”',
+      audienceDistinctionNote:
+        'Assumptions vs Verified Research: The six audience segments and psychological triggers above reflect strategic communication hypotheses developed for Jaipur luxury wellness audiences, distinct from verified OMASRA customer surveys or CRM records.',
+      visualElementsReasoning: [
+        {
+          element: 'Golden Lighting',
+          explanation:
+            'Warm amber illumination glowing softly behind salt walls conveys emotional safety, evening warmth and unhurried luxury instead of cold clinical light.',
+        },
+        {
+          element: 'Natural Textures',
+          explanation:
+            'Fine crystalline salt underfoot, backlit mineral blocks and natural timber loungers engage touch and warmth directly through a small mobile screen.',
+        },
+        {
+          element: 'Human Interaction',
+          explanation:
+            'Bare footprints pressing into salt, fingertips brushing crystals, placing a translucent marble and turning book pages translate an unfamiliar service into relatable human moments.',
+        },
+        {
+          element: 'Slow Visual Progression',
+          explanation:
+            'Measured shot pacing slows viewer breathing and visual scanning, reinforcing the sensory rhythm of uninterrupted quiet time.',
+        },
+        {
+          element: 'Balanced Stones',
+          explanation:
+            'Smooth dark balancing stones crowned with a single crystal sphere anchor emotional equilibrium and stillness visually without making unsupported health claims.',
+        },
+      ],
+      creditClarification: {
+        intro:
+          'This portfolio entry documents my work strictly as Social Media Manager — spanning brand strategy, visual communication analysis, audience planning, caption direction and illustrative forecasting. I am not credited for any video production duties.',
+        notCreditedFor: [
+          'Shooting',
+          'Filming',
+          'Cinematography',
+          'Video editing',
+          'Colour grading',
+          'Camera handling',
+          'Video production',
+        ],
+        brandCreditPreserved:
+          'Original brand identity and film assets belong to OMASRA Wellness Centre (Queens Road, Vaishali Nagar, Jaipur). Performance projections in the analytics panel represent hypothetical illustrative examples only.',
+      },
+      socialContentStrategy: {
+        disclaimerLabel:
+          'Recommended Supporting Content — Proposed Social Media Ideas (Not Published Feed Posts)',
+        pillars: [
+          'Sensory Storytelling',
+          'Service Awareness (Non-Clinical)',
+          'Slow Reading & Offline Rest',
+          'First-Visit Clarity',
+          'Jaipur Quiet Luxury',
+          'Interactive Story Engagement',
+        ],
+        proposedFormats: [
+          {
+            format: 'Instagram Reel (Primary Film Showcase)',
+            idea: 'Lead with bare footprints pressing into glowing salt crystals and the “A Page of Quiet” hook to pause Jaipur wellness browsers and invite Saves.',
+          },
+          {
+            format: 'Educational Carousel (Recommended Supporting Content)',
+            idea: 'Design a calm five-slide “What Does Forty Minutes Inside Our Salt Room Feel Like?” walkthrough covering seating comfort, reading time and quiet etiquette.',
+          },
+          {
+            format: 'Instagram Stories (Recommended Supporting Content)',
+            idea: 'Pair glowing backlit salt-wall details with an effortless two-choice poll asking followers how they spend uninterrupted quiet time.',
+          },
+          {
+            format: 'First-Visit FAQ Tile (Recommended Supporting Content)',
+            idea: 'Answer everyday guest questions clearly — what to wear, bringing a favourite book and booking solo or with a friend in Vaishali Nagar.',
+          },
+          {
+            format: 'Sensory Lifestyle Post (Recommended Supporting Content)',
+            idea: 'Spotlight the quiet book-reading frame alongside calm mid-week copy inviting overwhelmed professionals to reclaim one screen-free hour.',
+          },
+        ],
+        captionSectionHeading: 'Caption & Communication Direction',
+        sampleCaption:
+          'What would you do with a room full of quiet?\n\nTurn a page of a forgotten book, listen only to your own breathing, or let golden amber light replace an afternoon of notifications.\n\nExperience calm sensory stillness inside OMASRA’s Salt Therapy sanctuary in Vaishali Nagar, Jaipur — designed for unhurried rest.',
+        sampleCta: 'Save this for your next quiet day in Jaipur.',
+        alternativeHooks: [
+          'What would you bring to forty minutes of uninterrupted quiet?',
+          'Footprints in warm salt, zero phone notifications for an hour.',
+          'Would you read a chapter or simply close your eyes inside a salt room?',
+          'Sometimes self-care is nothing louder than golden light and turning a page.',
+        ],
+        sampleStoryPoll: {
+          question: 'How would you spend your time in a salt room?',
+          options: ['Reading a book', 'Enjoying the silence'],
         },
       },
     },

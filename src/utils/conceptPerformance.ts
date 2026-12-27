@@ -68,7 +68,16 @@ export interface FormatComparisonEntry {
   outcomeFocus: string;
 }
 
+export interface DailyTrendPoint {
+  dayLabel: string;
+  reach: number;
+  impressions: number;
+  profileVisits: number;
+  netFollows: number;
+}
+
 export interface ExtendedPerformanceReport {
+  panelTitleOverride?: string;
   headerLabel: string;
   customDisclaimer: string;
   bestPerformingExpected: {
@@ -85,10 +94,15 @@ export interface ExtendedPerformanceReport {
     potentiallyEngagingCategories: string;
     audienceInterests: string;
     opportunitiesForImprovement: string;
+    strategicObservationQuote?: string;
   };
   additionalHooks: string[];
   localAudienceTargeting: string;
   futureContentRecommendations: string;
+  engagementStrategyList?: string[];
+  futureContentList?: string[];
+  dailySeries?: DailyTrendPoint[];
+  useDonutBreakdown?: boolean;
 }
 
 export interface ConceptPerformanceScenario {
@@ -285,3 +299,61 @@ export function formatSignedPercent(value: number | null, digits = 2): string {
   const formatted = value.toFixed(digits);
   return value > 0 ? `+${formatted}%` : `${formatted}%`;
 }
+
+export interface DonutSliceResult {
+  label: string;
+  value: number;
+  percent: number;
+  color: string;
+  strokeDasharray: string;
+  strokeDashoffset: number;
+}
+
+export function computeDonutSlices(
+  counts: Pick<FormatBaseCounts, 'likes' | 'saves' | 'shares' | 'comments'>,
+  circumference = 2 * Math.PI * 52,
+): { total: number; slices: DonutSliceResult[] } {
+  const items = [
+    { label: 'Likes', value: counts.likes, color: '#5B0F1A' },
+    { label: 'Saves', value: counts.saves, color: '#A3713E' },
+    { label: 'Shares', value: counts.shares, color: '#3B2A24' },
+    { label: 'Comments', value: counts.comments, color: '#8C6D5D' },
+  ];
+  const total = items.reduce((acc, item) => acc + item.value, 0);
+  let cumulative = 0;
+
+  const slices = items.map((item) => {
+    const ratio = total > 0 ? item.value / total : 0;
+    const arcLen = ratio * circumference;
+    const slice: DonutSliceResult = {
+      label: item.label,
+      value: item.value,
+      percent: ratio * 100,
+      color: item.color,
+      strokeDasharray: `${arcLen.toFixed(2)} ${circumference.toFixed(2)}`,
+      strokeDashoffset: Number((-cumulative).toFixed(2)),
+    };
+    cumulative += arcLen;
+    return slice;
+  });
+
+  return { total, slices };
+}
+
+export function summarizeDailyTrend(series: DailyTrendPoint[]): {
+  reach: number;
+  impressions: number;
+  profileVisits: number;
+  netFollows: number;
+} {
+  return series.reduce(
+    (acc, pt) => ({
+      reach: acc.reach + pt.reach,
+      impressions: acc.impressions + pt.impressions,
+      profileVisits: acc.profileVisits + pt.profileVisits,
+      netFollows: acc.netFollows + pt.netFollows,
+    }),
+    { reach: 0, impressions: 0, profileVisits: 0, netFollows: 0 },
+  );
+}
+

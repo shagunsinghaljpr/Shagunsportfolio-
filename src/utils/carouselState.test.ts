@@ -45,7 +45,7 @@ test('carousel stepping, clamping, counter formatting, and swipe threshold helpe
 
 test('The Beige Edit stays published alongside the six independent projects and Vilasa Jaipur with 7 sequenced slides and zero fake analytics', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  assert.equal(published.length, 18);
+  assert.equal(published.length, 23);
 
   const beigeEdit = published.find((p) => p.slug === 'the-beige-edit-2025-aesthetic-shift');
   assert.ok(beigeEdit, 'Expected The Beige Edit published project');
@@ -272,7 +272,7 @@ test('text-only copy updates preserve all covers and slides, and empty optional 
     category: 'Social Media Management',
     query: '',
   });
-  assert.equal(smmAfter.length, 18);
+  assert.equal(smmAfter.length, 23);
   for (const slug of smmSlugs) {
     assert.ok(
       smmAfter.some((p) => p.slug === slug),

@@ -789,6 +789,220 @@ export const CONCEPT_PERFORMANCE_SCENARIOS: Record<string, ConceptPerformanceSce
         'Follow the introductory film with bite-sized, single-ritual explainers covering Sound Healing expectations, Aqua Yoga comfort notes, Turkish Hammam ritual steps, and frequently asked first-visit questions.',
     },
   },
+  'omasra-a-page-of-quiet': {
+    slug: 'omasra-a-page-of-quiet',
+    conceptTitle: 'A Page of Quiet',
+    goalLabel: 'Service awareness & saveable calm · estimated reach & saves',
+    primaryMetric: 'reach',
+    primaryMetricLabel: 'Estimated Reach',
+    contentCategoryToTest: 'Single-service sensory storytelling (Salt Therapy)',
+    reelDescription:
+      'Salt Therapy Sensory Reel opening on bare footprints in golden salt before flowing through balanced stones and calm reading in warm amber light',
+    carouselDescription:
+      'Salt Room Educational Carousel walking first-time Jaipur guests through seating, reading atmosphere and non-clinical calm',
+    startingFollowers: SCENARIO_ASSUMPTIONS.startingFollowers,
+    periodLabel: SCENARIO_ASSUMPTIONS.periodLabel,
+    reel: {
+      reach: 4000,
+      impressions: 5200,
+      likes: 136,
+      comments: 12,
+      saves: 32,
+      shares: 20,
+      profileVisits: 80,
+      follows: 15,
+      unfollows: 3,
+    },
+    carousel: {
+      reach: 2500,
+      impressions: 3200,
+      likes: 72,
+      comments: 8,
+      saves: 60,
+      shares: 10,
+      profileVisits: 65,
+      follows: 10,
+      unfollows: 2,
+    },
+    insights: {
+      audienceHypothesis:
+        'Jaipur professionals and quiet-luxury readers may pause longest on bare footprints in warm salt crystals and someone turning a book page, as everyday gestures turn an unfamiliar salt room into approachable rest.',
+      categoryReason:
+        'Single-service sensory storytelling answers “what would I actually do inside?” before asking anyone to book, lowering first-visit uncertainty.',
+      creativeStrength:
+        'Golden backlit salt textures, balanced dark stones and calm book-reading frames establish unmistakable tranquility without noisy editing or unsupported medical promises.',
+      creativeWeakness:
+        'Because ambient scenes flow without spoken narration or on-screen session details, busy scrollers still need caption context explaining duration, clothing comfort and Vaishali Nagar booking info.',
+      contentGap:
+        'Practical first-visit logistics — whether guests may bring their own book, comfortable attire guidelines and shared vs solo sessions — need dedicated educational slides.',
+    },
+    experiments: {
+      improvement:
+        'Pair the sensory footprint opener with a clear Vaishali Nagar context line in the first caption fold plus an approachable two-option Story poll.',
+      controlHook:
+        'What would you do with a room full of quiet? Turn a page, close your eyes, or simply stay still?',
+      alternativeHook:
+        'What would you bring to forty minutes of uninterrupted quiet?',
+      cta: 'Save this for your next quiet day in Jaipur.',
+      nextTest:
+        'Test opening directly on the bare footprint in salt grains versus the guest turning a book page while keeping audio and caption identical.',
+      variableTested: 'Opening frame (bare footprint in salt vs book page turn)',
+      metricToWatch: '3-Second Hold, Reach & Saves',
+      postingTimes:
+        'No guaranteed best posting hour is claimed; schedule tests should compare evening decompression windows against calm weekend mornings using verified Instagram Insights audience activity data once live.',
+      hashtags: [
+        '#OMASRA',
+        '#SaltTherapy',
+        '#JaipurWellness',
+        '#WellnessJaipur',
+        '#LuxuryWellness',
+        '#QuietLuxury',
+        '#VaishaliNagar',
+        '#RestorativeSpace',
+        '#MindfulLiving',
+      ],
+      conversationPrompt:
+        'Run a simple Story poll (“Reading a book” vs “Enjoying the silence”) and convert replies into FAQ tiles.',
+      followUpPost:
+        'Publish the recommended five-slide Salt Room Educational Carousel addressing common first-time questions.',
+    },
+    variantAssumptions: {
+      reelAssumption:
+        'Atmospheric movement in salt crystals, balanced stones and warm golden light drives broader non-follower discovery (4,000 reach) and 80 profile visits.',
+      carouselAssumption:
+        'A structured educational deck concentrates higher save intent (60 saves; 6.00% ER by reach) among viewers planning their visit.',
+    },
+    extendedReport: {
+      panelTitleOverride: 'Performance Analysis & Strategic Forecast',
+      headerLabel: 'SAMPLE ANALYTICS — HYPOTHETICAL DATA',
+      customDisclaimer:
+        'The following performance projections are illustrative examples created to demonstrate my understanding of social media reporting, audience behaviour and content optimisation. They do not represent actual OMASRA Instagram Insights or verified campaign results.',
+      bestPerformingExpected: {
+        formatName: 'Salt Therapy Sensory Reel (Reach) · Salt Room Educational Carousel (Saves & ER)',
+        summary:
+          'In this illustrative 7-day scenario, the Sample Reel leads overall top-of-funnel reach (4,000 accounts reached; 5,200 impressions; 80 profile visits; +12 net followers at +0.60%) while the Sample Educational Carousel demonstrates deeper save concentration (60 saves; 6.00% ER across 2,500 reach).',
+      },
+      contentWiseIntro:
+        'Recommended supporting formats below illustrate strategic hypotheses only across awareness, saveability, sharing and profile discovery — they do not represent published client campaigns.',
+      audienceEngagementAnalysis:
+        'Total Reel sample interactions equal 200 (136 likes + 12 comments + 32 saves + 20 shares), representing an exact 5.00% Engagement Rate by Reach (200 ÷ 4,000 × 100). Noticeably, high-intent Saves (32) and Shares (20) account for 26% of all interactions — reflecting thoughtful planning behaviour rather than passive double-taps.',
+      contentReachAnalysis:
+        'Warm golden salt imagery and gentle sound pacing extend the Reel cleanly beyond existing followers (4,000 reach / 5,200 impressions, 1.30 frequency), whereas supporting Carousels and FAQ cards capture high-intent mid-funnel exploration.',
+      reelVsCarouselAnalysis:
+        'Comparing both formats side by side (never summed): Sample Reel leads Discovery (4,000 vs 2,500 reach; 5,200 vs 3,200 impressions; 80 vs 65 profile visits; +12 vs +8 net follows), while Sample Educational Carousel leads Engagement Rate (6.00% vs 5.00%) and Saves (60 vs 32) for pre-visit planning.',
+      formatComparisons: [
+        {
+          formatName: '1. Salt Therapy Sensory Reel',
+          estimatedReach: 4000,
+          estimatedImpressions: 5200,
+          engagementRatePercent: 5.0,
+          saves: 32,
+          shares: 20,
+          profileVisits: 80,
+          primaryStrength: 'Broad sensory discovery & profile traffic',
+          outcomeFocus:
+            'Introduces the Vaishali Nagar salt room atmosphere to new local audiences (4,000 reach; 200 total interactions).',
+        },
+        {
+          formatName: '2. Salt Room Educational Carousel',
+          estimatedReach: 2500,
+          estimatedImpressions: 3200,
+          engagementRatePercent: 6.0,
+          saves: 60,
+          shares: 10,
+          profileVisits: 65,
+          primaryStrength: 'Highest saves & 6.00% ER',
+          outcomeFocus:
+            'Answers practical first-visit expectations slide by slide, rewarding bookmarking (60 saves) ahead of booking.',
+        },
+        {
+          formatName: '3. Quiet Reading Lifestyle Post',
+          estimatedReach: 2100,
+          estimatedImpressions: 2700,
+          engagementRatePercent: 4.76,
+          saves: 24,
+          shares: 11,
+          profileVisits: 42,
+          primaryStrength: 'Emotional lifestyle alignment',
+          outcomeFocus:
+            'Resonates with book readers and offline-rest advocates seeking mid-week sanctuary inspiration.',
+        },
+        {
+          formatName: '4. Interactive Salt Room Story Poll',
+          estimatedReach: 1400,
+          estimatedImpressions: 1850,
+          engagementRatePercent: 7.14,
+          saves: 6,
+          shares: 5,
+          profileVisits: 54,
+          primaryStrength: 'Two-way audience curiosity',
+          outcomeFocus:
+            'Warm followers respond quickly to low-friction “Reading a book vs Enjoying the silence” Story prompts.',
+        },
+        {
+          formatName: '5. First-Visit FAQ Highlight Card',
+          estimatedReach: 1850,
+          estimatedImpressions: 2380,
+          engagementRatePercent: 5.41,
+          saves: 38,
+          shares: 9,
+          profileVisits: 58,
+          primaryStrength: 'Practical enquiry conversion support',
+          outcomeFocus:
+            'Clears everyday attire and etiquette questions so interested guests feel comfortable messaging the studio.',
+        },
+      ],
+      extraObservations: {
+        expectedAudienceBehaviour:
+          'Viewers often save serene sanctuary Reels late in the evening or share them quietly in 1-to-1 DMs when coordinating a restorative weekend break in Jaipur.',
+        potentiallyEngagingCategories:
+          'Tactile sensory loops (tracing salt crystals, balanced stones), unplugged reading-hour invitations and honest non-clinical walkthroughs.',
+        audienceInterests:
+          'Architectural wellness spaces, screen-free downtime, Vaishali Nagar luxury escapes and calm shared rituals for two.',
+        opportunitiesForImprovement:
+          'Reduce abstractness by pairing cinematic Salt Therapy atmosphere with clear practical cues (session flow, reading option and location) without exaggerating health outcomes.',
+        strategicObservationQuote:
+          '“When calming imagery is paired with honest everyday context — such as sitting with a book in warm amber light — curiosity transforms quietly into saved intent.”',
+      },
+      additionalHooks: [
+        'What would you bring to forty minutes of uninterrupted quiet?',
+        'Footprints in warm salt, zero phone notifications for an hour.',
+        'Would you read a chapter or simply close your eyes inside a salt room?',
+        'Sometimes self-care is nothing louder than golden light and turning a page.',
+      ],
+      localAudienceTargeting:
+        'Use concise Vaishali Nagar / Jaipur geographical context in captions and Story location stickers so local wellness seekers recognise OMASRA as an accessible in-city pause.',
+      futureContentRecommendations:
+        'Informational Strategy Recommendations (not additional portfolio projects): expand Salt Therapy awareness through seven focused supporting topics listed below.',
+      engagementStrategyList: [
+        'Pin a calming first-visit FAQ comment answering attire, timing and reading-material questions.',
+        'Follow every Reel launch within 24 hours with a two-option Story poll (“Reading a book” vs “Enjoying the silence”).',
+        'Acknowledge early DMs and comments with warm, non-clinical hospitality tone inviting Vaishali Nagar visits.',
+        'Tag Vaishali Nagar, Jaipur location cues consistently across Reels, Stories and Highlight covers.',
+        'Encourage guest-friendly Shares by highlighting quiet seating for two in natural wooden loungers.',
+        'Review actual Save-to-Reach and Profile-Visit ratios in live Instagram Insights before adjusting cadence.',
+      ],
+      futureContentList: [
+        'What a calm forty-minute Salt Room session looks like (sensory walkthrough, zero medical claims).',
+        'Book-friendly quiet corner spotlight designed for slow afternoon readers in Jaipur.',
+        'How Video 01 (full sanctuary) and Video 02 (Salt Therapy) fit together across a monthly feed grid.',
+        'Gentle ASMR micro-clip showcasing fine salt texture and balanced dark stones.',
+        'Weekend Reset for Two narrative pairing loungers and warm golden interior shots.',
+        'First-Visit Etiquette carousel covering arrival, comfort clothing and digital-detox mindset.',
+        'Seasonal Vaishali Nagar self-care checklist prompt inviting saves ahead of holiday stress.',
+      ],
+      useDonutBreakdown: true,
+      dailySeries: [
+        { dayLabel: 'Day 1', reach: 950, impressions: 1240, profileVisits: 20, netFollows: 3 },
+        { dayLabel: 'Day 2', reach: 1050, impressions: 1360, profileVisits: 22, netFollows: 4 },
+        { dayLabel: 'Day 3', reach: 700, impressions: 910, profileVisits: 14, netFollows: 2 },
+        { dayLabel: 'Day 4', reach: 500, impressions: 650, profileVisits: 10, netFollows: 1 },
+        { dayLabel: 'Day 5', reach: 350, impressions: 455, profileVisits: 6, netFollows: 1 },
+        { dayLabel: 'Day 6', reach: 250, impressions: 325, profileVisits: 5, netFollows: 1 },
+        { dayLabel: 'Day 7', reach: 200, impressions: 260, profileVisits: 3, netFollows: 0 },
+      ],
+    },
+  },
 };
 
 export function getConceptPerformanceScenario(

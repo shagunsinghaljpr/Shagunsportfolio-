@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONCEPT_PERFORMANCE_SCENARIOS } from '../data/conceptPerformanceData';
 import {
+  computeDonutSlices,
   deriveFormatMetrics,
   determineScenarioLeader,
   formatDecimal,
   formatPercent,
   formatSignedCount,
+  summarizeDailyTrend,
   validateBaseCounts,
 } from './conceptPerformance';
 
@@ -81,9 +83,9 @@ test('all five specified food concepts match exact prompt raw inputs and check-o
   }
 });
 
-test('all ten published self-initiated concept scenarios have valid non-negative integers, impressions >= reach, and unique hooks', () => {
+test('all eleven performance scenarios have valid non-negative integers, impressions >= reach, and unique hooks', () => {
   const scenarios = Object.values(CONCEPT_PERFORMANCE_SCENARIOS);
-  assert.equal(scenarios.length, 10);
+  assert.equal(scenarios.length, 11);
   const slugs = new Set<string>();
   const hooks = new Set<string>();
 
@@ -125,6 +127,56 @@ test('OMASRA At the Waterline hypothetical performance data matches exact math a
   );
   assert.equal(ext.formatComparisons.length, 5);
   assert.equal(ext.additionalHooks.length, 3);
+});
+
+test('OMASRA Video 02 (A Page of Quiet) hypothetical data, donut breakdown, and 7-day trend sum accurately', () => {
+  const v2 = CONCEPT_PERFORMANCE_SCENARIOS['omasra-a-page-of-quiet'];
+  assert.ok(v2, 'Expected omasra-a-page-of-quiet scenario');
+
+  const reelMetrics = deriveFormatMetrics(v2.reel, v2.startingFollowers);
+  assert.equal(v2.reel.reach, 4000);
+  assert.equal(v2.reel.impressions, 5200);
+  assert.equal(reelMetrics.interactions, 200);
+  assert.equal(reelMetrics.engagementRateByReach, 5);
+  assert.equal(v2.reel.profileVisits, 80);
+  assert.equal(reelMetrics.netFollowerGrowth, 12);
+  assert.equal(formatSignedCount(reelMetrics.netFollowerGrowth), '+12');
+  assert.equal(formatPercent(reelMetrics.followerGrowthRate), '0.60%');
+
+  const carouselMetrics = deriveFormatMetrics(v2.carousel, v2.startingFollowers);
+  assert.equal(v2.carousel.reach, 2500);
+  assert.equal(v2.carousel.impressions, 3200);
+  assert.equal(carouselMetrics.interactions, 150);
+  assert.equal(carouselMetrics.engagementRateByReach, 6);
+  assert.equal(v2.carousel.saves, 60);
+  assert.equal(v2.carousel.profileVisits, 65);
+  assert.equal(carouselMetrics.netFollowerGrowth, 8);
+
+  assert.equal(v2.experiments.hashtags.length, 9);
+
+  const ext = v2.extendedReport;
+  assert.ok(ext, 'Expected extendedReport on omasra-a-page-of-quiet');
+  assert.equal(ext.panelTitleOverride, 'Performance Analysis & Strategic Forecast');
+  assert.equal(ext.headerLabel, 'SAMPLE ANALYTICS — HYPOTHETICAL DATA');
+  assert.equal(ext.formatComparisons.length, 5);
+  assert.equal(ext.additionalHooks.length, 4);
+  assert.equal(ext.engagementStrategyList?.length, 6);
+  assert.equal(ext.futureContentList?.length, 7);
+  assert.equal(ext.useDonutBreakdown, true);
+
+  const donut = computeDonutSlices(v2.reel);
+  assert.equal(donut.total, 200);
+  const percentSum = donut.slices.reduce((sum, s) => sum + s.percent, 0);
+  assert.ok(Math.abs(percentSum - 100) < 1e-9);
+
+  assert.ok(ext.dailySeries && ext.dailySeries.length === 7);
+  const trendSums = summarizeDailyTrend(ext.dailySeries);
+  assert.deepEqual(trendSums, {
+    reach: 4000,
+    impressions: 5200,
+    profileVisits: 80,
+    netFollows: 12,
+  });
 });
 
 test('validateBaseCounts rejects negative numbers, decimals, and impressions below reach', () => {
