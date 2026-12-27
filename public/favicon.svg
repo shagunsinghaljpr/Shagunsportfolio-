@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SS Monogram">
+  <rect width="64" height="64" rx="12" fill="#3A1014" />
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#A3713E" stroke-width="1.5" />
+  <path d="M16 54 V28 A16 16 0 0 1 48 28 V54" fill="none" stroke="#E7CBA4" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="32" y="42" text-anchor="middle" fill="#E7CBA4" font-family="Georgia, 'Playfair Display', serif" font-style="italic" font-weight="600" font-size="26">
+    SS
+  </text>
+</svg>

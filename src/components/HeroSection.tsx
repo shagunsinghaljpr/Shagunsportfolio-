@@ -1,0 +1,233 @@
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, BookOpen, Download } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { StaticFolioFallback } from './StaticFolioFallback';
+
+const LazyFolioScene3D = lazy(() =>
+  import('./FolioScene3D').then((mod) => ({ default: mod.FolioScene3D })),
+);
+
+interface HeroSectionProps {
+  folioOpen: boolean;
+  onToggleFolio: () => void;
+  onViewWork: () => void;
+}
+
+function checkWebGLSupport(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (new URLSearchParams(window.location.search).get('nowebgl') === '1') {
+    return false;
+  }
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function HeroSection({
+  folioOpen,
+  onToggleFolio,
+  onViewWork,
+}: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [hasWebGL, setHasWebGL] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [mounted3D, setMounted3D] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  const roles = PORTFOLIO_DATA.brand.supportingRoles;
+  const currentRole = roles[roleIndex % roles.length] ?? roles[0];
+
+  useEffect(() => {
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const syncEnv = () => {
+      setIsDesktop(desktopMq.matches);
+      setReducedMotion(motionMq.matches);
+    };
+
+    syncEnv();
+    setHasWebGL(checkWebGLSupport());
+    setMounted3D(true);
+
+    desktopMq.addEventListener('change', syncEnv);
+    motionMq.addEventListener('change', syncEnv);
+    return () => {
+      desktopMq.removeEventListener('change', syncEnv);
+      motionMq.removeEventListener('change', syncEnv);
+    };
+  }, []);
+
+  // Motion #04: Crossfade supporting specialisations smoothly in fixed reserved height
+  useEffect(() => {
+    if (reducedMotion || roles.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, roles.length]);
+
+  // Pause 3D rendering when scrolled offscreen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsVisible(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const show3DFolio = mounted3D && isDesktop && hasWebGL && !reducedMotion && !contextLost;
+
+  return (
+    <section
+      id="section-01-cover"
+      ref={sectionRef}
+      aria-labelledby="hero-heading"
+      className="relative border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left column: Hero copy renders immediately without waiting for 3D */}
+          <div className="lg:col-span-6">
+            <p className="text-sm font-semibold tracking-wide text-[#5C3924]">
+              01 · Cover · {PORTFOLIO_DATA.brand.locationFull}
+            </p>
+
+            <h1
+              id="hero-heading"
+              className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#3A1014] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+            >
+              {PORTFOLIO_DATA.brand.name}
+            </h1>
+
+            <p className="mt-3 text-lg sm:text-xl font-semibold text-[#3A1014]">
+              {PORTFOLIO_DATA.brand.role}
+            </p>
+
+            {/* Fixed-height specialisation container (zero layout jump during crossfade) */}
+            <div className="mt-1.5 min-h-[1.75rem] flex items-center text-sm sm:text-base font-medium text-[#5C3924]">
+              <span className="mr-2 text-[#A3713E]" aria-hidden="true">
+                ·
+              </span>
+              <span
+                key={currentRole}
+                className="animate-specialisation-swap inline-block"
+              >
+                {currentRole}
+              </span>
+            </div>
+
+            <div className="editorial-rule my-6 w-24" aria-hidden="true" />
+
+            <blockquote className="font-serif text-2xl sm:text-[1.75rem] leading-snug text-[#3A1014]">
+              “{PORTFOLIO_DATA.brand.heroQuoteLead}{' '}
+              <em className="italic font-medium text-[#422515]">
+                {PORTFOLIO_DATA.brand.heroQuoteItalic}
+              </em>
+              ”
+            </blockquote>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#422515]">
+              {PORTFOLIO_DATA.brand.heroSupportingCopy}
+            </p>
+
+            {/* Primary Actions: work immediately even before 3D loads (Motion #17) */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <button
+                type="button"
+                onClick={onViewWork}
+                className="btn-press inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-6 py-3 text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] whitespace-nowrap shrink-0"
+              >
+                <span>Explore My Work</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <a
+                href="#section-12-contact"
+                className="btn-press inline-flex min-h-[44px] items-center justify-center border border-[#3A1014] bg-[#E7CBA4] px-6 py-3 text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] whitespace-nowrap shrink-0"
+              >
+                Let's Connect
+              </a>
+
+              {PORTFOLIO_DATA.contact.resumeUrl && (
+                <a
+                  href={PORTFOLIO_DATA.contact.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-press inline-flex min-h-[44px] items-center gap-1.5 border border-[#3A1014]/35 bg-[#FBF6EE] px-5 py-3 text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Right column: Tactile Wine Folio (3D on capable desktop, static fallback otherwise) */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              {show3DFolio ? (
+                <Suspense
+                  fallback={
+                    <StaticFolioFallback
+                      isOpen={folioOpen}
+                      onToggleOpen={onToggleFolio}
+                      onOpenAndGoToWork={onViewWork}
+                    />
+                  }
+                >
+                  <LazyFolioScene3D
+                    isOpen={folioOpen}
+                    reducedMotion={reducedMotion}
+                    isVisible={isVisible}
+                    onFolioClick={onViewWork}
+                    onContextLost={() => setContextLost(true)}
+                  />
+                </Suspense>
+              ) : (
+                <StaticFolioFallback
+                  isOpen={folioOpen}
+                  onToggleOpen={onToggleFolio}
+                  onOpenAndGoToWork={onViewWork}
+                />
+              )}
+
+              {/* Subtle accessible caption & direct cover toggle below folio */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#A3713E]/25 pt-3 text-xs sm:text-sm text-[#5C3924]">
+                <span>
+                  Campaign Folio · {PORTFOLIO_DATA.brand.campaignName} ({PORTFOLIO_DATA.brand.campaignBadge})
+                </span>
+                <button
+                  type="button"
+                  onClick={onToggleFolio}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>{folioOpen ? 'Close folio cover' : 'Peek inside folio'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

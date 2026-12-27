@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  CERTIFICATES_REGISTRY,
+  filterCertificatesByCategory,
+  getAvailableCertificateCategories,
+} from '../data/certificatesData';
+import { PROJECTS_REGISTRY } from '../data/projectsData';
+import {
+  EDUCATION_RECORDS,
+  findProjectsForSkill,
+  SKILLS_BY_DISCIPLINE,
+} from '../data/skillsToolsData';
+import { getPublishedProjects } from './projectRegistry';
+
+test('EDUCATION_RECORDS and SKILLS_BY_DISCIPLINE hold accurate Section 14–15 data without fake scores', () => {
+  assert.equal(EDUCATION_RECORDS.length, 3);
+  assert.ok(EDUCATION_RECORDS.some((r) => r.status === 'Currently Pursuing' && r.degree.includes('MCA')));
+  assert.ok(EDUCATION_RECORDS.some((r) => r.status === 'Completed' && r.degree.includes('BCA')));
+  assert.ok(
+    EDUCATION_RECORDS.some(
+      (r) => r.status === 'Completed' && r.degree.includes('Graphic Design and Digital Marketing'),
+    ),
+  );
+
+  assert.equal(SKILLS_BY_DISCIPLINE.length, 5);
+  const allSkills = SKILLS_BY_DISCIPLINE.flatMap((g) => g.skills);
+  assert.ok(allSkills.some((s) => s.proficiencyStage === 'Confident Core'));
+  assert.ok(allSkills.some((s) => s.proficiencyStage === 'Exploring & Applying'));
+});
+
+test('findProjectsForSkill matches interactive skills to published portfolio case studies only', () => {
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const photoshopSkill = SKILLS_BY_DISCIPLINE.find((g) => g.id === 'graphic-design')?.skills.find(
+    (s) => s.id === 'photoshop',
+  );
+  assert.ok(photoshopSkill, 'Expected Photoshop skill definition');
+
+  const publishedMatches = findProjectsForSkill(published, photoshopSkill);
+  assert.deepEqual(publishedMatches.map((p) => p.slug), ['the-beige-edit-2025-aesthetic-shift']);
+
+  const rawPhotoshopMatches = findProjectsForSkill(PROJECTS_REGISTRY, photoshopSkill);
+  assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'hangrr-india'));
+  assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'lyef-meta-rebalance'));
+
+  const reactSkill = SKILLS_BY_DISCIPLINE.find((g) => g.id === 'development')?.skills.find(
+    (s) => s.id === 'react',
+  );
+  assert.ok(reactSkill, 'Expected React skill definition');
+  assert.equal(findProjectsForSkill(published, reactSkill).length, 0);
+
+  const rawMatches = findProjectsForSkill(PROJECTS_REGISTRY, reactSkill);
+  assert.ok(rawMatches.some((p) => p.slug === 'personal-portfolio-social-edit'));
+  assert.ok(rawMatches.some((p) => p.slug === 'nexora-ecommerce'));
+});
+
+test('certificates helpers omit empty categories and avoid fabricated credential IDs', () => {
+  const available = getAvailableCertificateCategories(CERTIFICATES_REGISTRY);
+  assert.equal(available[0], 'All Credentials');
+  assert.ok(available.includes('Digital Marketing'));
+  assert.ok(available.includes('Web Development'));
+  assert.equal(available.includes('Other Achievements'), false);
+
+  const webCerts = filterCertificatesByCategory(CERTIFICATES_REGISTRY, 'Web Development');
+  assert.equal(webCerts.length, 1);
+  assert.equal(webCerts[0].id, 'bachelor-computer-applications');
+  assert.equal(webCerts[0].credentialId, null);
+});

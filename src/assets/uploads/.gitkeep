@@ -1,0 +1,2 @@
+# Place original uploaded .webp images, .mp4 videos, and .pdf decks here.
+# Vite automatically resolves matching filenames via src/utils/uploadedAssets.ts.

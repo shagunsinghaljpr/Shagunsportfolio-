@@ -1,0 +1,1399 @@
+HIGHEST PRIORITY — EDIT MY EXISTING WEBSITE IN PLACE
+
+My website’s current structure, layout and visual design are
+already approved. I want to keep them exactly as they are.
+
+Work only inside the existing portfolio project. Keep the same
+codebase, framework, routes, navigation, section order, visual
+hierarchy, responsive layouts and working features. Do not start
+a new website, rebuild the homepage, switch templates or replace
+the theme. If the existing source is unavailable, request the
+correct project before making changes.
+
+Make only the content, portfolio, certificate, contact and
+interaction updates listed below. Integrate them into the existing
+components and views. Aim for 18 distinct working animations and
+transitions across the website, within a combined range of 10–20.
+Follow section 16 for the motion plan and section 21 for testing.
+
+These instructions override any conflicting suggestion below.
+Treat each request to “create a section” as a request to add that
+content within the current interface. Preserve the existing design
+at rest, apart from the specific content additions requested.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ROLE
+
+Act as an award-winning Creative Technologist, Senior
+Full-Stack Developer, UI/UX Designer, 3D Web Developer,
+Motion Designer, Creative Director, Digital Marketing
+Strategist and Personal Branding Expert with extensive
+experience building premium interactive portfolio websites.
+
+Your responsibility is to upgrade my EXISTING portfolio
+website into a visually exceptional, professional and
+interactive Creative Technologist portfolio.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+01 — STRICT DESIGN PRESERVATION
+
+IMPORTANT — DO NOT REDESIGN MY EXISTING WEBSITE.
+
+I am already satisfied with the current user interface,
+visual identity and overall aesthetic.
+
+Preserve the existing:
+
+• Website layout and structure
+• Colour palette
+• Typography and font combinations
+• Backgrounds and textures
+• Spacing and alignment
+• Navigation design
+• Existing 3D portfolio book
+• Personal branding and monogram
+• Image positioning
+• Existing components
+• Responsive design
+• Overall luxury editorial aesthetic
+
+Only make the necessary additions, enhancements and
+functional improvements mentioned in this prompt.
+
+Place new material inside the closest existing section, gallery,
+detail view or expandable panel. Match its spacing, typography
+and controls. Do not rearrange unrelated content.
+
+Maintain the established colour palette.
+
+Champagne — #E7CBA4
+Antique Gold — #A3713E
+Rich Wine — #3A1014
+Espresso — #422515
+Wood Brown — #311B0E
+
+Typography
+
+Primary headings — Playfair Display
+Secondary headings — Playfair Display Italic
+Body text — Montserrat
+Personal branding — Existing SS monogram
+
+If the existing implementation uses slightly different
+approved design values, preserve those existing values.
+
+Do not replace the current website with a generic template.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+02 — PERSONAL BRAND IDENTITY
+
+Name
+Shagun Singhal
+
+Primary Professional Title
+Creative Technologist
+
+Professional Specialisations
+
+• Digital Marketing
+• Graphic Design
+• Social Media Management
+• UI/UX Design
+• Web Development
+• AI Tools & Automation
+• Content Creation
+• Creative Direction
+
+Location
+Jaipur, Rajasthan, India
+
+Hero Tagline
+
+“I bring brands to life through design, storytelling,
+digital strategy and technology.”
+
+Supporting Description
+
+“I'm Shagun, a Creative Technologist based in Jaipur.
+I combine visual design, social media strategy, user
+experience and AI-assisted web development to create
+digital experiences that help brands connect with
+their audiences.”
+
+Create a subtle animated text sequence that presents
+my different specialisations while keeping Creative
+Technologist as my permanent professional identity.
+
+Primary CTA — Explore My Work
+Secondary CTA — Let's Connect
+Additional CTA — Download Resume
+
+Display the resume button only when a working resume
+file is available.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+03 — ABOUT ME
+
+Preserve my existing About Me section and portrait.
+
+Update the professional description to reflect my
+multidisciplinary identity.
+
+Use the following information.
+
+• Name — Shagun Singhal
+• Location — Jaipur, Rajasthan
+• Completed Bachelor of Computer Applications
+• Completed Diploma in Graphic Design and
+  Digital Marketing
+• Currently pursuing Master of Computer Applications
+• Specialisation in MERN Stack Development
+
+About Me Content
+
+“I'm Shagun Singhal, a Creative Technologist with a
+background in design, digital marketing and computer
+applications.
+
+My interest in creativity started with visual design
+and gradually expanded into social media strategy,
+user experience and web development.
+
+I enjoy understanding how people interact with brands,
+turning ideas into visual identities, creating engaging
+content and developing digital experiences.
+
+With a background in BCA, a Diploma in Graphic Design
+and Digital Marketing, and my ongoing MCA studies
+focused on MERN Stack Development, I combine creative
+thinking with technical problem-solving.
+
+I also explore AI-assisted workflows to improve my
+creative process, research, productivity and development.”
+
+Include my education, strengths, creative philosophy,
+professional interests and career goals.
+
+Keep the content concise, personal and professional.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+04 — AUTOMATIC PROJECT FOLDER INTEGRATION
+
+This is one of the most important requirements.
+
+Inspect the entire portfolio project folder and all
+relevant subfolders available inside the workspace.
+
+Identify and organise all my supplied creative work,
+including:
+
+• Graphic designs
+• Logos
+• Brand identities
+• Posters
+• Banners
+• Brochures
+• Packaging designs
+• Business cards
+• Social media creatives
+• Instagram posts
+• Reels and videos
+• Marketing presentations
+• Campaign documents
+• Content calendars
+• UI/UX designs
+• Wireframes
+• Website screenshots
+• Development projects
+• Figma exports
+• PDF documents
+• Certificates
+• AI-assisted projects
+• Other relevant creative assets
+
+Analyse the actual content of each file instead of
+depending only on filenames.
+
+Automatically categorise every relevant project into
+its appropriate portfolio section.
+
+Create a central editable project data structure with:
+
+• Project ID
+• Project name
+• Category
+• Subcategory
+• Project type
+• Project description
+• My role
+• Project date, when available
+• Tools used
+• Skills demonstrated
+• Thumbnail
+• Gallery assets
+• Case study content
+• External links
+• Featured project status
+
+Preserve original files and image quality.
+
+Group related project files into one complete case study.
+
+Avoid displaying duplicate designs as separate projects.
+
+Create a professional thumbnail and gallery presentation
+for each project using the actual supplied assets.
+
+Do not publish private documents, personal records,
+credentials, unrelated files or confidential material.
+
+Do not invent missing project details, client names,
+research findings or results.
+
+If information is unavailable, keep the relevant field
+editable and identify it in the final development report.
+
+Create a complete asset inventory showing which files
+were included, grouped, duplicated or excluded, along
+with the reason.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+05 — CONTENT TO INCLUDE IN THE EXISTING WEBSITE
+
+Use this list to check content coverage. Keep the current page
+order and navigation labels regardless of the numbering here.
+
+01. Home / Cover
+02. About Me
+03. Graphic Design & Branding
+04. Digital Marketing
+05. Social Media Management
+06. Content Creation
+07. UI/UX Design
+08. Web Development
+09. AI Tools & Automation
+10. Creative Projects & Case Studies
+11. Skills & Tools
+12. Education & Certifications
+13. Contact Information
+
+Keep the current menu and anchors. Use existing gallery filters
+and project detail views for additional material. Point the
+existing hero work button to the portfolio gallery.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+06 — GRAPHIC DESIGN & BRANDING
+
+Create a premium interactive design gallery containing
+my actual graphic design projects.
+
+Include relevant categories such as:
+
+• Logo Design
+• Brand Identity
+• Visual Identity
+• Typography
+• Colour Theory
+• Packaging Design
+• Advertising Creatives
+• Social Media Designs
+• Posters and Banners
+• Brochures
+• Print Design
+• Business Cards
+• Illustrations
+• Creative Mockups
+
+Every graphic design project should open into a
+dedicated project experience.
+
+PROJECT CASE STUDY STRUCTURE
+
+01. Project Overview
+02. Design Brief
+03. Creative Concept
+04. Inspiration & Moodboard
+05. Colour Palette & Typography
+06. Design Process
+07. Final Designs
+08. Mockups & Applications
+09. Tools Used
+10. Outcome & Learnings
+
+Include interactive features where relevant.
+
+• Full-screen design previews
+• Zoomable images
+• Swipeable galleries
+• Before-and-after comparisons
+• Interactive colour swatches
+• Copy HEX code functionality
+• Typography specimens
+• Brand application previews
+• High-quality 3D packaging mockups
+
+Preserve the original branding and colours of each
+individual project inside its case study.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+07 — DIGITAL MARKETING
+
+Create a dedicated section demonstrating my digital
+marketing knowledge and strategic thinking.
+
+Include:
+
+• Digital Marketing Fundamentals
+• Brand Research
+• Competitor Analysis
+• Target Audience Research
+• Customer Persona
+• Marketing Funnel
+• Brand Positioning
+• Content Marketing
+• SEO Basics
+• Social Media Marketing
+• Marketing Campaign Planning
+• Digital Marketing Strategy
+
+Present these skills through practical examples,
+visual diagrams, research documents, strategy boards
+and relevant portfolio projects.
+
+DIGITAL MARKETING CASE STUDY STRUCTURE
+
+01. Brand Introduction
+02. Marketing Problem
+03. Target Audience
+04. Marketing Objectives
+05. Competitor Research
+06. Marketing Strategy
+07. Content Approach
+08. Campaign Concept
+09. Execution Plan
+10. Expected Outcomes
+11. Actual Results, when available
+12. Learnings and Recommendations
+
+Include interactive marketing funnels, audience
+personas, campaign timelines and strategy breakdowns.
+
+Clearly distinguish expected outcomes, illustrative
+data and verified actual results.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+08 — SOCIAL MEDIA MANAGEMENT
+
+Create a complete professional Social Media Management
+portfolio section.
+
+Include all of the following:
+
+01. Social Media Brand Overview
+02. Instagram Profile Audit
+03. Content Pillars
+04. Target Audience
+05. Brand Voice & Tone
+06. Content Creation Samples
+07. Instagram Post Designs
+08. Reels & Video Content
+09. Content Calendar
+10. Social Media Strategy
+11. Sample Campaign
+12. Analytics & Reporting
+13. Community Management
+14. Engagement Strategy
+15. Monthly Performance Report
+
+SPECIAL INTERACTIVE FEATURES
+
+• Realistic Instagram-style feed preview
+• Swipeable carousel posts
+• Interactive Instagram Story previews
+• Vertical 9:16 Reel player
+• Content calendar with selectable dates
+• Campaign timeline
+• Caption and copywriting previews
+• Engagement strategy examples
+• Accessible analytics charts
+• Monthly report previews
+• Community response examples
+
+For every social media creative, include a functional
+two-view interaction.
+
+VIEW 01 — THE CREATIVE
+
+• Actual design
+• Caption
+• Hashtags
+• Content format
+• Call to action
+
+VIEW 02 — MY STRATEGY
+
+• Content objective
+• Target audience
+• Reason behind the design
+• Marketing psychology
+• Hook strategy
+• Posting rationale
+• Expected audience action
+• Success metrics
+
+Allow recruiters to understand my creative execution
+and strategic decision-making.
+
+Use verified performance data wherever available.
+
+Label all demonstration dashboards as illustrative.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+09 — CONTENT CREATION
+
+Create a visually engaging content creation section.
+
+Include relevant work from:
+
+• Photography
+• Product Photography
+• Video Editing
+• Reels
+• Short-Form Videos
+• Storyboarding
+• Scriptwriting
+• Caption Writing
+• Copywriting
+• Visual Storytelling
+• Content Planning
+• Creative Direction
+• AI-Assisted Content Creation
+
+Create an interactive visual gallery with video
+thumbnails, hover previews and full-screen viewing.
+
+Provide captions and playback controls for videos.
+
+Do not autoplay audio.
+
+If a project only contains a storyboard, identify
+it clearly as a storyboard.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+10 — UI/UX DESIGN
+
+Create a professional UI/UX portfolio section
+demonstrating my design process and problem-solving
+abilities.
+
+Include:
+
+• User Research
+• User Persona
+• Problem Identification
+• User Journey Mapping
+• Information Architecture
+• User Flow
+• Wireframing
+• Low-Fidelity Design
+• High-Fidelity Design
+• Design Systems
+• Typography & Colour Systems
+• Responsive Design
+• Interactive Prototypes
+• Usability Testing
+• UX Case Studies
+
+UI/UX CASE STUDY STRUCTURE
+
+01. Project Overview
+02. Problem Statement
+03. Research
+04. Target Users
+05. User Persona
+06. User Journey
+07. User Flow
+08. Wireframes
+09. Design Exploration
+10. Final UI Screens
+11. Interactive Prototype
+12. Design Decisions
+13. Usability Testing, when conducted
+14. Future Improvements
+
+INTERACTIVE FEATURES
+
+• Desktop and mobile device mockups
+• Wireframe-to-final-design comparison
+• Interactive user flows
+• Responsive screen previews
+• Design system exploration
+• Clickable Figma prototype integration
+• Screen-by-screen navigation
+• Animated design process timeline
+
+Use actual supplied designs and prototype links.
+
+Never invent user interviews or usability testing
+results.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+11 — WEB DEVELOPMENT
+
+Create a premium technical portfolio section that
+demonstrates my development capabilities while
+maintaining the existing visual identity.
+
+TECHNICAL KNOWLEDGE
+
+• HTML5
+• CSS3
+• JavaScript
+• React.js
+• Node.js
+• Express.js
+• MongoDB
+• MERN Stack
+• REST APIs
+• Responsive Websites
+• Frontend Development
+• Backend Development
+• Database Integration
+• Authentication
+• Website Animations
+• API Integration
+• Deployment & Hosting
+• AI-Assisted Web Development
+
+PROJECTS TO SHOWCASE
+
+• Personal Portfolio Website
+• E-commerce Website
+• Campus Pulse AI — Smart College Management System
+• Dashboard / Admin Panel
+• Landing Page
+• Creative Brand Website
+
+Show projects according to their actual availability
+and development status.
+
+EVERY DEVELOPMENT PROJECT SHOULD INCLUDE
+
+01. Project Idea
+02. Problem Statement
+03. Proposed Solution
+04. Key Features
+05. Technology Stack
+06. Development Process
+07. Architecture, where relevant
+08. UI Screenshots
+09. Responsive Device Preview
+10. Challenges & Solutions
+11. AI Tools Used, when applicable
+12. Live Website
+13. GitHub Repository
+14. Future Improvements
+
+Add functional buttons where valid destinations exist.
+
+• View Live Website
+• View Source Code
+• Explore Case Study
+• Preview Project
+
+GITHUB PROFILE
+
+https://github.com/shagunsinghaljpr
+
+Use my public GitHub repositories and available
+project files to identify relevant development work
+when accessible.
+
+Do not expose private repositories or credentials.
+
+Do not link every project to my generic GitHub profile.
+Use the corresponding repository URL when available.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12 — AI TOOLS & AUTOMATION
+
+Create a dedicated section demonstrating how I combine
+artificial intelligence with creativity, marketing,
+design and development.
+
+Include relevant capabilities such as:
+
+• AI-Powered Content Creation
+• AI Image Generation
+• AI Video Generation
+• AI Copywriting
+• AI Research
+• Prompt Engineering
+• AI-Assisted Graphic Design
+• AI-Assisted Web Development
+• Workflow Automation
+• No-Code Automation
+• Chatbot Concepts
+• Productivity Automation
+• AI Marketing Workflows
+
+POTENTIAL TOOLS
+
+• ChatGPT
+• Gemini
+• Claude
+• Canva AI
+• Midjourney
+• Adobe Firefly
+• Runway
+• Make
+• Zapier
+• Figma AI
+• GitHub Copilot
+
+Only present tools as established skills when I have
+actually used them. Separate tools I am exploring
+from tools I use confidently.
+
+AI CASE STUDY STRUCTURE
+
+01. Problem
+02. Why AI?
+03. Tool Selection
+04. Prompt / Workflow
+05. Process
+06. Initial Output
+07. Human Refinement
+08. Final Result
+09. Limitations
+10. Learnings
+
+Create an interactive AI workflow visualisation.
+
+Example workflow
+
+Research → Ideation → Prompt Development →
+AI Output → Human Refinement → Final Creative
+
+Include an expandable prompt viewer and before-and-after
+comparisons for relevant AI-assisted projects.
+
+Clearly communicate my personal creative contribution,
+decision-making and quality control.
+
+Do not claim unverified productivity improvements.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+13 — FEATURED CREATIVE PROJECTS & CASE STUDIES
+
+THIS IS THE MOST IMPORTANT SECTION OF THE WEBSITE.
+
+Create a premium case study experience demonstrating
+how I combine multiple professional disciplines to
+solve a complete creative or business problem.
+
+Feature my strongest actual projects prominently.
+
+Additionally, prepare the following four independent
+concept project structures.
+
+PROJECT 01 — AURANA
+
+Luxury Beauty Brand
+
+Disciplines
+
+• Brand Identity
+• Graphic Design
+• Packaging Design
+• Social Media
+• Digital Marketing
+• Campaign Development
+
+Creative direction
+
+Refined beauty, sophisticated packaging, elegant
+typography and editorial product storytelling.
+
+PROJECT 02 — BREW & BITE
+
+Café Brand
+
+Disciplines
+
+• Branding
+• Content Creation
+• Social Media Strategy
+• Product Photography
+• Local Marketing
+• Campaign Planning
+
+Creative direction
+
+Warm hospitality, café culture, community engagement
+and visual storytelling.
+
+PROJECT 03 — NEXORA
+
+E-commerce Brand
+
+Disciplines
+
+• UI/UX Design
+• Website Development
+• Digital Marketing
+• Customer Journey
+• Conversion Strategy
+• Responsive Design
+
+Creative direction
+
+Modern digital commerce, intuitive navigation and
+a seamless shopping experience.
+
+PROJECT 04 — AURELLE
+
+Fashion Brand
+
+Disciplines
+
+• Brand Identity
+• Creative Direction
+• Fashion Campaign
+• Graphic Design
+• Social Media Marketing
+• Visual Storytelling
+
+Creative direction
+
+Luxury fashion, editorial compositions and expressive
+visual branding.
+
+Clearly label all four projects as:
+
+SELF-INITIATED CONCEPT PROJECT
+
+Use existing supplied work wherever available.
+
+For unfinished projects, create clearly labelled
+editable drafts or concept previews. Do not portray
+them as completed client projects.
+
+Use external inspiration references only for creative
+direction. Create original designs and respect the
+original creators' work.
+
+COMPLETE CASE STUDY JOURNEY
+
+01. Project Introduction
+02. Idea & Research
+03. Problem Identification
+04. Target Audience
+05. Concept Development
+06. Inspiration & Moodboard
+07. Creative Direction
+08. Strategy
+09. Colour Palette & Typography
+10. Design & Development
+11. Tools Used
+12. My Personal Contribution
+13. Final Execution
+14. Mockups & Applications
+15. Outcomes & Learnings
+16. Future Improvements
+
+Use the existing project detail view and URL pattern. If the site
+uses a single page, open the selected project in the existing
+layout and give it a shareable fragment link.
+
+Add Previous Project, Next Project and Back to
+Portfolio navigation.
+
+Preserve the visitor's scroll position when returning
+to the project gallery.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+14 — SKILLS & TOOLS
+
+Create a professional interactive skills and tools
+section grouped by discipline.
+
+GRAPHIC DESIGN
+
+• Adobe Photoshop
+• Adobe Illustrator
+• Canva
+• Figma
+
+DIGITAL MARKETING
+
+• Meta Business Suite
+• Instagram Insights
+• SEO
+• Content Strategy
+• Marketing Analytics
+
+UI/UX DESIGN
+
+• Figma
+• Wireframing
+• Prototyping
+• Design Systems
+
+DEVELOPMENT
+
+• HTML
+• CSS
+• JavaScript
+• React
+• Node.js
+• Express
+• MongoDB
+• GitHub
+• VS Code
+
+PRODUCTIVITY & AI
+
+• Microsoft Office
+• ChatGPT
+• Relevant AI and automation tools
+
+Use elegant icons and subtle interactions.
+
+When a visitor selects a skill, show related projects
+demonstrating that skill.
+
+Avoid fake skill percentages and unnecessary progress
+bars.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+15 — EDUCATION & CERTIFICATIONS
+
+Create a dedicated premium Education, Certifications
+& Achievements section.
+
+Automatically identify all relevant certificate images
+and PDFs available inside the supplied project folders.
+
+Display each certificate with:
+
+• Certificate thumbnail
+• Certificate name
+• Issuing organisation
+• Completion date
+• Relevant skills
+• Credential ID, when suitable for public display
+• Verification link, when available
+
+Include:
+
+• View Certificate
+• Full-Screen Preview
+• Zoom functionality
+• Download Certificate, when approved for publication
+• Verify Credential, when an official link exists
+
+Create filter categories.
+
+• Graphic Design
+• Digital Marketing
+• Social Media
+• UI/UX Design
+• Web Development
+• AI & Technology
+• Professional Development
+• Other Achievements
+
+Use an elegant gallery with subtle certificate
+reveal animations.
+
+Feature the most relevant certificates first.
+
+Do not stretch, distort, recreate or alter original
+certificates.
+
+Keep personal identifiers and sensitive information
+out of public previews.
+
+Make adding future certificates simple through an
+editable central content file.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+16 — MOTION PLAN FOR THE EXISTING WEBSITE
+
+Implement 10–20 distinct animations and transitions in total.
+Target the following 18 interactions. The 3D book is the main
+visual moment. Keep other effects subtle and purposeful.
+
+Audit the site first. Retain and refine working effects. Count
+each distinct behaviour once, even if it appears on many cards
+or reverses on exit. Count only effects available to visitors.
+Do not layer duplicate animations or add unrelated UI to reach
+the target. Where a listed interaction has no matching element,
+choose an equivalent effect on an existing element.
+
+HERO AND 3D BOOK
+
+01. Book opening — On Explore My Work, rotate the cover around
+    its spine and reveal the first project in 850 ms. Keep the
+    work link functional before the 3D scene finishes loading.
+
+02. Book tilt — Follow fine pointer movement within 4 degrees
+    and ease back to neutral on pointer exit. Disable on touch.
+
+03. Monogram highlight — Sweep a soft light across the gold SS
+    once as the cover settles. Keep the original finish at rest.
+
+04. Specialisation text — Crossfade the supporting roles in
+    place. Keep Shagun’s name and Creative Technologist visible.
+    Reserve the text area so the layout never jumps.
+
+SCROLL AND NAVIGATION
+
+05. Portrait reveal — Reveal the portrait inside the existing
+    arch with a one-time 500 ms mask transition.
+
+06. Section headings — Reveal each heading once with a short
+    fade and an 8 px rise, leaving its final position unchanged.
+
+07. Editorial dividers — Draw existing fine rules from one end
+    as their section enters view. Keep their colour and width.
+
+08. Active navigation — Glide the existing active indicator
+    to the current section on scroll, click or keyboard use.
+
+PROJECTS AND CASE STUDIES
+
+09. Project preview — Gently zoom artwork within its existing
+    frame on hover or keyboard focus. Keep the frame fixed.
+
+10. Category filters — Animate the remaining gallery items into
+    their new positions when the selected category changes.
+
+11. Case study opening — Expand the selected thumbnail into the
+    project cover. Reverse on Back, restoring focus and scroll.
+    Use a short crossfade when shared transitions are unavailable.
+
+12. Carousel slides — Move slides in the direction selected
+    by swipe, arrow controls or keyboard. Stop at the chosen item.
+
+13. Project perspectives — Crossfade between the creative,
+    strategy, design, development and AI views without moving
+    the tab controls or losing keyboard focus.
+
+14. Before and after — Let a drag handle reveal the wireframe
+    and final design, with equivalent keyboard controls.
+
+15. Device preview — Transition between desktop and mobile
+    screenshots inside the same project frame.
+
+CERTIFICATES AND CONTACT
+
+16. Certificate viewer — Expand a thumbnail into a readable,
+    zoomable preview. Close with Escape or the visible close
+    control and return focus to the selected certificate.
+
+17. Button press — Apply a brief 2% depression and release to
+    existing calls to action on activation. Keep tap targets fixed.
+
+18. Copy confirmation — Fade in a small confirmation beside
+    the email copy control only after a successful clipboard
+    action. Announce the result to screen readers.
+
+TIMING AND ACCESSIBILITY
+
+• Button feedback — 120 to 200 ms
+• Hover and focus — 180 to 300 ms
+• Scroll reveals — 350 to 550 ms
+• Project transitions — 450 to 700 ms
+• Signature book opening — 650 to 1,000 ms
+
+Use consistent easing. Run only one prominent transition at a
+time. Keep controls responsive during animation. Avoid layout
+shifts, infinite loops, scroll hijacking, autoplay audio and
+loading gates. Prefer transforms and opacity. Pause offscreen
+3D rendering and clean up listeners when views close.
+
+Respect prefers-reduced-motion. Show text and imagery immediately,
+remove tilt and spatial movement, and keep every action usable.
+Use a static book cover when WebGL is unavailable. On touch
+devices, every action must work without hover.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+17 — SIGNATURE INTERACTIVE FEATURE
+
+Create a unique interactive feature called:
+
+ONE PROJECT. MULTIPLE PERSPECTIVES.
+
+Inside multidisciplinary case studies, allow visitors
+to explore the same project through different views.
+
+01. The Designer
+02. The Marketer
+03. The Social Media Manager
+04. The UI/UX Designer
+05. The Developer
+06. The AI-Assisted Workflow
+
+For example, when someone opens NEXORA:
+
+The Designer view shows visual identity.
+
+The Marketer view shows positioning and customer
+acquisition strategy.
+
+The UI/UX view shows wireframes and user journeys.
+
+The Developer view shows implementation and features.
+
+The AI view explains where AI assisted the process
+and what I refined personally.
+
+Only display perspectives relevant to that project.
+
+This feature should communicate why my professional
+identity is Creative Technologist.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+18 — OFFICIAL CONTACT INFORMATION
+
+Use the following exact information.
+
+Name
+Shagun Singhal
+
+Professional Title
+Creative Technologist
+
+Location
+Jaipur, Rajasthan, India
+
+Official Email
+shagunsinghal131103.jpr@gmail.com
+
+Official WhatsApp Number
++91 91191 33675
+
+WhatsApp Direct Link
+https://wa.me/919119133675
+
+Email Direct Link
+mailto:shagunsinghal131103.jpr@gmail.com
+
+GitHub
+https://github.com/shagunsinghaljpr
+
+Behance
+https://www.behance.net/shagunsinghal3
+
+LinkedIn
+https://www.linkedin.com/in/shagunsinghal13/
+
+Create elegant and functional contact buttons.
+
+• Email Me
+• Chat on WhatsApp
+• View GitHub
+• Explore Behance
+• Connect on LinkedIn
+• Download Resume, when available
+
+Add a professional contact form containing:
+
+• Name
+• Email
+• Company, optional
+• Project Type
+• Message
+• Send Message
+
+Connect the form to a functioning submission service
+when configured.
+
+Never display a fake success message.
+
+If no submission service is configured, provide a
+working email-based contact option.
+
+CONTACT SECTION HEADING
+
+“Let's create something meaningful.”
+
+Supporting text
+
+“Have an idea, a project or an opportunity in mind?
+I'd love to hear about it.”
+
+FOOTER
+
+© Shagun Singhal
+Creative Technologist
+
+Design. Strategy. Technology.
+
+Automatically display the current year.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+19 — TECHNICAL IMPLEMENTATION
+
+Inspect my existing technology stack before making
+changes.
+
+Keep the current framework, project structure and build system.
+Reuse installed libraries and existing components first.
+
+Use suitable technologies from the following list
+only where they provide a real benefit.
+
+• React.js
+• TypeScript
+• Three.js
+• React Three Fiber
+• GSAP
+• GSAP ScrollTrigger
+• Motion / Framer Motion
+• CSS 3D Transforms
+• Tailwind CSS
+
+Avoid installing multiple animation libraries for
+the same functionality.
+
+Build reusable components for:
+
+• Project galleries
+• Project detail pages
+• Case studies
+• Certificate cards
+• Video players
+• Device mockups
+• Image lightboxes
+• Category filters
+• Contact buttons
+• Analytics visualisations
+
+Maintain separate editable data for:
+
+projects
+certificates
+skills
+tools
+education
+socialLinks
+contactInformation
+
+Make future updates easy without requiring a complete
+website rebuild or redesign.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+20 — PERFORMANCE, RESPONSIVENESS & SEO
+
+Optimise the entire website for:
+
+• Mobile
+• Tablet
+• Laptop
+• Desktop
+• Large desktop displays
+
+Test at widths including:
+
+320px
+375px
+390px
+768px
+1024px
+1440px
+1920px
+
+Implement:
+
+• Lazy-loaded 3D components
+• Optimised images
+• Responsive image sizes
+• Efficient video loading
+• Offscreen animation pausing
+• Font optimisation
+• Reduced-motion support
+• Keyboard accessibility
+• Touch-friendly interactions
+• WebGL fallback experience
+• Semantic HTML
+• Accessible colour contrast
+• Working navigation
+• SEO metadata
+• Open Graph previews
+• Custom favicon
+• Sitemap
+• Meaningful image alt text
+
+SEO TITLE
+
+Shagun Singhal | Creative Technologist, Designer &
+Digital Marketer
+
+SEO DESCRIPTION
+
+Explore Shagun Singhal's portfolio of graphic design,
+digital marketing, social media management, UI/UX
+design, web development and AI-assisted creative
+projects from Jaipur, India.
+
+Aim for Lighthouse scores of 90+ across performance,
+accessibility, best practices and SEO.
+
+Measure and report actual results after testing.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+21 — FINAL EXECUTION INSTRUCTIONS
+
+Before making changes:
+
+1. Inspect the existing website and capture baseline screenshots
+   at 390 px, 768 px and 1440 px before editing.
+2. Understand its design system.
+3. Identify all existing functionality.
+4. Inventory all supplied portfolio assets.
+5. Preserve the original implementation through
+   version control or an appropriate backup.
+6. Identify missing content and broken functionality.
+
+Then implement all requested upgrades.
+
+Do not stop after giving recommendations or creating
+a development plan.
+
+Keep completed sections intact. Edit only the relevant components.
+
+Do not delete my original projects or assets.
+
+Do not change the established colour palette,
+typography or overall user interface.
+
+Do not use generic placeholder text, fake testimonials,
+fake clients, fake credentials or fabricated analytics.
+
+After implementation, compare the original and updated
+website at matching screen sizes.
+
+Compare settled views at the same widths and scroll positions.
+Check the header, hero, section order, card dimensions, fonts,
+colours, spacing and mobile menu. Correct unintended differences.
+List any differences caused by the requested additions.
+
+Test every motion effect on applicable devices. Provide a
+numbered checklist with component, trigger, desktop result,
+touch behaviour, reduced-motion fallback and test status.
+Report the number of distinct working effects separately from
+planned or untested effects. If fewer than 10 work, continue
+fixing them or report a specific blocker. Never claim a pass
+for a test that was not run.
+
+Test every implemented feature and fix issues that
+you discover.
+
+Provide a final completion report containing:
+
+• Changes implemented
+• Files modified
+• New features added
+• Projects successfully integrated
+• Certificates successfully integrated
+• Assets requiring additional information
+• Missing project content
+• Verified animation and transition count with test checklist
+• Responsive testing results
+• Performance testing results
+• Remaining limitations
+• Recommended improvements
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+22 — BRUTALLY HONEST QUALITY REVIEW
+
+Act as a senior creative director, professional
+recruiter and experienced technical reviewer.
+
+After every implementation or revision, evaluate
+the portfolio honestly.
+
+Rate the following categories individually out of 10.
+
+• Visual design
+• Typography
+• Colour harmony
+• Personal branding
+• Creativity
+• 3D experience
+• Animation quality
+• Transitions
+• User experience
+• Project presentation
+• Case study quality
+• Professional credibility
+• Marketing knowledge
+• Technical implementation
+• Mobile responsiveness
+• Accessibility
+• Website performance
+• Recruiter experience
+• Conversion potential
+• Overall uniqueness
+
+For every category below 10, explain:
+
+1. What is missing?
+2. What looks amateur?
+3. What should be removed?
+4. What should be improved?
+5. What should be added?
+6. What is the highest-priority improvement?
+
+Provide evidence for every rating.
+
+Mark untested features as unverified.
+
+Do not give unnecessary compliments or inflated scores.
+
+Fix issues within the requested scope before declaring completion.
+Keep any wider redesign ideas in the report only.
+
+Keep this evaluation in the development response
+and never display it publicly on my website.
+
+FINAL OBJECTIVE
+
+Create a memorable, sophisticated, interactive
+Creative Technologist portfolio that demonstrates
+my ability to combine design, marketing, social
+media, user experience, development and artificial
+intelligence into meaningful digital solutions.
+
+The visitor should understand what I can do,
+how I think, how I work and why they should
+consider hiring or collaborating with me.
+
+Preserve my existing website's personality and
+visual identity throu

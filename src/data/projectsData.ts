@@ -1,0 +1,4080 @@
+import type { ProjectCaseStudy } from './projectTemplates';
+
+/**
+ * CENTRAL EDITABLE PROJECT REGISTRY
+ * -----------------------------------------------------------------------------
+ * Supports draft/published status, featured priority, multi-category assignment,
+ * automatic upload binding (`src/assets/uploads/`), and adaptive 01–20 case studies.
+ *
+ * Truthfulness rules strictly enforced:
+ * - Zero fabricated performance metrics, follower counts, likes, or client testimonials.
+ * - Collaborative agency credit (Tell-a-Tale Studios) and visual research attributions
+ *   are preserved explicitly.
+ * - Uncertain credits and address discrepancies carry pre-publication review flags.
+ */
+export const PROJECTS_REGISTRY: ProjectCaseStudy[] = [
+  {
+    id: 'the-beige-edit-2025-aesthetic-shift',
+    slug: 'the-beige-edit-2025-aesthetic-shift',
+    order: 0,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The Beige Edit — The 2025 Aesthetic Shift Explained',
+    brandName: 'The Beige Edit (Editorial Series)',
+    subtitle: 'Educational Instagram Carousel · Minimalist Aesthetic & Brand Strategy',
+    industry: 'Digital Marketing, Brand Strategy and Visual Branding',
+    mediaType: 'Instagram Carousel — 7 Slides',
+    projectTypeLabel: 'Educational Instagram Carousel',
+    contentFormat: 'Instagram Carousel — 7 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    shortDescription:
+      'A seven-slide educational Instagram carousel exploring the resurgence of beige and neutral aesthetics in visual branding. The project combines trend analysis, editorial design, audience psychology and strategic storytelling to explain how brands can create a cohesive and recognisable visual identity.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Digital Marketing',
+      'Graphic Design',
+      'Instagram Creatives',
+      'Branding & Art Direction',
+    ],
+    skills: [
+      'Social Media Strategy',
+      'Content Planning',
+      'Graphic Design',
+      'Visual Storytelling',
+      'Creative Direction',
+      'Content Strategy',
+    ],
+    role: 'Social Media Strategist, Content Planner, Editorial Graphic Designer & Creative Director',
+    tools: ['Instagram', 'Canva', 'Adobe Photoshop', 'Figma', 'Content Strategy', 'Instagram Insights'],
+    yearLabel: 'Editorial Portfolio Project',
+
+    coverImageUrl: '/assets/aistudio/1_279454f6.png',
+    coverAlt:
+      'Slide 01 of The Beige Edit Instagram carousel: Why is everyone suddenly using beige tones again? The 2025 Aesthetic Shift Explained over a deep burgundy architectural interior.',
+    coverArtworkKey: 'aurelle-fashion',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'beige-edit-slide-01',
+        title: 'Slide 01 — Attention and Curiosity',
+        caption: 'Why is everyone suddenly using beige tones again? Opening hook designed to pause scrollers and invite a swipe.',
+        imageUrl: '/assets/aistudio/1_279454f6.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-02',
+        title: 'Slide 02 — Trend Awareness',
+        caption: 'Neutral & beige tones are dominating brand feeds again — calm, minimal, and timeless across fashion and digital feeds.',
+        imageUrl: '/assets/aistudio/2_70c527ef.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-03',
+        title: 'Slide 03 — Audience Psychology',
+        caption: 'When the internet got too loud... brands went beige. Exploring visual fatigue, calm trust, and slow-living aesthetics.',
+        imageUrl: '/assets/aistudio/3_781fb3b5.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-04',
+        title: 'Slide 04 — Brand Positioning',
+        caption: 'Why are brands turning to beige? Because calm, cohesive, and premium vibes sell across lifestyle, creator, and agency feeds.',
+        imageUrl: '/assets/aistudio/4_8f67a37e.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-05',
+        title: 'Slide 05 — Practical Value',
+        caption: 'How can you make your brand feel timeless? Actionable recommendations covering neutral bases, serif typography, tactile textures, and restrained accents.',
+        imageUrl: '/assets/aistudio/5_39be45fa.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-06',
+        title: 'Slide 06 — Expected Brand Benefits',
+        caption: 'What happens when your brand embraces simplicity? Everything aligns—supporting cohesion, calmer reading clarity, and intentional presence.',
+        imageUrl: '/assets/aistudio/6_28f2dd04.png',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'beige-edit-slide-07',
+        title: 'Slide 07 — Call to Action',
+        caption: 'Which color palette are you using this year? Save-and-comment closing frame encouraging brand discussions.',
+        imageUrl: '/assets/aistudio/7_23978858.png',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A seven-slide educational Instagram carousel exploring the resurgence of beige and neutral aesthetics in visual branding—bridging trend analysis, editorial layout systems, audience psychology, and actionable branding takeaways without sacrificing signature colour distinction.',
+    resultsOutcomes:
+      'Presented transparently as a self-initiated editorial portfolio project with a proposed three-day publishing sequence and a structured Instagram Insights evaluation framework. No live reach numbers, client metrics, or campaign outcomes are claimed.',
+
+    carouselCaseStudy: {
+      instagramHandleLabel: 'The Social Edit · Instagram Carousel',
+      aspectRatioLabel: '4:5 Portrait · 1080 × 1350',
+      slides: [
+        {
+          slideNumber: 1,
+          slideLabel: 'Slide 01',
+          slideTitle: 'Attention and Curiosity',
+          printedHeadline: 'Why is everyone suddenly using beige tones again? The 2025 Aesthetic Shift Explained.',
+          imageUrl: '/assets/aistudio/1_279454f6.png',
+          alt: 'Slide 01 (Page 01): Editorial architecture photograph tinted in deep burgundy with large cream serif headline asking Why is everyone suddenly using beige tones again? The 2025 Aesthetic Shift Explained.',
+          purpose:
+            'Capture immediate feed attention through a question-based opening paired with an unexpected deep burgundy architectural backdrop that challenges beige predictability.',
+          creativeObjective:
+            'Stop passive thumb-scrolling within the first second and establish editorial authority on visual branding trends.',
+          contentConcept:
+            'Open with an observation everyone on social feeds has noticed ("everyone is turning beige") without giving away the answer until the viewer swipes.',
+          designReasoning:
+            'Using an architectural burgundy reception backdrop creates rich contrast for oversized off-white serif lettering, while the Page 01 capsule marker and bottom three-star motif establish systematic series continuity.',
+          audiencePsychology:
+            'Triggers curiosity via pattern-interruption: viewers expect beige tones from the title, yet encounter commanding burgundy warmth—prompting cognitive engagement and a swipe.',
+          intendedAction:
+            'Pause mid-scroll and swipe smoothly from Slide 01 into Slide 02.',
+          marketingBenefit:
+            'Establishes high initial slide-to-slide retention so algorithmic feed ranking recognises meaningful dwell intent.',
+          relevantKpi: 'Initial Swipe-Through & Non-Follower Reach',
+        },
+        {
+          slideNumber: 2,
+          slideLabel: 'Slide 02',
+          slideTitle: 'Trend Awareness',
+          printedHeadline:
+            'Neutral & beige tones are dominating brand feeds again — calm, minimal, and timeless.',
+          imageUrl: '/assets/aistudio/2_70c527ef.png',
+          alt: 'Slide 02 (Page 02): Asymmetric fashion runway and street-style photography layered beside editorial burgundy backdrop reading Neutral & beige tones are dominating brand feeds again.',
+          purpose:
+            'Build shared relevance across industries and introduce the central shift from hyper-saturated graphics back to restrained editorial clarity.',
+          creativeObjective:
+            'Validate the trend across fashion and digital agency ecosystems before diagnosing its psychological root cause.',
+          contentConcept:
+            'Show how contemporary fashion and digital brands are retreating from loud visual chaos toward disciplined, calm presentation.',
+          designReasoning:
+            'Two overlapping fashion photographs on the left establish visual weight and motion hierarchy, balanced by oversized italic numeral 02 and clean right-aligned serif headline over solid Deep Burgundy (#5B0F1A).',
+          audiencePsychology:
+            'Creates instant validation ("I have seen brand feeds shifting too"), positioning the reader inside an industry-wide conversation rather than a niche opinion.',
+          intendedAction:
+            'Recognise the trend across familiar Instagram feeds and continue swiping to learn why it is happening.',
+          marketingBenefit:
+            'Frames the creator or social strategist as an observant cultural translator rather than just a graphic decorator.',
+          relevantKpi: 'Slide-02-to-03 Continuation Rate',
+        },
+        {
+          slideNumber: 3,
+          slideLabel: 'Slide 03',
+          slideTitle: 'Audience Psychology',
+          printedHeadline: 'When the internet got too loud... brands went beige.',
+          imageUrl: '/assets/aistudio/3_781fb3b5.png',
+          alt: 'Slide 03 (Page 03): Layered architectural study and minimalist mirror interiors on the right paired with heading When the internet got too loud... brands went beige.',
+          purpose:
+            'Explore the psychological connection between digital visual overload, consumer fatigue, simplicity, and shifting aesthetic preferences.',
+          creativeObjective:
+            'Shift the carousel from surface-level trend observation into persuasive consumer psychology and strategic storytelling.',
+          contentConcept:
+            'Contrast cluttered, noisy digital feeds with calm, tactile spatial serenity—explaining why muted palettes communicate quiet confidence and trust.',
+          designReasoning:
+            'Reversing the grid flips text left and interior photography right, sustaining reading momentum and showcasing interior-design calm within deep burgundy architectural framing.',
+          audiencePsychology:
+            'Appeals directly to scroll fatigue: audiences subconsciously associate visual restraint with emotional safety, authenticity, and considered craftsmanship.',
+          intendedAction:
+            'Pause to reflect on feed noise and align emotionally with intentional slow-living branding.',
+          marketingBenefit:
+            'Demonstrates psychological depth—elevating a design post into strategic brand advisory worth bookmarking or sharing with clients.',
+          relevantKpi: 'Average Slide Dwell Time & Shares',
+        },
+        {
+          slideNumber: 4,
+          slideLabel: 'Slide 04',
+          slideTitle: 'Brand Positioning',
+          printedHeadline:
+            'Why are brands turning to beige? Because calm, cohesive, and premium vibes sell.',
+          imageUrl: '/assets/aistudio/4_8f67a37e.png',
+          alt: 'Slide 04 (Page 04): Dual luxury portrait fashion photographs beside serif heading Why are brands turning to beige? Because calm, cohesive, and premium vibes sell.',
+          purpose:
+            'Connect colour psychology and tonal restraint directly with perceived brand positioning, audience trust, and commercial appeal.',
+          creativeObjective:
+            'Bridge aesthetic taste to practical marketing logic across lifestyle brands, personal creators, and agencies.',
+          contentConcept:
+            'Break down three distinct applications—elevated lifestyle positioning, creator grid cohesion, and calm agency professionalism—using neutral feed foundations.',
+          designReasoning:
+            'Editorial portraiture pairing silk neutrals with deep crimson gloves and gowns visually demonstrates how neutral foundations let signature brand accents command attention.',
+          audiencePsychology:
+            'Links personal business identity with aspirational poise, showing small brands they can signal premium value through discipline rather than budget size.',
+          intendedAction:
+            'Evaluate how neutral highlights, covers, and typography discipline affect first-impression trust on their own profile.',
+          marketingBenefit:
+            'Positions visual consistency as a commercial asset that directly shapes buyer confidence.',
+          relevantKpi: 'Carousel Completion & Profile Visits',
+        },
+        {
+          slideNumber: 5,
+          slideLabel: 'Slide 05',
+          slideTitle: 'Practical Value',
+          printedHeadline: 'How can you make your brand feel timeless? Start with beige.',
+          imageUrl: '/assets/aistudio/5_39be45fa.png',
+          alt: 'Slide 05 (Page 05): Three-image luxury product collage featuring fragrance bottle, deep burgundy Ferrari detail, and dial close-up alongside timeless branding instructions.',
+          purpose:
+            'Deliver concrete, save-worthy execution advice that readers can immediately apply to their next social template or rebrand brief.',
+          creativeObjective:
+            'Provide the concrete "how-to" payoff promised by the opening hook and referenced directly in the Instagram caption.',
+          contentConcept:
+            'Four actionable steps: pair warm neutral surfaces with editorial serifs (such as Recoleta or Canela styling), introduce tactile linen/paper/grain textures, and anchor with minimal accents (gold, taupe, or olive).',
+          designReasoning:
+            'A three-part luxury product collage (fragrance, automotive lacquer, horology dial) surrounds concise instructional copy—turning luxury material cues into concrete graphic takeaways.',
+          audiencePsychology:
+            'Actionable checklists trigger utilitarian bookmarking behaviour ("Save") because readers know they will need these exact texture and pairing notes later.',
+          intendedAction:
+            'Bookmark the post for future brand refreshes and inspect the product texture pairings.',
+          marketingBenefit:
+            'Transforms transient feed attention into a long-term reference asset—the strongest driver of Instagram Saves.',
+          relevantKpi: 'Saves (Primary Utility & Reference Metric)',
+        },
+        {
+          slideNumber: 6,
+          slideLabel: 'Slide 06',
+          slideTitle: 'Expected Brand Benefits',
+          printedHeadline:
+            'What happens when your brand embraces simplicity? Everything aligns.',
+          imageUrl: '/assets/aistudio/6_28f2dd04.png',
+          alt: 'Slide 06 (Page 06): Luxury packaging and fragrance photography on burgundy velvet paired with headline What happens when your brand embraces simplicity? Everything aligns.',
+          purpose:
+            'Illustrate how ongoing visual consistency can support recognition, feed clarity, and a cohesive Instagram presence without promising artificial shortcuts.',
+          creativeObjective:
+            'Synthesise why discipline across grid posts pays off in clearer storytelling and calmer audience perception.',
+          contentConcept:
+            'Frame simplicity as structural alignment across feed hierarchy, brand recall, and calmer audience experience rather than stripping away personality.',
+          designReasoning:
+            'Diagonal two-frame packaging collage anchors the left margin against an uninterrupted vertical column of serif momentum ("Everything aligns") and succinct summary copy.',
+          audiencePsychology:
+            'Reinforces resolution and aspirational clarity right before the closing interactive ask, priming the reader with a grounded sense of achievable order.',
+          intendedAction:
+            'Connect the technical tips from Slide 05 to the holistic brand impression they want their own feed to convey.',
+          marketingBenefit:
+            'Builds confidence in strategic social media design as an interconnected system rather than isolated posts.',
+          relevantKpi: 'Shares & Full-Deck Retention',
+        },
+        {
+          slideNumber: 7,
+          slideLabel: 'Slide 07',
+          slideTitle: 'Call to Action',
+          printedHeadline:
+            'Which color palette are you using this year? Tell us below. Save this post for your next rebrand idea!',
+          imageUrl: '/assets/aistudio/7_23978858.png',
+          alt: 'Slide 07 (Page 07): Three editorial frames showing fine jewellery, velvet packaging, and leather trench coat inviting comments and saves.',
+          purpose:
+            'Convert silent readers into active participants by inviting comments about their brand colour palette and prompting intentional Saves for rebrand planning.',
+          creativeObjective:
+            'Close the educational arc with dual low-friction actions: opinion sharing (Comments) and future reference preservation (Saves).',
+          contentConcept:
+            'Pair a friendly, specific question ("Which color palette are you using this year?") with an explicit memory cue ("Save this post for your next rebrand idea!").',
+          designReasoning:
+            'Triptych collage blending blush beige packaging with deep burgundy velvet and leather illustrates visually how warm neutrals and signature crimson coexist in practice.',
+          audiencePsychology:
+            'Identity-based questions ("which palette is yours?") invite effortless self-expression in comments because everyone working on a brand holds a colour preference.',
+          intendedAction:
+            'Comment their current or dream brand palette, tap Save for future reference, or visit the profile for more branding work.',
+          marketingBenefit:
+            'Drives conversation threads, sustained bookmark signals, and qualified profile discovery.',
+          relevantKpi: 'Comments, Saves & Profile Visits',
+        },
+      ],
+
+      projectOverviewSpec: {
+        projectName: 'The Beige Edit — The 2025 Aesthetic Shift Explained',
+        category: 'Social Media Management',
+        projectType: 'Educational Instagram Carousel',
+        industry: 'Digital Marketing, Brand Strategy and Visual Branding',
+        platform: 'Instagram',
+        contentFormat: 'Instagram Carousel — 7 Slides (1080 × 1350 · 4:5 Portrait)',
+        role: 'Social Media Strategist, Content Planner, Editorial Designer & Creative Director',
+        projectObjectiveSummary:
+          'To create educational and visually engaging Instagram content that helps business owners, creators, designers and marketers understand colour trends and make more intentional branding decisions.',
+        objectiveGoals: [
+          'Audience education',
+          'Meaningful engagement',
+          'Content saves',
+          'Organic sharing',
+          'Brand awareness',
+          'Creative discussions',
+          'Profile discovery',
+        ],
+        targetAudienceSummary:
+          'Business owners, creators, graphic designers, social media managers, startup founders, and marketing teams navigating visual direction in crowded digital feeds.',
+        creativeConcept:
+          '“Beige is the topic. Burgundy is the visual signature.” — Demonstrating how a brand can analyse minimalism while defending its own unmistakable visual DNA.',
+        contentStrategySummary:
+          'A seven-beat curiosity-to-action editorial arc supported by pre-launch audience polling (Day 01), full carousel delivery (Day 02), and community colour dialogue (Day 03).',
+        marketingChallenge:
+          'Beige and neutral branding education floods Instagram with identical cream templates—making it difficult for educational strategy posts to stand out visually or prove how to adopt calm aesthetics without erasing brand distinctiveness.',
+        proposedSolution:
+          'Author an educational 7-slide carousel framed inside a commanding Deep Burgundy (#5B0F1A) and Ivory (#F7F3EE) editorial identity, pairing consumer psychology with practical texture/typography guidance and a dual comment-and-save ending.',
+        editorialDisclaimer:
+          'Self-initiated editorial portfolio project authored independently to demonstrate social media strategy, visual storytelling, and carousel architecture. No external client name, campaign duration, publishing date, or commercial collaboration is implied or invented.',
+      },
+
+      creativeDirectionSpec: {
+        manifestoQuote: '“Beige is the topic. Burgundy is the visual signature.”',
+        leadNarrative:
+          'Rather than designing an educational carousel about beige minimalism on another predictable cream background, the visual system turns the topic itself into its own best lesson: Deep Burgundy commands attention in a beige-saturated feed while conveying stillness, craft, and deliberate authority.',
+        brandBalanceNarrative:
+          'The creative thesis illustrates a foundational rule for growing brands: adopting minimalist visual principles (generous negative space, calmer pacing, editorial restraint) does not require abandoning your signature colour. Neutral photography, ivory typography, and structured asymmetry establish spacious calm while Burgundy preserves unmistakable identity across all seven slides.',
+        showcasePillars: [
+          {
+            title: 'Luxury Editorial Aesthetics',
+            detail:
+              'Full-bleed architectural opening followed by magazine-grade spread pacing inspired by print lookbooks and high-fashion monographs.',
+          },
+          {
+            title: 'Burgundy Colour Psychology',
+            detail:
+              'Deep Burgundy (#5B0F1A) communicates maturity, confidence, intentional warmth, and tactile richness—replacing loud neon hype with grounded presence.',
+          },
+          {
+            title: 'Neutral Colour Inspiration',
+            detail:
+              'Warm neutrals, travertine/ivory surfaces, and soft neutral backdrops inside the editorial photographs provide breathing room without washing out the feed.',
+          },
+          {
+            title: 'Minimalist Visual Storytelling',
+            detail:
+              'One central insight per slide keeps reading friction near zero—respecting mobile thumb speed while rewarding slower study.',
+          },
+          {
+            title: 'Fashion Photography References',
+            detail:
+              'Monochrome burgundy tailoring, trench coats, silk eveningwear, and poised portraiture model how neutral foundations amplify bold signature accents.',
+          },
+          {
+            title: 'Interior Design References',
+            detail:
+              'Quiet reception architecture, geometric mirrors, and calm reading desks link visual colour theory to spatial serenity and slow-living aesthetics.',
+          },
+          {
+            title: 'Luxury Product Photography',
+            detail:
+              'Tactile fragrance glass, deep lacquered automotive contours, dials, fine jewellery, and velvet packaging translate abstract colour theory into physical craft cues.',
+          },
+          {
+            title: 'Typography Hierarchy',
+            detail:
+              'Oversized high-contrast serifs command attention, expressive italic numerals anchor slide order, and clean geometric sans-serif copy safeguards mobile legibility.',
+          },
+          {
+            title: 'Asymmetrical Compositions',
+            detail:
+              'Alternating left-text and right-text spreads prevent visual monotony across seven swipes, naturally guiding the eye toward the right-hand swipe edge.',
+          },
+          {
+            title: 'Photographic Image Layering',
+            detail:
+              'Overlapping two-to-three rectangular editorial plates create subtle depth and collage rhythm without cluttered borders or distracting stickers.',
+          },
+          {
+            title: 'Consistent Visual Identity',
+            detail:
+              'Recurring top-left rounded Page 01–07 capsule pills and anchored bottom-right three-star ornaments lock every slide into one unmistakable series.',
+          },
+        ],
+        paletteSwatches: [
+          {
+            name: 'Deep Burgundy',
+            hex: '#5B0F1A',
+            purpose:
+              'Primary signature canvas across Slides 02–07—replacing predictable beige slides with unforgettable authority and rich contrast.',
+          },
+          {
+            name: 'Espresso Brown',
+            hex: '#3B2A24',
+            purpose:
+              'Earthy shadow anchor connecting dark wood architectural details, leather textures, and warm neutral editorial warmth.',
+          },
+          {
+            name: 'Warm Beige',
+            hex: '#D8C3A5',
+            purpose:
+              'Soft neutral bridge echoed within marble veined stones, silk attire, jewellery cushions, and light-toned subject references.',
+          },
+          {
+            name: 'Champagne Gold',
+            hex: '#C6A56D',
+            purpose:
+              'Restrained metallic accent reflected in brass sconces, watch dials, architectural lighting seams, and fine hardware.',
+          },
+          {
+            name: 'Ivory',
+            hex: '#F7F3EE',
+            purpose:
+              'High-clarity typography, outlined Page 01–07 markers, italic numerals, and clean reading contrast against Deep Burgundy.',
+          },
+        ],
+        typographyNotes: [
+          {
+            element: 'Large Display Serif Headlines',
+            sample: '“Why is everyone suddenly using beige tones again?”',
+            reasoning:
+              'High-contrast editorial serif headlines carry magazine weight—stopping rapid feed scrolling and establishing timeless authority over loud trend aesthetics.',
+          },
+          {
+            element: 'Expressive Italic Numerals (02–07)',
+            sample: '02 · 03 · 04 · 05 · 06 · 07',
+            reasoning:
+              'Generously scaled italic numerals create instant progression landmarks, rewarding viewers with a clear visual rhythm as they swipe from insight to takeaway.',
+          },
+          {
+            element: 'Clean Sans-Serif Body Copy',
+            sample: 'Clarity on 390px Mobile & 4:5 Feed Preview',
+            reasoning:
+              'Unornamented sans-serif paragraphs keep psychological explanations and typography tips effortless to scan on small smartphone viewports.',
+          },
+          {
+            element: 'Consistent Page Markers & Star Signature',
+            sample: 'Page 01  ·  ✳ ✳ ✳',
+            reasoning:
+              'The thin-stroke oval Page indicator top-left and three-star signature bottom-right frame every single slide identically, turning seven independent compositions into one cohesive folio.',
+          },
+        ],
+        artworkPreservationNote:
+          'All seven slides are displayed intact in their original 4:5 (1080 × 1350) editorial compositions with zero cropping, zero colour filters, and zero UI overlays obscuring the artwork.',
+      },
+
+      socialStrategySpec: {
+        targetAudiences: [
+          'Social media managers',
+          'Graphic designers',
+          'Content creators',
+          'Small business owners',
+          'Startup founders',
+          'Branding agencies',
+          'Fashion and lifestyle brands',
+          'Entrepreneurs',
+          'Digital marketing professionals',
+        ],
+        contentPillars: [
+          {
+            title: 'Educational Content',
+            focus: 'Breaking down why colour aesthetics shift and translating design theory into plain business language.',
+          },
+          {
+            title: 'Trend Analysis',
+            focus: 'Examining the 2025 pivot away from overstimulated feeds back toward composed visual simplicity.',
+          },
+          {
+            title: 'Brand Psychology',
+            focus: 'Connecting scroll fatigue, emotional trust, and understated poise directly to audience behaviour.',
+          },
+          {
+            title: 'Visual Branding',
+            focus: 'Demonstrating how signature brand colours and calm neutrals coexist coherently on social feeds.',
+          },
+          {
+            title: 'Design Education',
+            focus: 'Actionable advice on font hierarchy, paper/linen textures, and minimal accent discipline (Slide 05).',
+          },
+          {
+            title: 'Audience Engagement',
+            focus: 'Interactive polls and direct palette questions turning passive viewers into active conversation threads.',
+          },
+          {
+            title: 'Creative Inspiration',
+            focus: 'Cross-disciplinary visual mood cues spanning fashion, architecture interiors, and luxury packaging.',
+          },
+        ],
+        strategyLevers: [
+          {
+            title: 'Curiosity-Driven Hooks',
+            description:
+              'Slide 01 opens with a relatable cultural question paired with unexpected burgundy imagery to interrupt autopilot scrolling.',
+          },
+          {
+            title: 'Problem Identification',
+            description:
+              'Slide 03 names shared internet noise and visual exhaustion before introducing minimalist solutions.',
+          },
+          {
+            title: 'Audience Psychology',
+            description:
+              'Connects tonal restraint to perceived reliability, buyer calm, and premium positioning across niches.',
+          },
+          {
+            title: 'Educational Storytelling',
+            description:
+              'Sequences the deck logically: Hook → Observation → Cause → Positioning → How-To → Outcome → CTA.',
+          },
+          {
+            title: 'Practical Recommendations',
+            description:
+              'Slide 05 delivers concrete typography, texture, and accent guidance readers can save for their next brief.',
+          },
+          {
+            title: 'Visual Consistency',
+            description:
+              'Alternating asymmetrical spreads anchored by fixed Page pills and burgundy surfaces make every swipe feel authored.',
+          },
+          {
+            title: 'Save-Worthy Information',
+            description:
+              'The caption explicitly points readers to Page 05 and closes on Slide 07 with a purposeful Save reminder.',
+          },
+          {
+            title: 'Interactive Calls to Action',
+            description:
+              'Pre-launch polls and comment prompts turn brand identity aesthetics into low-barrier two-way dialogue.',
+          },
+        ],
+        publishingPlan: [
+          {
+            dayLabel: 'Day 01 · Pre-Launch',
+            title: 'Curiosity Colour Preference Poll',
+            format: 'Proposed Supporting Content · Instagram Story',
+            isProposedSupporting: true,
+            pollQuestion: 'Which aesthetic represents your brand?',
+            pollOptions: ['Option A — Soft Neutrals', 'Option B — Bold Colours'],
+            description:
+              'Warm up Story viewers 24 hours ahead by inviting a one-tap aesthetic preference choice—priming audiences to look out for the full breakdown.',
+            focusSignals: ['Story Engagement', 'Topic Priming', 'Audience Pulse'],
+          },
+          {
+            dayLabel: 'Day 02 · Anchor Post',
+            title: 'The Beige Edit — Full 7-Slide Carousel',
+            format: 'Main Instagram Carousel · 7 Slides',
+            isProposedSupporting: false,
+            description:
+              'Publish all seven original slides together as ONE complete Instagram Carousel anchored by a hook-led educational caption targeting saves, shares, and thoughtful comments.',
+            focusSignals: ['Saves', 'Organic Shares', 'Comments', 'Carousel Swipe Depth'],
+          },
+          {
+            dayLabel: 'Day 03 · Follow-Up',
+            title: 'Signature Brand Colour Dialogue',
+            format: 'Proposed Supporting Content · Instagram Story',
+            isProposedSupporting: true,
+            description:
+              'Re-share Slide 01 or Slide 05 with a reply box inviting audiences to share their signature brand colour and discuss how they keep identity intact.',
+            focusSignals: ['DM Replies', 'Profile Discovery', 'Community Discussion'],
+          },
+        ],
+      },
+
+      captionHashtagSpec: {
+        captionText: `Would you recognise your favourite brand if it switched to beige tomorrow?
+
+A quieter colour palette can give a product room to stand out. But a brand still needs something you remember.
+
+I kept burgundy across these seven slides to explore how brands can embrace simplicity while maintaining their own visual identity.
+
+Swipe to Page 05 for ideas on typography, textures and accent colours.
+
+Save this post for your next brand refresh and tell me which colour you would keep.`,
+        hashtags: [
+          '#SocialMediaStrategy',
+          '#VisualBranding',
+          '#BrandIdentity',
+          '#ColourPsychology',
+          '#CarouselDesign',
+          '#ContentMarketing',
+          '#GraphicDesign',
+          '#BrandStrategy',
+          '#DigitalMarketing',
+          '#CreativeDirection',
+        ],
+        strategyBreakdown: [
+          {
+            element: 'Opening Curiosity Hook',
+            role: '“Would you recognise your favourite brand if it switched to beige tomorrow?” mirrors Slide 01’s curiosity trigger above the caption fold.',
+          },
+          {
+            element: 'Signature Identity Thesis',
+            role: 'Explains why burgundy anchors the deck—turning a visual design choice directly into a memorable strategic insight.',
+          },
+          {
+            element: 'Directional Swipe Teaser (Page 05)',
+            role: 'Gives skimmers a concrete reason to swipe past Slide 04 right toward Slide 05’s practical typography and texture recommendations.',
+          },
+          {
+            element: 'Dual Save + Comment CTA & Tiered Hashtags',
+            role: 'Combines future utility (“Save this post...”) with personal expression (“which colour you would keep”), while 10 focused hashtags support topical Search & Explore discovery.',
+          },
+        ],
+      },
+
+      performanceMeasurementSpec: {
+        sectionHeading: 'Performance Measurement Strategy',
+        statusBanner:
+          'Concept & Strategy Deliverable · No Live Campaign Results or Fabricated Analytics Displayed',
+        distinctionNote:
+          'Because this is an unpublished editorial portfolio project rather than a live paid or client campaign, genuine Instagram Insights metrics are not yet available. Below is the structured diagnostic methodology that would evaluate real post-launch Instagram Insights exports—strictly separating expected strategic benefits from verified live outcomes.',
+        coreIndicators: [
+          {
+            metric: 'Saves',
+            signalLabel: 'Utility Indicator',
+            evaluationExplanation:
+              'Measures long-term educational value—specifically whether Slide 05’s practical tips and Slide 07’s reminder compel users to bookmark the carousel for future brand refreshes.',
+          },
+          {
+            metric: 'Shares',
+            signalLabel: 'Distribution Indicator',
+            evaluationExplanation:
+              'Measures content relevance and organic distribution via DM or Story reshares among designers, founders, and marketing teams discussing trend direction.',
+          },
+          {
+            metric: 'Comments',
+            signalLabel: 'Dialogue Indicator',
+            evaluationExplanation:
+              'Captures genuine audience participation, creative opinions, and colour-palette preferences sparked by Slide 07 and the closing caption question.',
+          },
+          {
+            metric: 'Profile Visits',
+            signalLabel: 'Discovery Indicator',
+            evaluationExplanation:
+              'Signals deeper interest in exploring more visual strategy work, case studies, or design services after reading through the full carousel.',
+          },
+          {
+            metric: 'Reach',
+            signalLabel: 'Visibility Indicator',
+            evaluationExplanation:
+              'Tracks total unique accounts discovering the post across home feeds, hashtagged searches, and algorithmic suggested placements.',
+          },
+        ],
+        supportingInsightsMetrics: [
+          {
+            metric: 'Impressions',
+            role: 'Evaluates repeat slide exposure—for example when algorithmic carousel re-delivery surfaces Slide 02 to users who skipped Slide 01.',
+          },
+          {
+            metric: 'Overall Engagement',
+            role: 'Assessed via native Instagram Insights interactions relative to Accounts Reached, weighted toward high-intent Saves and Shares.',
+          },
+          {
+            metric: 'Likes',
+            role: 'Fast top-of-funnel sentiment signal acknowledging visual appeal of the burgundy editorial photography.',
+          },
+          {
+            metric: 'Follower Growth',
+            role: 'Observes qualified follows originating directly from the post’s Insights breakdown when visitors seek ongoing design strategy.',
+          },
+        ],
+      },
+
+      finalStorySpec: {
+        challenge:
+          'Communicating the 2025 surge of beige and neutral aesthetics without designing another generic beige template that disappears into the very trend it critiques—preserving unmistakable creative identity while teaching minimalism.',
+        strategy:
+          'Anchor the entire educational series around a disciplined editorial thesis (“Beige is the topic. Burgundy is the visual signature.”), supported by curiosity hooks, digital-noise psychology, actionable craft tips, and a proposed 3-day Instagram Story + Carousel loop.',
+        execution:
+          'Structured and sequenced seven 4:5 (1080 × 1350) editorial spreads featuring oversized serif hooks, italic slide numerals 02–07, layered fashion/interior/product photography, consistent Page markers, and targeted caption + hashtag copy.',
+        outcome:
+          'Delivers a complete, ready-to-publish seven-slide educational Instagram carousel backed by a three-day rollout plan and a transparent Instagram Insights measurement framework—designed to support Saves, Shares, meaningful dialogue, and profile discovery upon publication.',
+        learnings: [
+          {
+            title: 'Importance of Visual Consistency',
+            insight:
+              'Anchored Burgundy grounds, capsule Page markers, and repeating star marks allow varied photography genres (interiors, fashion, products) to read as one cohesive series.',
+          },
+          {
+            title: 'Importance of Audience Psychology',
+            insight:
+              'Naming digital visual fatigue before offering colour theory connects design aesthetics directly to why overwhelmed buyers crave calmer feeds.',
+          },
+          {
+            title: 'Role of Educational Content',
+            insight:
+              'Framing visual choices around brand trust and perception positions social content as strategic insight rather than decorative graphics.',
+          },
+          {
+            title: 'Effectiveness of Strong Opening Hooks',
+            insight:
+              'An open question paired with unexpected deep colour contrast pauses fast scrollers far more reliably than passive topic labels.',
+          },
+          {
+            title: 'Importance of Actionable Information',
+            insight:
+              'Dedicated practical takeaways (typography styles, textures, restrained accents on Slide 05) give audiences a tangible reason to bookmark.',
+          },
+          {
+            title: 'Value of Strategic Calls to Action',
+            insight:
+              'Pairing a reflective question with a direct Save nudge respects different engagement habits—capturing both active commenters and quiet bookmarkers.',
+          },
+          {
+            title: 'Identity Within Trends',
+            insight:
+              'Brands never have to surrender their recognisable colours to feel modern; adopting calmer layout discipline preserves both relevance and recall.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'hunky-dory',
+    slug: 'hunky-dory',
+    order: 1,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Hunky Dory',
+    brandName: 'Hunky Dory · Dalhousie Hills by Elite',
+    subtitle: 'Resort & Travel Marketing',
+    industry: 'Resort & Travel Marketing',
+    mediaType: 'Instagram Carousel · 2 Slides',
+    projectTypeLabel: 'Resort & Travel Social Case Study',
+    contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“Where would I spend a quiet weekend?” An Instagram visual sequence pairing an aerial hillside resort view with a warm timber bedroom walkthrough for weekend getaway planners.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Resort & Travel Storytelling',
+      'Visual Direction',
+      'Reel & Still Sequencing',
+      'Instagram Strategy',
+    ],
+    role: 'Content strategy, visual storytelling, and media sequencing',
+    tools: ['Instagram', 'Graphic Design', 'Short-Form Video'],
+    yearLabel: 'Resort & Travel Marketing',
+
+    coverImageUrl: '/assets/aistudio/4_cf8a72e6.jpg',
+    coverAlt:
+      'Hunky Dory, Dalhousie Hills by Elite aerial hillside vista showing red-roofed resort cottages surrounded by green slopes and an outdoor swimming pool.',
+    coverArtworkKey: 'elite-hunky-dory',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'hunky-dory-slide-01',
+        title: 'Hunky Dory — Aerial Hills & Pool Creative',
+        caption:
+          'The aerial view places the pool among the hills, giving weekend travellers a reason to save the resort.',
+        imageUrl: '/assets/aistudio/4_cf8a72e6.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“Where would I spend a quiet weekend?” Pairing an elevated poolside hillside panorama with a practical timber-interior bedroom clip moves weekend travellers from scenic daydreaming toward asking about room availability.',
+    resultsOutcomes:
+      'Verified Instagram Insights and room-enquiry records are unavailable. Measurement focuses on room enquiries for specific dates and getaway saves.',
+
+    singleBrandCaseStudy: {
+      brandName: 'Hunky Dory',
+      sector: 'Resort & Travel Marketing',
+      platform: 'Instagram',
+      contentScope: '1 Still Creative · 1 Short Video (02 Slides)',
+      audienceQuestion: 'Where would I spend a quiet weekend?',
+      creativeObjective:
+        'Convert passive scenic travel scrolling into saved stay ideas and direct room-availability enquiries for specific weekend dates.',
+      focusSummary: 'Hill-resort storytelling, still-to-room pacing, and stay discovery',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Pool blue, forest green and warm wood',
+        swatches: [
+          { label: 'Pool Blue', hex: '#78A6BD' },
+          { label: 'Forest Green', hex: '#4B694E' },
+          { label: 'Warm Wood', hex: '#865336' },
+          { label: 'Terracotta Roof', hex: '#8B2C22' },
+        ],
+        typographySample: 'HUNKY DORY · Escape to quiet hills and wake up outdoors',
+        typographyNotes:
+          'Clean display titling sits in the upper margin over natural hill depth, pairing light invitation sublines with uncluttered reading contrast so outdoor scenery stays unobstructed.',
+        lightingAndFraming:
+          'Slide 01 uses crisp daylight aerial framing that maps slope, pine canopy, cottages, and pool in a single glance; Slide 02 transitions indoors into warm tungsten bedside lighting around the wooden staircase.',
+        positioningChoice:
+          'Keeping the outdoor swimming pool anchored directly beneath terraced hill buildings turns an abstract “quiet getaway” wish into an identifiable destination property worth bookmarking.',
+      },
+      strategy: {
+        intendedAudience:
+          'Weekend travellers, couples, and urban families looking for an accessible hill-station break with comfortable rooms.',
+        positioning:
+          'A restorative Dalhousie Hills escape where outdoor nature and warm cabin-like interior comfort are visible side by side.',
+        contentPillars: [
+          'Hillside escape & poolside scenery',
+          'Practical room walkthroughs & interior comfort',
+          'Seasonal weekend availability prompts',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Scenery Poll on Stories',
+            format: 'Instagram Story Poll (Proposed)',
+            purpose:
+              'Warm up followers at the start of the workweek by surfacing weekend travel cravings before introducing the property stay.',
+            callToAction: 'Tap your ideal morning view: Poolside hills or forest balcony.',
+            pollQuestion: 'Where would you spend this weekend?',
+            pollOptions: ['Hillside pool view', 'Cosy timber room'],
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Room Walkthrough Reveal',
+            format: 'Short Vertical Reel (Slide 02)',
+            purpose:
+              'Answer how the rooms actually look inside once the outdoor hills capture initial interest.',
+            callToAction: 'Save this stay walkthrough for your upcoming hill break.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Weekend Availability Prompt',
+            format: 'Instagram Story + Direct Message Cue (Proposed)',
+            purpose:
+              'Nudge warm savers who viewed Monday and Wednesday posts to ask about open rooms for specific weekend dates.',
+            callToAction: 'Reply with your preferred weekend dates to check room availability.',
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 establishes broad geographic scale with the hills and pool so weekend travellers pause and save. Slide 02 steps immediately inside the wood-panelled bedroom, turning curiosity into a concrete answer about where guests sleep.',
+        completedWorkNote:
+          'Completed portfolio deliverables include the vertical hillside aerial creative and the indoor bedroom staircase clip presented in Section 05 below (without claiming authorship of raw filming or property account management).',
+        futureShootSuggestions:
+          'For an upcoming shoot, capture morning mist lifting over the pool deck followed by an unhurried kettle-and-balcony clip, a clean check-in guide Story, and a seasonal Packing & Views Highlight.',
+        productionChecklist: [
+          'Keep scenic horizons framed above caption text zones in 4:5 and 9:16 exports',
+          'Maintain natural greens and warm timber colour balance without harsh saturation',
+          'Pair every exterior mood post with a clear room or amenity detail',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Still Creative',
+          src: '/assets/aistudio/4_cf8a72e6.jpg',
+          alt: 'Hunky Dory, Dalhousie Hills vertical creative showing hillside resort buildings overlooking forested hills and an outdoor swimming pool.',
+          editorialNote:
+            'The aerial view places the pool among the hills, giving weekend travellers a reason to save the resort.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'video',
+          formatLabel: 'Short Video',
+          src: '/assets/aistudio/5_f39da9d6.mp4',
+          alt: 'Hunky Dory bedroom interior video featuring warm wood panels, a curved staircase, and soft bedside glow.',
+          videoDescription:
+            'Short vertical interior walkthrough revealing the warm timber-clad guest bedroom, spiral wooden stairs, and prepared bedding.',
+          editorialNote:
+            'The bedroom clip brings the idea of a getaway down to a practical detail. Guests can see the room they might ask about.',
+        },
+      ],
+      performance: {
+        unavailableStatement:
+          'Verified Instagram Insights and campaign results for Hunky Dory are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Room enquiries for specific dates',
+        goalSignals: [
+          {
+            signal: 'Room enquiries for specific dates',
+            intendedGoal:
+              'Primary conversion goal: measure how many Story replies and direct messages ask about concrete check-in dates.',
+          },
+          {
+            signal: 'Saves on aerial getaway posts',
+            intendedGoal:
+              'Measure bookmark intent from weekend travellers building trip lists for future breaks.',
+          },
+          {
+            signal: 'Video completion on bedroom walkthrough',
+            intendedGoal:
+              'Confirm viewers watch through the staircase and room reveal rather than dropping off after the exterior shot.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Turn a broad desire for a quiet mountain weekend into concrete curiosity about an actual property stay.',
+        strategy:
+          'Lead with the aerial hill-and-pool escape, then answer where guests sleep through a focused room clip and scenery-poll-to-availability sequence.',
+        execution:
+          'Paired one daylight aerial resort creative with one timber bedroom walkthrough inside a focused two-slide experience.',
+        outcome:
+          'Produced a clear resort storytelling sequence ready for date-led enquiries; live bookings and Insights are omitted as unverified.',
+        learnings:
+          'Next, A/B test opening with the timber bedroom clip versus the aerial pool creative to see which generates more room enquiries for specific dates.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'the-kurki-heritage',
+    slug: 'the-kurki-heritage',
+    order: 2,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'The Kurki Heritage',
+    brandName: 'The Kurki Heritage by Elite',
+    subtitle: 'Heritage Hospitality',
+    industry: 'Heritage Hospitality',
+    mediaType: 'Instagram Carousel · 2 Slides',
+    projectTypeLabel: 'Heritage Dining & Leisure Case Study',
+    contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“What could a group do here beyond the meal?” Pairing a landmark red-arch Jaipur façade with an indoor billiards preview to encourage group dining evenings.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Heritage Brand Direction',
+      'Group Dining Strategy',
+      'Visual Storytelling',
+      'Short-Form Video Sequencing',
+    ],
+    role: 'Content strategy, visual direction, and slide pacing',
+    tools: ['Instagram', 'Graphic Design', 'Short-Form Video'],
+    yearLabel: 'Heritage Hospitality',
+
+    coverImageUrl: '/assets/aistudio/1_81a9a595.jpg',
+    coverAlt:
+      'The Kurki Heritage architectural façade featuring red arches, white fluted column walls, striped awnings, and fine-dining typography.',
+    coverArtworkKey: 'elite-kurki',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'kurki-heritage-slide-01',
+        title: 'The Kurki Heritage — Arched Façade Creative',
+        caption:
+          'The red arches and ivory façade give Jaipur diners a landmark to recognise when they arrive.',
+        imageUrl: '/assets/aistudio/1_81a9a595.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“What could a group do here beyond the meal?” Introducing The Kurki Heritage through its unmistakable red-and-ivory exterior before stepping indoors to the billiards room gives social groups an evening reason to linger.',
+    resultsOutcomes:
+      'Verified Instagram Insights and table-reservation metrics are unavailable. Measurement centres on group dining enquiries and saves.',
+
+    singleBrandCaseStudy: {
+      brandName: 'The Kurki Heritage',
+      sector: 'Heritage Hospitality',
+      platform: 'Instagram',
+      contentScope: '1 Still Creative · 1 Short Video (02 Slides)',
+      audienceQuestion: 'What could a group do here beyond the meal?',
+      creativeObjective:
+        'Highlight unmistakable heritage arrival architecture alongside indoor group leisure so diners consider booking an extended group evening.',
+      focusSummary: 'Heritage arrival landmark cues paired with indoor billiards leisure',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Heritage red, ivory and warm gold',
+        swatches: [
+          { label: 'Heritage Red', hex: '#8C1D22' },
+          { label: 'Ivory Wall', hex: '#E8E0D4' },
+          { label: 'Warm Gold', hex: '#C7A054' },
+          { label: 'Billiards Green', hex: '#284934' },
+        ],
+        typographySample: 'THE KURKI HERITAGE · Experience architectural dining & leisure',
+        typographyNotes:
+          'Structured uppercase serif headlines anchor brand authority above crisp secondary invitation text and balanced lower contact strips.',
+        lightingAndFraming:
+          'Slide 01 isolates bright daylight contrast between terracotta-red scalloped arches and fluted ivory masonry; Slide 02 shifts indoors beneath focused warm pendant lights over green baize.',
+        positioningChoice:
+          'Framing the front archways clearly as a street-facing landmark builds instant recognition for first-time Jaipur guests before revealing leisure entertainment inside.',
+      },
+      strategy: {
+        intendedAudience:
+          'Jaipur dining groups, friends celebrating milestones, and families seeking heritage character paired with unhurried leisure.',
+        positioning:
+          'More than a standard dinner reservation—an architectural heritage destination designed for multi-hour group gatherings.',
+        contentPillars: [
+          'Architectural landmark arrival & façade heritage',
+          'After-dinner indoor leisure & billiards room atmosphere',
+          'Group dining table planning & group Q&A',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Façade Feature Post',
+            format: 'Static Landmark Creative (Slide 01)',
+            purpose:
+              'Establish instant architectural recall so local diners recognise the red arches and ivory walls across Jaipur.',
+            callToAction: 'Save this landmark entrance for your next dinner meet-up.',
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Inside the Billiards Room',
+            format: 'Short Vertical Reel (Slide 02)',
+            purpose:
+              'Answer what groups can do before or after eating—moving the venue from a 60-minute meal to a full evening plan.',
+            callToAction: 'Tag the friend who owes your group a rematch.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Group Dining Q&A Sticker',
+            format: 'Instagram Story Q&A Box (Proposed)',
+            purpose:
+              'Make it effortless for weekend group planners to ask about table capacity, billiards availability, and arrival timings.',
+            callToAction: 'Drop your weekend group size or table question right here.',
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 anchors physical arrival through the red arches and ivory façade. Slide 02 pivots smoothly into the pendant-lit billiards room so groups see a relaxed activity waiting beyond dinner.',
+        completedWorkNote:
+          'Completed portfolio materials comprise the heritage façade still creative and the indoor billiards room clip presented inside Section 05 without extrapolating external production credits.',
+        futureShootSuggestions:
+          'Next, film friends breaking a rack at dusk beside warm tea or starter plates, add a quick table-to-billiards walking transition Reel, and save FAQs inside a Visit & Groups Highlight.',
+        productionChecklist: [
+          'Keep exterior typography clear of arched doorway silhouettes and fluted columns',
+          'Preserve authentic pendant glow over dark woodwork in low-light video edits',
+          'Surface group-friendly seating and billiards availability in Story Prompts',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Still Creative',
+          src: '/assets/aistudio/1_81a9a595.jpg',
+          alt: 'The Kurki Heritage vertical façade creative showing bold red arches, fluted ivory walls, awning stripes, and dining invitation text.',
+          editorialNote:
+            'The red arches and ivory façade give Jaipur diners a landmark to recognise when they arrive.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'video',
+          formatLabel: 'Short Video',
+          src: '/assets/aistudio/3_b1f543e0.mp4',
+          alt: 'The Kurki Heritage billiards room short video featuring a green pool table beneath warm pendant lamps.',
+          videoDescription:
+            'Short vertical clip inside the property’s indoor billiards room lit by suspended warm pendant fixtures.',
+          editorialNote:
+            'A glimpse of the billiards room gives groups a reason to consider spending more of the evening at the property.',
+        },
+      ],
+      performance: {
+        unavailableStatement:
+          'Verified Instagram Insights and campaign results for The Kurki Heritage are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Group dining enquiries',
+        goalSignals: [
+          {
+            signal: 'Group dining enquiries',
+            intendedGoal:
+              'Track DMs and Story question submissions asking for tables of four or more alongside leisure access.',
+          },
+          {
+            signal: 'Shares in group chats',
+            intendedGoal:
+              'Gauge how often friends forward the façade + billiards pairing while choosing where to spend Friday or Saturday night.',
+          },
+          {
+            signal: 'Replays on billiards reveal clip',
+            intendedGoal:
+              'Test whether activity-led hospitality clips hold stronger repeat views than static exterior invitations alone.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Give dining groups a clear reason to choose The Kurki Heritage for an entire evening rather than a quick meal.',
+        strategy:
+          'Pair an iconic red-and-ivory arrival view with indoor billiards leisure through a façade feature, clip, and group Q&A cadence.',
+        execution:
+          'Matched a vertical exterior landmark post with an indoor pendant-lit billiards clip in an isolated two-slide viewer.',
+        outcome:
+          'Created a focused architectural-to-leisure portfolio story; booking conversions remain unverified without Insights access.',
+        learnings:
+          'Next, test leading with the lively billiards table clip on Friday afternoons to compare group enquiry volume against the façade opening.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'the-elites',
+    slug: 'the-elites',
+    order: 3,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'The Elite’s',
+    brandName: 'The Elite’s · Jhotwara',
+    subtitle: 'Hotel & Banquet Marketing',
+    industry: 'Hotel & Banquet Marketing',
+    mediaType: 'Instagram Carousel · 2 Slides',
+    projectTypeLabel: 'Hospitality & Event Venue Case Study',
+    contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“Can guests stay in the same place as the celebration?” Combining a circular multi-space overview with a chandelier banquet clip for event planners and families.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Event Venue Positioning',
+      'Multi-Space Storytelling',
+      'Instagram Content Planning',
+      'Short-Form Video Framing',
+    ],
+    role: 'Content strategy, spatial storytelling, and carousel curation',
+    tools: ['Instagram', 'Graphic Design', 'Short-Form Video'],
+    yearLabel: 'Hotel & Banquet Marketing',
+
+    coverImageUrl: '/assets/aistudio/5_7ccc9e44.jpg',
+    coverAlt:
+      'The Elite’s Jhotwara graphic over charcoal presenting circular views of a blue-accented guest bedroom, reception counter, and crystal chandelier banquet hall.',
+    coverArtworkKey: 'elite-jhotwara',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'the-elites-slide-01',
+        title: 'The Elite’s — Rooms, Reception & Hall Collage',
+        caption:
+          'Putting the guest room, reception and hall together helps families assess the property for both hosting and staying.',
+        imageUrl: '/assets/aistudio/5_7ccc9e44.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“Can guests stay in the same place as the celebration?” By uniting guest accommodation, welcome reception, and banquet scale in one frame—and walking beneath the main chandelier—The Elite’s addresses family hosting questions directly.',
+    resultsOutcomes:
+      'Verified Instagram Insights and venue booking numbers are unavailable. Measurement centres on event-date and venue visit requests.',
+
+    singleBrandCaseStudy: {
+      brandName: 'The Elite’s',
+      sector: 'Hotel & Banquet Marketing',
+      platform: 'Instagram',
+      contentScope: '1 Still Creative · 1 Short Video (02 Slides)',
+      audienceQuestion: 'Can guests stay in the same place as the celebration?',
+      creativeObjective:
+        'Reassure wedding families and event organisers that overnight stays, reception hospitality, and chandelier banquet hosting live under one roof.',
+      focusSummary: 'Combined accommodation & banquet communication for family planners',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Charcoal, white, blue and chandelier gold',
+        swatches: [
+          { label: 'Charcoal', hex: '#2D2E30' },
+          { label: 'Crisp White', hex: '#F6F5F0' },
+          { label: 'Guestroom Blue', hex: '#1C4B7A' },
+          { label: 'Chandelier Gold', hex: '#C7A34E' },
+        ],
+        typographySample: 'THE ELITE’S · Hosted celebrations & comfortable overnight stays',
+        typographyNotes:
+          'Bold centered white title typography paired with delicate script flourishes stands cleanly against deep charcoal, framing circular insets without visual crowding.',
+        lightingAndFraming:
+          'Slide 01 anchors bright white circular frames over matte charcoal for instant cross-room comparison; Slide 02 uses wide vertical perspective to capture warm ceiling chandeliers spanning dressed red-and-gold round tables.',
+        positioningChoice:
+          'Circular inset cropping puts sleeping quarters, front desk service, and celebration tables at equal visual rank—immediately solving logistical doubts before an organiser scrolls past.',
+      },
+      strategy: {
+        intendedAudience:
+          'Wedding families, birthday and anniversary hosts, and local event planners evaluating all-in-one Jaipur venues.',
+        positioning:
+          'A unified hotel and banquet property designed so out-of-town relatives stay comfortably right beside the celebration floor.',
+        contentPillars: [
+          'All-in-one stay & celebration convenience',
+          'Banquet table spacing & chandelier scale',
+          'Pre-visit clarity on guest reception & setup',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Guest Room & Property Overview',
+            format: 'Multi-Circle Comparison Post (Slide 01)',
+            purpose:
+              'Establish fast clarity that the venue offers rooms alongside event facilities rather than hall rental alone.',
+            callToAction: 'Save this venue check if you are hosting out-of-town guests.',
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Chandelier Banquet Walkthrough',
+            format: 'Vertical Hall Clip (Slide 02)',
+            purpose:
+              'Let event planners judge table spacing, walkway room, chair dressings, and warm ceiling light before booking an inspection.',
+            callToAction: 'Send to a co-host comparing reception hall layouts.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Event-Date & Walkthrough Question',
+            format: 'Instagram Story Date Sticker (Proposed)',
+            purpose:
+              'Convert undecided families comparing halls into concrete calendar enquiries and scheduled property visits.',
+            callToAction: 'Share your upcoming celebration month to ask for open dates.',
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 combines bedroom comfort, welcome hospitality, and event dining in parallel circles. Slide 02 follows immediately with an unobstructed walk beneath the glowing banquet chandelier and round tables.',
+        completedWorkNote:
+          'Completed portfolio deliverables consist of the vertical charcoal inset creative and the banquet hall clip inside Section 05, without unverified claims about external event management.',
+        futureShootSuggestions:
+          'For future production, capture a seamless transition walking from a guest room corridor straight onto a ceremony-ready banquet stage, paired with a Guest Capacity & Parking Story Highlight.',
+        productionChecklist: [
+          'Use balanced white borders or circular framing so bright rooms stay distinct on dark themes',
+          'Verify table layout angles demonstrate open aisle space for family circulation',
+          'Pin a recurring venue-visit CTA on every event-date Story series',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Still Creative',
+          src: '/assets/aistudio/5_7ccc9e44.jpg',
+          alt: 'The Elite’s Jhotwara creative showing circular photographs of a blue-accented guest room, welcome reception desk, and dressed banquet hall.',
+          editorialNote:
+            'Putting the guest room, reception and hall together helps families assess the property for both hosting and staying.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'video',
+          formatLabel: 'Short Video',
+          src: '/assets/aistudio/4_ca82458b.mp4',
+          alt: 'The Elite’s banquet hall clip featuring round red-and-gold draped tables, white covered chairs, and a glowing chandelier.',
+          videoDescription:
+            'Vertical walk-in video displaying banquet round tables, covered seating rows, blue carpeting, and illuminated overhead chandelier.',
+          editorialNote:
+            'The banquet clip gives an event planner a better sense of table spacing and the atmosphere under the chandelier.',
+        },
+      ],
+      performance: {
+        unavailableStatement:
+          'Verified Instagram Insights and event booking analytics for The Elite’s are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Event-date and venue visit requests',
+        goalSignals: [
+          {
+            signal: 'Event-date and venue visit requests',
+            intendedGoal:
+              'Measure qualified DMs and callback inquiries requesting specific event dates or an in-person hall inspection.',
+          },
+          {
+            signal: 'Collage saves by family planners',
+            intendedGoal:
+              'Track saves as families shortlist all-in-one venues combining accommodation and banquet space.',
+          },
+          {
+            signal: 'Banquet reel share volume',
+            intendedGoal:
+              'Evaluate how frequently event organisers share the table-spacing clip directly with relatives.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Communicate overnight guest rooms and grand banquet hosting together without cluttering the feed.',
+        strategy:
+          'Answer the dual-need question upfront with a multi-space overview creative before transitioning inside under the banquet chandelier.',
+        execution:
+          'Paired one structured circular-collage still with one banquet hall video inside an independent two-slide viewer.',
+        outcome:
+          'Delivered a focused hosting-and-staying narrative tailored to planners; venue conversion totals remain unverified.',
+        learnings:
+          'Next, test adding estimated seated guest capacity onto Slide 01’s caption and Story frame to see if upfront sizing speeds up venue visit requests.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'darbar',
+    slug: 'darbar',
+    order: 4,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Darbar',
+    brandName: 'Darbar · The Sky Lounge',
+    subtitle: 'Rooftop Dining',
+    industry: 'Rooftop Dining',
+    mediaType: 'Instagram Carousel · 2 Slides',
+    projectTypeLabel: 'Rooftop Dining Social Case Study',
+    contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“What would an evening here feel like?” Setting the mood with amber rooftop lanterns and ornamental gold framing before revealing the courtyard arrival.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Atmospheric Direction',
+      'Hospitality Social Strategy',
+      'Nighttime Lighting Pacing',
+      'Story Funnel Design',
+    ],
+    role: 'Content strategy, visual direction, and evening pacing',
+    tools: ['Instagram', 'Graphic Design', 'Short-Form Video'],
+    yearLabel: 'Rooftop Dining',
+
+    coverImageUrl: '/assets/aistudio/2_1bad1d09.jpg',
+    coverAlt:
+      'Darbar, The Sky Lounge evening dining creative depicting glowing amber rooftop lanterns, terrace seating, and delicate gold scroll corner borders.',
+    coverArtworkKey: 'elite-darbar',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'darbar-slide-01',
+        title: 'Darbar — Lanterns & Gold Invitation Creative',
+        caption:
+          'Lanterns and gold ornament frame the rooftop invitation so couples and friends can picture a dinner after dark.',
+        imageUrl: '/assets/aistudio/2_1bad1d09.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“What would an evening here feel like?” Darbar pairs warm lantern illumination and gold filigree framing with an open-air courtyard arrival clip—helping couples and dinner groups picture an evening table after dark.',
+    resultsOutcomes:
+      'Verified Instagram Insights and table-reservation totals are unavailable. Measurement centres on evening table enquiries.',
+
+    singleBrandCaseStudy: {
+      brandName: 'Darbar',
+      sector: 'Rooftop Dining',
+      platform: 'Instagram',
+      contentScope: '1 Still Creative · 1 Short Video (02 Slides)',
+      audienceQuestion: 'What would an evening here feel like?',
+      creativeObjective:
+        'Evoke unhurried post-sunset rooftop ambiance and ground it in real courtyard arrival context to encourage evening table enquiries.',
+      focusSummary: 'Atmospheric after-dark invitation balanced with physical courtyard orientation',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Amber, deep brown and gold',
+        swatches: [
+          { label: 'Lantern Amber', hex: '#D68831' },
+          { label: 'Deep Brown', hex: '#231A12' },
+          { label: 'Filigree Gold', hex: '#C8A252' },
+          { label: 'Warm Sandstone', hex: '#D8C5A8' },
+        ],
+        typographySample: 'DARBAR · Evening rooftop dining beneath warm lanterns',
+        typographyNotes:
+          'Expanded capital brand lettering above clean serif invitation text and clear address placement creates an unhurried dinner-invitation hierarchy bordered by ornate gold corners.',
+        lightingAndFraming:
+          'Both frames highlight nightfall warmth: Slide 01 focuses upward on silhouetted lantern rooftops against dark brown skies, while Slide 02 pulls back smoothly across the courtyard lawns and illuminated arches.',
+        positioningChoice:
+          'Anchoring gold scroll borders cleanly in the corners gives the rooftop photograph formal supper-club gravitas without blocking glowing lantern sightlines.',
+      },
+      strategy: {
+        intendedAudience:
+          'Couples planning date nights and local Jaipur friend groups looking for relaxed open-air dinner ambiance.',
+        positioning:
+          'An intimate, glowing rooftop sky lounge where ornamental charm meets accessible outdoor courtyard seating.',
+        contentPillars: [
+          'After-dark sky lounge atmosphere & lantern warmth',
+          'Arrival courtyard spatial orientation',
+          'Direct evening table enquiry prompts',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Evening Invitation Creative',
+            format: 'Framed Still Post (Slide 01)',
+            purpose:
+              'Establish golden rooftop ambiance early in the week so couples bookmark the spot for upcoming dinner nights.',
+            callToAction: 'Save this rooftop setting for your next dinner evening.',
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Courtyard & Arches Arrival Clip',
+            format: 'Short Evening Reel (Slide 02)',
+            purpose:
+              'Give first-time visitors clear spatial context showing open lawns, illuminated arches, and upper terrace flow.',
+            callToAction: 'Send to someone you want to join you here after dark.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Table Enquiry Story Prompt',
+            format: 'Instagram Story Poll & Link Cue (Proposed)',
+            purpose:
+              'Capture spontaneous Friday-evening dining intent by asking followers what time suits sunset-to-dinner seating.',
+            callToAction: 'Tap to message for tonight’s rooftop table timing.',
+            pollQuestion: 'Ideal rooftop arrival time?',
+            pollOptions: ['Golden sunset hour', 'After-dark dinner glow'],
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 establishes intimate after-dark mood through lanterns and gold trim. Slide 02 pans through the courtyard arches and terrace stairs so prospective diners visualise literally arriving for dinner.',
+        completedWorkNote:
+          'Completed portfolio deliverables include the vertical gold-bordered rooftop invitation and the courtyard evening clip showcased in Section 05, presented independently without merging sibling venue accounts.',
+        futureShootSuggestions:
+          'Next, shoot warm tabletop candlelight reflecting off copper or glassware, capture a slow dusk-to-night time-lapse from the upper balcony, and organise a Sunset Seating Highlight.',
+        productionChecklist: [
+          'Maintain generous padding between gold corner filigree and mobile UI overlays',
+          'Preserve warm amber shadows cleanly rather than crushing night skies to flat black',
+          'Include neighbourhood orientation clarity inside dinner-invitation captions',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Still Creative',
+          src: '/assets/aistudio/2_1bad1d09.jpg',
+          alt: 'Darbar rooftop creative showing warm amber lanterns illuminated at night with gold filigree corner ornaments.',
+          editorialNote:
+            'Lanterns and gold ornament frame the rooftop invitation so couples and friends can picture a dinner after dark.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'video',
+          formatLabel: 'Short Video',
+          src: '/assets/aistudio/2_9864ca59.mp4',
+          alt: 'Darbar courtyard video revealing warmly lit evening archways, open-air tables, and an upper terrace balustrade.',
+          videoDescription:
+            'Vertical evening exterior clip panning across glowing archways, lawn seating, and rooftop terrace stairs at night.',
+          editorialNote:
+            'The courtyard and arches show how the venue looks on arrival, giving the dining invitation a recognisable setting.',
+        },
+      ],
+      performance: {
+        unavailableStatement:
+          'Verified Instagram Insights and table-enquiry totals for Darbar are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Evening table enquiries',
+        goalSignals: [
+          {
+            signal: 'Evening table enquiries',
+            intendedGoal:
+              'Track DMs, Story replies, and reservation taps generated on Thursday and Friday evenings.',
+          },
+          {
+            signal: 'Couple & friend shares',
+            intendedGoal:
+              'Monitor organic sends when diners share the invitation graphic to plan evening outings.',
+          },
+          {
+            signal: 'Saved rooftop guides',
+            intendedGoal:
+              'Observe bookmark growth from local food and date-night seekers.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Help dinner seekers feel the warmth of a night out on a rooftop before they ever arrive at the entrance.',
+        strategy:
+          'Lead with lantern atmosphere and ornamental gold framing, then prove physical arrival through an evening courtyard sequence.',
+        execution:
+          'Delivered one gold-bordered rooftop invitation and one courtyard arrival clip inside Darbar’s dedicated carousel.',
+        outcome:
+          'Framed a self-contained rooftop evening story; reservation logs and Insights are omitted because verified metrics are unavailable.',
+        learnings:
+          'Next, test publishing the courtyard arrival clip at 5 PM before the weekend rush versus static lantern framing to measure table enquiry timing.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'swarn-mahal',
+    slug: 'swarn-mahal',
+    order: 5,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Swarn Mahal',
+    brandName: 'Swarn Mahal · The Imperial Lounge',
+    subtitle: 'Luxury Lounge',
+    industry: 'Luxury Lounge',
+    mediaType: 'Instagram Carousel · 2 Slides',
+    projectTypeLabel: 'Luxury Lounge Social Case Study',
+    contentFormat: '1 Still Creative · 1 Short Video · 2 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“Which details make the lounge feel special?” Moving from an ornate burgundy and gold bar ceiling reveal into an intimate ruby cocktail close-up.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Luxury Lounge Storytelling',
+      'Visual Contrast Direction',
+      'Macro Beverage Pacing',
+      'Celebration Positioning',
+    ],
+    role: 'Content strategy, luxury framing, and detail-led pacing',
+    tools: ['Instagram', 'Graphic Design', 'Short-Form Video'],
+    yearLabel: 'Luxury Lounge',
+
+    coverImageUrl: '/assets/aistudio/3_f6d4c1a9.jpg',
+    coverAlt:
+      'Swarn Mahal, The Imperial Lounge ornate bar interior showing deep burgundy walls, antique gold ceiling motifs, carved barstools, and illuminated crest.',
+    coverArtworkKey: 'elite-swarn-mahal',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'swarn-mahal-slide-01',
+        title: 'Swarn Mahal — Ornate Bar & Ceiling Creative',
+        caption:
+          'The ornate ceiling and bar introduce the room to guests choosing a setting for a celebration.',
+        imageUrl: '/assets/aistudio/3_f6d4c1a9.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“Which details make the lounge feel special?” Swarn Mahal bridges grand imperial bar architecture and an intimate red-cocktail coupe close-up—connecting overarching room grandeur with one memorable sensory toast.',
+    resultsOutcomes:
+      'Verified Instagram Insights and celebration enquiry figures are unavailable. Measurement focuses on celebration enquiries and saves.',
+
+    singleBrandCaseStudy: {
+      brandName: 'Swarn Mahal',
+      sector: 'Luxury Lounge',
+      platform: 'Instagram',
+      contentScope: '1 Still Creative · 1 Short Video (02 Slides)',
+      audienceQuestion: 'Which details make the lounge feel special?',
+      creativeObjective:
+        'Connect grand burgundy-and-gold architectural character with a single sensory cocktail detail worthy of saving for celebration nights.',
+      focusSummary: 'Wide architectural reveal paired with colour-matched cocktail close-up',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Burgundy and antique gold',
+        swatches: [
+          { label: 'Imperial Burgundy', hex: '#5B0F1A' },
+          { label: 'Antique Gold', hex: '#B9924A' },
+          { label: 'Ruby Coupe', hex: '#9E1F2E' },
+          { label: 'Espresso Timber', hex: '#311B16' },
+        ],
+        typographySample: 'SWARN MAHAL · Crafted celebration interiors & signature serves',
+        typographyNotes:
+          'Emblem-led serif masthead aligned above crisp champagne-gold sublines preserves ceremonial prestige without overpowering the sculpted ceiling detail.',
+        lightingAndFraming:
+          'Slide 01 deploys symmetrical interior perspective capturing gilded floral ceiling panels and lit back-bar reflections; Slide 02 pulls right into tight shallow-depth hand-to-glass framing in front of a soft warm arch.',
+        positioningChoice:
+          'Matching the crimson coupe directly to the burgundy walls links the macro cocktail shot aesthetically back to the room itself, turning colour repetition into instant brand signature.',
+      },
+      strategy: {
+        intendedAudience:
+          'Guests selecting an upscale lounge atmosphere for birthdays, toasts, evening celebrations, and cocktail nights.',
+        positioning:
+          'An ornate imperial lounge where sculpted gold interiors meet signature colour-coordinated cocktail craft.',
+        contentPillars: [
+          'Gilded architectural craftsmanship & bar reveals',
+          'Signature cocktail details & sensory serve close-ups',
+          'Special-occasion celebration prompts',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Ornate Interior Reveal',
+            format: 'Architectural Still Post (Slide 01)',
+            purpose:
+              'Establish the rich burgundy and antique gold setting upfront for guests shortlisting celebration venues.',
+            callToAction: 'Save this bar backdrop for your next special toast.',
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Crimson Coupe Close-Up Reel',
+            format: 'Short Beverage Reel (Slide 02)',
+            purpose:
+              'Translate wide interior luxury into a human-scale detail a guest can literally picture holding at the table.',
+            callToAction: 'Share with someone who appreciates a signature glass.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Celebration Occasion Story Poll',
+            format: 'Instagram Story Poll (Proposed)',
+            purpose:
+              'Spark interactive replies by inviting weekend guests to pick the occasion they would celebrate under the gilded ceiling.',
+            callToAction: 'Vote below or message to check lounge seating for tonight.',
+            pollQuestion: 'What are we toasting at Swarn Mahal?',
+            pollOptions: ['Birthday celebration', 'Weekend date & cocktails'],
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 establishes unmistakable royal scale across the bar ceiling and seating. Slide 02 narrows smoothly onto a single ruby coupe garnished with citrus—proving intentional craft at table height.',
+        completedWorkNote:
+          'Completed portfolio deliverables contain the ornate lounge bar creative and the red-coupe video clip displayed inside Section 05, treated strictly as an independent Swarn Mahal project.',
+        futureShootSuggestions:
+          'Next, film a crisp ice-clink or garnet pour against backlit bar shelving, pair a signature serve menu slide with barstool lighting, and curate a Lounge Nights Highlight.',
+        productionChecklist: [
+          'Align vertical crest typography cleanly along mirror and ceiling symmetry axes',
+          'Expose jewel-toned reds naturally without clipping warm antique gold highlights',
+          'Use tight depth of field on glassware to reinforce understated luxury',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Still Creative',
+          src: '/assets/aistudio/3_f6d4c1a9.jpg',
+          alt: 'Swarn Mahal interior creative showcasing deep crimson lounge walls, gilded floral ceiling panels, and carved leather barstools.',
+          editorialNote:
+            'The ornate ceiling and bar introduce the room to guests choosing a setting for a celebration.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'video',
+          formatLabel: 'Short Video',
+          src: '/assets/aistudio/1_52f3cb1c.mp4',
+          alt: 'Swarn Mahal short clip featuring a ruby cocktail served in a coupe glass garnished with lime before a softly lit arched backdrop.',
+          videoDescription:
+            'Vertical macro clip presenting a crimson coupe cocktail held before warm arched architectural lighting.',
+          editorialNote:
+            'The red drink in a coupe echoes the colours of the room. The shift from a wide interior to a single glass gives the lounge a memorable detail.',
+        },
+      ],
+      performance: {
+        unavailableStatement:
+          'Verified Instagram Insights and celebration enquiry counts for Swarn Mahal are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Celebration enquiries and saves',
+        goalSignals: [
+          {
+            signal: 'Celebration enquiries and saves',
+            intendedGoal:
+              'Track high-intent bookmarks alongside DMs inquiring about table setups for anniversaries, birthdays, and toasts.',
+          },
+          {
+            signal: 'Watch-through on coupe close-up',
+            intendedGoal:
+              'Evaluate engagement lift from macro sensory drink shots paired directly with architectural context.',
+          },
+          {
+            signal: 'Occasion poll participation',
+            intendedGoal:
+              'Gather qualitative cues on which celebration occasions resonate strongest with local lounge guests.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Keep an ornate luxury lounge feeling personal and memorable rather than stiff or purely architectural.',
+        strategy:
+          'Connect grand burgundy-and-gold room visuals directly to a signature red cocktail close-up and occasion poll.',
+        execution:
+          'Sequenced the bar interior creative ahead of the crimson coupe clip inside Swarn Mahal’s dedicated carousel.',
+        outcome:
+          'Built a cohesive two-beat luxury storytelling unit; celebration bookings and Insights are omitted as unavailable.',
+        learnings:
+          'Next, test pairing a named cocktail detail text overlay on the coupe clip against a clean no-text cut to see which lifts celebration enquiries and saves.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'hair-masters-salon',
+    slug: 'hair-masters-salon',
+    order: 6,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Hair Masters Salon',
+    brandName: 'Hair Masters Luxury Salon · Jaipur',
+    subtitle: 'Beauty & Instagram Feed Management',
+    industry: 'Beauty & Instagram Feed Management',
+    mediaType: 'Instagram Carousel · 3 Slides',
+    projectTypeLabel: 'Beauty & Feed Strategy Case Study',
+    contentFormat: '3 Instagram Screenshots · 3 Slides',
+    platform: 'Instagram',
+    ctaLabel: 'Explore Case Study',
+    secondaryCtaLabel: 'View Carousel',
+    shortDescription:
+      '“How can someone choose a look before a salon visit?” Structuring profile proof grids, stylist work, and silky-hair educational posts for Jaipur salon clients.',
+    primaryCategoryLabel: 'Social Media Management',
+    categories: [
+      'Social Media Management',
+      'Instagram Creatives',
+      'Digital Marketing',
+    ],
+    skills: [
+      'Instagram Feed Management',
+      'Beauty & Salon Storytelling',
+      'Educational Haircare Strategy',
+      'Client Trust Sequencing',
+    ],
+    role: 'Feed curation analysis, beauty content planning, and strategy structure',
+    tools: ['Instagram', 'Feed Curation', 'Educational Carousels'],
+    yearLabel: 'Beauty & Instagram Feed Management',
+
+    coverImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-11_at__2859e547.jpeg',
+    coverAlt:
+      'Hair Masters Jaipur Instagram profile grid displaying twelve salon posts spanning haircuts, colour mixing, bridal portraits, and green brand identity.',
+    coverArtworkKey: 'aurelle-fashion',
+    aspectRatioHint: '4:5',
+
+    gallery: [
+      {
+        id: 'hair-masters-slide-01',
+        title: 'Hair Masters Salon — Profile Grid Proof',
+        caption:
+          'The profile grid shows the range of services at a glance, helping Jaipur clients spot a style that feels relevant.',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-11_at__2859e547.jpeg',
+        aspectRatio: '9:16',
+      },
+      {
+        id: 'hair-masters-slide-02',
+        title: 'Hair Masters Salon — Process & Finish Feed',
+        caption:
+          'Stylist clips and finished looks appear together in the second screenshot. A potential client can compare the process with the finish.',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_8.54.41__d0f29047.jpeg',
+        aspectRatio: '9:16',
+      },
+      {
+        id: 'hair-masters-slide-03',
+        title: 'Hair Masters Salon — Silky Hair Educational Post',
+        caption:
+          'The silky-hair headline pairs a familiar concern with a finished look, giving a client a specific question to bring to a consultation.',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_8.54.41_PM_e78a3b82.jpeg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      '“How can someone choose a look before a salon visit?” Walking from broad Instagram profile service proof and behind-the-chair process grids down into a relatable silky-hair post helps Jaipur clients book consultations with clear look references.',
+    resultsOutcomes:
+      'Single-post observation (Slide 03 only): post dated 11 March 2025 displays 14 likes. Campaign-wide Insights, saves, consultation totals, and follower metrics are unavailable.',
+
+    singleBrandCaseStudy: {
+      brandName: 'Hair Masters Salon',
+      sector: 'Beauty & Instagram Feed Management',
+      platform: 'Instagram',
+      contentScope: '3 Instagram Screenshots (03 Slides)',
+      audienceQuestion: 'How can someone choose a look before a salon visit?',
+      creativeObjective:
+        'Connect full-feed salon credibility and behind-the-chair stylist skill with practical haircare education that turns hesitant browsers into consultation DMs.',
+      focusSummary: 'Feed breadth, process-to-finish transparency, and educational consultation funnels',
+      myRole: undefined,
+      projectDuration: undefined,
+      creativeDirection: {
+        paletteLabel: 'Warm neutrals, natural hair tones and green',
+        swatches: [
+          { label: 'Salon Cream', hex: '#EEE5D6' },
+          { label: 'Espresso Hair', hex: '#593D30' },
+          { label: 'Salon Green', hex: '#2B5735' },
+          { label: 'Clean Neutral', hex: '#B9A694' },
+        ],
+        typographySample: 'HOW TO MAKE YOUR HAIR SILKY AT HM JAIPUR',
+        typographyNotes:
+          'Clean white editorial cover typography overlays natural hair photography on treatment explainers, complemented by gold-on-forest-green brand identity tiles inside the profile grid.',
+        lightingAndFraming:
+          'Authentic warm-neutral interior salon daylight preserves natural hair gloss, chestnut undertones, and authentic skin texture across grid thumbnails—avoiding heavy artificial colour casts.',
+        positioningChoice:
+          'Alternating real mirror-side stylist portraits alongside polished finished looks builds human confidence in the salon team while anchored green statement tiles maintain feed polish.',
+      },
+      strategy: {
+        intendedAudience:
+          'Jaipur haircare, styling, men’s grooming, and bridal clients comparing stylists and service quality online before visiting.',
+        positioning:
+          'Approachable luxury beauty where real stylist results across varied hair types back up practical everyday care guidance.',
+        contentPillars: [
+          'Service diversity & live feed proof (cuts, colour, bridal)',
+          'Stylist process beside finished results',
+          'Practical problem-led haircare education & consultations',
+        ],
+        proposedPlanLabel: 'Proposed content plan',
+        calendarPlan: [
+          {
+            dayLabel: 'Monday',
+            title: 'Styling Poll on Stories',
+            format: 'Instagram Story Poll (Proposed)',
+            purpose:
+              'Help hesitant visitors spot and compare subtle texture differences—like effortless layered waves vs. sleek blowout shine.',
+            callToAction: 'Pick the finish you’d ask your stylist for this week.',
+            pollQuestion: 'Which look matches your week?',
+            pollOptions: ['Soft glossy waves', 'Sleek silky blowout'],
+          },
+          {
+            dayLabel: 'Wednesday',
+            title: 'Haircare Explainer Post',
+            format: 'Educational Treatment Post (Slide 03 Pattern)',
+            purpose:
+              'Address a specific hair concern (“silky hair”) with realistic glossy visual proof people bookmark before appointments.',
+            callToAction: 'Save this guide to discuss treatment steps with your stylist.',
+          },
+          {
+            dayLabel: 'Friday',
+            title: 'Pre-Visit Consultation Q&A',
+            format: 'Instagram Story Q&A Box (Proposed)',
+            purpose:
+              'Turn saved educational posts into direct pre-visit consultation questions about hair texture, timing, or suitability.',
+            callToAction: 'Send a photo or question for a quick consultation note.',
+          },
+        ],
+      },
+      execution: {
+        whatViewerShowsAndWhy:
+          'Slide 01 presents the full twelve-tile grid across haircuts, grooming, colour mixes, and bridal work to prove wide capability fast. Slide 02 compares stylists at the mirror directly alongside glossy results. Slide 03 zooms into a concrete hair-smoothing topic that gives someone an easy question to bring to a consultation.',
+        completedWorkNote:
+          'Completed evidence comprises the three captured Instagram interface screenshots shown intact in Section 05 below (the visible “1/8” counter in Slide 03 belongs to the original captured Instagram post). This portfolio does not claim sole ownership of photography, salon operations, or post production.',
+        futureShootSuggestions:
+          'Next, film matching daylight before-and-after movement clips at the styling chair with explicit client consent, pair routine haircare carousels with a stylist FAQ card, and pin Consultation Steps in Highlights.',
+        productionChecklist: [
+          'Keep live interface screenshots strictly uncropped with no overlaid labels or simulated play buttons',
+          'Standardise warm natural chair lighting across transformation posts so shine compares fairly',
+          'Tag service categories cleanly so bridal and everyday smoothing clients find relevant proof faster',
+        ],
+      },
+      slides: [
+        {
+          slideNumber: 1,
+          mediaType: 'image',
+          formatLabel: 'Instagram Profile Grid',
+          src: '/assets/aistudio/WhatsApp_Image_2026-11-11_at__2859e547.jpeg',
+          alt: 'Instagram profile screenshot for Hair Masters Jaipur showing handle navigation and a 12-tile feed grid of haircuts, grooming, hair colour mixing, bridal look, and green quote tile.',
+          editorialNote:
+            'The profile grid shows the range of services at a glance, helping Jaipur clients spot a style that feels relevant.',
+        },
+        {
+          slideNumber: 2,
+          mediaType: 'image',
+          formatLabel: 'Instagram Profile Grid',
+          src: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_8.54.41__d0f29047.jpeg',
+          alt: 'Second Hair Masters Instagram feed grid displaying stylists working behind mirror chairs, glossy brunette waves, bridal transformations, and treatment cover art.',
+          editorialNote:
+            'Stylist clips and finished looks appear together in the second screenshot. A potential client can compare the process with the finish.',
+        },
+        {
+          slideNumber: 3,
+          mediaType: 'image',
+          formatLabel: 'Instagram Post Screenshot',
+          src: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_8.54.41_PM_e78a3b82.jpeg',
+          alt: 'Single Instagram post screenshot titled How to Make Your Hair Silky at HM Jaipur dated 11 March 2025 showing glossy wavy hair.',
+          editorialNote:
+            'The silky-hair headline pairs a familiar concern with a finished look, giving a client a specific question to bring to a consultation.',
+          snapshotNote:
+            'Single-post observation (Slide 03): Screenshot dated 11 March 2025 shows 14 likes on that individual post. The “1/8” indicator visible inside the artwork belongs to the original Instagram carousel capture; portfolio viewer counter stays at 03 / 03.',
+        },
+      ],
+      performance: {
+        singlePostObservation: {
+          label: 'Single-post observation',
+          slideNumber: 3,
+          postDate: '11 March 2025',
+          observedLikes: 14,
+          detail:
+            'The captured Instagram post shown on Slide 03 (dated 11 March 2025) displays 14 likes on that specific post.',
+          scopeNote:
+            'This observation applies strictly to that single post screenshot and cannot establish campaign duration, total account growth, reach, saves, or consultation enquiries.',
+        },
+        unavailableStatement:
+          'Verified campaign-wide Instagram Insights, saves, shares, reach, and consultation booking totals are unavailable.',
+        whatIdMeasureHeading: 'What I’d measure',
+        primaryMeasure: 'Saves on educational posts and consultation messages',
+        goalSignals: [
+          {
+            signal: 'Saves on educational posts',
+            intendedGoal:
+              'Measure how often problem-led care posts (such as silky-hair explainers) are bookmarked as pre-appointment references.',
+          },
+          {
+            signal: 'Consultation messages',
+            intendedGoal:
+              'Track DMs asking about treatment suitability, bridal trials, or stylist availability triggered by educational posts.',
+          },
+          {
+            signal: 'Profile visits per styling reel',
+            intendedGoal:
+              'Evaluate whether watching stylist-at-work clips prompts visitors to inspect the broader profile grid.',
+          },
+        ],
+      },
+      finalCaseStudy: {
+        challenge:
+          'Help prospective salon visitors choose an authentic look and stylist direction before stepping through the door.',
+        strategy:
+          'Bridge overall service proof on the profile grid with process transparency and a clear Monday–Wednesday–Friday educational consultation loop.',
+        execution:
+          'Sequenced two complete Instagram feed grids leading directly into an actionable silky-hair consultation post across three intact screenshots.',
+        outcome:
+          'Compiled a three-slide visual proof narrative with one single-post observation (14 likes on 11 March 2025); campaign-wide results are omitted as unavailable.',
+        learnings:
+          'Next, A/B test pairing educational cover headlines with a 3-step treatment Reel against glossy hair-result covers alone to measure impact on saves and consultation DMs.',
+        closingCtaLabel: 'Discuss a Social Media Project',
+      },
+    },
+  },
+  {
+    id: 'elite-hospitality',
+    slug: 'elite-hospitality',
+    order: 2,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Elite Hospitality & its 5 venues
+    publishStatus: 'draft',
+    featured: true,
+    featuredRank: 1,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+    reviewFlag:
+      'Pre-publication check flagged: Verify venue address details across the 5-page presentation PDF and confirm final signage consistency for Darbar variations before public release.',
+
+    title: 'Elite Hospitality — Multi-Venue Luxury Collection',
+    brandName: 'Elite Hospitality Group',
+    subtitle: 'Comprehensive Social Media, Motion Stories & Brand Showcase System',
+    industry: 'Hospitality, Fine Dining & Resort Tourism',
+    mediaType: '5 Static Creatives · 5 Motion Reels · 5-Page PDF Presentation',
+    shortDescription:
+      'Primary hospitality collection uniting five distinct dining, lounge, hotel, and mountain resort properties—bringing royal heritage storytelling, motion stories, and static creatives into one cohesive presentation.',
+    primaryCategoryLabel: 'Social Media Design · Hospitality Marketing · Motion Design',
+    categories: [
+      'Social Media Management',
+      'Graphic Design',
+      'Digital Marketing',
+      'Instagram Creatives',
+      'Reels & Video Content',
+      'Branding & Art Direction',
+    ],
+    skills: [
+      'Hospitality Marketing',
+      'Instagram Stories & Reels',
+      'Architectural Storytelling',
+      'Promotional Creatives',
+      'Motion Design',
+    ],
+    role: 'Social Media Designer, Visual Storyteller & Motion Creative',
+    tools: ['Adobe Photoshop', 'Canva', 'Premiere / Reels Editor', 'Meta Creative Planning'],
+    yearLabel: 'Primary Featured Collection',
+
+    coverImageUrl: null,
+    coverAssetFileName: '3.webp',
+    coverArtworkKey: 'elite-swarn-mahal',
+    coverAlt:
+      'Swarn Mahal — The Imperial Lounge featured creative artwork in rich burgundy wine and champagne gold with royal lounge styling',
+    aspectRatioHint: '4:5',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'elite-swarn-mahal-creative',
+        title: 'Swarn Mahal — The Imperial Lounge (Featured Cover)',
+        caption:
+          'Rich burgundy and golden aesthetic highlighting royal interiors, luxury beverage promotion, and evening lounge storytelling (3.webp).',
+        assetFileName: '3.webp',
+        artworkKey: 'elite-swarn-mahal',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'elite-kurki-heritage-creative',
+        title: 'The Kurki Heritage by Elite',
+        caption:
+          'Architectural storytelling, fine dining atmosphere, billiards lounge leisure, and heritage hospitality promotional creative (1(1).webp).',
+        assetFileName: '1(1).webp',
+        artworkKey: 'elite-kurki',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'elite-darbar-lounge-creative',
+        title: 'Darbar — The Sky Lounge',
+        caption:
+          'Rooftop evening dining ambience framed with royal architectural geometry and clear promotional hierarchy (2.webp). Includes alternate Darbar PDF composition preserved as a variation.',
+        assetFileName: '2.webp',
+        artworkKey: 'elite-darbar',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'elite-hunky-dory-creative',
+        title: 'Hunky Dory — Dalhousie Hills by Elite',
+        caption:
+          'Hill-station destination storytelling, scenic resort showcase, room highlights, and travel advertising composition (4.webp).',
+        assetFileName: '4.webp',
+        artworkKey: 'elite-hunky-dory',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'elite-jhotwara-creative',
+        title: "The Elite's — Jhotwara",
+        caption:
+          'Hotel marketing visual uniting banquet promotion, guest accommodation highlights, and hospitality service storytelling (5.webp).',
+        assetFileName: '5.webp',
+        artworkKey: 'elite-jhotwara',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    pdfDocuments: [
+      {
+        title: 'Experience Fine Dining Like Never Before — Kurki Heritage (5-Page Presentation)',
+        summary:
+          'Complete 5-page hospitality presentation compiling overlapping campaign layouts and an alternative Darbar Sky Lounge design variation.',
+        assetFileName: 'kurki-heritage-presentation.pdf',
+        url: null,
+      },
+    ],
+
+    overview:
+      'Structured as one unified multi-property hospitality collection for Elite Hospitality Group—bringing five distinct venue personalities (Kurki Heritage, Darbar Sky Lounge, Swarn Mahal, Hunky Dory Dalhousie, and The Elite’s Jhotwara) under disciplined luxury branding.',
+    brandIntroduction:
+      'Elite Hospitality Group spans heritage city properties, upscale evening sky lounges, imperial lounges, banquet hotels, and hill-station leisure escapes—requiring tailored creative voices per venue while preserving shared prestige.',
+    roleContribution:
+      'Designed static social creatives, animated story progressions, visual hierarchy, copy direction, and multi-venue presentation compilation.',
+    projectType: 'Multi-Venue Hospitality Campaign & Visual Collection',
+    designBrief:
+      'Deliver paired static promotional posters and animated vertical motion stories for five hospitality properties, accompanied by a structured 5-page presentation deck.',
+    marketingObjective:
+      'Position each Elite property around its strongest draw—royal heritage billiards & dining, rooftop twilight atmosphere, burgundy lounge luxury, Dalhousie retreat travel, or banquet celebrations.',
+    targetAudience:
+      'Discerning city diners, weekend luxury travellers, event/banquet planners, and regional lifestyle audiences.',
+    problemStatement:
+      'Multi-property hospitality brands risk diluting individual venue charm if every outlet uses identical templates—or losing group authority if visuals clash completely.',
+    creativeConcept:
+      'Assign each property a signature tonal mood (burgundy wine, night-gold rooftop, sandstone heritage, pine mountain retreat) tied together by editorial serif discipline and crisp framing.',
+    inspirationMoodboard:
+      'Palace arch silhouettes, candlelit brass interiors, warm stone courtyards, and high-contrast luxury hospitality typography.',
+    colorPalette: [
+      { name: 'Swarn Burgundy', hex: '#3A1014', usage: 'Swarn Mahal Imperial Lounge visual identity' },
+      { name: 'Heritage Sandstone', hex: '#E7CBA4', usage: 'Display highlights & architectural frames' },
+      { name: 'Antique Foil Gold', hex: '#A3713E', usage: 'Borders, crest accents & royal ornament' },
+      { name: 'Evening Obsidian', hex: '#24140D', usage: 'Darbar rooftop twilight depth' },
+      { name: 'Courtyard Cream', hex: '#F7EFE2', usage: 'Editorial body readability' },
+    ],
+    typography: [
+      {
+        role: 'Venue Headlines & Titles',
+        family: 'Playfair Display',
+        sample: 'Swarn Mahal — The Imperial Lounge',
+        styleNote: 'Regal contrast serifs reflecting heritage luxury hospitality.',
+      },
+      {
+        role: 'Service Copy & Motion Subtitles',
+        family: 'Montserrat',
+        sample: 'FINE DINING · SKY LOUNGE · BANQUET SUITES',
+        styleNote: 'Clean geometric spacing legible on mobile Story frames.',
+      },
+    ],
+    strategy:
+      'Pair high-impact 4:5 static discovery posters with bite-sized 9:16 animated Story reels so prospective guests experience both architectural composition and kinetic venue mood.',
+    designProcess: [
+      'Audited all 5 venue positioning angles across dining, nightlife, banquet hosting, and tourism.',
+      'Designed paired static artwork (1(1).webp–5.webp) and matching animated story motion sequences (1.mp4–5.mp4).',
+      'Compiled multi-venue deck featuring Kurki Heritage and an alternate Darbar layout variation without duplicating archive entries.',
+    ],
+    toolsUsedDetails: [
+      { tool: 'Adobe Photoshop & Canva', purpose: 'Key visual compositing, light grading & story layouts' },
+      { tool: 'Motion / Reels Tooling', purpose: 'Animated typography and paced vertical story sequences' },
+      { tool: 'Editorial Presentation Deck', purpose: 'Structured 5-page hospitality showcase compilation' },
+    ],
+    finalDesignsSummary:
+      'All 5 static artworks, 5 animated stories, and 5 presentation pages are unified inside the interactive tabbed showcase below without creating redundant cards.',
+    mockupsApplications: '4:5 Instagram feed creatives, 9:16 vertical animated Stories, and multi-page showcase PDF.',
+    videoContentSummary:
+      'Five vertical motion sequences mapped 1:1 to their companion properties (muted by default with full user playback controls).',
+    resultsOutcomes:
+      'Prepared as a cohesive brand & portfolio hospitality showcase. Pending review verification of property address details across variations prior to final publication.',
+    keyLearnings: [
+      'Consolidating multi-outlet work into one interactive tabbed collection avoids repetitive scrolling while letting recruiters inspect every venue deeply.',
+      'Pre-publication QA must verify property address consistency across overlapping PDF variations.',
+    ],
+
+    hospitalityCollection: {
+      collectionNote:
+        'Five distinct Elite Hospitality properties organized in one unified showcase. Overlapping creatives and the alternative Darbar concept from the presentation PDF are preserved as inspectable variations rather than duplicate cards.',
+      reviewFlag:
+        'Address Verification Notice: Cross-check venue street/property address strings between the static creatives and the 5-page Kurki Heritage PDF presentation prior to public campaign launch.',
+      venues: [
+        {
+          code: 'A',
+          name: 'The Kurki Heritage by Elite',
+          subtitle: 'Heritage Hospitality · Luxury Dining · Billiards Experience',
+          highlights: [
+            'Heritage hospitality & regal architectural storytelling',
+            'Luxury dining experiences & culinary framing',
+            'Promotional creatives & Instagram Story rollouts',
+            'Signature billiards lounge experience',
+          ],
+          staticAssetFile: '1(1).webp',
+          videoAssetFile: '3.mp4',
+          artworkKey: 'elite-kurki',
+        },
+        {
+          code: 'B',
+          name: 'Darbar — The Sky Lounge',
+          subtitle: 'Rooftop Dining · Royal Architecture · Twilight Ambience',
+          highlights: [
+            'Open-air rooftop dining & royal skyline framing',
+            'Royal architectural aesthetics & lattice geometry',
+            'Evening ambience & luxury restaurant promotion',
+            'Animated promotional Story transitions',
+          ],
+          staticAssetFile: '2.webp',
+          videoAssetFile: '2.mp4',
+          artworkKey: 'elite-darbar',
+          variationNote:
+            'Includes an alternative Darbar Sky Lounge composition inside the 5-page presentation PDF—preserved here as a design variation.',
+        },
+        {
+          code: 'C',
+          name: 'Swarn Mahal — The Imperial Lounge',
+          subtitle: 'Featured Cover · Royal Interiors · Burgundy & Gold Aesthetics',
+          highlights: [
+            'Premium imperial lounge lifestyle storytelling',
+            'Rich burgundy velvet wine & antique gold palette',
+            'Curated beverage promotion framing',
+            'Featured visual anchor for the Elite Hospitality collection',
+          ],
+          staticAssetFile: '3.webp',
+          videoAssetFile: '1.mp4',
+          artworkKey: 'elite-swarn-mahal',
+        },
+        {
+          code: 'D',
+          name: 'Hunky Dory — Dalhousie Hills by Elite',
+          subtitle: 'Travel & Tourism · Resort Showcase · Destination Storytelling',
+          highlights: [
+            'Hill-station destination travel & tourism marketing',
+            'Resort architecture, suites & room showcases',
+            'Hospitality escape promotional advertising',
+            'Paired animated escape Story clip',
+          ],
+          staticAssetFile: '4.webp',
+          videoAssetFile: '5.mp4',
+          artworkKey: 'elite-hunky-dory',
+        },
+        {
+          code: 'E',
+          name: "The Elite's — Jhotwara",
+          subtitle: 'Hotel Marketing · Banquet Halls · Accommodation Suites',
+          highlights: [
+            'Event banquet celebration & wedding venue promotion',
+            'Comfortable urban hotel accommodation showcases',
+            'Full-service hospitality communication',
+            'Promotional social media stories',
+          ],
+          staticAssetFile: '5.webp',
+          videoAssetFile: '4.mp4',
+          artworkKey: 'elite-jhotwara',
+        },
+      ],
+      pdfPresentation: {
+        title: 'Kurki Heritage & Elite Properties — 5-Page Visual Deck',
+        openingQuote: '“Experience fine dining like never before. Kurki Heritage”',
+        pdfFileName: 'kurki-heritage-presentation.pdf',
+        pages: [
+          {
+            pageNumber: 1,
+            title: 'Experience Fine Dining Like Never Before · Kurki Heritage',
+            headline: 'Architectural Heritage & Culinary Opening Spread',
+            highlights: [
+              'Sets heritage tone with fine-dining photography & billiards lounge leisure.',
+              'Flagged note: confirm displayed Kurki Heritage venue address line before live export.',
+            ],
+            artworkKey: 'elite-kurki',
+          },
+          {
+            pageNumber: 2,
+            title: 'Swarn Mahal — The Imperial Lounge Spotlight',
+            headline: 'Rich Burgundy & Gold Lifestyle Storytelling',
+            highlights: [
+              'Featured collection visual combining royal interior depth with beverage positioning.',
+            ],
+            artworkKey: 'elite-swarn-mahal',
+          },
+          {
+            pageNumber: 3,
+            title: 'Darbar — The Sky Lounge (Alternative Variation)',
+            headline: 'Rooftop Architectural Typography Variation',
+            highlights: [
+              'Alternate rooftop composition preserved from deck without splitting into a duplicate project card.',
+              'Variation focuses on evening seating layout & golden headline contrast.',
+            ],
+            artworkKey: 'elite-darbar',
+            variationNote: 'Alternative Darbar PDF design variation preserved alongside primary 2.webp',
+          },
+          {
+            pageNumber: 4,
+            title: 'Hunky Dory — Dalhousie Hills Resort Overview',
+            headline: 'Mountain Destination & Suite Showcase',
+            highlights: [
+              'Shifts creative warmth toward scenic travel escape and resort hospitality.',
+            ],
+            artworkKey: 'elite-hunky-dory',
+          },
+          {
+            pageNumber: 5,
+            title: "The Elite's Jhotwara — Banquets & Services Closing Page",
+            headline: 'Accommodation Suites, Banquet Bookings & Brand Contact Block',
+            highlights: [
+              'Cleanly separates artwork contact lines from Shagun Singhal’s personal portfolio details.',
+              'Address discrepancy audit recommended prior to public print/PDF distribution.',
+            ],
+            artworkKey: 'elite-jhotwara',
+          },
+        ],
+      },
+    },
+  },
+
+  {
+    id: 'hangrr-india',
+    slug: 'hangrr-india',
+    order: 2,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore HANGRR India
+    publishStatus: 'draft',
+    featured: true,
+    featuredRank: 2,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'HANGRR India — The Art of Modern Tailoring',
+    brandName: 'HANGRR India',
+    subtitle: 'Luxury Menswear Instagram Grid Planning & Editorial Visual Direction',
+    industry: 'Fashion & Luxury Menswear Tailoring',
+    mediaType: 'Complete Instagram Ecosystem Mockup',
+    shortDescription:
+      'Complete editorial Instagram presentation built around bespoke menswear—aligning individual feed posts, 3×3 grid composition, and Explore discovery framing in a crisp luxury tailoring system.',
+    primaryCategoryLabel: 'Fashion Marketing · Instagram Feed Design · Visual Branding',
+    categories: [
+      'Social Media Management',
+      'Graphic Design',
+      'Digital Marketing',
+      'Instagram Creatives',
+      'Branding & Art Direction',
+    ],
+    skills: [
+      'Instagram Feed Planning',
+      'Fashion Copywriting',
+      'Grid Composition',
+      'Brand Storytelling',
+      'Colour Coordination',
+    ],
+    role: 'Fashion Social Media Strategist & Visual Brand Designer',
+    tools: ['Figma', 'Adobe Photoshop', 'Canva', 'Instagram Feed Grid Architecture'],
+    yearLabel: 'Featured Fashion Suite',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'hangr.webp',
+    coverArtworkKey: 'hangrr-suit',
+    coverAlt:
+      'HANGRR India — The Art of Modern Tailoring complete Instagram post, profile grid, and explore discovery mockup',
+    aspectRatioHint: '4:3',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'hangrr-complete-presentation',
+        title: 'HANGRR India — Complete Instagram Mockup Suite (hangr.webp)',
+        caption:
+          'Preserves full tailoring feed cadence across individual post framing, cohesive Profile Grid rhythm, and Explore Page visual hook contrast.',
+        assetFileName: 'hangr.webp',
+        artworkKey: 'hangrr-suit',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    overview:
+      'A fashion-focused Instagram presentation system for HANGRR India dedicated to modern tailoring craft—uniting structured menswear photography, disciplined tonal balance, and elevated brand copy.',
+    brandIntroduction:
+      'HANGRR India embodies sharp menswear tailoring—balancing classic suiting precision with contemporary editorial restraint.',
+    roleContribution:
+      'Architected the holistic Instagram presentation showcasing how post-level messaging harmonizes with macro profile grid curation.',
+    projectType: 'Instagram Visual Identity & Editorial Feed Presentation',
+    designBrief:
+      'Craft an elevated menswear feed experience covering individual carousel/single-post detail, 3-column profile rhythm, and organic Explore scroll stand-out.',
+    marketingObjective:
+      'Establish immediate tailoring credibility for discerning menswear shoppers visiting from Explore or Reels.',
+    targetAudience:
+      'Grooms, executive professionals, and stylists investing in crisp modern tailoring across India.',
+    problemStatement:
+      'Fashion brands often design individual posts in isolation—resulting in chaotic profile grids and disconnected messaging.',
+    creativeConcept:
+      'Treating the Instagram profile as a digital showroom window where every alternating neutral and suiting frame creates visual calm.',
+    colorPalette: [
+      { name: 'Bespoke Charcoal', hex: '#23201E', usage: 'Editorial suiting tonal anchor' },
+      { name: 'Savile Cream', hex: '#F7EFE2', usage: 'Breathing space & minimal captions' },
+      { name: 'Champagne Gold', hex: '#A3713E', usage: 'Buttons, stitching accents & tailoring details' },
+      { name: 'Burgundy Silk', hex: '#3A1014', usage: 'Rich pocket-square accent contrast' },
+    ],
+    typography: [
+      {
+        role: 'Lookbook Headings',
+        family: 'Playfair Display',
+        sample: 'The Art of Modern Tailoring',
+        styleNote: 'Sharp contrast serif proportions evoking sartorial heritage.',
+      },
+      {
+        role: 'Grid Captions & Fit Specs',
+        family: 'Montserrat',
+        sample: 'HAND-CANVASSED LAPEL · STRUCTURED FIT',
+        styleNote: 'Disciplined uppercase tracking for apparel craftsmanship notes.',
+      },
+    ],
+    strategy:
+      'Balance detail close-ups (lapel stitching, cloth drape) alongside confident full-suit portraits and quiet typographic craftsmanship pauses across the 3-column grid.',
+    resultsOutcomes:
+      'Interactive feed presentation focuses strictly on visual composition, messaging, and tailoring storytelling—zero placeholder follower counts, likes, or engagement figures presented as real results.',
+    keyLearnings: [
+      'Viewing Instagram simultaneously across Single Post, Profile Grid, and Explore exposes crop & contrast gaps before publishing.',
+      'Tailoring photography reads most luxurious when copy stays terse and architectural.',
+    ],
+
+    instagramFocusShowcase: {
+      assetFileName: 'hangr.webp',
+      artworkKey: 'hangrr-suit',
+      highlights: [
+        'Instagram feed planning across alternating editorial cadence',
+        'Unmistakable visual consistency across posts and grids',
+        'Authentic menswear brand storytelling & craft heritage',
+        'Sharp fashion-focused copywriting without cliché hype',
+        'Tonal colour coordination across neutral & suiting fabrics',
+        'Balanced 3×3 grid composition preventing visual crowding',
+        'Detail-led product presentation (lapel, drape, tailoring fit)',
+        'Clear aspirational brand messaging',
+      ],
+      metricsNote:
+        'Presentation strictly highlights creative direction & UI composition—no simulated follower counts, likes, or engagement metrics are misrepresented as campaign performance.',
+      views: [
+        {
+          id: 'post',
+          label: 'Instagram Post',
+          caption: 'Hero Tailoring Frame & Caption Hierarchy',
+          focusDescription:
+            'Inspects single-post focal hierarchy, garment silhouette clarity, and editorial headline placement before fold truncation.',
+          zoomScale: 1.38,
+          focalOrigin: '24% 48%',
+        },
+        {
+          id: 'grid',
+          label: 'Profile Grid',
+          caption: '3×3 Feed Consistency & Tonal Spacing',
+          focusDescription:
+            'Examines how alternating neutral frames, tailoring close-ups, and editorial statements create a calm luxury profile grid.',
+          zoomScale: 1.42,
+          focalOrigin: '52% 52%',
+        },
+        {
+          id: 'explore',
+          label: 'Explore Page',
+          caption: 'Discovery Thumbnail Stand-Out & Framing',
+          focusDescription:
+            'Validates how crisp high-contrast menswear framing stops fast vertical scrolling inside dense Instagram Explore tiles.',
+          zoomScale: 1.38,
+          focalOrigin: '80% 48%',
+        },
+      ],
+    },
+  },
+
+  {
+    id: 'lyef-meta-rebalance',
+    slug: 'lyef-meta-rebalance',
+    order: 3,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Lyef Meta Re:Balance
+    publishStatus: 'draft',
+    featured: true,
+    featuredRank: 3,
+    conceptStatus: 'Collaborative Agency Work',
+    creditOrigin: 'Collaborative Agency Work',
+
+    title: 'Lyef Meta Re:Balance — Nature Meets Modern Wellness',
+    brandName: 'Lyef Wellness',
+    subtitle: 'Dark Green & Gold Product Visualization · Tell-a-Tale Studios Collaboration',
+    industry: 'Modern Wellness & Nutrition Packaging',
+    mediaType: 'Product Advertising Graphic Creative',
+    shortDescription:
+      'Atmospheric dark green and brushed gold wellness product advertising creative highlighting cinematic key lighting, natural ingredient framing, premium call-to-action placement, and collaborative production alongside Tell-a-Tale Studios.',
+    primaryCategoryLabel: 'Product Advertising · Graphic Design · Wellness Marketing',
+    categories: ['Graphic Design', 'Digital Marketing', 'Branding & Art Direction'],
+    skills: [
+      'Product Visualisation',
+      'Colour Psychology',
+      'Ingredient Storytelling',
+      'Visual Hierarchy',
+      'Advertising Copy Layout',
+    ],
+    role: 'Visual Designer & Product Creative Contributor (Collaboration)',
+    tools: ['Adobe Photoshop', 'Product Lighting Compositing', 'Advertising Typography'],
+    yearLabel: 'Featured Product Creative',
+
+    coverImageUrl: null,
+    coverAssetFileName: '4(1).webp',
+    coverArtworkKey: 'lyef-wellness',
+    coverAlt:
+      'Lyef Meta Re:Balance dark forest green and brushed gold wellness product advertising creative with Tell-a-Tale Studios credit',
+    aspectRatioHint: '4:5',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'lyef-product-plate',
+        title: 'Lyef Meta Re:Balance Advertising Key Visual (4(1).webp)',
+        caption:
+          'Cinematic dark green backdrop sculpted with warm gold typography highlights, botanical ingredient elements, and preserved Tell-a-Tale Studios collaboration mark.',
+        assetFileName: '4(1).webp',
+        artworkKey: 'lyef-wellness',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    overview:
+      'A wellness product advertising layout balancing moody botanical luxury lighting with clear visual scan hierarchy—developed in collaborative agency production with Tell-a-Tale Studios.',
+    brandIntroduction:
+      'Lyef Meta Re:Balance occupies modern daily wellness positioning—pairing botanical restraint with refined clinical polish.',
+    roleContribution:
+      'Contributed visual product composition, typography hierarchy refinement, dark-green/gold colour balance, and CTA alignment alongside the Tell-a-Tale Studios team.',
+    projectType: 'Collaborative Product Advertising & Visualisation Creative',
+    designBrief:
+      'Present a flagship wellness formulation hero shot framed around key natural ingredients without overcrowding the clean gold/forest layout.',
+    targetAudience:
+      'Modern wellness consumers who prefer quiet luxury botanical branding over loud neon supplement ads.',
+    creativeConcept:
+      '“Nature Meets Modern Wellness” — low-key studio chiaroscuro light carving out bottle geometry against deep forest green and gold accents.',
+    colorPalette: [
+      { name: 'Botanical Pine Green', hex: '#14291E', usage: 'Moody studio backdrop & natural wellness cue' },
+      { name: 'Metabolic Gold', hex: '#C79B4B', usage: 'Headline sheen, border detail & CTA polish' },
+      { name: 'Warm Cream Highlight', hex: '#F3EAD8', usage: 'Legible advertising descriptor ink' },
+      { name: 'Studio Shadow', hex: '#0C1711', usage: 'Grounded bottle contact depth' },
+    ],
+    typography: [
+      {
+        role: 'Product Headline',
+        family: 'Playfair Display',
+        sample: 'Nature Meets Modern Wellness',
+        styleNote: 'Crisp light strokes illuminated warmly against deep forest green.',
+      },
+      {
+        role: 'Ingredient Tags & CTA',
+        family: 'Montserrat',
+        sample: 'META RE:BALANCE · EXPLORE WELLNESS',
+        styleNote: 'Clear scan hierarchy guiding eyes cleanly from bottle -> benefit -> action.',
+      },
+    ],
+    resultsOutcomes:
+      'Collaborative creative showcased transparently with Tell-a-Tale Studios branding preserved intact. Strictly avoids inventing unverified health claims, clinical efficacy benefits, or commercial campaign results.',
+    keyLearnings: [
+      'Deep pine green + restrained gold creates immediate premium supplement trust when bottle rim highlights remain crisp.',
+      'Interactive lens magnification lets art directors inspect edge masking, ingredient placement, and CTA contrast cleanly.',
+    ],
+
+    productMagnifierShowcase: {
+      assetFileName: '4(1).webp',
+      artworkKey: 'lyef-wellness',
+      mode: 'magnifier',
+      badgeCredit: 'Collaborative Agency Creative · Tell-a-Tale Studios Branding Preserved',
+      disclaimer:
+        'Design elements & collaborative credit preserved authentically. No product medical claims, unverified health benefits, or live commercial campaign metrics are fabricated.',
+      designElements: [
+        'Product-focused center composition anchoring immediate bottle recognition',
+        'Colour psychology: Deep forest pine green & brushed gold signalling natural calm luxury',
+        'Disciplined visual hierarchy moving smoothly from brand mark -> hero product -> CTA',
+        'Concise advertising copy framed inside breathable negative space',
+        'Visual ingredient storytelling grounded cleanly around the container base',
+        'Distinctive premium positioning elevating daily wellness nutrition',
+        'Restrained, high-contrast Call-to-Action placement along lower optical exit',
+      ],
+      zoomZones: [
+        {
+          id: 'full',
+          label: '1x Full Composition',
+          detail: 'Inspects full edge-to-edge forest green & gold negative space balance.',
+          origin: '50% 50%',
+          scale: 1,
+        },
+        {
+          id: 'hero-product',
+          label: '1.8x Bottle & Light Rig',
+          detail: 'Examines studio key lighting highlights along package edges and label crispness.',
+          origin: '50% 42%',
+          scale: 1.85,
+        },
+        {
+          id: 'ingredients-cta',
+          label: '2.2x Ingredients & CTA',
+          detail: 'Focuses on botanical prop storytelling, Tell-a-Tale Studios credit, and CTA legibility.',
+          origin: '50% 78%',
+          scale: 2.15,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 'pav-bhaji-food-campaign',
+    slug: 'pav-bhaji-food-campaign',
+    order: 4,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Pav Bhaji Carousel Cover
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Pav Bhaji — From Ingredients to Appetite',
+    brandName: 'Editorial Food Series',
+    subtitle: 'AI-Assisted Food Styling Concept & Instagram Carousel Cover Design',
+    industry: 'Food & Culinary Advertising',
+    mediaType: 'Instagram Carousel Cover Creative (AI-Assisted)',
+    shortDescription:
+      'Mouth-watering warm-toned food promotional cover pairing toasted butter pav warmth, spiced bhaji texture depth, bold editorial hooks, and transparent AI-assisted image concept exploration.',
+    primaryCategoryLabel: 'Food Advertising · Content Creation · AI-Assisted Creativity',
+    categories: ['Graphic Design', 'Instagram Creatives', 'AI-Assisted Creativity'],
+    skills: [
+      'Food Styling Direction',
+      'Carousel Cover Hooks',
+      'Editorial Typography',
+      'AI Prompt Art Direction',
+    ],
+    role: 'Art Director, Prompt Engineer & Editorial Layout Designer',
+    tools: ['ChatGPT Image Concepting', 'Adobe Photoshop', 'Canva', 'Typography Hierarchy'],
+    yearLabel: 'AI-Assisted Culinary Concept',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'ChatGPT Image Jul 14, 2025, 01_11_29 PM.webp',
+    coverArtworkKey: 'pav-bhaji-cover',
+    coverAlt:
+      'Pav Bhaji — From Ingredients to Appetite warm buttered street-food editorial Instagram carousel cover',
+    aspectRatioHint: '4:5',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'pav-bhaji-slide-1',
+        title: 'Carousel Cover Design — From Ingredients to Appetite (ChatGPT Image Jul 14, 2025)',
+        caption:
+          'Standalone Slide 01 carousel cover framing steam warmth, glistening melted butter over Pav, and appetite-driven typographic hooks.',
+        assetFileName: 'ChatGPT Image Jul 14, 2025, 01_11_29 PM.webp',
+        artworkKey: 'pav-bhaji-cover',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    overview:
+      'An appetizing culinary social media cover designed specifically as Slide 01 of an Instagram food storytelling carousel—balancing AI-assisted food visual prototyping with editorial typography and appetite hooks.',
+    creativeConcept:
+      'Warm street-cart tungsten glow meets structured editorial typography: lead viewers from spice aromatics straight to first bite.',
+    aiModule: {
+      problemStatement:
+        'Explore mouth-watering editorial Pav Bhaji cover framing ready for Instagram swipe hooks without losing authentic buttered texture.',
+      whyAi:
+        'Rapidly prototype studio-lit butter & spice photography compositions without booking a full culinary studio shoot, keeping copy hierarchy and colour tuning under human art direction.',
+      toolSelection: 'ChatGPT Image generation paired with manual colour warmth tuning & headline composition.',
+      promptEngineering:
+        'Directed close-up overhead angle, glistening toasted butter pav, rich crimson-terracotta bhaji masala depth, fresh coriander & lime accents.',
+      promptText:
+        'Overhead food editorial still of Mumbai street-style butter Pav Bhaji in a hammered brass pan, rich crimson spiced bhaji with melting golden butter pat, crisp toasted pav buns alongside lime wedge and red onion rings, warm tungsten side light, clean dark negative space across upper third for editorial serif typography.',
+      workflowSteps: [
+        'Research — Audited appetite-triggering food carousel covers across Mumbai & Jaipur café creators.',
+        'Ideation — Mapped a 4:5 Slide 01 hook pairing texture close-up with curiosity headline.',
+        'Prompt Development — Specified brass plating, melting butter highlight, and upper negative space.',
+        'AI Output — Generated initial food composition testing gloss & crimson contrast.',
+        'Human Refinement — Cropped to strict 4:5 social proportions and tuned appetite typography hierarchy.',
+        'Final Creative — Delivered standalone Slide 01 Carousel Cover with honest AI disclosure.',
+      ],
+      initialOutput: 'Raw plated food visual requiring stronger typographic hierarchy and top clearspace.',
+      humanRefinement:
+        'Balanced crop rhythm and content hook framing to read clearly as an Instagram carousel Slide 01.',
+      finalResult: 'Single cohesive Carousel Cover creative; extra slide arrows unlock only once follow-up slides exist.',
+      limitationsLearnings:
+        'AI culinary photography captures steam & glaze fast, while human design direction guarantees crisp text contrast and honest scope.',
+    },
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Warm Tungsten Palette & Appetite Hierarchy',
+        summary:
+          'Balanced toasted amber bread highlights against spiced terracotta reds so the upper headline remains effortlessly scannable on small mobile screens.',
+        decisions: [
+          'Kept upper third uncluttered for editorial headline balance.',
+          'Paired high-contrast cream typography with natural garnish colour cues.',
+        ],
+        deliverables: ['4:5 Carousel Cover Artwork', 'Ingredient Texture Zoom Zones'],
+      },
+      {
+        id: 'social-media',
+        tabLabel: 'The Social Media Manager',
+        headline: 'First-Second Appetite Hook for Swipe Retention',
+        summary:
+          'Framed specifically as Slide 01 of a storytelling carousel rather than an isolated poster, giving viewers a tactile reason to swipe or save.',
+        decisions: [
+          'Centered hook around sensory transformation (“From Ingredients to Appetite”).',
+          'Explicitly withheld swipe arrows until follow-up recipe/process slides are added.',
+        ],
+        deliverables: ['Instagram Slide 01 Hook Spec', 'Save & Share Prompt Strategy'],
+      },
+      {
+        id: 'ai-workflow',
+        tabLabel: 'The AI-Assisted Workflow',
+        headline: 'Human-Directed Culinary Prompt Engineering',
+        summary:
+          'Used ChatGPT visual generation strictly as a concept prototyping stage while controlling composition crops, lens zoom storytelling, and disclosure.',
+        decisions: [
+          'Iterated lighting keywords to avoid plastic AI specular highlights.',
+          'Disclosed AI origin transparently inside caption & case study metadata.',
+        ],
+        deliverables: ['Structured Food Prompt Spec', '6-Stage AI Pipeline Breakdown'],
+      },
+    ],
+    resultsOutcomes:
+      'Confirmed AI-assisted visual concept paired with human editorial art direction. Carousel swipe navigation intentionally stays single-cover until Slides 2+ are added.',
+    keyLearnings: [
+      'Food hooks perform best when viewer eyes hit crispy buttered crust textures within the first half-second.',
+    ],
+
+    productMagnifierShowcase: {
+      assetFileName: 'ChatGPT Image Jul 14, 2025, 01_11_29 PM.webp',
+      artworkKey: 'pav-bhaji-cover',
+      mode: 'carousel-cover',
+      badgeCredit: 'Carousel Cover Design · AI-Assisted Culinary Visual',
+      enableCarouselNavigation: false,
+      carouselSlideCount: 1,
+      disclaimer:
+        'Presented cleanly as a Carousel Cover (1 available cover slide). Next/Previous slide navigation activates automatically once additional recipe/story slides are supplied.',
+      designElements: [
+        'Warm amber & spiced tomato food-styling colour direction evoking fresh skillet heat',
+        'Crisp headline typography contrasting cleanly above rich savoury textures',
+        'Appetite-driven opening content hook pulling viewers toward a swipe reveal',
+        'Ingredient framing highlighting butter, lime, crisp red onion, and coriander accents',
+        'AI-assisted concept creation transparently disclosed and directed visually by Shagun',
+      ],
+      zoomZones: [
+        {
+          id: 'full-cover',
+          label: '1x Full Carousel Cover',
+          detail: 'Inspects overall vertical 4:5 balance between copy hook and food plate.',
+          origin: '50% 50%',
+          scale: 1,
+        },
+        {
+          id: 'pav-crust',
+          label: '1.9x Buttered Pav Detail',
+          detail: 'Focuses on golden toasted bread sheen and warm highlight contrast.',
+          origin: '65% 58%',
+          scale: 1.9,
+        },
+        {
+          id: 'bhaji-spice',
+          label: '2.1x Masala Bhaji Texture',
+          detail: 'Zooms into rich spiced curry colour gradients, melting butter pat, and cilantro.',
+          origin: '38% 66%',
+          scale: 2.1,
+        },
+      ],
+    },
+  },
+
+  {
+    id: 'multilingual-diwali-creative',
+    slug: 'multilingual-diwali-creative',
+    order: 5,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Multilingual Diwali Creative
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+    festiveLightReveal: true,
+
+    title: 'Multilingual Diwali Creative — One Festival, Many Languages',
+    brandName: 'Seasonal Festival Campaign',
+    subtitle: 'Cultural Storytelling, Multilingual Greeting Typography & Traditional Motifs',
+    industry: 'Cultural & Seasonal Brand Marketing',
+    mediaType: 'Festival Graphic Creative (Frohes Diwali)',
+    shortDescription:
+      'Celebratory multilingual Diwali artwork blending international German greeting (“Frohes Diwali”) with intricate traditional Indian rangoli symmetry, illuminated clay diyas, and warm festive palette preservation.',
+    primaryCategoryLabel: 'Festival Marketing · Graphic Design · Cultural Campaigns',
+    categories: ['Graphic Design', 'Digital Marketing', 'Instagram Creatives'],
+    skills: [
+      'Cultural Campaigns',
+      'Multilingual Typography',
+      'Decorative Composition',
+      'Festival Social Creatives',
+    ],
+    role: 'Graphic Designer & Cultural Campaign Creative',
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Canva'],
+    yearLabel: 'Festival Creative',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'Frohes Diwali.webp',
+    coverArtworkKey: 'frohes-diwali',
+    coverAlt:
+      'Frohes Diwali multilingual greeting creative with luminous diyas, symmetrical rangoli ornamentation, and preserved festive colour palette',
+    aspectRatioHint: '4:5',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'diwali-artwork',
+        title: 'Frohes Diwali Multilingual Festival Greeting (Frohes Diwali.webp)',
+        caption:
+          'Preserves complete original colours and cultural motifs—uniting German greeting typography with warm glowing earthen diyas and geometric rangoli framing.',
+        assetFileName: 'Frohes Diwali.webp',
+        artworkKey: 'frohes-diwali',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    overview:
+      'A cross-cultural festival campaign creative connecting German-speaking audiences with Indian Diwali traditions through respectful motif integration and bilingual typographic harmony.',
+    creativeConcept:
+      '“One Festival, Many Languages” — keeping traditional clay diya glow and rangoli mandala balance central so the greeting transcends language barriers instinctively.',
+    designBrief:
+      'Build an inclusive seasonal social post extending warm Diwali wishes (“Frohes Diwali”) without losing artisanal Indian warmth.',
+    targetAudience:
+      'Multicultural communities, international brand teams, and festive followers engaging across global regions.',
+    colorPalette: [
+      { name: 'Diya Amber Glow', hex: '#E09F3E', usage: 'Lamp flame highlights & golden accents' },
+      { name: 'Marigold Vermilion', hex: '#9E2A2B', usage: 'Traditional floral & border warmth' },
+      { name: 'Night Indigo / Wine', hex: '#3A1014', usage: 'Deep evening backdrop contrast for luminous flame' },
+      { name: 'Rangoli Cream', hex: '#F7EFE2', usage: 'Clean greeting typography & fine symmetry lines' },
+    ],
+    typography: [
+      {
+        role: 'Multilingual Greeting Headline',
+        family: 'Playfair Display',
+        sample: 'Frohes Diwali · One Light Across Borders',
+        styleNote: 'Celebratory serif grace paired cleanly with structured geometric sublines.',
+      },
+    ],
+    strategy:
+      'Use golden radial glow sparingly around preserved diya centers to guide warmth outward while leaving original vector motif geometry completely untouched.',
+    resultsOutcomes:
+      'Preserves original artwork palette cleanly with subtle ambient golden framing reveal and reduced-motion safety.',
+    keyLearnings: [
+      'Cross-border festival creatives succeed when regional greeting accuracy pairs respectfully with timeless traditional craft patterns.',
+    ],
+  },
+
+  {
+    id: 'restaurant-visual-direction',
+    slug: 'restaurant-visual-direction',
+    order: 6,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Restaurant Visual Direction & moodboards
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Visual Research & Moodboard',
+    creditOrigin: 'Creative Reference',
+
+    title: 'Restaurant Visual Direction — The Art of Dining',
+    brandName: 'Curated Dining Moodboards',
+    subtitle: 'Three Atmospheric Visual Directions, Palette Extraction & Research Curation',
+    industry: 'Hospitality, Fine Dining & Editorial F&B',
+    mediaType: '3 Curated Visual Moodboard Collections',
+    shortDescription:
+      'Structured art-direction research study mapping three distinct dining aesthetics—Dark Luxury Dining, Cinematic Food & Beverage, and Editorial Restaurant Aesthetics—with palette extraction and content strategy guidance.',
+    primaryCategoryLabel: 'Moodboards · Creative Direction · Visual Research',
+    categories: ['Moodboards', 'Branding & Art Direction', 'Instagram Creatives'],
+    skills: [
+      'Visual Research',
+      'Moodboard Curation',
+      'Palette Extraction',
+      'F&B Feed Planning',
+    ],
+    role: 'Creative Director & Visual Researcher',
+    tools: ['Figma', 'Colour Sampling', 'Instagram Aesthetic Grid Planning'],
+    yearLabel: 'Art Direction Reference',
+
+    coverImageUrl: null,
+    coverAssetFileName: '1.webp',
+    coverArtworkKey: 'mood-dark-luxury',
+    coverAlt:
+      'Restaurant Visual Direction — The Art of Dining moodboard combining olive, deep burgundy, amber cocktails, and fine dining plating',
+    aspectRatioHint: '4:3',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'mood-1-dark-luxury',
+        title: '01 · Dark Luxury Dining (1.webp)',
+        caption:
+          'Olive green shadows, muted antique gold details, dramatic fine-dining lighting, and architectural table textures. Curation reference for moody upscale brands.',
+        assetFileName: '1.webp',
+        artworkKey: 'mood-dark-luxury',
+        aspectRatio: '4:3',
+        attribution: 'Curated visual research reference (1.webp) — not claimed as original client shoot.',
+      },
+      {
+        id: 'mood-2-cinematic-fb',
+        title: '02 · Cinematic Food & Beverage (Cinematic Style & Mood.webp)',
+        caption:
+          'Warm amber glassware reflections, lively cocktail service, intimate candlelit table energy, and candid dining movement.',
+        assetFileName: 'Cinematic Style & Mood.webp',
+        artworkKey: 'mood-cinematic-fb',
+        aspectRatio: '4:3',
+        attribution:
+          'Curated inspiration study (Cinematic Style & Mood.webp) — presented strictly as visual direction reference.',
+      },
+      {
+        id: 'mood-3-editorial-restaurant',
+        title: '03 · Editorial Restaurant Aesthetics (COVE FOOD PHOTO para STUD Recoleta.webp)',
+        caption:
+          'Deep burgundy & forest tones, minimalist sculptural plating, bold high-contrast framing, and magazine-grade spatial stillness.',
+        assetFileName: 'COVE FOOD PHOTO para STUD Recoleta.webp',
+        artworkKey: 'mood-editorial-restaurant',
+        aspectRatio: '4:3',
+        attribution:
+          'Third-party photography reference (COVE FOOD PHOTO para STUD Recoleta.webp) — credited transparently as editorial research reference.',
+      },
+    ],
+
+    overview:
+      'A comparative moodboard and visual direction system examining how lighting temperature, glassware reflections, and shadow density communicate distinct dining price tiers across Instagram feeds.',
+    inspirationMoodboard:
+      'Reference images were curated intentionally to define clear pre-shoot aesthetic lanes for hospitality clients—transparently distinguished from Shagun’s original photography.',
+    colorPalette: [
+      { name: 'Dark Luxury Olive', hex: '#434A32', usage: 'Moodboard 01 shadowy table upholstery & foliage' },
+      { name: 'Muted Antique Gold', hex: '#A3713E', usage: 'Cutlery highlights & menu foil cues' },
+      { name: 'Cocktail Amber Glow', hex: '#D48A3B', usage: 'Moodboard 02 warm tungsten atmosphere' },
+      { name: 'Editorial Burgundy', hex: '#4B151B', usage: 'Moodboard 03 wine pours & rich editorial backdrops' },
+      { name: 'Forest Velvet', hex: '#1F3A2B', usage: 'High-contrast botanical framing' },
+    ],
+    resultsOutcomes:
+      'Delivers three clear visual briefs ready to brief restaurant photographers cleanly. Third-party editorial imagery is explicitly labeled as curated visual research without misleading authorship.',
+
+    moodboardCollection: {
+      attributionPolicy:
+        'Attribution Transparency: Photographs in this moodboard study serve strictly as curated visual research, inspiration, and creative direction benchmarks. Third-party photography credits belong to their respective original creators.',
+      themes: [
+        {
+          indexLabel: '01',
+          title: 'Dark Luxury Dining',
+          assetFileName: '1.webp',
+          artworkKey: 'mood-dark-luxury',
+          traits: [
+            'Olive green tonal upholstery',
+            'Muted antique gold ambient highlights',
+            'Dramatic sculptural chiaroscuro shadows',
+            'Refined fine-dining architectural lines',
+            'Precision sophisticated plating close-ups',
+          ],
+          extractedPalette: [
+            { name: 'Olive Noir', hex: '#3A422B' },
+            { name: 'Muted Gold', hex: '#A3713E' },
+            { name: 'Charcoal Stone', hex: '#231D19' },
+            { name: 'Linen Highlight', hex: '#E6D6BC' },
+          ],
+          visualObservation:
+            'Disciplined directional side-lighting carves texture across dark marble and olive fabrics, elevating quiet architectural exclusivity over brightly lit food volume.',
+          contentDirection:
+            'Best deployed for chef tasting menus, private dining room announces, and late-evening reservation carousels paired with serif headlines.',
+          attributionNote: 'Reference asset: 1.webp · Curated Visual Research',
+        },
+        {
+          indexLabel: '02',
+          title: 'Cinematic Food & Beverage',
+          assetFileName: 'Cinematic Style & Mood.webp',
+          artworkKey: 'mood-cinematic-fb',
+          traits: [
+            'Warm amber candlelight refraction',
+            'Signature cocktail glass & garnish action',
+            'Candid lifestyle hospitality photography',
+            'Immersive evening restaurant atmosphere',
+            'Authentic human hands, cheers & conversation cues',
+          ],
+          extractedPalette: [
+            { name: 'Amber Spirit', hex: '#C77D32' },
+            { name: 'Warm Tungsten', hex: '#E5B26E' },
+            { name: 'Mahogany Bar', hex: '#3E2214' },
+            { name: 'Espresso Dusk', hex: '#1E110A' },
+          ],
+          visualObservation:
+            'Captures motion and human warmth around glassware, replacing sterile empty table shots with inviting social energy.',
+          contentDirection:
+            'Ideal for Friday-night cocktail Reels, happy-hour Story teasers, and mixology craft sequences.',
+          attributionNote:
+            'Reference asset: Cinematic Style & Mood.webp · Visual Direction Benchmark',
+        },
+        {
+          indexLabel: '03',
+          title: 'Editorial Restaurant Aesthetics',
+          assetFileName: 'COVE FOOD PHOTO para STUD Recoleta.webp',
+          artworkKey: 'mood-editorial-restaurant',
+          traits: [
+            'Deep burgundy wine & glaze richness',
+            'Forest green botanical stillness',
+            'Minimal sculptural plate compositions',
+            'Luxury modern culinary framing',
+            'Crisp high-contrast flash/daylight balance',
+          ],
+          extractedPalette: [
+            { name: 'Deep Burgundy', hex: '#4E141A' },
+            { name: 'Forest Pine', hex: '#1C3628' },
+            { name: 'Bone Porcelain', hex: '#F3EAE0' },
+            { name: 'Bitter Espresso', hex: '#281813' },
+          ],
+          visualObservation:
+            'Treats each plated course like an architectural magazine still life—leaning on bold deep reds/greens and crisp porcelain contrast.',
+          contentDirection:
+            'Suited for seasonal menu launches, chef collaboration editorials, and stylized grid anchors.',
+          attributionNote:
+            'Reference asset: COVE FOOD PHOTO para STUD Recoleta.webp · External Photography Reference (Not claimed as Shagun’s original shoot)',
+        },
+      ],
+    },
+  },
+
+  {
+    id: 'food-beverage-reels',
+    slug: 'food-beverage-reels',
+    order: 7,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Food & Beverage Reels (Home Craves & S Lounge)
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Creative Concept / Pending Credit Verification',
+    creditOrigin: 'Pending Verification',
+    reviewFlag:
+      'Credits verification required prior to public publishing: confirm original editing vs. creative reference attribution for both Klickpin vertical MP4 videos.',
+
+    title: 'Food & Beverage Reels — Short-Form Dining Concepts',
+    brandName: 'Home Craves & The S Lounge by Swagath',
+    subtitle: '9:16 Vertical Motion Gallery, Menu Storytelling & Kinetic Typography',
+    industry: 'Food & Hospitality Short-Form Video',
+    mediaType: '2 Vertical 9:16 Reels Videos (MP4)',
+    shortDescription:
+      'Interactive vertical Instagram Reels showcase compiling the Home Craves interactive menu concept and The S Lounge by Swagath lifestyle dining experience with custom muted playback controls.',
+    primaryCategoryLabel: 'Short-Form Video · Reels · Food Marketing',
+    categories: ['Reels & Video Content', 'Digital Marketing', 'Social Media Management'],
+    skills: [
+      'Vertical 9:16 Pacing',
+      'Interactive Reel Concepts',
+      'Food Motion Storytelling',
+      'Typography Overlays',
+    ],
+    role: 'Short-Form Concept Curator & Video Showcase Designer (Pending Credit Review)',
+    tools: ['9:16 Vertical Video Formatting', 'Klickpin Reference Reel Archive', 'Custom Web Player'],
+    yearLabel: 'Vertical Reels Gallery',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'klickpin-home-craves.mp4',
+    coverArtworkKey: 'reel-home-craves',
+    coverAlt:
+      'Food & Beverage Reels vertical showcase for Home Craves interactive menu concept and The S Lounge by Swagath',
+    aspectRatioHint: '9:16',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'reel-thumb-home-craves',
+        title: 'A · Home Craves — Interactive Menu Concept',
+        caption:
+          'Fast-paced 9:16 menu-selection visual cycling rotating comfort dishes cleanly.',
+        artworkKey: 'reel-home-craves',
+        aspectRatio: '9:16',
+      },
+      {
+        id: 'reel-thumb-s-lounge',
+        title: 'B · The S Lounge by Swagath — Dining Experience',
+        caption:
+          'Hospitality atmosphere Reel blending kinetic title cards, customer seating energy, and plated dishes.',
+        artworkKey: 'reel-s-lounge',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    overview:
+      'A mobile-native 9:16 Reels exhibition pairing menu interactivity concepts with hospitality lifestyle motion—built with muted-by-default accessible playback, swipe controls, and auto-pause on viewport exit.',
+    videoContentSummary:
+      'Reels open muted by default with custom Play/Pause, Mute/Unmute, scrubbable progress track, thumbnail selector, Previous/Next switching, swipe support, and viewport auto-pause.',
+    resultsOutcomes:
+      'Credit classification remains openly editable and flagged (`Original / Collaborative / Creative Reference — Pending Verification`) so authorship is verified before live portfolio release.',
+    keyLearnings: [
+      'Muted-by-default autoplay prevention + scroll-exit pausing keeps long portfolio sessions calm and battery friendly.',
+    ],
+
+    reelsCollection: {
+      reviewNote:
+        'Editorial Governance Notice: Confirm exact production credit (`Original Work`, `Collaborative Work`, or `Creative Reference`) for both Klickpin MP4 reels before final public publication.',
+      reels: [
+        {
+          id: 'home-craves',
+          code: 'Reel A',
+          title: 'Home Craves — Interactive Menu Concept',
+          brand: 'Home Craves',
+          assetFileName: 'klickpin-home-craves.mp4',
+          artworkKey: 'reel-home-craves',
+          creditStatus: 'Pending Verification',
+          reviewFlag: 'Verify original edit vs. creative reference attribution before publication.',
+          description:
+            'Dynamic 9:16 menu-selection reel featuring rapid changing dish frames paired with interactive tap-inspired menu hooks.',
+          aspectLabel: '9:16 Vertical · Food Menu Selection',
+          storyboardBeats: [
+            '0–2s · Tap prompt inviting viewers to pause on their comfort craving',
+            '2–6s · Crisp jump-cut sequence swapping hot comfort mains cleanly',
+            '6–9s · Closing menu callout linking bio for weekend order specials',
+          ],
+        },
+        {
+          id: 's-lounge-swagath',
+          code: 'Reel B',
+          title: 'The S Lounge by Swagath — Dining Experience',
+          brand: 'The S Lounge by Swagath',
+          assetFileName: 'klickpin-s-lounge.mp4',
+          artworkKey: 'reel-s-lounge',
+          creditStatus: 'Pending Verification',
+          reviewFlag: 'Confirm collaborative hospitality production credit before publication.',
+          description:
+            'Restaurant lifestyle video pairing ambient table moments, dish service, and bold kinetic overlay typography.',
+          aspectLabel: '9:16 Vertical · Hospitality Lifestyle',
+          storyboardBeats: [
+            '0–2s · Atmospheric lounge doorway opening with animated serif title overlay',
+            '2–7s · Table-to-plate rhythm highlighting guest warmth & signature pours',
+            '7–10s · Ambient dining close with reservation location prompt',
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    id: 'personal-portfolio-social-edit',
+    slug: 'personal-portfolio-social-edit',
+    order: 8,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore The Social Edit project listing
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Live Interactive Build',
+    creditOrigin: 'Original Work',
+
+    title: 'The Social Edit — Interactive 3D Portfolio Web App',
+    brandName: 'Shagun Singhal',
+    subtitle: 'Three.js Spine Folio · React 19 · GSAP Motion Architecture',
+    industry: 'Creative Technology & Editorial Web',
+    mediaType: 'Live Interactive Portfolio Website',
+    shortDescription:
+      'Designed and built this live portfolio inside the current workspace—uniting an interactive Three.js cloth-bound 3D campaign folio, “One Scarf, Three Plans” campaign chapters, and dynamic project case studies.',
+    primaryCategoryLabel: 'Web Development · UI/UX Design · Creative Technology',
+    categories: ['Web Development', 'UI/UX Design', 'Branding & Art Direction'],
+    skills: [
+      'React 19 & TypeScript',
+      'Three.js 3D Interaction',
+      'GSAP Motion Design',
+      'Editorial UI/UX',
+    ],
+    role: 'Creative Technologist, UI/UX Designer & Front-End Developer',
+    tools: ['React 19', 'TypeScript', 'Three.js', 'GSAP', 'Tailwind CSS v4', 'Vite'],
+    yearLabel: 'Live Build · Current Workspace',
+
+    coverImageUrl: null,
+    coverArtworkKey: 'portfolio-folio',
+    coverAlt:
+      'The Social Edit interactive Three.js Rich Wine folio cover with gold embossed SS monogram and arched block-print reveal',
+    aspectRatioHint: '4:3',
+
+    links: {
+      liveUrl: '#section-01-cover',
+      githubUrl: 'https://github.com/shagunsinghaljpr/Personal-Portfolio',
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+      inPageAnchor: '#section-01-cover',
+    },
+
+    gallery: [
+      {
+        id: 'portfolio-hero-spread',
+        title: 'Editorial Cover & 3D Three.js Spine Folio',
+        caption:
+          'Interactive WebGL wine book cover with arched cutout revealing the repeating block-print pattern inside this portfolio.',
+        artworkKey: 'portfolio-hero',
+        aspectRatio: '16:9',
+      },
+    ],
+
+    overview:
+      'Live creative-technology portfolio built in React, Three.js, GSAP, and Tailwind CSS—designed to present multidisciplinary marketing, graphic design, UI/UX, and full-stack MCA capabilities inside one unified editorial monograph.',
+    brandIntroduction:
+      'Combines Shagun Singhal’s Jaipur design identity (#3A1014 Rich Wine, #E7CBA4 Champagne, #A3713E Antique Gold) with fast client-side engineering.',
+    colorPalette: [
+      { name: 'Rich Wine', hex: '#3A1014', usage: 'Folio cover, headings & primary actions' },
+      { name: 'Champagne Paper', hex: '#E7CBA4', usage: 'Book edges, secondary buttons & accents' },
+      { name: 'Pale Champagne', hex: '#F7EFE2', usage: 'Calm long-form reading canvas' },
+      { name: 'Antique Gold', hex: '#A3713E', usage: 'Fine foil hairlines & rules' },
+      { name: 'Espresso Ink', hex: '#422515', usage: 'Editorial body copy' },
+    ],
+    typography: [
+      {
+        role: 'Editorial Display',
+        family: 'Playfair Display',
+        sample: 'Where Strategy Meets Creativity.',
+        styleNote: 'Italic reserved intentionally for expressive emphasis phrases.',
+      },
+      {
+        role: 'Interface & Body',
+        family: 'Montserrat',
+        sample: 'Selected Works · Filter · Explore Case Study',
+        styleNote: 'Single-line crisp navigation and tabular metrics alignment.',
+      },
+    ],
+    resultsOutcomes:
+      'Live workspace web build serving as the interactive host application inspected directly in browser.',
+    keyLearnings: [
+      'Modular TypeScript project registries allow unlimited new case studies without touching core layout components.',
+    ],
+
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Tactile Cloth-Bound Folio Aesthetic',
+        summary:
+          'Translated Jaipur jharokha arches, warm parchment, and Rich Wine bookcloth into a calm editorial monograph without noisy tech clichés.',
+        decisions: [
+          'Enforced strictly accessible high-contrast pairings (#3A1014 on #E7CBA4 / #F7EFE2).',
+          'Reserved italic Playfair Display for intentional emotional emphasis.',
+        ],
+        deliverables: ['Visual Design Token System', 'Jaipur Block-Print SVG Identity'],
+      },
+      {
+        id: 'marketer',
+        tabLabel: 'The Marketer',
+        headline: '5-Second Recruiter Value Proposition',
+        summary:
+          'Structured the above-the-fold spread and case studies so hiring managers immediately verify strategy, storytelling, and real work without hype.',
+        decisions: [
+          'Framed “One Scarf, Three Plans” around transparent save-rate math & A/B hypotheses.',
+          'Prohibited fabricated analytics, follower figures, or fake endorsements.',
+        ],
+        deliverables: ['7-Day Campaign Narrative', 'Illustrative Analytics Diagnostic'],
+      },
+      {
+        id: 'uiux',
+        tabLabel: 'The UI/UX Designer',
+        headline: 'Shareable Case Study URL Architecture & Scroll Restoration',
+        summary:
+          'Preserves gallery filter state and exact scroll position across URL-synced case study inspections and keyboard-accessible dialogs.',
+        decisions: [
+          'Implemented `?project=<slug>` query sync with browser Back/Forward history restoration.',
+          'Supported full keyboard navigation across 18 purposeful motion transitions.',
+        ],
+        deliverables: ['Responsive Grid Architecture', 'WCAG Keyboard & Focus System'],
+      },
+      {
+        id: 'developer',
+        tabLabel: 'The Developer',
+        headline: 'React 19 + Three.js + GSAP Performance Engineering',
+        summary:
+          'Lazy-loads the Three.js WebGL scene with intersection-observer pausing, software WebGL optimization, and automatic SVG/Static fallback.',
+        decisions: [
+          'Protected pure registry and calculation helpers with `node:test` unit suites.',
+          'Automatic Vite asset resolution for uploaded imagery, reels, PDFs, and certificates.',
+        ],
+        deliverables: ['Demand-Frameloop 3D Folio Engine', 'Extensible Registry Pipeline'],
+      },
+    ],
+
+    webDevModule: {
+      techStack: ['React 19', 'TypeScript', 'Three.js', 'GSAP', 'Tailwind CSS v4', 'Vite'],
+      features: [
+        'Three.js 3D tactile spine folio opening cleanly in 850ms on CTA interaction',
+        'Zero-duplication multi-category project filters & animated project counter',
+        'Dedicated URL-synced project case study views with full media & PDF presentation controls',
+        'Accessible reduced-motion & non-WebGL static graceful degradation',
+      ],
+      frontendBackend:
+        'Client-side React 19 SPA with Vite automatic uploaded-asset glob resolution and zero-latency URL History state.',
+      databaseApi:
+        'Strongly typed centralized registry (`projectsData.ts`, `projectTemplates.ts`) backed by pure `node:test` suites.',
+      challenges:
+        'Preserving crisp 3D depth on software WebGL contexts while guaranteeing zero horizontal overflow across 320px–1920px viewports.',
+      mockupUrlLabel: 'shagunsinghal.portfolio · /',
+      desktopSummary: '12-column editorial asymmetric grids + 3D Wine folio cover.',
+      tabletSummary: 'Balanced stacked modules & responsive tabbed case-study viewers.',
+      mobileSummary: 'Single-column touch-friendly hierarchy with mobile navigation drawer.',
+    },
+  },
+
+  {
+    id: 'campus-pulse-ai',
+    slug: 'campus-pulse-ai',
+    order: 9,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore Campus Pulse AI listing
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Campus Pulse AI — Smart College Management System',
+    brandName: 'Campus Pulse AI',
+    subtitle: 'Full-Stack Academic Platform · AI Workflow Assistant · Public GitHub Project',
+    industry: 'EdTech & Academic SaaS Dashboard',
+    mediaType: 'UI/UX Dashboard & Full-Stack Web Repository',
+    shortDescription:
+      'Smart college management web platform concept pairing unified student/faculty scheduling, attendance/notice intelligence, and clean dark-editorial UI screens backed by a public GitHub repository.',
+    primaryCategoryLabel: 'Web Development · UI/UX Design · AI-Assisted Creativity',
+    categories: ['Web Development', 'UI/UX Design', 'AI-Assisted Creativity'],
+    skills: ['React & MERN Architecture', 'Dashboard UI/UX', 'AI Workflow Integration', 'Responsive Engineering'],
+    role: 'Full-Stack Student Developer & UI/UX Architect',
+    tools: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Figma', 'AI Assisted Coding'],
+    yearLabel: 'SELF-INITIATED CONCEPT PROJECT · Public GitHub Repo',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'campus_pulse_ui_1798264030838.jpg',
+    coverArtworkKey: 'campus-pulse-ai',
+    coverAlt:
+      'Campus Pulse AI smart college management dashboard concept showing academic schedule, alerts, and clean SaaS interface',
+    aspectRatioHint: '16:10',
+
+    links: {
+      liveUrl: null,
+      githubUrl: 'https://github.com/shagunsinghaljpr/CampusPulse-AI-Smart-College-Management-System',
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'campus-pulse-dashboard',
+        title: 'Campus Pulse AI — Unified Academic Dashboard UI',
+        caption:
+          'Concept interface artwork organizing timetable alerts, campus announcements, and AI academic summaries into one dashboard.',
+        assetFileName: 'campus_pulse_ui_1798264030838.jpg',
+        artworkKey: 'campus-pulse-ai',
+        aspectRatio: '16:10',
+      },
+    ],
+
+    overview:
+      'Designed as part of my ongoing MCA technical exploration—addressing fragmented campus noticeboards, attendance lookups, and deadline reminders through one cohesive dashboard concept.',
+    brandIntroduction:
+      'Campus Pulse AI represents an academic productivity system tailored for university students and faculty coordinators.',
+    roleContribution:
+      'Authored the product architecture, dashboard wireframes, React/MERN component structure, and public GitHub repository.',
+    projectType: 'SELF-INITIATED CONCEPT PROJECT · MCA Full-Stack & UI/UX Initiative',
+    problemStatement:
+      'College announcements, class schedule changes, and assignment deadlines often scatter across messaging groups, making urgent updates easy to miss.',
+    creativeConcept:
+      'One calm academic cockpit surfacing daily priorities first with role-aware student/admin views and concise AI-summarized circulars.',
+    colorPalette: [
+      { name: 'Editorial Charcoal', hex: '#1E1A18', usage: 'Focused dark dashboard workspace surfaces' },
+      { name: 'Champagne Gold', hex: '#E7CBA4', usage: 'Primary academic alerts & active state highlights' },
+      { name: 'Antique Bronze', hex: '#A3713E', usage: 'Panel borders & schedule timeline guides' },
+      { name: 'Warm Cream Ink', hex: '#F7EFE2', usage: 'High-contrast card headings & metrics' },
+    ],
+    typography: [
+      {
+        role: 'Dashboard Headings',
+        family: 'Playfair Display',
+        sample: 'Campus Pulse Academic Overview',
+        styleNote: 'Brings editorial calm to structured multi-panel academic controls.',
+      },
+      {
+        role: 'Schedule & Status Labels',
+        family: 'Montserrat',
+        sample: 'ATTENDANCE SUMMARY · UPCOMING LABS · NOTICES',
+        styleNote: 'Tabular numeral legibility across timetable rows.',
+      },
+    ],
+    resultsOutcomes:
+      'Published source repository on GitHub (`CampusPulse-AI-Smart-College-Management-System`). Shared transparently as a self-initiated academic concept without fabricated institution deployment numbers.',
+    keyLearnings: [
+      'Scoping clear role permissions (Student vs. Faculty views) early prevents cluttered dashboard sidebars.',
+    ],
+
+    beforeAfter: {
+      title: 'Wireframe Architecture to High-Contrast Academic UI',
+      beforeLabel: 'Initial Grid Wireframe',
+      beforeSummary: 'Multi-widget timetable & notice list with equal visual weight across 6 boxes.',
+      beforeVariant: 'wireframe',
+      afterLabel: 'Prioritized Pulse Dashboard',
+      afterSummary: 'Surfaces urgent schedule changes above detailed circular history for instant scan.',
+      afterVariant: 'final-ui',
+    },
+
+    uiuxModule: {
+      userResearch: 'Mapped common student friction points from personal BCA/MCA semester coordination workflows.',
+      userPersona: 'Undergraduate & postgraduate learners juggling lab schedules, internal assessments, and placement alerts.',
+      userJourney: [
+        '01. Open morning dashboard to scan today’s lecture & lab timetable.',
+        '02. Review pinned faculty notices summarized cleanly without PDF hunting.',
+        '03. Track attendance thresholds and upcoming submission dates.',
+      ],
+      wireframes: 'Low-fidelity 2-column priority layout isolating Daily Schedule from Notice Feed.',
+      designSystem: 'Warm champagne accent cards paired with restrained hairline dividers.',
+      finalUiScreens: 'Dashboard overview, notices hub, and timetable schedule preview.',
+      designDecisions: 'Placed high-priority schedule status at top-left following natural F-pattern scanning.',
+    },
+
+    webDevModule: {
+      techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'REST APIs'],
+      features: [
+        'Modular dashboard layout for timetable, circulars, and attendance summaries',
+        'Role-aware navigation architecture separating student and faculty workflows',
+        'AI-assisted circular summarization concept workflow',
+      ],
+      frontendBackend: 'Component-based React frontend designed around Express/Node API endpoints.',
+      databaseApi: 'Document-oriented MongoDB schema design for courses, schedules, and campus notices.',
+      challenges: 'Keeping dense academic tables readable on narrow mobile screens without horizontal clipping.',
+      mockupUrlLabel: 'github.com/shagunsinghaljpr/CampusPulse-AI',
+      desktopSummary: 'Dual-pane academic feed + persistent quick-action schedule sidebar.',
+      tabletSummary: 'Stacked priority summary cards with collapsible schedule table.',
+      mobileSummary: 'Single-column urgent alert stack with swipe-friendly timetable tabs.',
+    },
+
+    aiModule: {
+      problemStatement: 'Dense college PDF circulars often bury key submission deadlines inside long formal paragraphs.',
+      whyAi: 'LLM summarization can extract date, eligibility, and action items for rapid student comprehension—when verified against source notices.',
+      toolSelection: 'Structured prompt pipelines (explored with ChatGPT & Gemini API patterns).',
+      promptEngineering: 'Instructed JSON output enforcing deadline date, department tag, and verbatim source notice reference.',
+      promptText:
+        'Extract {deadlineDate, audienceDepartment, actionRequired, originalReference} from the campus notice. Never infer undocumented dates; mark missing fields as "Check circular".',
+      workflowSteps: [
+        'Research — Analyzed student pain points parsing multi-page university circulars.',
+        'Ideation — Designed a 3-line summary header paired with full notice expandable body.',
+        'Prompt Development — Constrained schema extraction to avoid hallucinated dates.',
+        'AI Output — Generated structured summary bullets + action tags.',
+        'Human Refinement — Verified critical dates against original notice text.',
+        'Final Creative — Integrated clean notice digest card into Campus Pulse UI.',
+      ],
+      initialOutput: 'Verbose prose summaries that still forced students to read full paragraphs.',
+      humanRefinement: 'Tightened prompt schema into scannable deadline badges with fallback warnings.',
+      finalResult: 'Structured academic notice workflow documented inside the Campus Pulse concept repository.',
+      limitationsLearnings: 'Automated notice summaries must always preserve a link to the official notice in case of edge-case ambiguity.',
+    },
+
+    perspectives: [
+      {
+        id: 'uiux',
+        tabLabel: 'The UI/UX Designer',
+        headline: 'Calm Priority Hierarchy for Dense Academic Schedules',
+        summary:
+          'Separated urgent daily updates from archival notice feeds so students locate class changes in seconds.',
+        decisions: [
+          'Reduced visual noise by elevating only the next 24 hours above the fold.',
+          'Built high-contrast mobile-first alert cards.',
+        ],
+        deliverables: ['Academic Persona & Journey Flow', 'Before/After Dashboard Comparison'],
+      },
+      {
+        id: 'developer',
+        tabLabel: 'The Developer',
+        headline: 'MERN Stack Modeling & Public GitHub Implementation',
+        summary:
+          'Structured React modules and REST API data contracts in the public CampusPulse-AI GitHub repository.',
+        decisions: [
+          'Organized modular frontend views cleanly alongside MongoDB collection models.',
+          'Prioritized readable component state and semantic accessibility.',
+        ],
+        deliverables: ['Public GitHub Repository', 'Responsive Viewport Preview'],
+      },
+      {
+        id: 'ai-workflow',
+        tabLabel: 'The AI-Assisted Workflow',
+        headline: 'Constrained Notice Summarization & Human Safeguards',
+        summary:
+          'Evaluated structured prompt formatting so official academic dates remain traceable and un-hallucinated.',
+        decisions: [
+          'Forced explicit fallback strings whenever a deadline date is absent.',
+          'Kept AI acceleration focused strictly on circular clarity and developer velocity.',
+        ],
+        deliverables: ['Prompt Schema Specification', '6-Stage AI Pipeline View'],
+      },
+    ],
+  },
+
+  {
+    id: 'aurana-luxury-beauty',
+    slug: 'aurana-luxury-beauty',
+    order: 10,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore AURANA Brand Concept
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+    reviewFlag:
+      'SELF-INITIATED CONCEPT PROJECT: Concept visual preview includes studio mood rendering labeled “AVENIR”; AURANA bespoke packaging artwork is planned as next creative production step.',
+
+    title: 'AURANA — Luxury Botanical Skincare Brand Concept',
+    brandName: 'AURANA Skincare',
+    subtitle: 'Brand Identity · Luxury Packaging Direction · Social Launch Strategy',
+    industry: 'Luxury Beauty & Botanical Skincare',
+    mediaType: 'Brand Identity & Packaging Concept',
+    shortDescription:
+      'Self-initiated concept project defining a refined botanical skincare brand through minimalist amber packaging direction, editorial serif typography, launch funnel positioning, and product campaign creatives.',
+    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · Branding & Digital Marketing',
+    categories: [
+      'Branding & Art Direction',
+      'Graphic Design',
+      'Digital Marketing',
+      'Social Media Management',
+    ],
+    skills: ['Brand Identity', 'Packaging Direction', 'Digital Marketing Strategy', 'Luxury Copywriting'],
+    role: 'Brand Strategist, Art Director & Social Media Designer (Self-Initiated Concept)',
+    tools: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Funnel Planning'],
+    yearLabel: 'SELF-INITIATED CONCEPT PROJECT',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'aurana_luxury_beauty_1798264030642.jpg',
+    coverArtworkKey: 'aurana-luxury',
+    coverAlt:
+      'AURANA luxury beauty concept amber botanical dropper bottle visual moodplate sitting on natural travertine stone',
+    aspectRatioHint: '4:3',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'aurana-packaging-mood',
+        title: 'AURANA Concept Direction — Amber Glass & Travertine Mood Visual',
+        caption:
+          'Concept packaging lighting & surface study (bundled concept render displays placeholder label “AVENIR”; custom AURANA monogram packaging is documented in the design brief).',
+        assetFileName: 'aurana_luxury_beauty_1798264030642.jpg',
+        artworkKey: 'aurana-luxury',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    overview:
+      'SELF-INITIATED CONCEPT PROJECT: End-to-end skincare brand concept exploring how minimalist apothecary packaging, tactile lighting, and educational social storytelling build trust with ingredient-conscious shoppers.',
+    brandIntroduction:
+      'AURANA is an imagined luxury botanical skincare label crafted to balance quiet tactile warmth with transparent ingredient education.',
+    roleContribution:
+      'Defined brand positioning, typography pairing, packaging material palette, 4-stage marketing funnel, and Instagram launch campaign architecture.',
+    projectType: 'SELF-INITIATED CONCEPT PROJECT · Brand Identity & Launch Marketing',
+    designBrief:
+      'Craft an editorial beauty identity that avoids sterile clinical white templates in favor of warm sunlit apothecary glass and textured cream stocks.',
+    targetAudience:
+      'Skincare buyers aged 24–38 seeking purposeful multi-active formulations and restrained aesthetic packaging.',
+    creativeConcept:
+      '“Quiet Botanical Rituals” — pairing frosted amber glass textures, travertine limestone surfaces, and airy serif headlines.',
+    colorPalette: [
+      { name: 'Warm Apothecary Amber', hex: '#9A6332', usage: 'UV-protective glass bottle & warm refraction' },
+      { name: 'Travertine Cream', hex: '#F3EAE0', usage: 'Carton stocks & editorial breathing room' },
+      { name: 'Noir Burgundy', hex: '#3A1014', usage: 'Serif display ink & seal accents' },
+      { name: 'Muted Brass', hex: '#A3713E', usage: 'Foil rim rules & ingredient indices' },
+    ],
+    typography: [
+      {
+        role: 'Wordmark & Editorial Headlines',
+        family: 'Playfair Display',
+        sample: 'AURANA · Botanical Glow Serum',
+        styleNote: 'Wide-tracked capitals paired with soft italic sub-claims.',
+      },
+      {
+        role: 'Ingredient Labels & Routine Steps',
+        family: 'Montserrat',
+        sample: 'STEP 02 · COLD-PRESSED SAFFRON & NIACINAMIDE',
+        styleNote: 'Ultra-clean small packaging label readability.',
+      },
+    ],
+    graphicDesignModule: {
+      logoConstruction: 'Balanced serif wordmark paired with delicate double-arch crest motif.',
+      brandGuidelines: 'Generous whitespace (45%+ clear zone) around primary bottle silhouette.',
+      mockupApplications: ['Amber Dropper Bottle', 'Textured Outer Carton', '4:5 Instagram Routine Carousel'],
+    },
+    marketingFunnel: {
+      personaName: 'Ritual-Focused Riya (28)',
+      personaSummary: 'Buys slow skincare after reading ingredient breakdowns and observing real texture close-ups—skeptical of exaggerated beauty claims.',
+      awareness: '15s ASMR texture Reel & sunlit travertine mood posts establishing tactile brand recall.',
+      consideration: 'Ingredient-decode carousels answering “Why cold-pressed saffron?” and AM/PM layering order.',
+      conversion: 'First-ritual starter kit landing block with clear ingredient glossary and usage guide.',
+      retention: 'Day-14 & Day-30 routine check-in Story templates inviting community routine shares.',
+    },
+    resultsOutcomes:
+      'Labeled transparently as a SELF-INITIATED CONCEPT PROJECT. Concept packaging photography renders placeholder mood wording (“AVENIR”); no client commission, dermatological trial data, or live sales are claimed.',
+    keyLearnings: [
+      'Luxury skincare trust rises when packaging copy prioritizes clear routine sequence over vague poetic adjectives.',
+    ],
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Tactile Apothecary Minimalism',
+        summary: 'Paired amber bottle warmth against limestone textures and high-contrast Playfair typography.',
+        decisions: [
+          'Substituted harsh clinical whites with parchment travertine tones.',
+          'Documented clear label zone spacing ahead of final print vectorization.',
+        ],
+        deliverables: ['Visual Identity Moodboard', 'Packaging Material & Colour Spec'],
+      },
+      {
+        id: 'marketer',
+        tabLabel: 'The Marketer',
+        headline: 'Ingredient Transparency Launch Funnel',
+        summary: 'Structured awareness-to-retention touchpoints solving consumer skepticism around active skincare claims.',
+        decisions: [
+          'Built persona-driven routine carousels before direct product offers.',
+          'Avoided unverified clinical percentage promises.',
+        ],
+        deliverables: ['4-Stage Beauty Launch Funnel', 'Buyer Persona Brief'],
+      },
+      {
+        id: 'social-media',
+        tabLabel: 'The Social Media Manager',
+        headline: 'Texture-First Instagram Storytelling',
+        summary: 'Planned sensory swatch Reels and saveable AM/PM routine guides anchored in calm visual cadence.',
+        decisions: [
+          'Alternated macro bottle compositions with educational ingredient index posts.',
+          'Added Story Q&A hooks around sensitive skin compatibility.',
+        ],
+        deliverables: ['Instagram Pillar Plan', 'Routine Carousel Concept'],
+      },
+    ],
+  },
+
+  {
+    id: 'brew-and-bite-cafe',
+    slug: 'brew-and-bite-cafe',
+    order: 11,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore BREW & BITE Concept
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+    reviewFlag:
+      'SELF-INITIATED CONCEPT PROJECT: Concept visual artwork features café cup branding “THE OAK & VINE / O&V”; bespoke Brew & Bite custom cups will replace placeholder artwork before live brand use.',
+
+    title: 'BREW & BITE — Artisan Café & Community Concept',
+    brandName: 'BREW & BITE Café',
+    subtitle: 'Hospitality Branding · Local Social Strategy · Visual Storytelling',
+    industry: 'Artisan Coffeehouse & Bakery',
+    mediaType: 'Café Branding & Local Marketing Concept',
+    shortDescription:
+      'Self-initiated concept project envisioning a neighbourhood café identity anchored around warm hospitality, latte-hour community rituals, local SEO discovery, and Instagram Reel hooks.',
+    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · Branding & Social Media Strategy',
+    categories: [
+      'Social Media Management',
+      'Digital Marketing',
+      'Branding & Art Direction',
+      'Graphic Design',
+    ],
+    skills: ['Local Marketing', 'Content Creation Direction', 'Hospitality Branding', 'Campaign Planning'],
+    role: 'Brand & Social Media Strategist (Self-Initiated Concept)',
+    tools: ['Canva', 'Adobe Photoshop', 'Content Calendar Planning', 'Local Marketing Research'],
+    yearLabel: 'SELF-INITIATED CONCEPT PROJECT',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'brew_bite_cafe_1798264031020.jpg',
+    coverArtworkKey: 'brew-bite-cafe',
+    coverAlt:
+      'Brew & Bite café concept flatlay showing warm ceramic cups, takeaway packaging and pastry hospitality atmosphere',
+    aspectRatioHint: '4:3',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'brew-bite-packaging-mood',
+        title: 'BREW & BITE Concept — Morning Pour & Hospitality Flatlay',
+        caption:
+          'Café ambience visual reference highlighting kraft sleeve textures and warm crema tones (cup artwork currently displays “THE OAK & VINE” mood text pending bespoke Brew & Bite mockups).',
+        assetFileName: 'brew_bite_cafe_1798264031020.jpg',
+        artworkKey: 'brew-bite-cafe',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    overview:
+      'SELF-INITIATED CONCEPT PROJECT: Local hospitality brand concept demonstrating how independent cafés drive repeat foot traffic through geo-tagged Reels, morning ritual storytelling, and cohesive cup/menu aesthetics.',
+    brandIntroduction:
+      'BREW & BITE imagines a warm sunlit neighbourhood espresso bar and bakehouse serving remote workers, students, and weekend brunch regulars.',
+    projectType: 'SELF-INITIATED CONCEPT PROJECT · Hospitality & Local Social Strategy',
+    targetAudience:
+      'Remote professionals searching for quiet morning workspace cafés and weekend foodies hunting signature pour-overs & pastries.',
+    creativeConcept:
+      '“Your Third Place Before Noon” — leaning into warm roast browns, sunlit timber, and approachable neighbourhood conversation.',
+    colorPalette: [
+      { name: 'Roasted Espresso', hex: '#311B0E', usage: 'Primary wordmark ink & sleeve stamps' },
+      { name: 'Oat Crema', hex: '#E7CBA4', usage: 'Paper pastry bags & warm menu cards' },
+      { name: 'Terracotta Spice', hex: '#A3542A', usage: 'Seasonal brew specials & badges' },
+      { name: 'Parchment Chalk', hex: '#FBF6EE', usage: 'High-readability Instagram quote tiles' },
+    ],
+    marketingFunnel: {
+      personaName: 'Remote Creative Kabir (25)',
+      personaSummary: 'Explores neighbourhood Instagram location tags every Friday to pick a reliable coffee-and-Wi-Fi spot with great pastry craft.',
+      awareness: 'Local geo-tagged 9 AM espresso-pull Reels & sunlit seating corner tours.',
+      consideration: 'Menu pairing guides (“Which roast matches your morning bake?”) & Stories showing power-outlet workspace friendliness.',
+      conversion: 'Weekday morning coffee + croissant bundle Story CTA linking map directions.',
+      retention: 'Community chalkboard prompt & tagged customer cup repost rituals.',
+    },
+    resultsOutcomes:
+      'Presented honestly as a SELF-INITIATED CONCEPT PROJECT. Mood photography includes “THE OAK & VINE” sample cup branding; no restaurant footfall metrics or client claims are invented.',
+    keyLearnings: [
+      'Hospitality social content converts better when logistics (seating light, wifi vibe, signature pairing) accompany aesthetic pours.',
+    ],
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Tactile Kraft & Espresso Materiality',
+        summary: 'Defined warm stamp-ready typography and menu contrast designed around kraft paper and stoneware.',
+        decisions: [
+          'Kept cup stamp geometry simple for crisp single-ink rubber stamping.',
+          'Paired warm terracotta highlights with dark roast espresso backgrounds.',
+        ],
+        deliverables: ['Café Colour & Typography System', 'Flatlay Art Direction Brief'],
+      },
+      {
+        id: 'marketer',
+        tabLabel: 'The Marketer',
+        headline: 'Neighbourhood Foot-Traffic & Local Discovery Funnel',
+        summary: 'Focused digital channels on high-intent local search terms, seating discovery, and morning pairing bundles.',
+        decisions: [
+          'Structured local SEO bio cues + map action prompts ahead of follower volume.',
+          'Separated weekday workspace audience hooks from weekend brunch hooks.',
+        ],
+        deliverables: ['Local Discovery Funnel', 'Audience Persona & Pairing Strategy'],
+      },
+      {
+        id: 'social-media',
+        tabLabel: 'The Social Media Manager',
+        headline: 'Ritual-Driven Reels & Story Polls',
+        summary: 'Mapped weekly pour-over Reels, baker behind-the-scenes clips, and interactive roast-preference Stories.',
+        decisions: [
+          'Scheduled recurring morning timing cues (8:30 AM Story polls before commute).',
+          'Encouraged organic user-generated check-ins via photogenic table corners.',
+        ],
+        deliverables: ['Weekly Café Content Pillars', 'Story Poll Engagement Prompts'],
+      },
+    ],
+  },
+
+  {
+    id: 'nexora-ecommerce',
+    slug: 'nexora-ecommerce',
+    order: 12,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore NEXORA E-Commerce Concept
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'NEXORA — Responsive E-Commerce Experience',
+    brandName: 'NEXORA Commerce',
+    subtitle: 'UI/UX Design · E-Commerce Storefront Development · Conversion Funnel',
+    industry: 'Modern D2C & Digital Commerce',
+    mediaType: 'E-Commerce Web Architecture & UI/UX Concept',
+    shortDescription:
+      'Self-initiated concept project uniting modern e-commerce storefront UI, responsive product filtering architecture, funnel conversion strategy, and my public MERN/Web e-commerce repository.',
+    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · UI/UX · Web Development · Marketing',
+    categories: [
+      'UI/UX Design',
+      'Web Development',
+      'Digital Marketing',
+      'AI-Assisted Creativity',
+    ],
+    skills: ['E-Commerce UI/UX', 'React Storefront', 'Conversion Strategy', 'Responsive Engineering'],
+    role: 'UI/UX Designer, Strategist & Web Developer (Self-Initiated Concept)',
+    tools: ['React.js', 'Figma', 'Tailwind CSS', 'Node.js / Express', 'GitHub'],
+    yearLabel: 'SELF-INITIATED CONCEPT PROJECT · GitHub Repository Linked',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'nexora_ecommerce_web_1798264029873.jpg',
+    coverArtworkKey: 'nexora-ecommerce',
+    coverAlt:
+      'NEXORA modern responsive e-commerce concept showcase presenting clean navigation, product grid, and shopping UX',
+    aspectRatioHint: '16:10',
+
+    links: {
+      liveUrl: null,
+      githubUrl: 'https://github.com/shagunsinghaljpr/e-commerce-project',
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'nexora-storefront-preview',
+        title: 'NEXORA Storefront — Responsive Commerce Concept Plate',
+        caption:
+          'Concept web interface highlighting high-clarity category discovery, streamlined cart drawer access, and editorial merchandising hierarchy.',
+        assetFileName: 'nexora_ecommerce_web_1798264029873.jpg',
+        artworkKey: 'nexora-ecommerce',
+        aspectRatio: '16:10',
+      },
+    ],
+
+    overview:
+      'SELF-INITIATED CONCEPT PROJECT: Demonstrates how all five Creative Technologist disciplines converge on a modern storefront—from visual merchandising and buyer psychology to wireframes, React storefront code, and AI-assisted optimization.',
+    brandIntroduction:
+      'NEXORA is designed as a clean direct-to-consumer flagship commerce concept focused on removing checkout friction and visual clutter.',
+    projectType: 'SELF-INITIATED CONCEPT PROJECT · Full-Stack UI/UX & Commerce Funnel',
+    problemStatement:
+      'Busy e-commerce homepages often overwhelm mobile shoppers with competing promo banners before showing clear category entry points or transparent product specs.',
+    creativeConcept:
+      '“Browse Without Friction” — pairing breathable editorial merchandising cards with instant filter chips and distraction-free product quick-inspect panels.',
+    colorPalette: [
+      { name: 'Editorial Dark Ink', hex: '#231D19', usage: 'Primary commerce typography & action CTAs' },
+      { name: 'Warm Sand Canvas', hex: '#F7EFE2', usage: 'Clean distraction-free product cards' },
+      { name: 'Accent Bronze', hex: '#A3713E', usage: 'Category focus underlines & borders' },
+      { name: 'Burgundy Highlight', hex: '#3A1014', usage: 'Add-to-Bag primary state & active tags' },
+    ],
+    beforeAfter: {
+      title: 'Storefront Wireframe to Conversion-Focused UI',
+      beforeLabel: 'Cluttered Promo Wireframe',
+      beforeSummary: 'Multi-banner layout pushing product grid far below mobile fold.',
+      beforeVariant: 'wireframe',
+      afterLabel: 'NEXORA Clean Merchandising UI',
+      afterSummary: 'Surfaces concise category bar, hero product spotlight, and rapid cart access cleanly.',
+      afterVariant: 'final-ui',
+    },
+    marketingFunnel: {
+      personaName: 'First-Time D2C Browser Meera (26)',
+      personaSummary: 'Discovers products via Instagram Reels and drops quickly if mobile sizing or shipping costs require hunting.',
+      awareness: 'Clean social landing cards matching the ad visual promise 1:1.',
+      consideration: 'Inline sizing/material expandable rows directly beside primary CTA.',
+      conversion: 'Transparent single-page cart summary without forced account gates.',
+      retention: 'Post-purchase care checklist email & curated repeat accessory pairing.',
+    },
+    uiuxModule: {
+      userResearch: 'Analyzed common mobile D2C abandonment friction patterns (hidden shipping, buried filters).',
+      userPersona: 'Mobile-first shoppers evaluating fit, fabric specs, and return policies in under 45 seconds.',
+      userJourney: [
+        '01. Land directly on seasonal collection strip.',
+        '02. Filter by category/price in a single tap without full page reloads.',
+        '03. Inspect product specs and add to persistent cart drawer seamlessly.',
+      ],
+      wireframes: 'Modular responsive 12-col desktop / 1-col mobile wireframes.',
+      designSystem: 'Strict spacing rhythm and high-contrast focus indicators.',
+      finalUiScreens: 'Storefront homepage, filter grid, and slide-over bag preview.',
+      designDecisions: 'Eliminated nested dropdown menus on mobile in favor of horizontal filter chips.',
+    },
+    webDevModule: {
+      techStack: ['React.js', 'JavaScript / TypeScript', 'Tailwind CSS', 'Node.js / Express (Repo)', 'REST APIs'],
+      features: [
+        'Responsive category filtering & stateful cart/wishlist interactions',
+        'Mobile-optimized drawer layout matching desktop merchandising hierarchy',
+        'Public GitHub codebase (`e-commerce-project`) backing implementation concepts',
+      ],
+      frontendBackend: 'React UI component storefront linked with public e-commerce repository foundations.',
+      databaseApi: 'JSON/Mongo-ready product & order item structures.',
+      challenges: 'Keeping multi-image product grids lightweight and instant across 375px cellular connections.',
+      mockupUrlLabel: 'nexora.concept · /shop',
+      desktopSummary: 'Editorial 3-up catalog cards with sticky filter bar.',
+      tabletSummary: 'Balanced 2-column merchandising grid.',
+      mobileSummary: 'Single-column thumb-friendly scroll with sticky quick-filter bar.',
+    },
+    aiModule: {
+      problemStatement: 'Drafting consistent scannable product microcopy and edge-case QA test states across varied catalog SKUs.',
+      whyAi: 'Accelerated copy matrix variations and accessibility audit checklists without replacing final human editorial voice.',
+      toolSelection: 'ChatGPT & code assistant workflows verified manually against semantic HTML criteria.',
+      promptEngineering: 'Requested concise 2-line product feature bullets capped under 90 characters to keep card heights uniform.',
+      promptText:
+        'Generate 3 concise spec bullets (max 85 chars each) focusing on tactile material, care, and everyday fit—zero superlative marketing filler.',
+      workflowSteps: [
+        'Research — Audited leading D2C product cards for scannable spec length.',
+        'Ideation — Defined fixed 2-line card copy rhythm.',
+        'Prompt Development — Constrained character counts and tone rules.',
+        'AI Output — Drafted initial SKU spec table.',
+        'Human Refinement — Edited copy for uniform voice and verified real GitHub integration.',
+        'Final Creative — Combined storefront UI, marketing funnel, and codebase cleanly.',
+      ],
+      initialOutput: 'Wordy generic e-commerce blurbs breaking 3-column card baseline.',
+      humanRefinement: 'Trimmed to uniform scannable bullets and tightened responsive breakpoints.',
+      finalResult: 'Cohesive NEXORA case study backed by public GitHub `e-commerce-project` code.',
+      limitationsLearnings: 'Synthetic product text still requires strict length discipline and manual contrast QA across every breakpoint.',
+    },
+    resultsOutcomes:
+      'Documented truthfully as a SELF-INITIATED CONCEPT PROJECT paired with public GitHub repository `e-commerce-project`. Zero fabricated store revenue or conversion lift percentages.',
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Editorial Restraint Inside Digital Commerce',
+        summary: 'Treated each product tile like a magazine spread rather than a discounted coupon banner.',
+        decisions: [
+          'Enforced consistent aspect ratios and generous beige card breathing space.',
+          'Used rich wine strictly for highest-priority Add-to-Bag states.',
+        ],
+        deliverables: ['Commerce Design Language', 'Category Card System'],
+      },
+      {
+        id: 'marketer',
+        tabLabel: 'The Marketer',
+        headline: 'Acquisition-to-Cart Positioning Strategy',
+        summary: 'Aligned landing visual messaging directly with social discovery hooks to reduce bounce curiosity.',
+        decisions: [
+          'Mapped explicit Awareness -> Retention funnel around D2C trust signals.',
+          'Surfaced shipping clarity ahead of checkout.',
+        ],
+        deliverables: ['D2C Conversion Funnel', 'Persona Messaging Alignment'],
+      },
+      {
+        id: 'uiux',
+        tabLabel: 'The UI/UX Designer',
+        headline: 'Frictionless Navigation & Wireframe-to-UI Iteration',
+        summary: 'Simplified mobile catalog discovery from multi-level flyouts into crisp single-tap filter chips.',
+        decisions: [
+          'Validated scroll depth budget so primary collection loads immediately.',
+          'Constructed accessible keyboard filter states.',
+        ],
+        deliverables: ['User Journey Flow', 'Before/After Storefront Wireframe'],
+      },
+      {
+        id: 'developer',
+        tabLabel: 'The Developer',
+        headline: 'Component Architecture & GitHub Codebase',
+        summary: 'Implemented responsive React storefront architecture referencing real e-commerce codebase structures.',
+        decisions: [
+          'Linked verified public GitHub repository (`e-commerce-project`).',
+          'Built responsive device switcher validating desktop, tablet, and mobile layouts.',
+        ],
+        deliverables: ['GitHub Source Repository', 'Responsive Viewport Simulator'],
+      },
+      {
+        id: 'ai-workflow',
+        tabLabel: 'The AI-Assisted Workflow',
+        headline: 'Uniform Microcopy Constraint & Engineering Speed',
+        summary: 'Used prompt constraints to keep SKU descriptions uniform in height while authoring final JSX manually.',
+        decisions: [
+          'Capped spec copy character limits so cards never stagger awkwardly.',
+          'Human-reviewed every UI state and keyboard interaction.',
+        ],
+        deliverables: ['6-Stage AI Pipeline Visualization', 'Microcopy Constraint Spec'],
+      },
+    ],
+  },
+
+  {
+    id: 'aurelle-fashion-campaign',
+    slug: 'aurelle-fashion-campaign',
+    order: 13,
+    // Temporarily unpublished — change publishStatus back to 'published' to restore AURELLE Fashion Campaign Concept
+    publishStatus: 'draft',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'AURELLE — Luxury Fashion Editorial Campaign',
+    brandName: 'AURELLE Fashion',
+    subtitle: 'Creative Direction · Visual Identity · Editorial Campaign Strategy',
+    industry: 'Luxury Womenswear & Editorial Fashion',
+    mediaType: 'Fashion Campaign & Creative Direction Concept',
+    shortDescription:
+      'Self-initiated concept project exploring expressive haute-editorial fashion art direction—merging sculptural silhouette framing, serif masthead typography, lookbook social cadence, and luxury positioning.',
+    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · Creative Direction · Fashion Campaign',
+    categories: [
+      'Branding & Art Direction',
+      'Graphic Design',
+      'Social Media Management',
+      'Instagram Creatives',
+    ],
+    skills: ['Creative Direction', 'Fashion Editorial', 'Brand Identity', 'Visual Storytelling'],
+    role: 'Creative Director & Visual Brand Strategist (Self-Initiated Concept)',
+    tools: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Editorial Grid Layout'],
+    yearLabel: 'SELF-INITIATED CONCEPT PROJECT',
+
+    coverImageUrl: null,
+    coverAssetFileName: 'aurelle_fashion_editorial_1798264028891.jpg',
+    coverArtworkKey: 'aurelle-fashion',
+    coverAlt:
+      'AURELLE luxury fashion editorial campaign plate showcasing expressive styling composition and refined editorial branding',
+    aspectRatioHint: '3:4',
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    gallery: [
+      {
+        id: 'aurelle-editorial-cover',
+        title: 'AURELLE Editorial Campaign — Primary Lookbook Plate',
+        caption:
+          'Editorial fashion campaign direction uniting dramatic shadow drape, masthead serif contrast, and luxury social story pacing.',
+        assetFileName: 'aurelle_fashion_editorial_1798264028891.jpg',
+        artworkKey: 'aurelle-fashion',
+        aspectRatio: '3:4',
+      },
+    ],
+
+    overview:
+      'SELF-INITIATED CONCEPT PROJECT: A creative direction and social launch blueprint for an imaginary luxury couture capsule—demonstrating editorial magazine pacing, dramatic silhouette storytelling, and Instagram Story teasers.',
+    brandIntroduction:
+      'AURELLE channels sculptural minimalism, fluid tailoring drape, and timeless warm-earth tones into a cohesive runway-to-social presence.',
+    projectType: 'SELF-INITIATED CONCEPT PROJECT · Fashion Identity & Campaign Direction',
+    targetAudience:
+      'Design-conscious fashion audiences, editorial stylists, and modern occasion-wear buyers drawn to architectural tailoring.',
+    creativeConcept:
+      '“Architecture in Motion” — letting fabric fold and quiet gesture speak louder than loud promotional badges.',
+    colorPalette: [
+      { name: 'Velvet Wine', hex: '#3A1014', usage: 'Capsule masthead accents & deep garment drape' },
+      { name: 'Silk Champagne', hex: '#E7CBA4', usage: 'Editorial frame ink & soft reflected highlights' },
+      { name: 'Obsidian Espresso', hex: '#26140C', usage: 'Shadow ground & studio contrast' },
+      { name: 'Brushed Brass', hex: '#A3713E', usage: 'Hairline editorial rules & lookbook folio numbers' },
+    ],
+    graphicDesignModule: {
+      logoConstruction: 'High-contrast serif wordmark anchored by clean baseline spacing.',
+      brandGuidelines: 'Zero sticker overlays over garment silhouettes; keep campaign titles anchored strictly in safe margin zones.',
+      mockupApplications: ['Digital Lookbook Cover', '3-Panel Instagram Carousel', 'Private Preview Invitation Card'],
+    },
+    marketingFunnel: {
+      personaName: 'Editorial Collector Tara (30)',
+      personaSummary: 'Follows independent couture capsules via Instagram lookbooks before booking studio fittings or private look previews.',
+      awareness: 'Teaser backstage silhouette clips & high-contrast lookbook cover plates.',
+      consideration: 'Detailed fabric provenance & draping story carousels highlighting silhouette fit.',
+      conversion: 'Direct studio appointment or private trunk-show RSVP link.',
+      retention: 'Seasonal archive index preserving past capsule craftsmanship.',
+    },
+    resultsOutcomes:
+      'Presented transparently as a SELF-INITIATED CONCEPT PROJECT for creative direction and luxury campaign portfolio demonstration.',
+    perspectives: [
+      {
+        id: 'designer',
+        tabLabel: 'The Designer',
+        headline: 'Magazine Masthead Composition',
+        summary: 'Treated Instagram frames as quiet print spreads—never crowding fabric drape with noisy badges.',
+        decisions: [
+          'Enforced asymmetric negative space around primary editorial figure.',
+          'Paired timeless Playfair Italic accents with minimal caption indices.',
+        ],
+        deliverables: ['Lookbook Identity Direction', 'Editorial Masthead Rules'],
+      },
+      {
+        id: 'marketer',
+        tabLabel: 'The Marketer',
+        headline: 'Scarcity & Appointment-Led Fashion Funnel',
+        summary: 'Positioned capsule visibility around private fitting curiosity rather than mass discount urgency.',
+        decisions: [
+          'Framed campaign milestones from Backstage Teaser -> Lookbook -> Studio Preview.',
+          'Elevated craftsmanship provenance to justify heirloom positioning.',
+        ],
+        deliverables: ['Luxury Capsule Funnel', 'Appointment Conversion Narrative'],
+      },
+      {
+        id: 'social-media',
+        tabLabel: 'The Social Media Manager',
+        headline: 'Runway-to-Feed Carousel Pacing',
+        summary: 'Structured full-look reveals beside close-up weave macros so followers linger longer across swipes.',
+        decisions: [
+          'Paced teaser Reels in slow-burn 1.8s–3s editorial cuts.',
+          'Designed caption index tags listing garment silhouettes concisely.',
+        ],
+        deliverables: ['Lookbook Rollout Sequence', 'Instagram Creative Pacing Spec'],
+      },
+    ],
+  },
+];

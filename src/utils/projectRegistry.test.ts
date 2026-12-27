@@ -1,0 +1,253 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  createWebProjectTemplate,
+  PROJECT_CATEGORIES,
+} from '../data/projectTemplates';
+import { PROJECTS_REGISTRY } from '../data/projectsData';
+import {
+  addProjectRecord,
+  collectProjectAssetFilenames,
+  filterAndSearchProjects,
+  getAvailableCategories,
+  getCategoryCounts,
+  getProjectNeighbors,
+  getPublishedProjects,
+  paginateProjects,
+  removeProjectRecord,
+  reorderProjects,
+  setProjectStatus,
+  toggleFeaturedProject,
+} from './projectRegistry';
+
+test('getPublishedProjects hides draft entries and prioritizes top 3 featured works', () => {
+  const draft = {
+    ...createWebProjectTemplate({
+      slug: 'draft-experiment',
+      title: 'Draft Experiment',
+      shortDescription: 'Hidden until published.',
+      overview: 'Internal draft.',
+    }),
+    id: 'draft-experiment',
+    order: 0,
+    publishStatus: 'draft' as const,
+  };
+
+  const published = getPublishedProjects([...PROJECTS_REGISTRY, draft]);
+  assert.equal(published.some((p) => p.slug === 'draft-experiment'), false);
+  assert.equal(published.some((p) => p.slug === 'elite-hospitality'), false);
+  assert.equal(published.some((p) => p.slug === 'six-brands-six-stories'), false);
+  assert.equal(published.some((p) => p.slug === 'hangrr-india'), false);
+  assert.equal(published.some((p) => p.slug === 'lyef-meta-rebalance'), false);
+  assert.deepEqual(
+    published.map((p) => p.slug),
+    [
+      'the-beige-edit-2025-aesthetic-shift',
+      'hunky-dory',
+      'the-kurki-heritage',
+      'the-elites',
+      'darbar',
+      'swarn-mahal',
+      'hair-masters-salon',
+    ],
+  );
+
+  const restored = setProjectStatus(
+    setProjectStatus(PROJECTS_REGISTRY, 'hangrr-india', 'published'),
+    'lyef-meta-rebalance',
+    'published',
+  );
+  const restoredPublished = getPublishedProjects(restored);
+  assert.deepEqual(
+    restoredPublished.filter((p) => p.featured).map((p) => p.slug),
+    ['hangrr-india', 'lyef-meta-rebalance'],
+  );
+});
+
+test('all preserved assets remain mapped in raw registry while unpublished assets stay excluded from published output', () => {
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const allRegistryFiles = collectProjectAssetFilenames(PROJECTS_REGISTRY);
+  const publishedFiles = collectProjectAssetFilenames(published);
+
+  const preservedAssets = [
+    // HANGRR + Lyef + 5 Elite static images + 5 Elite videos + 1 PDF
+    'hangr.webp',
+    '4(1).webp',
+    '1(1).webp',
+    '2.webp',
+    '3.webp',
+    '4.webp',
+    '5.webp',
+    '1.mp4',
+    '2.mp4',
+    '3.mp4',
+    '4.mp4',
+    '5.mp4',
+    'kurki-heritage-presentation.pdf',
+    // Pav Bhaji + Diwali + Moodboards + Reels + Concept Suite
+    'ChatGPT Image Jul 14, 2025, 01_11_29 PM.webp',
+    'Frohes Diwali.webp',
+    '1.webp',
+    'Cinematic Style & Mood.webp',
+    'COVE FOOD PHOTO para STUD Recoleta.webp',
+    'klickpin-home-craves.mp4',
+    'klickpin-s-lounge.mp4',
+    'campus_pulse_ui_1798264030838.jpg',
+    'aurana_luxury_beauty_1798264030642.jpg',
+    'brew_bite_cafe_1798264031020.jpg',
+    'nexora_ecommerce_web_1798264029873.jpg',
+    'aurelle_fashion_editorial_1798264028891.jpg',
+  ];
+
+  assert.equal(published.length, 7);
+  assert.equal(publishedFiles.length, 0);
+  assert.equal(PROJECTS_REGISTRY.length, 20);
+
+  for (const preservedFile of preservedAssets) {
+    assert.ok(
+      allRegistryFiles.includes(preservedFile),
+      `Expected draft registry to preserve ${preservedFile}`,
+    );
+    assert.equal(
+      publishedFiles.includes(preservedFile),
+      false,
+      `Expected published assets to exclude ${preservedFile}`,
+    );
+  }
+});
+
+test('getAvailableCategories omits all empty categories automatically', () => {
+  const activeCats = getAvailableCategories(getPublishedProjects(PROJECTS_REGISTRY), PROJECT_CATEGORIES);
+  assert.ok(activeCats.includes('All Projects'));
+  assert.ok(activeCats.includes('Social Media Management'));
+  assert.equal(activeCats.includes('Web Development'), false);
+  assert.equal(activeCats.includes('Moodboards'), false);
+
+  const hospitalityOnly = PROJECTS_REGISTRY.filter((p) => p.slug === 'elite-hospitality');
+  const available = getAvailableCategories(hospitalityOnly, PROJECT_CATEGORIES);
+
+  assert.ok(available.includes('All Projects'));
+  assert.ok(available.includes('Social Media Management'));
+  assert.equal(available.includes('Moodboards'), false);
+  assert.equal(available.includes('Web Development'), false);
+});
+
+test('multi-category filter returns unique cards without duplicates and search works when restored', () => {
+  const restored = setProjectStatus(
+    setProjectStatus(PROJECTS_REGISTRY, 'hangrr-india', 'published'),
+    'lyef-meta-rebalance',
+    'published',
+  );
+  const published = getPublishedProjects(restored);
+
+  const graphic = filterAndSearchProjects(published, {
+    category: 'Graphic Design',
+    query: '',
+  });
+  const uniqueIds = new Set(graphic.map((p) => p.id));
+  assert.equal(uniqueIds.size, graphic.length);
+  assert.ok(graphic.some((p) => p.slug === 'hangrr-india'));
+  assert.ok(graphic.some((p) => p.slug === 'lyef-meta-rebalance'));
+
+  const wellnessSearch = filterAndSearchProjects(published, {
+    category: 'Digital Marketing',
+    query: 'lyef',
+  });
+  assert.equal(wellnessSearch.length, 1);
+  assert.equal(wellnessSearch[0].slug, 'lyef-meta-rebalance');
+});
+
+test('paginateProjects slices cleanly across the seven published projects', () => {
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const pageOne = paginateProjects(published, 8);
+  assert.equal(pageOne.visibleItems.length, 7);
+  assert.deepEqual(
+    pageOne.visibleItems.map((p) => p.slug),
+    [
+      'the-beige-edit-2025-aesthetic-shift',
+      'hunky-dory',
+      'the-kurki-heritage',
+      'the-elites',
+      'darbar',
+      'swarn-mahal',
+      'hair-masters-salon',
+    ],
+  );
+  assert.equal(pageOne.hasMore, false);
+  assert.equal(pageOne.remainingCount, 0);
+});
+
+test('getProjectNeighbors computes circular previous/next and overlapping related items safely', () => {
+  assert.deepEqual(getProjectNeighbors(getPublishedProjects(PROJECTS_REGISTRY), 'hangrr-india'), {
+    current: null,
+    previous: null,
+    next: null,
+    related: [],
+  });
+
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const firstSlug = published[0].slug;
+  const neighbors = getProjectNeighbors(published, firstSlug, 3);
+
+  assert.equal(firstSlug, 'the-beige-edit-2025-aesthetic-shift');
+  assert.equal(neighbors.current?.slug, firstSlug);
+  assert.equal(neighbors.previous?.slug, 'hair-masters-salon');
+  assert.equal(neighbors.next?.slug, 'hunky-dory');
+  assert.equal(neighbors.related.length, 3);
+});
+
+test('registry management operations add, publish/draft, feature, reorder, and remove safely', () => {
+  const added = addProjectRecord(
+    PROJECTS_REGISTRY,
+    createWebProjectTemplate({
+      slug: 'studio-concept-test',
+      title: 'Studio Concept Test',
+      shortDescription: 'Test template record.',
+      overview: 'Overview note.',
+    }),
+  );
+  assert.equal(added.length, PROJECTS_REGISTRY.length + 1);
+
+  assert.throws(() =>
+    addProjectRecord(
+      added,
+      createWebProjectTemplate({
+        slug: 'studio-concept-test',
+        title: 'Duplicate',
+        shortDescription: 'Dup',
+        overview: 'Dup',
+      }),
+    ),
+  );
+
+  const publishedNow = setProjectStatus(added, 'studio-concept-test', 'published');
+  assert.equal(
+    publishedNow.find((p) => p.slug === 'studio-concept-test')?.publishStatus,
+    'published',
+  );
+
+  const featuredToggled = toggleFeaturedProject(publishedNow, 'studio-concept-test');
+  assert.equal(
+    featuredToggled.find((p) => p.slug === 'studio-concept-test')?.featured,
+    true,
+  );
+
+  const reordered = reorderProjects(featuredToggled, ['studio-concept-test']);
+  assert.equal(reordered[0].slug, 'studio-concept-test');
+
+  const removed = removeProjectRecord(reordered, 'studio-concept-test');
+  assert.equal(removed.length, PROJECTS_REGISTRY.length);
+});
+
+test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
+  const published = getPublishedProjects(PROJECTS_REGISTRY);
+  const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
+  assert.equal(counts['All Projects'], 7);
+  assert.equal(counts['Social Media Management'], 7);
+  assert.equal(counts['Instagram Creatives'], 7);
+  assert.equal(counts['Digital Marketing'], 7);
+  assert.equal(counts['Reels & Video Content'], 5);
+  assert.equal(counts['Graphic Design'], 1);
+  assert.equal(counts['Web Development'], 0);
+  assert.equal(counts['Moodboards'], 0);
+});
