@@ -5064,6 +5064,61 @@ Save this post for your next brand refresh and tell me which colour you would ke
   },
 
   {
+    id: 'meeoow-club',
+    slug: 'meeoow-club',
+    order: 11.5,
+    publishStatus: 'published',
+    featured: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Meeoow Club — Packaging & Motion Design',
+    brandName: 'Meeoow Club',
+    subtitle: 'Green-and-White Facial Mask Pouch & Wax Range Launch Motion Ad',
+    industry: 'Skincare & Beauty Packaging',
+    mediaType: '10 Mockups & 20s Motion Ad',
+    projectTypeLabel: 'Packaging & Motion Design Case Study',
+    contentFormat: '10 Packaging Mockups & 1 Vertical Motion Ad',
+    platform: 'Print & Instagram',
+    ctaLabel: 'View Case Study',
+    shortDescription:
+      'I designed a green-and-white facial mask pouch around the shape and colour of sliced aloe. Nine mockups show how the design looks in the studio and by the sea. A separate motion ad introduces the brand’s wax range.',
+    primaryCategoryLabel: 'Graphic Design',
+    categories: ['Graphic Design', 'Branding & Art Direction', 'Reels & Video Content'],
+    skills: ['Packaging Design', 'Motion Design', 'Visual Identity', 'Art Direction'],
+    role: 'Packaging Designer & Motion Art Director',
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Adobe After Effects', 'Figma'],
+    yearLabel: 'Self-Initiated Concept Project',
+
+    coverImageUrl: '/assets/aistudio/MOCKUP_1_15dfb08e.jpg',
+    coverAlt: 'Meeoow Club skincare display on a stone pedestal with both pouches and leafy setting',
+    coverArtworkKey: 'aurana-luxury',
+    aspectRatioHint: '4:3',
+
+    gallery: [
+      {
+        id: 'meeoow-1',
+        title: 'Opening Showcase · Pedestal & Setting',
+        caption: 'Meeoow Club facial mask pouches on stone pedestal.',
+        assetFileName: 'MOCKUP_1_15dfb08e.jpg',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A comprehensive packaging and motion design case study for Meeoow Club featuring 10 distinct packaging mockups of the Aloe Vera and Salicylic Acid Essence Facial Mask (25ml) across studio and coastal settings, paired with a 20-second Wax Range Launch motion ad.',
+    resultsOutcomes:
+      'Presented as a Self-Initiated Concept Project. Complete visual documentation of packaging design, ingredient typography, studio shadow studies, coastal context rendering, and motion launch sequence.',
+  },
+
+  {
     id: 'nexora-ecommerce',
     slug: 'nexora-ecommerce',
     order: 12,

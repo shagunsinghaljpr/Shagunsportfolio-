@@ -39,6 +39,7 @@ import { CreativeWorkShowcase } from './CreativeWorkShowcase';
 import { SingleBrandSocialCaseStudy } from './SingleBrandSocialCaseStudy';
 import { VerticalReelsGallery } from './VerticalReelsGallery';
 import { ZeroWoodHomesCaseStudy } from './ZeroWoodHomesCaseStudy';
+import { MeeoowClubCaseStudy } from './MeeoowClubCaseStudy';
 
 interface ProjectCaseStudyViewProps {
   project: ProjectCaseStudy;
@@ -509,7 +510,12 @@ export function ProjectCaseStudyView({
             : 'py-14 lg:py-20'
         }`}
       >
-        {project.zeroWoodHomesCaseStudy ? (
+        {project.slug === 'meeoow-club' ? (
+          <MeeoowClubCaseStudy
+            onBackToProjects={onBackToProjects}
+            onLetsWorkTogether={onLetsWorkTogether}
+          />
+        ) : project.zeroWoodHomesCaseStudy ? (
           <ZeroWoodHomesCaseStudy
             key={project.slug}
             data={project.zeroWoodHomesCaseStudy}
