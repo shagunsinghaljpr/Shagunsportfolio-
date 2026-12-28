@@ -118,12 +118,13 @@ export const PORTFOLIO_DATA = {
   },
 
   navigation: [
-    { label: 'Projects', href: '#section-projects' },
-    { label: 'Work', href: '#section-05-work' },
-    { label: 'About', href: '#section-02-about' },
-    { label: 'Strategy', href: '#section-09-strategy' },
-    { label: 'Reporting', href: '#section-11-reporting' },
-    { label: 'Contact', href: '#section-12-contact' },
+    { label: 'Projects', href: '/#section-projects' },
+    { label: 'Work', href: '/#section-05-work' },
+    { label: 'About', href: '/#section-02-about' },
+    { label: 'Strategy', href: '/#section-09-strategy' },
+    { label: 'Reporting', href: '/#section-11-reporting' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/#section-12-contact' },
   ] as NavLinkItem[],
 
   about: {

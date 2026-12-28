@@ -141,12 +141,9 @@ export function CertificatesGallery() {
         })}
       </div>
 
-      {/* Certificates Grid */}
-      <div
-        key={activeCategory}
-        className="animate-editorial-enter mt-6 grid grid-cols-1 gap-6 md:grid-cols-3"
-      >
-        {filteredCerts.map((cert) => {
+      {/* Certificates Lists grouped by section */}
+      {(() => {
+        const renderCertCard = (cert: CertificateEntry) => {
           const resolved = resolveUploadedAsset(cert.assetFileName);
           const isPdf = cert.assetFileName?.toLowerCase().endsWith('.pdf');
           const hasImagePreview = Boolean(resolved.url && !isPdf);
@@ -157,7 +154,7 @@ export function CertificatesGallery() {
               className="project-card-frame flex flex-col justify-between border border-[#A3713E]/40 bg-[#F7EFE2]"
             >
               <div>
-                {/* Credential Thumbnail (Image or Bespoke Arch Plate — never stretches/distorts) */}
+                {/* Credential Thumbnail */}
                 <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#A3713E]/30 bg-[#EFE0C9] p-4">
                   {hasImagePreview && resolved.url ? (
                     <img
@@ -173,16 +170,21 @@ export function CertificatesGallery() {
                         {cert.title}
                       </p>
                       <p className="mt-1 text-[11px] text-[#E7CBA4]/80">
-                        {resolved.available ? 'PDF Credential Ready' : 'Credential Scan Slot Prepared'}
+                        {isPdf ? 'Official PDF Credential' : 'Credential Scan Slot Prepared'}
                       </p>
                     </div>
+                  )}
+                  {cert.isPast && (
+                    <span className="absolute top-3 right-3 rounded border border-[#3A1014]/40 bg-[#3A1014] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#E7CBA4] shadow">
+                      Expired
+                    </span>
                   )}
                 </div>
 
                 <div className="p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#5C3924]">
                     <span>{cert.category}</span>
-                    <span>{cert.completionDate}</span>
+                    <span className={cert.isPast ? 'text-[#8C4A32]' : ''}>{cert.completionDate}</span>
                   </div>
                   <h4 className="mt-1.5 font-serif text-xl font-semibold text-[#3A1014]">
                     {cert.title}
@@ -236,8 +238,59 @@ export function CertificatesGallery() {
               </div>
             </article>
           );
-        })}
-      </div>
+        };
+
+        const groupOrder = [
+          'Professional Learning',
+          'Publications',
+          'Open Mic',
+          'Academic Quizzes',
+          'National Initiatives',
+          'Past certifications',
+        ];
+
+        const groupDescriptions: Record<string, string> = {
+          'Professional Learning': 'Advanced diplomas and professional training certificates earned by Shagun Singhal.',
+          'Publications': 'Anthology contributions and published literary works featuring Shagun Singhal as a contributing writer.',
+          'Open Mic': 'Certificates of participation and performance recognition from open mic events.',
+          'Academic Quizzes': 'Participation certificates in institutional knowledge quizzes and awareness campaigns.',
+          'National Initiatives': 'Recognition and participation in government-led national campaigns and initiatives.',
+          'Past certifications': 'Historical professional credentials from HubSpot Academy and Semrush Academy that have expired according to printed validity dates.',
+        };
+
+        const groupsMap = new Map<string, CertificateEntry[]>();
+        for (const cert of filteredCerts) {
+          const g = cert.group || 'Professional Learning';
+          if (!groupsMap.has(g)) groupsMap.set(g, []);
+          groupsMap.get(g)!.push(cert);
+        }
+
+        return (
+          <div key={activeCategory} className="mt-8 space-y-12">
+            {groupOrder.map((groupName) => {
+              const items = groupsMap.get(groupName);
+              if (!items || items.length === 0) return null;
+              return (
+                <div key={groupName} className="space-y-6">
+                  <div className="border-b border-[#A3713E]/30 pb-3">
+                    <h4 className="font-serif text-2xl font-semibold text-[#3A1014]">
+                      {groupName}
+                    </h4>
+                    {groupDescriptions[groupName] && (
+                      <p className="mt-1 text-xs font-medium text-[#5C3924]">
+                        {groupDescriptions[groupName]}
+                      </p>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    {items.map(renderCertCard)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })()}
 
       {/* Motion #16: Readable Zoomable Certificate Viewer Modal */}
       {selectedCert &&
@@ -295,7 +348,7 @@ export function CertificatesGallery() {
                 </div>
               </div>
 
-              <div className="mt-4 max-h-[62vh] overflow-auto border border-[#A3713E]/30 bg-[#EFE0C9] p-4">
+              <div className="mt-4 max-h-[66vh] overflow-auto border border-[#A3713E]/30 bg-[#EFE0C9] p-4">
                 {(() => {
                   const resolved = resolveUploadedAsset(selectedCert.assetFileName);
                   const isPdf = selectedCert.assetFileName?.toLowerCase().endsWith('.pdf');
@@ -310,8 +363,40 @@ export function CertificatesGallery() {
                             transformOrigin: 'top center',
                             transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)',
                           }}
-                          className="max-h-[54vh] object-contain"
+                          className="max-h-[58vh] object-contain"
                         />
+                      </div>
+                    );
+                  }
+                  if (resolved.url && isPdf) {
+                    return (
+                      <div className="space-y-4">
+                        <div className="aspect-[4/3] w-full overflow-hidden border border-[#A3713E]/40 bg-white">
+                          <iframe
+                            src={`${resolved.url}#view=FitH`}
+                            title={selectedCert.title}
+                            className="h-full w-full border-0"
+                          />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                          <a
+                            href={resolved.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-[#3A1014] px-4 py-2 text-xs font-semibold text-[#E7CBA4] hover:bg-[#4E181D]"
+                          >
+                            <span>Open Official PDF</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                          <a
+                            href={resolved.url}
+                            download
+                            className="inline-flex items-center gap-2 border border-[#3A1014]/35 bg-[#FBF6EE] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            <span>Download PDF</span>
+                          </a>
+                        </div>
                       </div>
                     );
                   }

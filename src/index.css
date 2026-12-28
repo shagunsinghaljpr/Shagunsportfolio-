@@ -136,13 +136,11 @@
 
 @keyframes portraitArchMaskReveal {
   from {
-    opacity: 0;
-    clip-path: inset(18% 8% 0% 8% round 9999px 9999px 0 0);
-    transform: translateY(8px);
+    opacity: 1;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0% 0% 0% 0% round 9999px 9999px 0 0);
     transform: translateY(0);
   }
 }

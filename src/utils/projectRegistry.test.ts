@@ -54,7 +54,9 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'vilasa-jaipur',
       'zero-wood-homes',
       'at-the-pass',
+      'campus-pulse-ai',
       'after-hours',
+      'aurana-luxury-beauty',
       'the-velvet-booth',
       'dinner-light',
       'the-roast-room',
@@ -110,15 +112,13 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'COVE FOOD PHOTO para STUD Recoleta.webp',
     'klickpin-home-craves.mp4',
     'klickpin-s-lounge.mp4',
-    'campus_pulse_ui_1798264030838.jpg',
-    'aurana_luxury_beauty_1798264030642.jpg',
     'brew_bite_cafe_1798264031020.jpg',
     'nexora_ecommerce_web_1798264029873.jpg',
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 25);
-  assert.deepEqual(publishedFiles, ['01-cover.webp']);
+  assert.equal(published.length, 27);
+  assert.deepEqual(publishedFiles, ['01-cover.webp', 'campus_pulse_ai_logo_ef4af003.jpeg']);
   assert.equal(PROJECTS_REGISTRY.length, 38);
 
   for (const preservedFile of preservedAssets) {
@@ -138,7 +138,9 @@ test('getAvailableCategories omits all empty categories automatically', () => {
   const activeCats = getAvailableCategories(getPublishedProjects(PROJECTS_REGISTRY), PROJECT_CATEGORIES);
   assert.ok(activeCats.includes('All Projects'));
   assert.ok(activeCats.includes('Social Media Management'));
-  assert.equal(activeCats.includes('Web Development'), false);
+  assert.ok(activeCats.includes('Web Development'));
+  assert.ok(activeCats.includes('Full Stack Development'));
+  assert.ok(activeCats.includes('Artificial Intelligence'));
   assert.equal(activeCats.includes('Moodboards'), false);
 
   const hospitalityOnly = PROJECTS_REGISTRY.filter((p) => p.slug === 'elite-hospitality');
@@ -175,10 +177,10 @@ test('multi-category filter returns unique cards without duplicates and search w
   assert.equal(wellnessSearch[0].slug, 'lyef-meta-rebalance');
 });
 
-test('paginateProjects slices cleanly across the twenty-five published projects', () => {
+test('paginateProjects slices cleanly across the twenty-seven published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 25);
-  assert.equal(pageOne.visibleItems.length, 25);
+  const pageOne = paginateProjects(published, 27);
+  assert.equal(pageOne.visibleItems.length, 27);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
@@ -194,7 +196,9 @@ test('paginateProjects slices cleanly across the twenty-five published projects'
       'vilasa-jaipur',
       'zero-wood-homes',
       'at-the-pass',
+      'campus-pulse-ai',
       'after-hours',
+      'aurana-luxury-beauty',
       'the-velvet-booth',
       'dinner-light',
       'the-roast-room',
@@ -278,15 +282,18 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 25);
-  assert.equal(counts['Social Media Management'], 23);
+  assert.equal(counts['All Projects'], 27);
+  assert.equal(counts['Social Media Management'], 24);
   assert.equal(counts['Image Editing'], 1);
   assert.equal(counts['Mobile Photography'], 1);
   assert.equal(counts['Instagram Creatives'], 9);
-  assert.equal(counts['Digital Marketing'], 7);
+  assert.equal(counts['Digital Marketing'], 8);
   assert.equal(counts['Reels & Video Content'], 12);
-  assert.equal(counts['Graphic Design'], 3);
-  assert.equal(counts['Web Development'], 0);
+  assert.equal(counts['Graphic Design'], 4);
+  assert.equal(counts['Branding & Art Direction'], 4);
+  assert.equal(counts['Web Development'], 1);
+  assert.equal(counts['Full Stack Development'], 1);
+  assert.equal(counts['Artificial Intelligence'], 1);
   assert.equal(counts['Moodboards'], 0);
 });
 

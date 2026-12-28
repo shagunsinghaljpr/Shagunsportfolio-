@@ -4677,35 +4677,68 @@ Save this post for your next brand refresh and tell me which colour you would ke
     id: 'campus-pulse-ai',
     slug: 'campus-pulse-ai',
     order: 9,
-    // Temporarily unpublished — change publishStatus back to 'published' to restore Campus Pulse AI listing
-    publishStatus: 'draft',
+    publishStatus: 'published',
     featured: false,
-    conceptStatus: 'Self-Initiated Concept',
+    conceptStatus: 'Live Interactive Build',
     creditOrigin: 'Original Work',
 
-    title: 'Campus Pulse AI — Smart College Management System',
-    brandName: 'Campus Pulse AI',
-    subtitle: 'Full-Stack Academic Platform · AI Workflow Assistant · Public GitHub Project',
-    industry: 'EdTech & Academic SaaS Dashboard',
-    mediaType: 'UI/UX Dashboard & Full-Stack Web Repository',
+    title: 'CampusPulse AI',
+    brandName: 'CampusPulse AI',
+    subtitle: 'AI-Powered Smart College Management System',
+    industry: 'EdTech & Smart Campus Platform',
+    mediaType: 'Full-Stack MERN & AI Web Application',
+    projectTypeLabel: 'Academic Project',
+    contentFormat: 'PWA Web App · Desktop Electron · 42-Collection API',
+    platform: 'Vercel Web · Render API · Docker Compose',
+    ctaLabel: 'Visit Live Website',
+    secondaryCtaLabel: 'View Case Study',
     shortDescription:
-      'Smart college management web platform concept pairing unified student/faculty scheduling, attendance/notice intelligence, and clean dark-editorial UI screens backed by a public GitHub repository.',
-    primaryCategoryLabel: 'Web Development · UI/UX Design · AI-Assisted Creativity',
-    categories: ['Web Development', 'UI/UX Design', 'AI-Assisted Creativity'],
-    skills: ['React & MERN Architecture', 'Dashboard UI/UX', 'AI Workflow Integration', 'Responsive Engineering'],
-    role: 'Full-Stack Student Developer & UI/UX Architect',
-    tools: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Figma', 'AI Assisted Coding'],
-    yearLabel: 'SELF-INITIATED CONCEPT PROJECT · Public GitHub Repo',
+      'Unified smart college management platform connecting students, faculty, and administrators with role-based dashboards, QR/roster attendance, AI campus assistance, real-time Socket.IO quizzes, and 42 MongoDB collections.',
+    primaryCategoryLabel: 'Full Stack Development | UI/UX Design | Artificial Intelligence',
+    categories: [
+      'Full Stack Development',
+      'UI/UX Design',
+      'Artificial Intelligence',
+      'Web Development',
+      'AI-Assisted Creativity',
+    ],
+    skills: [
+      'MERN Architecture',
+      'Role-Based Access Control',
+      'UI/UX Design System',
+      'Optional Gemini AI Grounding',
+      'Real-Time Socket.IO',
+    ],
+    role: 'Full-Stack Developer, UI/UX Designer & System Architect',
+    tools: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'REST APIs',
+      'Gemini AI integration (optional)',
+      'Socket.IO',
+      'Three.js',
+      'Framer Motion',
+      'JWT Authentication',
+      'Docker',
+      'Vercel',
+      'Render',
+    ],
+    yearLabel: 'Academic Project · Live Website on Vercel',
 
-    coverImageUrl: null,
-    coverAssetFileName: 'campus_pulse_ui_1798264030838.jpg',
+    coverImageUrl: '/assets/aistudio/campus_pulse_ai_logo_ef4af003.jpeg',
+    coverAssetFileName: 'campus_pulse_ai_logo_ef4af003.jpeg',
     coverArtworkKey: 'campus-pulse-ai',
     coverAlt:
-      'Campus Pulse AI smart college management dashboard concept showing academic schedule, alerts, and clean SaaS interface',
+      'CampusPulse AI original glowing butterfly wings and central star emblem on deep midnight navy backdrop',
     aspectRatioHint: '16:10',
 
     links: {
-      liveUrl: null,
+      liveUrl: 'https://campus-pulse-ai-smart-college-manag.vercel.app/',
       githubUrl: 'https://github.com/shagunsinghaljpr/CampusPulse-AI-Smart-College-Management-System',
       behanceUrl: null,
       figmaUrl: null,
@@ -4713,151 +4746,55 @@ Save this post for your next brand refresh and tell me which colour you would ke
 
     gallery: [
       {
-        id: 'campus-pulse-dashboard',
-        title: 'Campus Pulse AI — Unified Academic Dashboard UI',
+        id: 'campus-pulse-emblem-identity',
+        title: 'CampusPulse AI — Original Butterfly & Star Emblem',
         caption:
-          'Concept interface artwork organizing timetable alerts, campus announcements, and AI academic summaries into one dashboard.',
-        assetFileName: 'campus_pulse_ui_1798264030838.jpg',
+          'Four luminous butterfly wings arranged symmetrically around a central 8-point AI star in deep midnight navy, electric cobalt, and violet glow.',
+        imageUrl: '/assets/aistudio/campus_pulse_ai_logo_ef4af003.jpeg',
+        assetFileName: 'campus_pulse_ai_logo_ef4af003.jpeg',
         artworkKey: 'campus-pulse-ai',
-        aspectRatio: '16:10',
+        aspectRatio: '1:1',
       },
     ],
 
     overview:
-      'Designed as part of my ongoing MCA technical exploration—addressing fragmented campus noticeboards, attendance lookups, and deadline reminders through one cohesive dashboard concept.',
+      'Designed and built as a comprehensive MCA Academic Project addressing fractured campus workflows across timetables, expiring QR attendance, coursework grading, Service Desk requests, lost-and-found claims, digital library reservations, Food Hub demo ordering, and AI-guided circular lookups.',
     brandIntroduction:
-      'Campus Pulse AI represents an academic productivity system tailored for university students and faculty coordinators.',
+      'CampusPulse AI connects Students, Faculty Coordinators, and Campus Administrators through strictly scoped role-based portals on a calm midnight-navy and electric-violet interface.',
     roleContribution:
-      'Authored the product architecture, dashboard wireframes, React/MERN component structure, and public GitHub repository.',
-    projectType: 'SELF-INITIATED CONCEPT PROJECT · MCA Full-Stack & UI/UX Initiative',
+      'Authored the complete brand logo concept, dark navy UI/UX design system, React 18 / Vite 6 frontend, Express 4 + Mongoose 8 backend modules, 44-test suite, PWA shell, and Render/Vercel deployment setup.',
+    projectType: 'Academic Project · MCA Full-Stack, UI/UX & AI Engineering Showcase',
     problemStatement:
-      'College announcements, class schedule changes, and assignment deadlines often scatter across messaging groups, making urgent updates easy to miss.',
+      'Campus circulars, timetable updates, attendance logs, and support tickets routinely fragment across chat groups and static PDFs, causing missed deadlines and delayed institutional coordination.',
     creativeConcept:
-      'One calm academic cockpit surfacing daily priorities first with role-aware student/admin views and concise AI-summarized circulars.',
+      'Four circular butterfly wings orbiting a glowing eight-pointed AI core star—translating fragmented institutional administration into one connected academic pulse.',
     colorPalette: [
-      { name: 'Editorial Charcoal', hex: '#1E1A18', usage: 'Focused dark dashboard workspace surfaces' },
-      { name: 'Champagne Gold', hex: '#E7CBA4', usage: 'Primary academic alerts & active state highlights' },
-      { name: 'Antique Bronze', hex: '#A3713E', usage: 'Panel borders & schedule timeline guides' },
-      { name: 'Warm Cream Ink', hex: '#F7EFE2', usage: 'High-contrast card headings & metrics' },
+      { name: 'Midnight Campus Navy', hex: '#040B24', usage: 'Primary logo stage and immersive dark workspace backdrop' },
+      { name: 'Electric Pulse Blue', hex: '#2563EB', usage: 'Interactive actions, butterfly wing luminance, and role active states' },
+      { name: 'AI Core Violet', hex: '#7C3AED', usage: 'Assistant accents, spatial highlights, and gradient transitions' },
+      { name: 'Portal Slate Surface', hex: '#0B1538', usage: 'Structured analytics panels, timetables, and mobile drawers' },
+      { name: 'Crisp Starlight Ink', hex: '#F1F5F9', usage: 'High-contrast workspace headings and tabular schedule data' },
     ],
     typography: [
       {
-        role: 'Dashboard Headings',
+        role: 'Emblem & Showcase Titles',
         family: 'Playfair Display',
-        sample: 'Campus Pulse Academic Overview',
-        styleNote: 'Brings editorial calm to structured multi-panel academic controls.',
+        sample: 'CampusPulse AI Academic Ecosystem',
+        styleNote: 'Pairs editorial authority with structured administrative summaries.',
       },
       {
-        role: 'Schedule & Status Labels',
+        role: 'Role Dashboards & Tables',
         family: 'Montserrat',
-        sample: 'ATTENDANCE SUMMARY · UPCOMING LABS · NOTICES',
-        styleNote: 'Tabular numeral legibility across timetable rows.',
+        sample: 'ATTENDANCE QR · TIMETABLE · 42 COLLECTIONS',
+        styleNote: 'Geometric sans-serif clarity across schedules, status flags, and audit reports.',
       },
     ],
     resultsOutcomes:
-      'Published source repository on GitHub (`CampusPulse-AI-Smart-College-Management-System`). Shared transparently as a self-initiated academic concept without fabricated institution deployment numbers.',
+      'Verified across 44/44 backend unit & integration tests, 3/3 Electron static-server checks, 18/18 authenticated Admin CSV/PDF exports, isolated MongoDB restart persistence checks, offline npm audit (0 vulnerabilities), and a passing 3,274-module Vite build—while transparently flagging recorded lectures as preview-only and live Gemini as key-dependent.',
     keyLearnings: [
-      'Scoping clear role permissions (Student vs. Faculty views) early prevents cluttered dashboard sidebars.',
-    ],
-
-    beforeAfter: {
-      title: 'Wireframe Architecture to High-Contrast Academic UI',
-      beforeLabel: 'Initial Grid Wireframe',
-      beforeSummary: 'Multi-widget timetable & notice list with equal visual weight across 6 boxes.',
-      beforeVariant: 'wireframe',
-      afterLabel: 'Prioritized Pulse Dashboard',
-      afterSummary: 'Surfaces urgent schedule changes above detailed circular history for instant scan.',
-      afterVariant: 'final-ui',
-    },
-
-    uiuxModule: {
-      userResearch: 'Mapped common student friction points from personal BCA/MCA semester coordination workflows.',
-      userPersona: 'Undergraduate & postgraduate learners juggling lab schedules, internal assessments, and placement alerts.',
-      userJourney: [
-        '01. Open morning dashboard to scan today’s lecture & lab timetable.',
-        '02. Review pinned faculty notices summarized cleanly without PDF hunting.',
-        '03. Track attendance thresholds and upcoming submission dates.',
-      ],
-      wireframes: 'Low-fidelity 2-column priority layout isolating Daily Schedule from Notice Feed.',
-      designSystem: 'Warm champagne accent cards paired with restrained hairline dividers.',
-      finalUiScreens: 'Dashboard overview, notices hub, and timetable schedule preview.',
-      designDecisions: 'Placed high-priority schedule status at top-left following natural F-pattern scanning.',
-    },
-
-    webDevModule: {
-      techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'REST APIs'],
-      features: [
-        'Modular dashboard layout for timetable, circulars, and attendance summaries',
-        'Role-aware navigation architecture separating student and faculty workflows',
-        'AI-assisted circular summarization concept workflow',
-      ],
-      frontendBackend: 'Component-based React frontend designed around Express/Node API endpoints.',
-      databaseApi: 'Document-oriented MongoDB schema design for courses, schedules, and campus notices.',
-      challenges: 'Keeping dense academic tables readable on narrow mobile screens without horizontal clipping.',
-      mockupUrlLabel: 'github.com/shagunsinghaljpr/CampusPulse-AI',
-      desktopSummary: 'Dual-pane academic feed + persistent quick-action schedule sidebar.',
-      tabletSummary: 'Stacked priority summary cards with collapsible schedule table.',
-      mobileSummary: 'Single-column urgent alert stack with swipe-friendly timetable tabs.',
-    },
-
-    aiModule: {
-      problemStatement: 'Dense college PDF circulars often bury key submission deadlines inside long formal paragraphs.',
-      whyAi: 'LLM summarization can extract date, eligibility, and action items for rapid student comprehension—when verified against source notices.',
-      toolSelection: 'Structured prompt pipelines (explored with ChatGPT & Gemini API patterns).',
-      promptEngineering: 'Instructed JSON output enforcing deadline date, department tag, and verbatim source notice reference.',
-      promptText:
-        'Extract {deadlineDate, audienceDepartment, actionRequired, originalReference} from the campus notice. Never infer undocumented dates; mark missing fields as "Check circular".',
-      workflowSteps: [
-        'Research — Analyzed student pain points parsing multi-page university circulars.',
-        'Ideation — Designed a 3-line summary header paired with full notice expandable body.',
-        'Prompt Development — Constrained schema extraction to avoid hallucinated dates.',
-        'AI Output — Generated structured summary bullets + action tags.',
-        'Human Refinement — Verified critical dates against original notice text.',
-        'Final Creative — Integrated clean notice digest card into Campus Pulse UI.',
-      ],
-      initialOutput: 'Verbose prose summaries that still forced students to read full paragraphs.',
-      humanRefinement: 'Tightened prompt schema into scannable deadline badges with fallback warnings.',
-      finalResult: 'Structured academic notice workflow documented inside the Campus Pulse concept repository.',
-      limitationsLearnings: 'Automated notice summaries must always preserve a link to the official notice in case of edge-case ambiguity.',
-    },
-
-    perspectives: [
-      {
-        id: 'uiux',
-        tabLabel: 'The UI/UX Designer',
-        headline: 'Calm Priority Hierarchy for Dense Academic Schedules',
-        summary:
-          'Separated urgent daily updates from archival notice feeds so students locate class changes in seconds.',
-        decisions: [
-          'Reduced visual noise by elevating only the next 24 hours above the fold.',
-          'Built high-contrast mobile-first alert cards.',
-        ],
-        deliverables: ['Academic Persona & Journey Flow', 'Before/After Dashboard Comparison'],
-      },
-      {
-        id: 'developer',
-        tabLabel: 'The Developer',
-        headline: 'MERN Stack Modeling & Public GitHub Implementation',
-        summary:
-          'Structured React modules and REST API data contracts in the public CampusPulse-AI GitHub repository.',
-        decisions: [
-          'Organized modular frontend views cleanly alongside MongoDB collection models.',
-          'Prioritized readable component state and semantic accessibility.',
-        ],
-        deliverables: ['Public GitHub Repository', 'Responsive Viewport Preview'],
-      },
-      {
-        id: 'ai-workflow',
-        tabLabel: 'The AI-Assisted Workflow',
-        headline: 'Constrained Notice Summarization & Human Safeguards',
-        summary:
-          'Evaluated structured prompt formatting so official academic dates remain traceable and un-hallucinated.',
-        decisions: [
-          'Forced explicit fallback strings whenever a deadline date is absent.',
-          'Kept AI acceleration focused strictly on circular clarity and developer velocity.',
-        ],
-        deliverables: ['Prompt Schema Specification', '6-Stage AI Pipeline View'],
-      },
+      'Enforcing role-scoped middleware alongside faculty approval gates prevents privilege leakage beyond client UI hiding.',
+      'Shipping explicit fallback indicators (gemini vs campus-knowledge) builds user trust whenever optional AI providers lack keys or quota.',
+      'Separating simulated demo checkout state cleanly into dedicated collections preserves institutional integrity.',
     ],
   },
 
@@ -4865,39 +4802,38 @@ Save this post for your next brand refresh and tell me which colour you would ke
     id: 'aurana-luxury-beauty',
     slug: 'aurana-luxury-beauty',
     order: 10,
-    // Temporarily unpublished — change publishStatus back to 'published' to restore AURANA Brand Concept
-    publishStatus: 'draft',
+    publishStatus: 'published',
     featured: false,
     conceptStatus: 'Self-Initiated Concept',
+    projectTypeLabel: 'Self-initiated concept project',
+    ctaLabel: 'View case study',
     creditOrigin: 'Original Work',
-    reviewFlag:
-      'SELF-INITIATED CONCEPT PROJECT: Concept visual preview includes studio mood rendering labeled “AVENIR”; AURANA bespoke packaging artwork is planned as next creative production step.',
 
-    title: 'AURANA — Luxury Botanical Skincare Brand Concept',
-    brandName: 'AURANA Skincare',
-    subtitle: 'Brand Identity · Luxury Packaging Direction · Social Launch Strategy',
-    industry: 'Luxury Beauty & Botanical Skincare',
-    mediaType: 'Brand Identity & Packaging Concept',
+    title: 'AURANA – An Imaginary Beauty Brand',
+    brandName: 'AURANA',
+    subtitle: 'SELF-INITIATED CONCEPT PROJECT · Beauty brand identity, packaging and digital experience',
+    industry: 'Beauty & Personal Care',
+    mediaType: 'Brand Identity & Digital Experience',
     shortDescription:
-      'Self-initiated concept project defining a refined botanical skincare brand through minimalist amber packaging direction, editorial serif typography, launch funnel positioning, and product campaign creatives.',
-    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · Branding & Digital Marketing',
+      'SELF-INITIATED CONCEPT PROJECT exploring how a shopper tells the difference between a glow, a flush and a tint across identity, packaging, marketing, UI/UX, a simulated concept shop, scripted AI, and analytics.',
+    primaryCategoryLabel: 'SELF-INITIATED CONCEPT PROJECT · Branding & Digital Experience',
     categories: [
       'Branding & Art Direction',
       'Graphic Design',
       'Digital Marketing',
       'Social Media Management',
     ],
-    skills: ['Brand Identity', 'Packaging Direction', 'Digital Marketing Strategy', 'Luxury Copywriting'],
-    role: 'Brand Strategist, Art Director & Social Media Designer (Self-Initiated Concept)',
-    tools: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Funnel Planning'],
+    skills: ['Brand Identity', 'Packaging Direction', 'Editorial Art Direction', 'Digital Experience'],
+    role: 'Brand & Visual Designer (Self-Initiated Concept)',
+    tools: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop'],
     yearLabel: 'SELF-INITIATED CONCEPT PROJECT',
 
-    coverImageUrl: null,
-    coverAssetFileName: 'aurana_luxury_beauty_1798264030642.jpg',
+    coverImageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-26_at_10.41.05_AM_beaea28c.jpeg',
+    coverAssetFileName: undefined,
     coverArtworkKey: 'aurana-luxury',
     coverAlt:
-      'AURANA luxury beauty concept amber botanical dropper bottle visual moodplate sitting on natural travertine stone',
-    aspectRatioHint: '4:3',
+      'AURANA Aura Tint editorial poster showing a frosted rose glass bottle with a sage green cap on stone beside white baby’s breath flowers',
+    aspectRatioHint: '4:5',
 
     links: {
       liveUrl: null,
@@ -4908,13 +4844,12 @@ Save this post for your next brand refresh and tell me which colour you would ke
 
     gallery: [
       {
-        id: 'aurana-packaging-mood',
-        title: 'AURANA Concept Direction — Amber Glass & Travertine Mood Visual',
+        id: 'aurana-aura-tint-poster',
+        title: 'A little colour. Your natural aura.',
         caption:
-          'Concept packaging lighting & surface study (bundled concept render displays placeholder label “AVENIR”; custom AURANA monogram packaging is documented in the design brief).',
-        assetFileName: 'aurana_luxury_beauty_1798264030642.jpg',
-        artworkKey: 'aurana-luxury',
-        aspectRatio: '4:3',
+          'Aura Tint key poster pairing a frosted rose bottle and sage cap on travertine stone with soft botanical shadows.',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-26_at_10.41.05_AM_beaea28c.jpeg',
+        aspectRatio: '4:5',
       },
     ],
 

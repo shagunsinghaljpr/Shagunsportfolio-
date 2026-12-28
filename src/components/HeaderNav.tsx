@@ -1,15 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  PRIMARY_NAV_ITEMS,
+  type NavDestinationKey,
+} from '../utils/navigationController';
 
 interface HeaderNavProps {
+  activeKey: NavDestinationKey;
+  onNavigateHome: () => void;
+  onNavigateSection: (sectionId: string) => void;
+  onNavigateBlog: () => void;
   onViewWork: () => void;
+  sticky?: boolean;
 }
 
-export function HeaderNav({ onViewWork }: HeaderNavProps) {
+export function HeaderNav({
+  activeKey,
+  onNavigateHome,
+  onNavigateSection,
+  onNavigateBlog,
+  onViewWork,
+  sticky = true,
+}: HeaderNavProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>('#section-projects');
-  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number; visible: boolean }>({
+  const [indicatorStyle, setIndicatorStyle] = useState<{
+    left: number;
+    width: number;
+    visible: boolean;
+  }>({
     left: 0,
     width: 0,
     visible: false,
@@ -18,11 +37,11 @@ export function HeaderNav({ onViewWork }: HeaderNavProps) {
   const navRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
-  // Sync gliding indicator bar position whenever activeHref or viewport changes (Motion #08)
+  // Sync gliding indicator bar position strictly from route/scroll-spy activeKey (Motion #08)
   useEffect(() => {
     const updateIndicator = () => {
       const navEl = navRef.current;
-      const activeEl = linkRefs.current[activeHref];
+      const activeEl = activeKey !== 'cover' ? linkRefs.current[activeKey] : null;
       if (!navEl || !activeEl) {
         setIndicatorStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
         return;
@@ -41,72 +60,89 @@ export function HeaderNav({ onViewWork }: HeaderNavProps) {
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
     return () => window.removeEventListener('resize', updateIndicator);
-  }, [activeHref]);
+  }, [activeKey]);
 
-  // Observe homepage sections on scroll to update active link cleanly
+  // Close mobile drawer on Escape key
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    kind: 'home' | 'section' | 'blog',
+    sectionId?: string | null,
+  ) => {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
       return;
     }
+    e.preventDefault();
+    setMobileMenuOpen(false);
 
-    const targets = PORTFOLIO_DATA.navigation
-      .map((item) => document.querySelector(item.href))
-      .filter((el): el is Element => el !== null);
-
-    if (targets.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry?.target?.id) {
-          setActiveHref(`#${visibleEntry.target.id}`);
-        }
-      },
-      {
-        rootMargin: '-22% 0px -55% 0px',
-        threshold: [0.05, 0.25, 0.5],
-      },
-    );
-
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
-  }, []);
+    if (kind === 'home') {
+      onNavigateHome();
+      return;
+    }
+    if (kind === 'blog') {
+      onNavigateBlog();
+      return;
+    }
+    if (sectionId) {
+      onNavigateSection(sectionId);
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#A3713E]/30 bg-[#F7EFE2]/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:gap-8 lg:px-8">
-        {/* Zone 1: Single text element wordmark */}
+    <header
+      className={`${
+        sticky ? 'sticky top-0 z-50' : 'relative z-40'
+      } border-b border-[#A3713E]/30 bg-[#F7EFE2]/95 backdrop-blur-sm`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:gap-6 lg:px-8">
+        {/* Zone 1: Personal Logo / Wordmark -> Homepage Cover */}
         <a
-          href="#section-01-cover"
-          onClick={() => setActiveHref('#section-projects')}
-          className="font-serif text-base sm:text-lg lg:text-xl font-semibold tracking-tight text-[#3A1014] whitespace-nowrap shrink-0"
+          href="/"
+          aria-current={activeKey === 'cover' ? 'page' : undefined}
+          onClick={(e) => handleLinkClick(e, 'home')}
+          className="font-serif text-base sm:text-lg lg:text-xl font-semibold tracking-tight text-[#3A1014] whitespace-nowrap shrink-0 hover:text-[#4E181D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A1014]"
         >
           {PORTFOLIO_DATA.brand.name}
         </a>
 
-        {/* Zone 2: Concise single-line navigation links + Gliding active underline (Motion #08) */}
+        {/* Zone 2: Single-line navigation links + Gliding active underline */}
         <nav
           ref={navRef}
           aria-label="Primary navigation"
-          className="relative hidden md:flex items-center md:gap-4 lg:gap-7"
+          className="relative hidden md:flex items-center md:gap-3 lg:gap-5 xl:gap-6"
         >
-          {PORTFOLIO_DATA.navigation.map((item) => {
-            const isActive = activeHref === item.href;
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const isActive = activeKey === item.key;
             return (
               <a
-                key={item.href}
+                key={item.key}
                 ref={(el) => {
-                  linkRefs.current[item.href] = el;
+                  linkRefs.current[item.key] = el;
                 }}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                onClick={() => setActiveHref(item.href)}
-                onFocus={() => setActiveHref(item.href)}
-                className={`py-1.5 text-xs lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  isActive ? 'text-[#3A1014] font-semibold' : 'text-[#422515] hover:text-[#3A1014]'
+                onClick={(e) => handleLinkClick(e, item.kind, item.sectionId)}
+                className={`py-1.5 text-xs lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A1014] ${
+                  isActive
+                    ? 'text-[#3A1014] font-semibold'
+                    : 'text-[#422515] hover:text-[#3A1014]'
                 }`}
               >
                 {item.label}
@@ -126,12 +162,15 @@ export function HeaderNav({ onViewWork }: HeaderNavProps) {
           />
         </nav>
 
-        {/* Zone 3: Single primary CTA aligned cleanly inside 768px–1920px */}
+        {/* Zone 3: Single primary CTA -> Work Showcase section */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={onViewWork}
-            className="btn-press hidden sm:inline-flex items-center justify-center bg-[#3A1014] px-3.5 py-2 lg:px-4 text-xs lg:text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] whitespace-nowrap shrink-0"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onViewWork();
+            }}
+            className="btn-press hidden sm:inline-flex items-center justify-center bg-[#3A1014] px-3 py-2 lg:px-4 text-xs lg:text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] whitespace-nowrap shrink-0"
           >
             Explore My Work
           </button>
@@ -157,20 +196,23 @@ export function HeaderNav({ onViewWork }: HeaderNavProps) {
           className="border-t border-[#A3713E]/25 bg-[#FBF6EE] px-5 py-4 md:hidden"
         >
           <ul className="space-y-1">
-            {PORTFOLIO_DATA.navigation.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => {
-                    setActiveHref(item.href);
-                    setMobileMenuOpen(false);
-                  }}
-                  className="block py-2.5 text-base font-medium text-[#3A1014] hover:underline underline-offset-4"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {PRIMARY_NAV_ITEMS.map((item) => {
+              const isActive = activeKey === item.key;
+              return (
+                <li key={item.key}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleLinkClick(e, item.kind, item.sectionId)}
+                    className={`block py-2.5 text-base font-medium hover:underline underline-offset-4 ${
+                      isActive ? 'font-semibold text-[#3A1014] underline' : 'text-[#3A1014]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <button
             type="button"

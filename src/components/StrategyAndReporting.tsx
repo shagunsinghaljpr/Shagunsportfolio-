@@ -1,6 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Mail, RotateCcw, Send } from 'lucide-react';
+import { resolvePortrait } from '../data/portraitsData';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { PortraitMedia } from './PortraitMedia';
+import {
+  PRIMARY_NAV_ITEMS,
+} from '../utils/navigationController';
 import {
   calculateSaveRate,
   computeComparisonSummary,
@@ -18,10 +23,23 @@ const PROJECT_TYPE_OPTIONS = [
   'AI-Assisted Workflow Collaboration',
 ] as const;
 
-export function StrategyAndReporting() {
+interface StrategyAndReportingProps {
+  blogPreviewSlot?: React.ReactNode;
+  onNavigateHome?: () => void;
+  onNavigateSection?: (sectionId: string) => void;
+  onNavigateBlog?: () => void;
+}
+
+export function StrategyAndReporting({
+  blogPreviewSlot,
+  onNavigateHome,
+  onNavigateSection,
+  onNavigateBlog,
+}: StrategyAndReportingProps) {
   const [datasets, setDatasets] = useState<CarouselMetricEntry[]>(
     PORTFOLIO_DATA.analytics.datasets,
   );
+  const contactPortrait = useMemo(() => resolvePortrait('P08'), []);
   const [copiedEmail, setCopiedEmail] = useState<'copied' | 'fallback' | null>(null);
   const [liveStatus, setLiveStatus] = useState('');
   const [formName, setFormName] = useState('');
@@ -145,7 +163,7 @@ export function StrategyAndReporting() {
       <section
         id="section-08-calendar"
         aria-labelledby="calendar-heading"
-        className="border-b border-[#A3713E]/30 bg-[#FBF6EE]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#FBF6EE]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -252,7 +270,7 @@ export function StrategyAndReporting() {
       <section
         id="section-09-strategy"
         aria-labelledby="strategy-heading"
-        className="border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -350,7 +368,7 @@ export function StrategyAndReporting() {
       <section
         id="section-10-campaign"
         aria-labelledby="campaign-heading"
-        className="border-b border-[#A3713E]/30 bg-[#FBF6EE]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#FBF6EE]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -463,7 +481,7 @@ export function StrategyAndReporting() {
       <section
         id="section-11-reporting"
         aria-labelledby="reporting-heading"
-        className="border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -640,34 +658,48 @@ export function StrategyAndReporting() {
         </div>
       </section>
 
+      {blogPreviewSlot}
+
       {/* 12 / CONTACT INFORMATION + WOOD BROWN FOOTER */}
       <footer
         id="section-12-contact"
         aria-labelledby="contact-heading"
-        className="bg-[#311B0E] text-[#E7CBA4]"
+        className="scroll-mt-20 bg-[#311B0E] text-[#E7CBA4]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             {/* Left Column: Section 18 Editorial Invite + Copy Email & Direct Channels */}
             <div className="space-y-6 lg:col-span-6">
-              <div>
-                <p className="text-sm font-semibold tracking-wide text-[#E7CBA4]/85">
-                  12 · Let’s Connect
-                </p>
-                <h2
-                  id="contact-heading"
-                  className="mt-3 font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#E7CBA4]"
-                >
-                  Let’s create something{' '}
-                  <em className="italic font-medium">meaningful.</em>
-                </h2>
-                <p className="mt-4 max-w-xl text-base sm:text-[17px] leading-relaxed text-[#F7EFE2]/90">
-                  {PORTFOLIO_DATA.contact.supportingCopy ??
-                    "Have an idea, a project or an opportunity in mind? I'd love to hear about it."}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[#E7CBA4]/80">
-                  {PORTFOLIO_DATA.contact.availability} · {PORTFOLIO_DATA.contact.location}
-                </p>
+              <div className={contactPortrait.available && contactPortrait.url ? 'flex flex-col gap-5 sm:flex-row sm:items-start' : ''}>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold tracking-wide text-[#E7CBA4]/85">
+                    12 · Let’s Connect
+                  </p>
+                  <h2
+                    id="contact-heading"
+                    className="mt-3 font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#E7CBA4]"
+                  >
+                    Let’s create something{' '}
+                    <em className="italic font-medium">meaningful.</em>
+                  </h2>
+                  <p className="mt-4 max-w-xl text-base sm:text-[17px] leading-relaxed text-[#F7EFE2]/90">
+                    {PORTFOLIO_DATA.contact.supportingCopy ??
+                      "Have an idea, a project or an opportunity in mind? I'd love to hear about it."}
+                  </p>
+                  <p className="mt-2 text-xs sm:text-sm text-[#E7CBA4]/80">
+                    {PORTFOLIO_DATA.contact.availability} · {PORTFOLIO_DATA.contact.location}
+                  </p>
+                </div>
+
+                {contactPortrait.available && (
+                  <figure className="w-full max-w-[180px] sm:max-w-[205px] shrink-0 overflow-hidden border border-[#A3713E]/55 bg-[#3A1014] p-1.5">
+                    <PortraitMedia
+                      primary={contactPortrait}
+                      loading="eager"
+                      className="aspect-[398/502] w-full max-w-[280px] object-cover"
+                    />
+                  </figure>
+                )}
               </div>
 
               {/* One-Click Copy Email Box (Motion #18) */}
@@ -917,13 +949,57 @@ export function StrategyAndReporting() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-3 border-t border-[#A3713E]/35 pt-6 text-xs text-[#E7CBA4]/80 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {currentYear} {PORTFOLIO_DATA.brand.name} · {PORTFOLIO_DATA.brand.role} · Design. Strategy. Technology.
-            </p>
-            <p>
-              “{PORTFOLIO_DATA.brand.campaignName}” is a self-initiated concept portfolio.
-            </p>
+          <div className="mt-14 border-t border-[#A3713E]/35 pt-6">
+            <nav
+              aria-label="Footer navigation"
+              className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#E7CBA4]"
+            >
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                    return;
+                  }
+                  if (onNavigateHome) {
+                    e.preventDefault();
+                    onNavigateHome();
+                  }
+                }}
+                className="font-serif text-sm font-semibold text-[#F7EFE2] hover:underline underline-offset-4"
+              >
+                {PORTFOLIO_DATA.brand.name}
+              </a>
+              {PRIMARY_NAV_ITEMS.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onClick={(e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                      return;
+                    }
+                    if (item.kind === 'blog' && onNavigateBlog) {
+                      e.preventDefault();
+                      onNavigateBlog();
+                    } else if (item.sectionId && onNavigateSection) {
+                      e.preventDefault();
+                      onNavigateSection(item.sectionId);
+                    }
+                  }}
+                  className="hover:text-[#F7EFE2] hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex flex-col gap-3 text-xs text-[#E7CBA4]/80 sm:flex-row sm:items-center sm:justify-between">
+              <p>
+                © {currentYear} {PORTFOLIO_DATA.brand.name} · {PORTFOLIO_DATA.brand.role} · Design. Strategy. Technology.
+              </p>
+              <p>
+                “{PORTFOLIO_DATA.brand.campaignName}” is a self-initiated concept portfolio.
+              </p>
+            </div>
           </div>
         </div>
       </footer>

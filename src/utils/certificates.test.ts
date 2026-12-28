@@ -39,7 +39,13 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
   const publishedMatches = findProjectsForSkill(published, photoshopSkill);
   assert.deepEqual(
     publishedMatches.map((p) => p.slug),
-    ['the-beige-edit-2025-aesthetic-shift', 'vilasa-jaipur', 'zero-wood-homes'],
+    [
+      'image-editing',
+      'the-beige-edit-2025-aesthetic-shift',
+      'vilasa-jaipur',
+      'zero-wood-homes',
+      'aurana-luxury-beauty',
+    ],
   );
 
   const rawPhotoshopMatches = findProjectsForSkill(PROJECTS_REGISTRY, photoshopSkill);
@@ -50,7 +56,8 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
     (s) => s.id === 'react',
   );
   assert.ok(reactSkill, 'Expected React skill definition');
-  assert.equal(findProjectsForSkill(published, reactSkill).length, 0);
+  assert.equal(findProjectsForSkill(published, reactSkill).length, 1);
+  assert.equal(findProjectsForSkill(published, reactSkill)[0].slug, 'campus-pulse-ai');
 
   const rawMatches = findProjectsForSkill(PROJECTS_REGISTRY, reactSkill);
   assert.ok(rawMatches.some((p) => p.slug === 'personal-portfolio-social-edit'));
@@ -62,10 +69,17 @@ test('certificates helpers omit empty categories and avoid fabricated credential
   assert.equal(available[0], 'All Credentials');
   assert.ok(available.includes('Digital Marketing'));
   assert.ok(available.includes('Web Development'));
-  assert.equal(available.includes('Other Achievements'), false);
+  assert.ok(available.includes('SEO'));
+  assert.ok(available.includes('Lead Generation'));
+  assert.equal(available.includes('Other Achievements'), true);
 
   const webCerts = filterCertificatesByCategory(CERTIFICATES_REGISTRY, 'Web Development');
   assert.equal(webCerts.length, 1);
   assert.equal(webCerts[0].id, 'bachelor-computer-applications');
   assert.equal(webCerts[0].credentialId, null);
+
+  const pastCerts = CERTIFICATES_REGISTRY.filter((c) => c.isPast);
+  assert.equal(pastCerts.length, 9);
+  assert.ok(pastCerts.some((c) => c.issuer === 'HubSpot Academy'));
+  assert.ok(pastCerts.some((c) => c.issuer === 'Semrush Academy'));
 });

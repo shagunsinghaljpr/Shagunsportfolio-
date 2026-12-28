@@ -115,7 +115,7 @@ export function ConceptWorkDetailView({
   return (
     <div className="min-h-screen bg-[#F7F3EE] text-[#3B2A24]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#B79E8C]/55 bg-[#F7F3EE]">
+      <header className="relative z-20 border-b border-[#B79E8C]/55 bg-[#F7F3EE]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
           <a
             href="#section-projects"

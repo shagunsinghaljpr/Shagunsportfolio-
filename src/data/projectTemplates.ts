@@ -12,6 +12,8 @@ export const PROJECT_CATEGORIES = [
   'AI-Assisted Creativity',
   'UI/UX Design',
   'Web Development',
+  'Full Stack Development',
+  'Artificial Intelligence',
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];

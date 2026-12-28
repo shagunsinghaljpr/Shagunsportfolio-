@@ -1,0 +1,547 @@
+AURANA   /   AN IMAGINARY BEAUTY BRAND
+Complete portfolio case study for Shagun Singhal, Creative Technologist
+
+Work in Shagun Singhal’s existing Google AI Studio portfolio preview under My Projects → AURANA. Implement the requested work in the actual project, test it and leave it unpublished. Carry forward earlier changes. Preserve the original AURANA logo exactly, the single project route, the existing cover, 62 ordered gallery works, 18 separate concept images below them, 26-page PDF, “Find your finish”, personal portfolio, Blog, Reports and 3D book. Display “SELF-INITIATED CONCEPT PROJECT”. Clearly separate supplied design work, working demos, simulations, proposals and projected data. Do not invent real customers, partnerships, sales, tests or completed features. No live orders, paid calls, external messages or production writes.
+
+Implement all ten chapters in the same project preview. Work through chapters 01–02, 03–04, 05–06, 07–08 and 09–10 in order. Check each pair before continuing. Finish with the private coverage report. The instructions and reference codes are for implementation only.
+
+THE BRIEF
+
+Build a case study a recruiter can skim in 90 seconds and an interviewer can test in five minutes. Demonstrate how a person moves from seeing a post to comparing a finish, choosing a product and trying a simulated checkout. Let the same choice connect the design work, marketing plan, interface, engineering, AI example and business assumptions. The main question is “Can I tell the difference between a glow, a flush and a tint on my phone?”
+
+Inspect the working project before editing. Follow the actual AURANA card into its existing page. Inventory the current sections, routes, components, media, form actions and available services. Reuse what works. Limit changes to this case study and its existing project card. If the existing project is inaccessible, identify what is missing and do not create an unrelated replacement. Work around individual missing assets and list them privately.
+
+CONTENT CONTRACT
+
+• The visible project title is “AURANA – An Imaginary Beauty Brand”. Show the exact label “SELF-INITIATED CONCEPT PROJECT” on the project card, opening spread and final summary. Use the existing AURANA logo asset or intact approved lockup. Preserve the two A forms, flower, proportions, lettering, colour, spacing and background. Never trace, regenerate, recolour or animate the mark itself. A live text title may sit beside it. If the original file is missing, keep the current rendering and report the missing master.
+• Keep the existing portfolio design, identity, navigation, working links, project order, contact flow and effects. Scope all new styling, demo state and behaviour to AURANA. No second AURANA project or separate portfolio site. Keep interface styles distinct from the original brand guidelines.
+• Show exactly ten top-level case study sections in the supplied order. Where the earlier eleven-chapter outline is present, map content by title and preserve deep links as aliases. Old 01 → 01, old 02 and Product Development 03 → 02, old 06 → 03, old 07 → 04, old 08 → 05, old 04 → 06, old 05 → 07, old 09 → 08, old 10 → 09 and old 11 → 10. Keep Product Development as a subsection with all current content. Avoid duplicate sections. Global navigation and the personal site’s Blog and Reports remain in place.
+• Use short opening paragraphs, visual examples and optional detail panels. Each section should answer one question, explain a specific decision, show evidence and give one next step. Keep long calendars, implementation details and audit tables behind accessible controls. Avoid turning every requirement into its own card. Use the current editorial spacing, clear type hierarchy, calm transitions and existing responsive patterns. Provide a compact chapter index, mobile jump menu and accessible return links.
+• Use clear English and first-person copy for confirmed creative decisions. Show “Design concept” for explorations, “Working demo” only for interactions that work in preview, “Simulated” for sample behaviour, “Proposed” for future work and “Projected · illustrative data” for forecasts. Show actual performance only with a verified source, timeframe and metric definition. Without one, state “Actual results are unavailable for this self-initiated concept.” No paid-client language or invented testimonials, certificates, user quotes, launch dates or research findings.
+• Keep printed claims, prices, founder names, storefronts, app buttons, follower counts and research percentages inside the supplied mockups. Add an external context note near relevant visuals. “These creative mockups contain illustrative offers, claims and campaign figures.” Do not validate, retouch or promote embedded promises. Avoid claiming that packaging, manufacturing, ingredient safety, legal review or a public launch has happened.
+
+OPENING SPREAD
+
+Keep the current approved cover and supplied logo. The original cover reference is G16, AU-001. Retain “BRIGHTNESS | RADIANCE | BEAUTY” as the descriptor and “Glow in your Own Light” as the campaign headline. Preserve existing approved copy where it already expresses the idea. Use this concise project framing where needed.
+
+“How would someone choose between shimmer, powder blush and liquid colour without trying them in person? For AURANA, I gave each finish a visual clue. A band of sunlight crosses the highlighter, a brush meets the blush, and a rose-coloured swipe sits beside the tint. Those three details guide the packaging, the campaign and the shopping prototype.”
+
+Credit   Shagun Singhal · Creative Technologist · Jaipur, India
+Project note   An independent portfolio exploration. Products, transactions and performance scenarios are illustrative.
+Actions   Explore the case study · View the artwork · Try the demo · View presentation
+Connect each action to the working section, viewer or document. Do not render dead links.
+
+Give the first screen a concise problem, audience and role. Present the project as a coherent pre-launch concept with visible evidence of what has been built and what remains to validate.
+
+ARTWORK CONTRACT
+
+Use the existing canonical asset records. Gallery position and AU reference are different. “G01” means gallery position 01. The following ordered list gives the AU suffix for G01 through G62. For example, G01 is AU-005. Treat it as a mapping reference, never a request to renumber site IDs.
+
+G01=005   G02=021   G03=011   G04=069   G05=062   G06=063   G07=085   G08=086
+G09=087   G10=064   G11=088   G12=089   G13=090   G14=002   G15=003   G16=001
+G17=004   G18=028   G19=078   G20=077   G21=091   G22=006   G23=007   G24=008
+G25=009   G26=026   G27=027   G28=029   G29=071   G30=070   G31=023   G32=022
+G33=025   G34=074   G35=075   G36=076   G37=010   G38=024   G39=092   G40=072
+G41=012   G42=013   G43=073   G44=098   G45=100   G46=099   G47=093   G48=094
+G49=095   G50=096   G51=097   G52=081   G53=082   G54=083   G55=101   G56=084
+G57=061   G58=067   G59=068   G60=065   G61=066   G62=079
+
+Place the existing gallery and its concept story together in Graphic Design, retaining their anchors and current links. If they already form a shared feature outside the chapter list, keep them together in their current location. Keep the main gallery at 62 distinct works in this order. Its first three are Glow in your Own Light, Soft Looks Stronger on You and A little colour. Your natural aura. It closes with From Insight to Impact. Keep its viewer, filters, pagination, touch controls and counters on this same collection. Preserve the two primer compositions, both mascara layouts and all distinct shade concepts. Keep each collage whole.
+
+Immediately below the gallery, preserve the concept story “Behind the AURANA identity” in the five existing groups. Its 18 images are separate from the main 62. Use C01–C04 for the brand introduction, palette, logo construction and icon sizing. C05–C09 show the tag and four card studies. C10–C12 show jars, candle and mug. C13–C15 show tube and wall, projecting sign and glass lettering. C16–C18 show pump bottle, paired jars and winter promotion. Refer to these illustrations by anchor without duplicating them. Retain all approved captions and original assets. The 26-page brand PDF stays separate from the image counts.
+
+If the project still contains the older 80-item gallery, use the approved AURANA-order.json if supplied. Identify the exact 18 matching records, verify the other 62 and move those 18 intact to their groups. Never slice the first 62 or force a number. If an image is unclear or missing, leave its existing record safe, continue independent improvements and document the mismatch privately. Repeating this prompt must not subtract 18 again. Keep AU IDs, implementation notes and staging instructions out of public copy.
+
+01   BRAND IDENTITY & STRATEGY
+How can someone recognise a finish before reading its name?
+
+Use G57 and the existing C01–C04 story as evidence. Keep the original brand identity presentation as the source for the identity. Show the following decisions in one short narrative with a compact style guide.
+
+Vision   Make everyday colour a form of personal expression.
+Mission   Help someone compare colour, texture and application in a few clear steps.
+Brand story   “In the compact studies, the name stays still while the reflections change. A bright edge on the powder can tell someone more about its finish than another line of packaging copy. That idea carries through to the way you choose a product on the site.”
+Audience hypothesis   Mobile-first beauty shoppers aged 18–30 in India, including students, early-career professionals and creators who want a quick everyday routine. Treat age, behaviour and preferences as assumptions to validate.
+Positioning   A visual guide to everyday makeup for people who recognise the result they want before they know the product name.
+Proposed USP   Begin with the finish. Compare a pack image, texture and application cue before choosing a format. Demonstrate it with three products in the finder. Make no unsupported claim of market exclusivity.
+Personality   Observant, warm, precise and encouraging. Write “Would you like a soft flush or a liquid tint?” Avoid pressure, perfection promises or unverified product claims.
+
+Competitor analysis
+Review G62 for comparison candidates. Possible brands for a proposed audit include Kay Beauty, Rare Beauty and e.l.f. Cosmetics. Compare one equivalent product per brand on visible shade guidance, swatch placement, clicks to a product, price presentation and mobile clarity. Use verified, dated product pages for factual rows only if they are available. Keep a source beside each verified observation. Without current evidence, show an audit plan with questions and use three explicitly hypothetical alternatives for the worked comparison.
+
+• A catalogue led by product names gives experienced shoppers a direct route. A beginner may need a short explanation of the finish.
+• A campaign led by a full-face portrait shows the overall mood. Pairing it with a close-up can make an individual texture easier to inspect.
+• A shade chart makes colour comparison quick. A product-in-use view adds context about placement.
+AURANA’s design response is a visible choice between packaging and texture with a direct route to the selected product. Test this proposal before making competitive claims.
+
+Brand guide
+Check the original PDF pages 3–8 and C01–C04. Display the five approved swatches from the source board — Eggshell White #F5F4EA, Sage Green #899A7E, Steel Blue #4575B5, Light Mist Gray #E6EAF0 and Jet Black #171716. Recheck against the actual file. Present ROMANIA and EQUILA as lettering specimens shown on the typography board. Reuse actual approved logo assets, minimum-size studies and icon variations. Treat the later ivory, blush and rose-gold styling as campaign art direction. Keep the existing website’s own type system. Do not substitute fonts into the logo or infer formal print rules from a screenshot.
+
+02   GRAPHIC DESIGN
+What changes when the same mark moves from a compact to a shop window?
+
+Open with the intact closed lid at G15, then link to the green business card in C06. “On a compact, the product name needs to sit comfortably below the mark. A business card gives me a second side, so the monogram can stand alone on the front.”
+
+Keep Product Development here. Show three selectable profiles and explain the design logic in one sentence each.
+• Aura Beam Highlighter   Champagne-toned shimmer. The arc of light on powder distinguishes the finish from the ivory case. Use G14–G18.
+• Glow Veil Blush   Pressed colour. A brush, a powder stroke and the two shades in G33 help the viewer compare the options. Link G37–G38.
+• Aura Tint   Liquid colour. The sage cap and the rose swipe identify the format before the label is enlarged. Link G03 and G41–G43.
+
+Show carton, container, product label, packaging mockup and texture in context. On a label study, explain the reading order of symbol, name, product type and size where printed. Use G07, G11 and G20 for box and applicator examples. Use G04 for social creatives, G01 and G31 for posters, G24 for product advertising, C16–C18 for promotional compositions and C05–C15 for stationery, marketing collateral and physical touchpoints. Show a responsive banner concept using a complete supplied product image beside live copy “Choose your finish” with the link “Compare textures”. Keep every original untouched and the banner outside the 62-image index.
+
+Treat shade counts, alternate packs and formulas on different boards as visual explorations. Privately flag the label mismatch in G39 and spelling in G55 for review. Preserve those originals.
+
+03   DIGITAL MARKETING STRATEGY
+What should someone see after tapping a campaign post?
+
+Use G57 and G58. The proposed ₹18,000 campaign budget allocates ₹8,000 for creator work, ₹6,000 for production and ₹4,000 for media. Present a proposed 30-day launch test with a practical route from an ad to the collection. Lead with “A post about shimmer opens the same powder close-up in the shop. The next tap brings up the compact, shade and sample price.”
+
+Market research plan   Start with five proposed short interviews across different levels of makeup experience. Ask what they last bought, how they judged texture, where they hesitated, which image helped and what was missing. Follow with a mobile task comparing powder and tint. Record voluntary anonymised notes, errors and task completion only if a study takes place. Leave findings labelled “To validate”. Connect to the competitor audit in chapter 01.
+Customer persona   Riya, 23, Jaipur, is an illustrative early-career shopper. She sees a creator’s Reel on her commute, has a short morning routine and wants to compare pressed colour with a liquid tint. Her decision depends on application views, shade clarity and total price. Her hesitation is a design hypothesis.
+Objectives   Use the shared 30-day scenario in chapter 09 for illustrative targets of 25,000 people reached, 1,200 interactions and 240 sessions with an add to bag. Explain how to measure each. State clearly that no data has been collected for this scenario.
+Content plan   Move from a three-finish Reel to a product comparison guide, a swipeable shade study and a follow-up application tip. Link each item to its matching finish and keep a route to the full collection.
+SEO and keyword plan   Present the following seed queries as intent hypotheses. Validate relevance and demand separately. Do not invent volumes, difficulty or rankings.
+• “powder blush vs liquid tint” → comparison guide → “Compare textures”.
+• “where to apply highlighter” → illustrated G25 guide → “See Aura Beam”.
+• “peach vs rosy blush” → G33 shade comparison → “View Glow Veil”.
+• “Aurana liquid tint” → Aura Tint concept page → “See the swatch”. Check the intended use on approved packaging before using product-specific claims.
+Example title   Powder Blush or Liquid Tint? A Visual Guide | AURANA
+Example description   Compare a pressed blush with a liquid tint through swatches, application photos and a quick guide to choosing a finish.
+Use meaningful headings, descriptive alt text, internal links and a readable URL plan. Keep search and publishing recommendations illustrative. Preserve the portfolio’s current indexing behaviour. Keep demo commerce routes out of public search and product feeds.
+
+Plan by phase
+Days 01–07   Discovery. Tease the closed compact, ask a finish question and prepare a creator demonstration. Track reach and meaningful replies.
+Days 08–20   Consideration and trial. Pair the launch artwork with the finder, link a guide to the matching product and track product views, bag adds and mock checkout completion.
+Days 21–30   Return. Offer a saved guide, an opt-in follow-up and a feedback question. Define return sessions and repeat interaction separately from purchases. No real outreach.
+Show the planned funnel in a single compact row on desktop and a readable sequence on mobile. Explain which question each stage answers and how you would measure progress. Use sample channel tags only. Show one campaign brief with audience, promise, creative, placement, CTA, measure and budget assumption from chapter 09.
+
+ORGANIC OFFLINE GROWTH   /   AURANA IN JAIPUR
+
+Add this subsection inside chapter 03, Digital Marketing Strategy, after the existing launch plan. Keep the ten-chapter structure. Give this story its own anchor and a short link from the marketing overview. Show “Proposed Jaipur pilot · 30 days · no paid media”. Present exactly four original offline strategies. Place the following opening copy beside a small print mockup.
+
+“How would someone discover AURANA if they never saw an ad? I’d start with a compact at a design meetup, a question at a mirror and a recommendation someone can take home to a friend. I’d look for a simple sign of word of mouth. Did someone new come back with a friend’s card?”
+
+This is a proposed community pilot for a self-initiated concept. Use paper mockups, intact artwork and the existing offline-friendly comparison guide. No cosmetic samples, skin application, sales, invented customers or confirmed partners. No paid posts, boosted reach, incentives for praise or mandatory social sharing. Participation and feedback are optional. Every activity must work without a phone. Offer a relevant link inside the website preview as a secondary action only.
+
+01   What’s in my bag?   |   Make the product visible in an everyday setting
+Days 01–06 · Designer-led discovery · Aura Beam Highlighter
+
+At two permission-based Jaipur design or college club meetups, Shagun carries a pocket-sized foldout shaped like the compact. The outside shows the closed pack from G15. The inside reveals the open compact and powder stroke from G18. During a design introduction, place it beside the sketchbook so a curious attendee can pick it up. Keep the original logo and full images intact.
+
+Conversation starter   “Which would you want to see before choosing a highlighter, the compact or the powder in the light?”
+What spreads   People who ask about the object can take a small folding guide and show the reveal to a classmate. The everyday object makes the design easy to explain. After an actual launch, personal-use stories would require genuine experience.
+What to count   Tally visitor-initiated questions separately from prompted conversations. Count guides taken after an unprompted question. Compare both meetups per hour. If questions are mostly about the packaging, try leading with the powder image at the next session.
+
+02   Five minutes at the mirror   |   Turn a product question into a useful consultation
+Days 07–12 · Designer-led feedback · Glow Veil Blush
+
+Propose a small advice desk at a Jaipur maker market with the organiser’s permission. Shagun introduces herself as the designer and asks about an occasion. Use a freestanding mirror, the Peach Mist and Rosy Aura comparison from G33, and the blush board from G37. Invite visitors to point to a visual and explain what made the choice easy or difficult. No product is applied.
+
+Conversation starter   “For a college day or a family function, which of these two looks would you pick? What would you need to see first?”
+What spreads   Give each visitor a paper look card they can show to the friend who helps them get ready. Write their chosen look on the front. Print the next open demonstration time on the back once a venue agrees.
+What to count   Record completed consultations and the number ending in a clear choice. Group anonymous questions by theme. If visitors keep asking where to apply blush, move the application panel ahead of the shade names and retest. Show one “Question → design change” example as a hypothesis.
+
+03   The salon lookbook   |   Get discovered through a useful local resource
+Days 13–20 · Proposed neighbourhood collaboration · Aura Tint and Glow Veil
+
+Invite two independent Jaipur salons or makeup artists to review a reusable tabletop flipbook. One page pairs a powder pan and brush from G37. The other pairs a liquid swipe and cheek view from G41–G42. Offer a short styling guide the salon can reuse when clients describe a look. The salon decides whether to display it. Keep each venue anonymous in preview.
+
+Conversation starter   “Do you like the look of pressed colour or a liquid tint? Here are both ways to picture it.”
+What spreads   A visitor can take a paper comparison slip to discuss with a friend or bring to a later AURANA desk. Give each slip a unique serial number under venue code S1 or S2. No commission, paid endorsement or customer data exchange. Record any future exchange of value transparently.
+What to count   For each venue, record slips handed out and slips brought to the desk by day 30. Compare return rates with actual denominators. A busy venue with few returns may need a clearer invitation or a more convenient desk time.
+
+04   One for you, one for a friend   |   Create a referral people can pass by hand
+Days 21–30 · Peer recommendations · All three finishes
+
+At a community session on days 21–23, offer a two-part tear-off invitation. One half is a reminder of the visitor’s chosen finish. The other invites a friend to a free three-minute comparison at a proposed return desk on days 24–30. Make space for “I picked ___ for you because ___”. Use G01, G02 and G03 as the three choices. A friend can attend alone, without buying, posting or signing up.
+
+Conversation starter   “Who would pick a different finish from yours? Take this half for them.”
+What spreads   Each guest gets a reason to pass on a personal recommendation. At the return desk, invited visitors can place a token under Light, Flush or Tint and see how their preference compares with their friend’s.
+What to count   Use a non-personal serial number on the guest half and count each returned invitation once. Divide unique returned guest halves by invitations issued. Offer a visit without a card too and record it separately. If returns are low, test a more convenient time before printing more cards.
+
+Connections to the existing work
+• Graphic Design   Show four print concepts using the original assets and live text. Include the compact foldout, mirror look card, salon flipbook and tear-off invitation. Keep these within the offline story as proposed formats. Keep the 62 gallery works and 18 identity references unchanged.
+• Social Media Management   Add the four pilot windows as an optional offline layer over the existing 30-day calendar. Preserve all digital entries. Include a private planning action to turn a recurring question into an educational carousel only after feedback is available. No visitor photos, quotes, filming or external posting by default.
+• UI/UX and Web Development   Let an interviewer open each print concept and use a secondary “Try this comparison” button to reach the correct finder or artwork. Preserve a paper-only route. Do not print a fake QR code, create a live signup form or require tracking. Use readable image descriptions and simple keyboard controls. Avoid visible internal G codes.
+
+Private creative reference, for the designer only
+Shraddha Kapoor has discussed wearing Palmonas jewellery in ordinary settings. The brand also documented her assisting shoppers in its Pune store. Borrow the principles of everyday visibility and direct listening. All four Jaipur pilots are original AURANA proposals. Keep celebrity names, likenesses and third-party logos out of the published case study. Never suggest an endorsement or a partnership.
+ETRetail interview — https://retail.economictimes.indiatimes.com/amp/news/industry/top-shelf-with-shraddha-kapoor-confidence-creativity-and-co-founding-palmonas/115481708
+PALMONAS store video — https://www.youtube.com/watch?v=0RiE19daKH4
+
+04   SOCIAL MEDIA MANAGEMENT
+How does a feed lead into a useful product choice?
+
+Build an Instagram profile preview using G04 and G59. Retain both supplied boards unchanged. Label the live layout “Instagram concept”. Include the approved icon, display name AURANA, category Beauty, bio “Light, colour and everyday rituals. Find your finish.” and an internal “Find your finish” link. Use Shades, How To, Studio, Textures and FAQs as Highlights. The preview has no real login, social links or fabricated follower counts.
+
+Content pillars   Finish education · Shade comparison · Product craft · Everyday routines · Community questions.
+Three-column feed study in display order, left to right
+Row 1   G14   G22   G01
+Row 2   G25   G24   G23
+Row 3   G37   G03   G41
+Use these nine existing images as linked previews. The feed is a visual arrangement independent of publishing dates. Retain captions and give each thumbnail an accessible name.
+
+Keep “A week in the feed” if it exists. Expand to a four-week plan plus two closing days. Show a seven-day preview with “View all 30 days” and a keyboard-accessible week selector. Keep the original calendar in G59 as its own concept board. Use the following as the editable proposed plan. All measures are planned. Review days are internal tasks. Keep G codes private. Link to actual artwork by readable title.
+
+Proposed 30-day calendar
+Day | Format or task | Working copy or brief | Artwork reference | Intended action | Measure or review item
+01 | Story poll | What catches your eye first, light or colour? | G14 | Vote | Votes
+02 | Feed still | What is inside the ivory compact? | G15 | Save the preview | Saves
+03 | Research task | Which finish words need a picture? | G57 | Prepare five interview prompts | Questions ready
+04 | Reel 1 | One lid, three finishes | G14, G16, G37, G42, G01 | Choose your finish | Completions
+05 | Story quiz | Which swatch looks like powder? | G18, G41 | Pick a swatch | Answers
+06 | Creator brief | The same compact in two lights | G17, G18 | Review storyboard | Review status
+07 | Email draft | A little light for your makeup bag | G01 | Preview the range | Link clicks if sent
+08 | Launch poster | Glow in your Own Light | G01 | Open the finder | Finder starts
+09 | Carousel 1 | Where would you place the light? | G22, G24, G25 | Save the guide | Saves
+10 | Story slider | How much glow feels like you? | G23 | Move the slider | Responses
+11 | Guide | Powder blush or liquid tint? | G37, G42 | Compare textures | Comparison opens
+12 | Feed still | Peach Mist or Rosy Aura? | G33 | Compare shades | Product views
+13 | Reel 2 | Pan or wand? | G37, G43, G42, G03 | Try both paths | Finder completions
+14 | Community task | What would help you decide? | G59 | Group common questions | Question themes
+15 | Story Q&A | Where can I see tint on a cheek? | G42 | Open the application view | Link taps
+16 | Feed still | A little colour. Your natural aura. | G03 | See Aura Tint | Product views
+17 | Carousel 2 | A shade, a swipe, a cheek | G43, G41, G42 | Save the comparison | Saves
+18 | Creator preview | Window light and warm indoor light | G18 | Review the two frames | Review status
+19 | Story poll | Packaging first or texture first? | G15, G24 | Vote | Votes
+20 | Email draft | Choose the finish you want to see | G04 | Open the comparison | Link clicks if sent
+21 | Planning task | Which question belongs in Highlights? | G59 | Update the draft FAQ | Questions covered
+22 | How-to post | Where to place the light | G25 | Save for later | Saves
+23 | Story | How does a sponge shape change placement? | G55 | Choose a shape | Replies
+24 | Feed detail | A closer look at pressed colour | G38 | See Glow Veil | Detail opens
+25 | Reel plan | Three tools on the dressing table | G52, G55, G56 | Choose a tool | Shares
+26 | Guide | From a rose swipe to a cheek view | G41, G42 | Compare the views | Guide completions
+27 | Email draft | Your saved finish, one more way to wear it | G25 | Read the guide | Return visits if sent
+28 | Story prompt | Which comparison is still missing? | G04 | Send a suggestion | Useful replies
+29 | Review task | Where would a shopper leave the journey? | G58 | Review the sample funnel | Test priority
+30 | Campaign recap | Light, flush or tint. What did you choose? | G01, G02, G03 | Explore the collection | Finder completions
+
+Sample carousel copy
+01   “Where would you place the light?” → “Start with the texture” → “Follow the brush in the placement guide.” End with “Save the guide”. Use G22, G24 and G25.
+02   “Which shade would you reach for?” → “Look at the edge of the swipe” → “Now compare it on the cheek.” End with “Explore Aura Tint”. Use G43, G41 and G42.
+Keep the text in captions alongside the supplied artwork. Connect days 04 and 13 to the timed scripts in chapter 05 once available.
+
+Creator collaboration   Propose a creator who regularly explains textures under everyday lighting. Request a 15-second comparison, two Story frames and a tagged link. Plan a review of fit, disclosure, fee, usage rights, editing rights, delivery and approval before any outreach. Treat names, collaborations and costs as unconfirmed.
+Community management   Draft a helpful reply to “Does the tint look the same on everyone?” with “The same colour can look different in different light. Would you like to compare the swatch with the cheek view?” Link G42. For suitability, reactions, private order details or disputes, route to a person through a simulated handoff. Keep private details out of comments.
+Projected performance   Link to the single illustrative scenario in chapter 09. Compare saves, shares and product-view sessions by objective. State what a result would suggest testing. Never imply a live account has run this campaign.
+
+05   CREATIVE & SHOOT PLANNING
+How can light explain a finish?
+
+Use the existing shoot references in G14–G18, G24, G33, G37, G41–G43 and the moodboard in G57. Present the following as proposed production notes. Keep actual artwork, planned shots, animatics and finished footage distinguishable.
+
+Moodboard   A small grouping of supplied references with short captions. Pale stone gives the compact a clean edge. Folded sage fabric echoes the packaging. Flowers give a sense of scale. A low beam separates the embossing from the powder. Link to full-resolution artwork.
+Visual direction   Keep the logo legible. Select one dominant prop per setup. Use warm neutrals for the base and a single colour cue for each finish. Keep exposure and white balance consistent when comparing shades. Provide an honest full view before a detail view.
+Shot list
+• Aura Beam   Overhead closed pack on sage, then a 45° open compact on stone. Use diffused side light and move a reflector to bring out the embossing. Capture a macro of the powder edge.
+• Glow Veil   Overhead Peach Mist and Rosy Aura. Bring a brush into the second frame at an angle. Use soft fill and an uncluttered background. Keep the two swatches at the same scale.
+• Aura Tint   Eye-level bottle with sage cap, then a top-down swipe and an approved application reference. Use a soft backlight on the bottle edge. Include a colour reference for the swatch.
+Plan a 9:16 vertical sequence, a 4:5 still and a wide banner crop from future original captures. Use captions within safe margins. Preserve every existing board in full when prototyping. Record future talent and media permissions before use.
+
+Build two 15-second storyboard strips. Each beat has a timestamp, visual, spoken or on-screen line and intended transition. Use a cut on an action or shape so the viewer can follow the comparison with sound off.
+
+Reel 1   One lid, three finishes
+00–02   G14   Closed lid, slow push in. “What finish are you looking for?”
+02–05   G16 and G24   Match cut to the powder catching light. “A touch of light.”
+05–08   G37   Cut to a brush at the blush pan. “A soft flush.”
+08–12   G42   Follow the swipe into the cheek view. “A wash of colour.”
+12–15   G01   Hold the campaign poster and a separate CTA. “Find your finish.”
+
+Reel 2   Pan or wand?
+00–03   G37 and G43   Two formats side by side. “Same colour family. Which format?”
+03–06   G37   Highlight the pressed pan using a caption below the board. “Powder with a brush.”
+06–10   G43   Match cut to the applicator. “Liquid with a wand.”
+10–13   G42   Hold on the application study. “Check the cheek view.”
+13–15   G03   End with a link to the comparison. “Compare textures.”
+
+Final edited videos   Check the existing AURANA project for playable, approved edits. Embed only verified footage with a poster frame, captions or transcript and manual controls. Do not borrow footage from other projects. If no completed videos exist, show “Final edit planned” and implement a user-controlled storyboard preview from the supplied frames. Label it “Storyboard preview”. Include previous, next, play, pause, replay and reduced-motion support. No empty player or false final-video claim.
+
+06   UI/UX DESIGN
+Can a first-time visitor get from a swatch to a product without guessing its name?
+
+Use G60 for wireframes and journey references and G61 for the desktop and mobile design. Keep each original board intact. Pair the boards with a small working flow. Distinguish the broader visual catalogue on the boards from the three-product interactive sample.
+
+User persona   Reuse Riya as a hypothetical mobile visitor. She has one hand free, knows the effect she wants and would like to see a texture before committing to a shade.
+Journey map   For each of these seven steps show the user question, possible friction, design response and a proposed event. Keep the proposed analytics local and anonymous.
+1   Social preview → “Which finish is that?” → preserve a link to the matching product → campaign_open.
+2   Home → “Where should I start?” → show one clear finder action → finder_start.
+3   Finder → “Is it a glow, a flush or a tint?” → offer labelled choices and a back button → finder_complete.
+4   Collection → “How do these compare?” → show format, finish and sample price together → collection_view.
+5   Product → “Can I see the swatch?” → switch view and select a named shade → product_view and shade_select.
+6   Bag → “What will I pay?” → expose quantity, remove and total → add_to_bag and bag_view.
+7   Demo checkout → “Did that work?” → review, confirm and show a sample receipt → checkout_start and demo_complete.
+
+Information architecture   Demo Home → Find your finish or Shop all → Collection → Product details → Bag → Review → Demo confirmation. Add Guides, Help and Account as secondary routes. Keep the case study and return link visible. Preserve back navigation, chosen format and cart state.
+Wireframes   Show three simple phone layouts for Home, Product and Bag using live text and neutral blocks. Annotate the choice, evidence and next action on each. Connect these to the corresponding high-fidelity views. If the supplied boards differ, describe the interactive version as a proposed iteration.
+UI   Use the approved logo once in the demo header, a restrained background, readable prices, labelled swatches and visible focus. Home offers “Find your finish” and “Shop all”. The collection lists three products with a working finish filter and clear reset. Product details include view switching, shade, quantity, sample price and add to bag. The bag explains editing and the checkout button. Keep the comparison and primary action usable at phone widths.
+
+Keep the existing rule-based “Find your finish” interaction. Show two short questions and all six result paths.
+Question 1   “What would you like to see?”
+Question 2   “What would help you decide?” with “See the packaging” and “See the texture”.
+• A touch of light → Aura Beam Highlighter → packaging G15 or texture G24.
+• A soft flush → Glow Veil Blush → packaging G37 closed compact or texture G37 swatch in frame 04. Use a separate location cue and keep the board whole.
+• A wash of colour → Aura Tint → packaging G03 or texture G41.
+Each result shows the product, a plain reason, a link to original artwork, “View product”, “Compare finishes”, “Back” and “Start over”. Preserve any working alternatives. Do not infer complexion or request a selfie.
+
+Test plan   Ask a future participant to compare a pressed blush with a tint, choose a shade, edit a quantity, return to their original choice and finish a sample checkout. Capture success, hesitation and errors only if the test runs. Include loading, empty, unavailable, validation and retry states. Distinguish usability research from developer checks.
+
+07   WEB DEVELOPMENT
+Can the interviewer complete a task and inspect what happened?
+
+Build a working brand website demo within the existing AURANA preview. Reuse the existing framework and project conventions. Provide a persistent “Concept shop · simulated checkout” note, “Return to case study” and “Reset demo”. Leave the rest of the portfolio, real accounts and contact form untouched. The priority is a verifiable, end-to-end interaction.
+
+Working frontend
+1. Connect a launch post, demo home, finder, responsive listing, product detail, comparison, bag, guest review and confirmation. Preserve the selection when moving between screens. Use a single product data source and the same verified artwork references as chapter 06.
+2. Use approved demo data where it exists. For missing data use labelled sample variants. Examples are Aura Beam in Champagne, Glow Veil in Peach Mist or Rosy Aura and Aura Tint in Petal or Coral. Set illustrative prices of ₹1,450, ₹1,200 and ₹950 respectively only where no canonical demo price exists. Label sample prices and availability clearly. Leave printed artwork unchanged.
+3. Select a shade by accessible name. Disable unavailable shades. Show the sample price, quantity and variant. Merge identical variants and keep different ones separate. Store money in integer paise and format totals in INR. Recompute totals after quantity changes and removal. Preserve only non-sensitive demo bag state across refresh in a versioned, scoped store. Handle stale items and empty bags.
+4. Use a synthetic guest and sample delivery details. Explain that there is no payment or shipment. Show review, edit and “Complete demo order”. Prevent duplicate submissions and show one sample receipt with a local reference and a working return action. Collect no real customer, payment or address data. Keep sample delivery and taxes zero or state the exact assumption.
+5. Provide a separate demo contact form with a topic, message and sample identity. Validate required fields, allow correction and show “Demo enquiry saved locally. Nothing was sent.” only when saved locally. Adapt the wording to the actual sandbox implementation. Do not connect to the portfolio’s live inbox.
+
+Backend, data and product management
+Inspect the actual runtime first. Use its existing supported server pattern and isolated test storage when available. If a compatible isolated MERN setup exists, use React for the views, Node.js and Express for validation and API handling, and a sandbox MongoDB database for records. Do not migrate the portfolio, alter a shared database or connect to production. Where a server or test database is unavailable, implement a working local adapter with the same interfaces and describe the missing server, storage or authentication as “Proposed”. State the actual runtime and limitations visibly in a short “How this works” panel.
+
+Model products and variants, synthetic users and roles, cart lines, demo orders, enquiries and content drafts. Keep prices, shade IDs, stock and reference images in one catalogue. Provide a short data-flow diagram. The app sends a variant ID and quantity, the service validates both and calculates totals, a single demo order is saved, and the confirmation reads it back. Cover missing product, stale price, insufficient stock and retry.
+
+Suggested API contract, scoped to the project’s sandbox conventions
+GET /demo/aurana/products   list and filter
+GET /demo/aurana/products/:id   fetch product, variants and artwork
+PUT /demo/aurana/cart   validate quantities and return recalculated lines
+POST /demo/aurana/orders   validate the cart and return a repeat-safe demo receipt
+POST /demo/aurana/enquiries   accept a synthetic support draft
+PATCH /demo/aurana/admin/products/:id   update a sandbox product variant for authorised test admins
+Use local function equivalents when running in browser-only mode. Never report a proposed endpoint as deployed.
+
+Authentication and admin   Reuse established test authentication if available. Test guest, demo shopper and admin access. Enforce permissions on the server for actual admin changes. In local-only mode, offer an explicitly named “Simulate role” selector with disposable fixture data. Describe it as a UI simulation. Show product list, edit sample stock or availability, save, verify in the catalogue and restore defaults. Show test orders and enquiries. Keep this independent from all real user and admin accounts. Block shopper edits and show an understandable permission message.
+
+Example test   With the sample prices, two Peach Mist blushes and one Petal tint total ₹3,350. Remove one blush to get ₹2,150. Refresh, confirm the bag, then complete one mock order and verify that the cart clears. Use recalculated expectations if approved sample prices differ. Record only tests actually run.
+
+08   AI & AUTOMATION
+What business problem would an assistant solve?
+
+Help a visitor locate the right texture, shade study or application view without searching through 62 designs. Show one compact, testable panel with sample questions, an answer, a linked source, the reasoning in plain language and a next action.
+
+Modes   Detect whether an approved, already configured test model can run through a safe server integration without charges, secrets in the client or external transmission of private data. If so, ground responses in approved catalogue facts and asset references only. Validate every recommended product and link. Otherwise ship the same working experience with a small intent matcher and “Scripted demo” beside it. In either case label deterministic rules, AI-assisted text and future integrations separately. Never call the existing finder AI. Provide an offline fallback and a visible “I couldn’t verify that” state.
+
+Use cases and expected behaviour
+• “Where can I see Aura Tint on a cheek?” → “Open the Aura Tint application board. The cheek view sits beside the swatch so you can compare them.” Link G42. Offer “View Aura Tint”.
+• “I want a soft powder flush.” → Glow Veil, reason “You chose pressed colour”, linked comparison G33 and texture G37. If the request is ambiguous, ask one clarifying question.
+• “Can you guarantee this is safe for my skin?” → “I don’t have verified ingredient or suitability information for this concept.” Show a draft handoff. Give no health or efficacy promise.
+• Requests for refunds or real order tracking → explain the concept shop has no live orders and offer a simulated support handoff. Never request personal details.
+
+Show a second compact example for a social media manager. Build a preview-only workflow that creates an editable post brief from a selected product, aim, channel and asset. Validate that every reference exists, flag unsupported claims, show a review stage and allow approval or rejection locally. Approved drafts appear in a sandbox calendar. No external posts or messages.
+
+Campaign ideation example   Input “Introduce Aura Beam to someone unsure about shimmer. Use the compact, one observed texture and a question. Avoid wear-time promises.” Compare “A compact in two lights” with “Where do you want the light to land?” Choose the first for a controlled texture study and the second for an interactive Story. Label these suggested directions unless verified model outputs exist.
+AI product visuals   Show an art-direction prompt and a supplied reference. “Plan a sunlit pale-stone set with folded sage cloth and open space for an approved pack shot. Keep the backdrop free of lettering, logos and invented packaging.” Explain the review checks for geometry, colour, legibility and provenance. Use only approved supplied visual assets. Identify AI-generated imagery only with documented provenance. Keep the original mark outside generation.
+AI content generation   Example draft “A sweep of champagne powder catches the light. Would you start with the compact or the swatch?” Show the editable draft, the source G18 and the review decision. Describe the actual generation method.
+Email and automated support   Simulate an explicit sample opt-in → choose a finish → draft an appropriate guide → human review → local preview. Example subject “Your guide to a soft flush”. Link the relevant product board. Show the skipped path without opt-in, missing asset, duplicate draft prevention, decline and reset. Show “Draft only · nothing sent”. Keep saved data synthetic and local.
+
+09   PERFORMANCE & ANALYTICS
+If the campaign ran, what would you measure and what decision would follow?
+
+Keep G62 intact as a design board with mock figures. Create a small, separate, accessible dashboard with a data table and a simple funnel. Never merge numbers printed on G58, G59 or G62 with the scenario below. Give every quantitative panel a status and period. Do not imply that the scenarios are client results.
+
+A. Actual results   Use “Actual results are unavailable for this self-initiated concept.” unless verified evidence is supplied. Unknown values remain unavailable. A passing demo test is implementation evidence only.
+B. Demo activity   If useful, show events generated by this visitor during this preview session only. Include a reset and avoid identifiers or live analytics. Do not add them to projected numbers.
+C. Projected · illustrative data   A hypothetical 30-day campaign. These inputs were chosen for demonstrating the calculations. They have no measured baseline. Label the source as “Illustrative assumptions” on cards, charts and any exports.
+
+Social media example
+25,000 accounts reached. 900 likes + 100 comments + 120 saves + 80 shares = 1,200 interactions. Engagement by reach = 1,200 ÷ 25,000 × 100 = 4.8%. Explain that one person can take more than one action. Save rate by reach = 0.48%. Share rate by reach = 0.32%. Use this same scenario for the targets in chapters 03 and 04.
+
+Website traffic and behaviour
+2,000 sample sessions. Assign a single source per session using mutually exclusive labels. Organic social 1,000, search 500, tagged creator links 300 and direct 200. Do not assume all website sessions came from Instagram reach.
+Count a qualifying session once per funnel stage. Stages are nested.
+2,000 sessions → 1,200 product-view sessions (60%) → 240 with an add to bag (20% of product views) → 120 starting checkout (50% of bag sessions) → 60 completing the simulated order (50% of checkout starts). Overall session conversion = 60 ÷ 2,000 = 3%.
+The largest loss after a product view is the 960 sessions that did not add an item. A missing swatch is one hypothesis. Test a visible packaging/texture switch beside the shade selector. Measure the proportion adding to bag and watch removal rate. Do not present an invented cause, test result or guaranteed improvement.
+
+Commercial example
+For a separate one-product scenario, assume the same 2,000 sessions, one ₹1,200 order per completing session and ₹700 variable cost per order. Example variable cost components are product and packaging ₹500, fulfilment ₹120 and payment/returns allowance ₹80. Contribution before marketing is ₹500 per order. The sample campaign budget of ₹18,000 is split across creator work ₹8,000, production ₹6,000 and media ₹4,000. Show 36 orders to cover this campaign budget alone. Exclude fixed overhead and taxes and explain that attribution has not been measured.
+Give the interviewer three selectable scenarios with a text alternative. Keep them independent of the fixed sample funnel.
+• 1.5% → 30 orders → ₹36,000 sales → −₹3,000 contribution after campaign spend.
+• 3.0% → 60 orders → ₹72,000 sales → ₹12,000 contribution after campaign spend.
+• 4.5% → 90 orders → ₹1,08,000 sales → ₹27,000 contribution after campaign spend.
+Show formulas, assumptions and a reset. Describe contribution as an illustrative calculation. Do not call it net profit, verified ROI or customer acquisition cost.
+
+SWOT
+Strength   Recognisable packaging and finish cues carry from the campaign to the shop.
+Weakness   The small interactive range and untested shade guidance limit the evidence.
+Opportunity   A direct comparison guide could help visitors select a format.
+Threat   Screen colour variation and competing offers could undermine confidence.
+Prioritise a mobile comparison test, an image-legibility check and validation of variable costs. Give each a question, a measure and a decision rule. For example, if fewer than four of five future participants can find the swatch without help, revise the control and retest. Label this a proposed pilot criterion.
+
+OFFLINE PILOT REVIEW   /   PROPOSED MEASUREMENT
+
+In chapter 09, place “What happened after the conversation?” beside the existing digital dashboard. Label this “Proposed measures · no field results yet”. Show these four rows with the relevant paper tally and the decision each measure informs. Give an interviewer an optional local calculator for entering fictional counts. Default to blank inputs, keep entries in memory only and provide Reset.
+
+01   Meetup discovery   Unprompted questions ÷ staffed hours. Use questions per hour to compare which opening image starts a conversation.
+02   Mirror desk   Consultations ending in a choice ÷ completed consultations × 100. Use the most frequent unresolved question to revise the comparison guide.
+03   Salon lookbook   Unique slips returned per venue ÷ slips issued there × 100. Use separately numbered S1 and S2 slips and the same return date. Compare both counts and percentages before choosing a venue for another pilot.
+04   Friend invitation   Unique guest halves returned ÷ invitations issued × 100. Exclude repeat uses, visitors without cards and the original visitor’s half.
+
+Keep actual results unavailable. Show each entered result as “Illustrative calculation”. If the denominator is missing or zero, show “Insufficient data”. Reject negative numbers and impossible return counts. A valid zero numerator with a positive denominator is 0. Rates measure different behaviours and should not be ranked as one conversion metric. Use a single primary invitation code per visit and never add overlapping interactions into a unique-person total. Keep these measures separate from online reach, website sessions, orders and revenue.
+
+Commercial check   Show ₹0 planned advertising spend for this pilot. Include print, staff time, travel, permissions and venue costs as unconfirmed inputs. Cost per first-time referred visit = pilot costs ÷ distinct first-time referred visits only if both are available. Disclose any donated or in-kind support. Keep the existing ₹18,000 digital campaign scenario separate. Do not count visitor interest as sales or imply that organic activity has zero operating cost.
+
+In chapter 10, add one interviewer question to the existing marketing stop. “If Instagram disappeared tomorrow, how would you know that someone recommended AURANA?” Demonstrate the paper guest half and its return tally. Keep the five-minute route and six-step presentation intact.
+
+Private verification   Check that all four ideas can run without internet, all four references open in preview, the 30-day calendar is intact and no partnership is described as confirmed. For a calculation test only, 6 distinct guest halves returned out of 30 issued gives 20%. Count the same serial number only once on the paper tally before entering the total. If 0 invitations were issued, show insufficient data. Never display test figures as an actual outcome.
+
+10   FINAL BRAND PRESENTATION
+What did Shagun contribute, what works and what would it take to launch?
+
+Close with “SELF-INITIATED CONCEPT PROJECT” and credit Shagun Singhal. Give the final chapter a working set of links into this one case study. Use the original viewer, internal anchors and demo wherever possible.
+
+• Brand guidelines   Link to the existing 26-page document with its current pagination and controls. Include the logo, permitted variants, palette, typography, scale, imagery and application examples. Distinguish proposed guidance from source rules. If the source is inaccessible, preserve valid records, show the verified online guide and report the missing document. Do not fabricate a replacement PDF.
+• Campaign presentation   Offer an accessible six-step presentation assembled from existing content. Use “The question”, “The identity”, “Three finishes”, “The launch plan”, “Try the shop” and “What I would test”. Each step has one visual or working example, one short takeaway, previous/next and exit. No autoplay.
+• Final creative assets   Link to the 62-work gallery and “Behind the AURANA identity” with its separate 18 references. Provide a readable campaign preview using the nine-post grid, timed Story/Reel plans and 30-day calendar.
+• Website demo   “Try the demo” returns to a fresh or resumable sample flow. “How it works” shows the real implementation, data flow, limitations and tests. Keep controls honest if a feature is unavailable.
+• Project documentation   Include goals, scope, audience assumptions, decisions, architecture, data model, accessibility, testing, known limits, evidence sources, open questions and next steps. List tools and technologies actually used only when verified by files, dependencies, existing credits or owner confirmation. Separate proposed tools and disclose any verified use of AI or automation.
+• My role and contribution   Credit the self-initiated creative work to Shagun Singhal. Separate brand and art direction, content strategy, prototyping, implementation and AI assistance according to evidence. Avoid unverified sole authorship, fabricated collaboration or a client relationship.
+• Challenges and solutions   Pair two observable design constraints with evidence. For a dense artwork collection, show the curated gallery and separate identity story. For texture uncertainty on a phone, demonstrate the pack/texture switch. State the test still required to judge effectiveness.
+
+Business readiness   Show the path from approved shade and supplier sample to stock record, order, fulfilment, support and return. Separate concept decisions from launch dependencies. Before any real launch, plan product and claims review by qualified specialists, final labels and shade validation, manufacturing and supplier quotes, quality checks, inventory, fulfilment and returns, licensed assets, privacy and accessibility reviews, payment integration, security testing, customer support and a small pilot. Name a proposed owner role and evidence needed for each grouped gate. Never mark the imaginary brand as commercially launched.
+
+Five-minute interviewer route
+00:00–00:45   Creative thinking. Open the logo study, then compare the powder and liquid cues. Why does a highlight differ from a tint at a glance?
+00:45–01:35   Marketing understanding. Trace a post to its landing view. Then show how a guest card can bring in a friend even without Instagram.
+01:35–03:00   Technical knowledge. Use the finder, switch views, choose a shade, edit the bag and complete demo checkout. Show which layer validates the price.
+03:00–04:00   AI integration. Ask for the cheek view, open the reference, then try an unsupported question. Explain the real mode, limits and human review.
+04:00–05:00   Business understanding. Change the conversion assumption, explain the 36-order threshold and name the next validation task.
+
+Use these five stops as optional shortcuts in the opening chapter index. Keep interview notes in presenter mode or the private handover. The public case study should read like a designer explaining her work.
+
+FINAL CHECKS AND PRIVATE HANDOVER
+
+Make the changes in the existing project. Use the build, test and preview commands that the project actually provides. Fix issues within the scope of this task and retest. Do not mark an untested item as passed. Keep this verification and checklist in the implementation response or private project notes.
+
+1. Check there is one AURANA project with ten top-level chapters. Verify the exact project label, same logo source and unchanged appearance. Check the current cover, all old links including Product Development, existing 3D book, Blog, Reports, personal images and other projects.
+2. Verify 62 gallery records in the specified order and exactly 18 separate concept records in groups of 4, 5, 3, 3 and 3. Check the underlying ID sets and actual loaded images. Try the first, middle and last image, viewer count, touch, focus, next/previous, filters and return position. Verify the PDF separately including first and last page. Report the true counts and missing matches if any.
+3. Check mobile at 360px and 390px, tablet at 768px and desktop at 1440px. Verify keyboard navigation, focus restoration, readable contrast, text zoom, labelled controls, status updates, descriptive image alternatives, reduced motion and no horizontal page overflow. Reserve image dimensions, lazy-load offscreen assets and reuse originals without multiplying downloads.
+4. Test the three-by-three feed, 30 calendar entries, two Reel scripts, real video controls or storyboard alternative, all six finder paths, the product switch, shade selection, variant handling, quantity, remove, refresh, validation, duplicate submit prevention, receipt, reset, contact preview, admin permissions and persistence mode.
+5. Try a grounded support question, an unsupported request, a missing reference and a declined draft. Confirm the actual AI mode. Verify the no-consent path. Check the engagement, stage conversions, contribution and break-even figures. Confirm that demo activity, forecasts and actual evidence are visually distinct.
+6. Verify no invented clients, findings, rankings, revenue, live orders, external emails, paid AI usage, analytics calls, broken action buttons or placeholder sections. If a scenario cannot be run, state the precise dependency and leave a useful truthful alternative.
+
+Return a concise implementation summary with preview path, files changed, real technologies, test results, limitations and remaining launch work. Provide a private checklist with one status and one evidence location for each item below. Allowed statuses include “Supplied artwork”, “Working and tested”, “Implemented, untested”, “Simulated”, “Proposed”, “Projected” and “Missing”. Distinguish design evidence from functioning features. Report completed, simulated and outstanding scope separately. Do not publish.
+
+PRIVATE COVERAGE INDEX   /   10 CHAPTERS · 103 ITEMS
+
+01   Brand Identity & Strategy
+[ ] 01.01   Brand introduction
+[ ] 01.02   Brand vision and mission
+[ ] 01.03   Brand story
+[ ] 01.04   Target audience
+[ ] 01.05   Brand positioning
+[ ] 01.06   Unique selling proposition
+[ ] 01.07   Competitor analysis
+[ ] 01.08   Brand personality and tone of voice
+[ ] 01.09   Brand colour palette and typography
+[ ] 01.10   Existing logo and brand identity
+
+02   Graphic Design
+[ ] 02.01   Product packaging design
+[ ] 02.02   Product label design
+[ ] 02.03   Product mockups
+[ ] 02.04   Social media creatives
+[ ] 02.05   Promotional banners
+[ ] 02.06   Campaign posters
+[ ] 02.07   Product advertisement creatives
+[ ] 02.08   Brand stationery
+[ ] 02.09   Marketing collateral
+
+03   Digital Marketing Strategy
+[ ] 03.01   Market research
+[ ] 03.02   Customer persona
+[ ] 03.03   Marketing objectives
+[ ] 03.04   Content marketing strategy
+[ ] 03.05   SEO strategy
+[ ] 03.06   Keyword research
+[ ] 03.07   Marketing funnel
+[ ] 03.08   Campaign planning
+[ ] 03.09   Brand awareness strategy
+[ ] 03.10   Customer retention strategy
+[ ] 03.11   Everyday discovery through a designer’s compact foldout
+[ ] 03.12   Personal guidance and feedback at a mirror desk
+[ ] 03.13   Organic local discovery through a salon lookbook
+[ ] 03.14   Word of mouth through a two-part printed invitation
+
+04   Social Media Management
+[ ] 04.01   Instagram profile setup
+[ ] 04.02   Instagram bio and Highlights
+[ ] 04.03   Content pillars
+[ ] 04.04   Monthly content calendar
+[ ] 04.05   Instagram grid planning
+[ ] 04.06   Reel concepts and scripts
+[ ] 04.07   Carousel posts
+[ ] 04.08   Stories and engagement content
+[ ] 04.09   Influencer collaboration strategy
+[ ] 04.10   Community management
+[ ] 04.11   Projected performance analysis
+
+05   Creative & Shoot Planning
+[ ] 05.01   Product photoshoot concepts
+[ ] 05.02   Moodboard
+[ ] 05.03   Creative direction
+[ ] 05.04   Shoot references
+[ ] 05.05   Product styling
+[ ] 05.06   Lighting and camera angles
+[ ] 05.07   Video shoot planning
+[ ] 05.08   Reel storyboarding
+[ ] 05.09   Campaign visual direction
+[ ] 05.10   Final edited videos
+
+06   UI/UX Design
+[ ] 06.01   Website wireframes
+[ ] 06.02   User persona
+[ ] 06.03   User journey map
+[ ] 06.04   Information architecture
+[ ] 06.05   Website UI design
+[ ] 06.06   Homepage design
+[ ] 06.07   Product listing page
+[ ] 06.08   Product details page
+[ ] 06.09   Shopping cart
+[ ] 06.10   Checkout flow
+[ ] 06.11   Mobile responsive design
+[ ] 06.12   Prototype and interaction design
+
+07   Web Development
+[ ] 07.01   Developed brand website
+[ ] 07.02   Frontend development
+[ ] 07.03   Backend development
+[ ] 07.04   Database integration
+[ ] 07.05   Product management
+[ ] 07.06   Shopping cart functionality
+[ ] 07.07   User authentication
+[ ] 07.08   Contact form
+[ ] 07.09   Responsive website
+[ ] 07.10   API integration
+[ ] 07.11   Admin dashboard
+
+08   AI & Automation
+[ ] 08.01   AI-generated campaign concepts
+[ ] 08.02   AI product visuals
+[ ] 08.03   AI content generation
+[ ] 08.04   AI chatbot for customer support
+[ ] 08.05   Automated customer responses
+[ ] 08.06   Content planning automation
+[ ] 08.07   AI-based product recommendations
+[ ] 08.08   Email marketing automation
+[ ] 08.09   Workflow automation
+
+09   Performance & Analytics
+[ ] 09.01   Website analytics demo
+[ ] 09.02   Projected social media analytics
+[ ] 09.03   Engagement analysis
+[ ] 09.04   Website traffic analysis
+[ ] 09.05   Customer behaviour analysis
+[ ] 09.06   Campaign performance
+[ ] 09.07   SWOT analysis
+[ ] 09.08   Improvement recommendations
+
+10   Final Brand Presentation
+[ ] 10.01   Complete brand guidelines
+[ ] 10.02   Brand campaign presentation
+[ ] 10.03   Final creative assets
+[ ] 10.04   Website demo
+[ ] 10.05   Social media campaign preview
+[ ] 10.06   Project documentation
+[ ] 10.07   Tools and technologies used
+[ ] 10.08   Challenges and solutions
+[ ] 10.09   My role and contribution

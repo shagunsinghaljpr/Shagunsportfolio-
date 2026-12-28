@@ -29,6 +29,7 @@ import {
 import { MagneticActionWrap, ProjectCoverMedia } from './ProjectArtwork';
 import { ProjectLightbox } from './ProjectLightbox';
 import { getSmmBrandProjectVideos } from '../data/smmBrandVideosSeries';
+import { CampusPulseShowcaseCard } from './CampusPulseShowcaseCard';
 
 interface SelectedWorksSectionProps {
   projects: ProjectCaseStudy[];
@@ -228,7 +229,7 @@ export function SelectedWorksSection({
       ref={sectionRef}
       id="section-projects"
       aria-labelledby="selected-works-heading"
-      className="relative scroll-mt-16 border-b border-[#A3713E]/35 bg-[#F7EFE2]"
+      className="relative scroll-mt-20 border-b border-[#A3713E]/35 bg-[#F7EFE2]"
     >
       {/* Subtle Scroll Progress Indicator along Section Top Rule */}
       <div
@@ -624,6 +625,17 @@ export function SelectedWorksSection({
                 : isWideRow
                   ? 'aspect-[16/10]'
                   : 'aspect-[4/3]';
+
+              if (project.slug === 'campus-pulse-ai') {
+                return (
+                  <CampusPulseShowcaseCard
+                    key={project.id}
+                    project={project}
+                    delayMs={Math.min(index * 55, 280)}
+                    onOpenCaseStudy={onOpenCaseStudy}
+                  />
+                );
+              }
 
               if (project.slug === 'omasra-wellness-centre') {
                 return (

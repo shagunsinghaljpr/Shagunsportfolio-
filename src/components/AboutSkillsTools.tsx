@@ -7,6 +7,8 @@ import {
   findProjectsForSkill,
   type DisciplineSkillItem,
 } from '../data/skillsToolsData';
+import { resolvePortrait } from '../data/portraitsData';
+import { PortraitMedia } from './PortraitMedia';
 import { CertificatesGallery } from './CertificatesGallery';
 import { JaipurArchMonogram } from './ScarfArtwork';
 
@@ -28,19 +30,35 @@ export function AboutSkillsTools({
     return findProjectsForSkill(projects, selectedSkill);
   }, [projects, selectedSkill]);
 
+  const aboutPrimaryPortrait = useMemo(() => resolvePortrait('P09'), []);
+
   return (
     <>
       {/* 02 / ABOUT ME */}
       <section
         id="section-02-about"
         aria-labelledby="about-heading"
-        className="border-b border-[#A3713E]/30 bg-[#FBF6EE]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#FBF6EE]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left: Arched SS Monogram & Jaipur Arch Frame (Motion #05 500ms mask reveal) */}
+            {/* Left: Arched Portrait (P09) with guaranteed visibility and genuine fallback */}
             <div className="lg:col-span-5">
-              <JaipurArchMonogram />
+              {aboutPrimaryPortrait.available ? (
+                <div className="animate-portrait-arch relative mx-auto w-full max-w-[340px]">
+                  <div className="arch-frame overflow-hidden border border-[#A3713E]/60 bg-[#3A1014] p-3.5 shadow-lg">
+                    <div className="arch-frame overflow-hidden border border-[#E7CBA4]/35 bg-[#FBF6EE]">
+                      <PortraitMedia
+                        primary={aboutPrimaryPortrait}
+                        loading="eager"
+                        className="aspect-[711/1024] w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <JaipurArchMonogram />
+              )}
             </div>
 
             {/* Right: Editorial Bio & Credentials (Section 03) */}
@@ -97,7 +115,7 @@ export function AboutSkillsTools({
       <section
         id="section-03-skills"
         aria-labelledby="skills-heading"
-        className="border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -295,7 +313,7 @@ export function AboutSkillsTools({
       <section
         id="section-04-tools"
         aria-labelledby="tools-heading"
-        className="border-b border-[#A3713E]/30 bg-[#FBF6EE]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#FBF6EE]"
       >
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

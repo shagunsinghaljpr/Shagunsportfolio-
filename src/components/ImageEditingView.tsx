@@ -70,8 +70,8 @@ export function ImageEditingView({
 
   return (
     <div className="min-h-screen bg-[#F7EFE2] text-[#422515]">
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#A3713E]/35 bg-[#F7EFE2]/95 backdrop-blur-md">
+      {/* Top Action Bar */}
+      <header className="relative z-20 border-b border-[#A3713E]/35 bg-[#F7EFE2]/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           <button
             type="button"

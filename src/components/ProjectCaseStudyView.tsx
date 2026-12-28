@@ -180,7 +180,7 @@ export function ProjectCaseStudyView({
       className="animate-case-study-enter min-h-screen overflow-x-clip bg-[#F7EFE2] text-[#422515]"
     >
       {/* Top Action Bar + Case Study Scroll Progress Line */}
-      <div className="sticky top-0 z-40 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
+      <div className="relative z-30 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
         <div
           aria-hidden="true"
           className="h-[2px] w-full bg-[#A3713E]/20"

@@ -80,7 +80,7 @@ export function WorkShowcase() {
       <section
         id="section-05-work"
         aria-labelledby="samples-heading"
-        className="border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+        className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-8 lg:flex-row lg:items-end lg:justify-between">

@@ -109,8 +109,8 @@ export function SmmBrandProjectView({
 
     return (
       <div className="min-h-screen overflow-x-clip bg-[#F7EFE2] text-[#422515]">
-        {/* Sticky Action Bar */}
-        <header className="sticky top-0 z-40 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
+        {/* Secondary Action Bar */}
+        <header className="relative z-30 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-8 sm:py-3">
             <div className="flex flex-wrap items-center gap-3">
               <a
@@ -367,7 +367,7 @@ export function SmmBrandProjectView({
   // Brand Overview View (?project=<brandSlug>)
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F7EFE2] text-[#422515]">
-      <header className="sticky top-0 z-40 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
+      <header className="relative z-30 border-b border-[#A3713E]/35 bg-[#FBF6EE]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-8 sm:py-3">
           <a
             href="#section-projects"

@@ -1,6 +1,8 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, BookOpen, Download } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { resolvePortrait } from '../data/portraitsData';
+import { PortraitMedia } from './PortraitMedia';
 import { StaticFolioFallback } from './StaticFolioFallback';
 
 const LazyFolioScene3D = lazy(() =>
@@ -42,6 +44,9 @@ export function HeroSection({
   const [isVisible, setIsVisible] = useState(true);
   const [mounted3D, setMounted3D] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+
+  const homePortraitWide = useMemo(() => resolvePortrait('P01'), []);
+  const homePortraitNarrow = useMemo(() => resolvePortrait('P02'), []);
 
   const roles = PORTFOLIO_DATA.brand.supportingRoles;
   const currentRole = roles[roleIndex % roles.length] ?? roles[0];
@@ -101,12 +106,12 @@ export function HeroSection({
       id="section-01-cover"
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+      className="relative scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
     >
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: Hero copy renders immediately without waiting for 3D */}
-          <div className="lg:col-span-6">
+          {/* Left column: Hero identity & primary CTAs */}
+          <div className="order-1 lg:col-span-6">
             <p className="text-sm font-semibold tracking-wide text-[#5C3924]">
               01 · Cover · {PORTFOLIO_DATA.brand.locationFull}
             </p>
@@ -145,10 +150,6 @@ export function HeroSection({
               ”
             </blockquote>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#422515]">
-              {PORTFOLIO_DATA.brand.heroSupportingCopy}
-            </p>
-
             {/* Primary Actions: work immediately even before 3D loads (Motion #17) */}
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <button
@@ -181,8 +182,8 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right column: Tactile Wine Folio (3D on capable desktop, static fallback otherwise) */}
-          <div className="lg:col-span-6">
+          {/* Right column on desktop / third on phones: Tactile Wine Folio */}
+          <div className="order-3 lg:order-2 lg:col-span-6">
             <div className="relative">
               {show3DFolio ? (
                 <Suspense
@@ -223,6 +224,38 @@ export function HeroSection({
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   <span>{folioOpen ? 'Close folio cover' : 'Peek inside folio'}</span>
                 </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Portrait & Personal Introduction row: directly near name on phones, directly below folio on desktop */}
+          <div className="order-2 lg:order-3 lg:col-span-12 border-t border-[#A3713E]/30 pt-8">
+            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-10">
+              <div className="md:col-span-4 lg:col-span-3">
+                <figure className="mx-auto w-full max-w-[260px] md:mx-0 md:max-w-none overflow-hidden border border-[#A3713E]/50 bg-[#FBF6EE] p-1.5 shadow-sm">
+                  <PortraitMedia
+                    primary={homePortraitNarrow}
+                    wide={homePortraitWide}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="aspect-[1169/1280] md:aspect-[4/3] w-full object-cover"
+                  />
+                </figure>
+              </div>
+
+              <div className="md:col-span-8 lg:col-span-9">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C3924]">
+                  Introduction · Jaipur, India
+                </p>
+                <p className="mt-2 max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#422515]">
+                  {PORTFOLIO_DATA.brand.heroSupportingCopy}
+                </p>
+                <a
+                  href="#section-02-about"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                >
+                  <span>Read more in About Me →</span>
+                </a>
               </div>
             </div>
           </div>
