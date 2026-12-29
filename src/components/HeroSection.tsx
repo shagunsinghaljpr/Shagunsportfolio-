@@ -140,16 +140,6 @@ export function HeroSection({
                   {currentRole}
                 </span>
               </div>
-
-              <div className="editorial-rule my-6 w-24" aria-hidden="true" />
-
-              <blockquote className="font-serif text-2xl sm:text-[1.75rem] leading-snug text-[#3A1014]">
-                “{PORTFOLIO_DATA.brand.heroQuoteLead}{' '}
-                <em className="italic font-medium text-[#422515]">
-                  {PORTFOLIO_DATA.brand.heroQuoteItalic}
-                </em>
-                ”
-              </blockquote>
             </div>
 
             {/* Primary Actions: work immediately even before 3D loads (Motion #17) */}

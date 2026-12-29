@@ -9,7 +9,7 @@ export type NavDestinationKey =
   | 'contact';
 
 export interface PrimaryNavItem {
-  key: Exclude<NavDestinationKey, 'cover'>;
+  key: NavDestinationKey;
   label: string;
   href: string;
   sectionId: string | null;
@@ -17,13 +17,14 @@ export interface PrimaryNavItem {
 }
 
 export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
-  { key: 'projects', label: 'Projects', href: '/#section-projects', sectionId: 'section-projects', kind: 'section' },
-  { key: 'work', label: 'Work', href: '/#section-05-work', sectionId: 'section-05-work', kind: 'section' },
-  { key: 'about', label: 'About', href: '/#section-02-about', sectionId: 'section-02-about', kind: 'section' },
-  { key: 'strategy', label: 'Strategy', href: '/#section-09-strategy', sectionId: 'section-09-strategy', kind: 'section' },
-  { key: 'reporting', label: 'Reporting', href: '/#section-11-reporting', sectionId: 'section-11-reporting', kind: 'section' },
+  { key: 'cover', label: 'Home', href: '/', sectionId: 'section-01-cover', kind: 'section' },
+  { key: 'projects', label: 'Projects', href: '/projects', sectionId: 'section-projects', kind: 'section' },
+  { key: 'work', label: 'Work', href: '/work', sectionId: 'section-05-work', kind: 'section' },
+  { key: 'about', label: 'About', href: '/about', sectionId: 'section-02-about', kind: 'section' },
+  { key: 'strategy', label: 'Strategy', href: '/strategy', sectionId: 'section-09-strategy', kind: 'section' },
+  { key: 'reporting', label: 'Reporting', href: '/reporting', sectionId: 'section-11-reporting', kind: 'section' },
   { key: 'blog', label: 'Blog', href: '/blog', sectionId: null, kind: 'blog' },
-  { key: 'contact', label: 'Contact', href: '/#section-12-contact', sectionId: 'section-12-contact', kind: 'section' },
+  { key: 'contact', label: 'Contact', href: '/contact', sectionId: 'section-12-contact', kind: 'section' },
 ] as const;
 
 export const HOME_SECTION_IDS = [
@@ -47,6 +48,66 @@ export type AppRoute =
       slide: 1;
       photoId: null;
       hashSection: string | null;
+    }
+  | {
+      kind: 'projects-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
+    }
+  | {
+      kind: 'work-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
+    }
+  | {
+      kind: 'about-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
+    }
+  | {
+      kind: 'strategy-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
+    }
+  | {
+      kind: 'reporting-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
+    }
+  | {
+      kind: 'contact-page';
+      slug: null;
+      videoSlug: null;
+      conceptSlug: null;
+      section: null;
+      slide: 1;
+      photoId: null;
+      hashSection: null;
     }
   | {
       kind: 'project';
@@ -115,6 +176,79 @@ export function parseAppRoute(
   const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(search || '');
   const cleanHash = (hash || '').replace(/^#/, '').trim() || null;
+
+  if (cleanPath === '/projects') {
+    return {
+      kind: 'projects-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
+  if (cleanPath === '/work') {
+    return {
+      kind: 'work-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
+  if (cleanPath === '/about') {
+    return {
+      kind: 'about-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
+  if (cleanPath === '/strategy') {
+    return {
+      kind: 'strategy-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
+  if (cleanPath === '/reporting') {
+    return {
+      kind: 'reporting-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
+  if (cleanPath === '/contact') {
+    return {
+      kind: 'contact-page',
+      slug: null,
+      videoSlug: null,
+      conceptSlug: null,
+      section: null,
+      slide: 1,
+      photoId: null,
+      hashSection: null,
+    };
+  }
 
   // Blog routes take precedence when on /blog or /blog/:slug (or ?blog=1 / ?article=:slug)
   if (cleanPath === '/blog') {
@@ -253,13 +387,19 @@ export function parseAppRoute(
 }
 
 /**
- * Builds a clean homepage or section URL with all project/concept/blog query params stripped.
+ * Builds a clean page or section URL.
  */
 export function buildHomeSectionUrl(sectionId?: string | null): string {
   const clean = sectionId?.replace(/^#/, '').trim();
   if (!clean || clean === 'section-01-cover') {
     return '/';
   }
+  if (clean === 'section-projects') return '/projects';
+  if (clean === 'section-05-work' || clean === 'section-06-designs' || clean === 'section-07-reels') return '/work';
+  if (clean === 'section-02-about' || clean === 'section-03-skills' || clean === 'section-04-tools') return '/about';
+  if (clean === 'section-09-strategy' || clean === 'section-08-calendar' || clean === 'section-10-campaign') return '/strategy';
+  if (clean === 'section-11-reporting') return '/reporting';
+  if (clean === 'section-12-contact') return '/contact';
   return `/#${clean}`;
 }
 
