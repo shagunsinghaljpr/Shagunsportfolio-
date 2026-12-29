@@ -42,9 +42,11 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
     [
       'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
+      'hangrr-india',
       'vilasa-jaipur',
       'zero-wood-homes',
       'aurana-luxury-beauty',
+      'meeoow-club',
     ],
   );
 

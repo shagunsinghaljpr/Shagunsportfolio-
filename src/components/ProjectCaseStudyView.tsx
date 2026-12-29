@@ -40,6 +40,13 @@ import { SingleBrandSocialCaseStudy } from './SingleBrandSocialCaseStudy';
 import { VerticalReelsGallery } from './VerticalReelsGallery';
 import { ZeroWoodHomesCaseStudy } from './ZeroWoodHomesCaseStudy';
 import { MeeoowClubCaseStudy } from './MeeoowClubCaseStudy';
+import { PranmayaCaseStudy } from './PranmayaCaseStudy';
+import { HangrrIndiaCaseStudy } from './HangrrIndiaCaseStudy';
+import { RevoraCaseStudy } from './RevoraCaseStudy';
+import { ProductAdvertisingCaseStudy } from './ProductAdvertisingCaseStudy';
+import { SnackezyCaseStudy } from './SnackezyCaseStudy';
+import { VedaTreatCaseStudy } from './VedaTreatCaseStudy';
+import { HouseOfAksCaseStudy } from './HouseOfAksCaseStudy';
 
 interface ProjectCaseStudyViewProps {
   project: ProjectCaseStudy;
@@ -174,6 +181,78 @@ export function ProjectCaseStudyView({
     ]);
     setLightboxIndex(0);
   };
+
+  if (project.slug === 'pranmaya') {
+    return (
+      <PranmayaCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'revora') {
+    return (
+      <RevoraCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'product-advertising') {
+    return (
+      <ProductAdvertisingCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'snackezy') {
+    return (
+      <SnackezyCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'veda-treat') {
+    return (
+      <VedaTreatCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'house-of-aks') {
+    return (
+      <HouseOfAksCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'hangrr-india') {
+    return (
+      <HangrrIndiaCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (project.slug === 'meeoow-club') {
+    return (
+      <MeeoowClubCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
 
   return (
     <div

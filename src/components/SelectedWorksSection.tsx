@@ -1044,6 +1044,12 @@ export function SelectedWorksSection({
                             <dt className="inline font-semibold text-[#3A1014]">Project Focus: </dt>
                             <dd className="inline">{project.skills.join(', ')}</dd>
                           </div>
+                          {project.credit && (
+                            <div>
+                              <dt className="inline font-semibold text-[#3A1014]">Credit: </dt>
+                              <dd className="inline">{project.credit}</dd>
+                            </div>
+                          )}
                         </dl>
                       </div>
 
@@ -1105,6 +1111,7 @@ export function SelectedWorksSection({
               }
 
               const isPortraitCard = project.aspectRatioHint === '4:5';
+              const isSquareCard = project.aspectRatioHint === '1:1';
               return (
                 <InteractiveTiltCard
                   key={project.id}
@@ -1118,9 +1125,11 @@ export function SelectedWorksSection({
                       onClick={() => onOpenCaseStudy(project.slug, { section: '01' })}
                       aria-label={`Open case study for ${project.title}`}
                       className={`relative block w-full overflow-hidden border-b border-[#A3713E]/30 focus:outline-2 focus:outline-[#3A1014] ${
-                        isPortraitCard
-                          ? 'aspect-[4/5] max-h-[420px] bg-[#241A16] p-3'
-                          : `bg-[#EFE0C9] ${aspectClass}`
+                        isSquareCard
+                          ? 'aspect-square bg-[#EFE0C9]'
+                          : isPortraitCard
+                            ? 'aspect-[4/5] max-h-[420px] bg-[#241A16] p-3'
+                            : `bg-[#EFE0C9] ${aspectClass}`
                       }`}
                     >
                       <ProjectCoverMedia project={project} hoverZoom eager />
@@ -1161,6 +1170,12 @@ export function SelectedWorksSection({
                           <div>
                             <dt className="inline font-semibold text-[#3A1014]">Platform: </dt>
                             <dd className="inline">{project.platform}</dd>
+                          </div>
+                        )}
+                        {project.credit && (
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Credit: </dt>
+                            <dd className="inline">{project.credit}</dd>
                           </div>
                         )}
                       </dl>

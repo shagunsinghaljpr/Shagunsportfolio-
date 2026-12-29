@@ -3676,45 +3676,47 @@ Save this post for your next brand refresh and tell me which colour you would ke
     id: 'hangrr-india',
     slug: 'hangrr-india',
     order: 2,
-    // Temporarily unpublished — change publishStatus back to 'published' to restore HANGRR India
-    publishStatus: 'draft',
+    publishStatus: 'published',
     featured: true,
     featuredRank: 2,
     conceptStatus: 'Client & Brand Portfolio',
     creditOrigin: 'Original Work',
 
-    title: 'HANGRR India — The Art of Modern Tailoring',
-    brandName: 'HANGRR India',
-    subtitle: 'Luxury Menswear Instagram Grid Planning & Editorial Visual Direction',
+    title: 'HANGRR INDIA — Menswear Social Media Design',
+    brandName: 'HANGRR INDIA',
+    subtitle: 'Menswear Social Media Design',
+    credit: 'Social media design by Shagun Singhal',
+    format: '16 square creatives · 1080 × 1080 px',
     industry: 'Fashion & Luxury Menswear Tailoring',
-    mediaType: 'Complete Instagram Ecosystem Mockup',
+    mediaType: '16 Square Creatives · 1080 × 1080 px',
     shortDescription:
-      'Complete editorial Instagram presentation built around bespoke menswear—aligning individual feed posts, 3×3 grid composition, and Explore discovery framing in a crisp luxury tailoring system.',
-    primaryCategoryLabel: 'Fashion Marketing · Instagram Feed Design · Visual Branding',
+      'From a full-length suit to a single stitched button, this series explores how tailoring looks at different distances. I paired portraits with close-ups of lapels, cuffs and fabric, giving each post a different reason to pause.',
+    primaryCategoryLabel: 'Social Media · Instagram Post Designs · Graphic Design',
     categories: [
       'Social Media Management',
+      'Instagram Creatives',
       'Graphic Design',
       'Digital Marketing',
-      'Instagram Creatives',
       'Branding & Art Direction',
     ],
     skills: [
-      'Instagram Feed Planning',
+      'Social Media Design',
+      'Instagram Grid Architecture',
       'Fashion Copywriting',
-      'Grid Composition',
-      'Brand Storytelling',
-      'Colour Coordination',
+      'Editorial Layout',
+      'Visual Consistency',
     ],
-    role: 'Fashion Social Media Strategist & Visual Brand Designer',
-    tools: ['Figma', 'Adobe Photoshop', 'Canva', 'Instagram Feed Grid Architecture'],
-    yearLabel: 'Featured Fashion Suite',
+    role: 'Social media design by Shagun Singhal',
+    tools: ['Figma', 'Adobe Photoshop', 'Canva'],
+    yearLabel: 'Menswear Social Media Design',
 
-    coverImageUrl: null,
-    coverAssetFileName: 'hangr.webp',
+    coverImageUrl: '/assets/hangrr-india/hangrr-15.webp',
+    coverAssetFileName: 'hangrr-15.webp',
     coverArtworkKey: 'hangrr-suit',
     coverAlt:
-      'HANGRR India — The Art of Modern Tailoring complete Instagram post, profile grid, and explore discovery mockup',
-    aspectRatioHint: '4:3',
+      'Burgundy suit portrait by a window with an espresso cup',
+    aspectRatioHint: '1:1',
+    ctaLabel: 'View campaign',
 
     links: {
       liveUrl: null,
@@ -3725,12 +3727,35 @@ Save this post for your next brand refresh and tell me which colour you would ke
 
     gallery: [
       {
+        id: 'hangrr-15',
+        title: 'Post 15 · Burgundy Suit Portrait',
+        caption: 'Burgundy suit portrait by a window with an espresso cup.',
+        imageUrl: '/assets/hangrr-india/hangrr-15.webp',
+        assetFileName: 'hangrr-15.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'hangrr-01',
+        title: 'Post 01 · Full-length Sage Suit',
+        caption: 'Full-length sage suit with confidence headline.',
+        imageUrl: '/assets/hangrr-india/hangrr-01.webp',
+        assetFileName: 'hangrr-01.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'hangrr-02',
+        title: 'Post 02 · HANGRR INDIA Wordmark',
+        caption: 'Square brand wordmark on pale grey background.',
+        imageUrl: '/assets/hangrr-india/hangrr-02.webp',
+        assetFileName: 'hangrr-02.webp',
+        aspectRatio: '1:1',
+      },
+      {
         id: 'hangrr-complete-presentation',
-        title: 'HANGRR India — Complete Instagram Mockup Suite (hangr.webp)',
-        caption:
-          'Preserves full tailoring feed cadence across individual post framing, cohesive Profile Grid rhythm, and Explore Page visual hook contrast.',
-        assetFileName: 'hangr.webp',
-        artworkKey: 'hangrr-suit',
+        title: 'HANGRR INDIA — Complete Mockup Suite',
+        caption: 'Full tailoring campaign overview across posts and feed layout.',
+        imageUrl: '/assets/hangrr-india/hangrr-mockup.png',
+        assetFileName: 'hangrr-mockup.png',
         aspectRatio: '4:3',
       },
     ],
@@ -5116,6 +5141,503 @@ Save this post for your next brand refresh and tell me which colour you would ke
       'A comprehensive packaging and motion design case study for Meeoow Club featuring 10 distinct packaging mockups of the Aloe Vera and Salicylic Acid Essence Facial Mask (25ml) across studio and coastal settings, paired with a 20-second Wax Range Launch motion ad.',
     resultsOutcomes:
       'Presented as a Self-Initiated Concept Project. Complete visual documentation of packaging design, ingredient typography, studio shadow studies, coastal context rendering, and motion launch sequence.',
+  },
+
+  {
+    id: 'pranmaya-brand-identity',
+    slug: 'pranmaya',
+    order: 11.6,
+    publishStatus: 'published',
+    featured: true,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'PRANMAYA — Brand Identity & Garment Hang Tag',
+    brandName: 'PRANMAYA',
+    subtitle: 'Brand Identity & Garment Hang Tag',
+    industry: 'Fashion & Garment Branding',
+    mediaType: 'Brand Identity & Garment Hang Tag',
+    projectTypeLabel: 'Brand Identity & Garment Hang Tag',
+    contentFormat: 'Illustrated Logo Artwork & Two-Sided Garment Tag',
+    platform: 'Print Design & Garment Packaging',
+    ctaLabel: 'View Case Study',
+    shortDescription:
+      'An illustrated identity for a garment tag that carries the brand on one side and care instructions on the other.',
+    primaryCategoryLabel: 'Graphic Design',
+    categories: ['Graphic Design', 'Branding & Art Direction'],
+    skills: ['Brand Identity', 'Print Design', 'Typography', 'Garment Tag Design'],
+    role: 'Designed by Shagun Singhal',
+    tools: ['Brand Identity', 'Print Design', 'Typography'],
+    yearLabel: 'Brand Identity & Print Design',
+
+    coverImageUrl: '/assets/pranmaya/pranmaya-logo.webp',
+    coverAssetFileName: 'pranmaya-logo.webp',
+    coverAlt:
+      'PRANMAYA square logo artwork featuring an illustrated hand holding a flower bud above serif wordmark on warm sand',
+    coverArtworkKey: 'aurana-luxury',
+    aspectRatioHint: '1:1',
+
+    gallery: [
+      {
+        id: 'pranmaya-logo-art',
+        title: 'PRANMAYA Square Logo Artwork',
+        caption:
+          'An illustrated identity for a garment tag that carries the brand on one side and care instructions on the other.',
+        imageUrl: '/assets/pranmaya/pranmaya-logo.webp',
+        assetFileName: 'pranmaya-logo.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'pranmaya-tag-front-art',
+        title: 'PRANMAYA Garment Hang Tag · Front',
+        caption:
+          'The pointed tag echoes the upward shape of the flower bud. Open space around the mark keeps the front simple.',
+        imageUrl: '/assets/pranmaya/pranmaya-tag-front.webp',
+        assetFileName: 'pranmaya-tag-front.webp',
+        aspectRatio: '2:3',
+      },
+      {
+        id: 'pranmaya-tag-back-art',
+        title: 'PRANMAYA Garment Hang Tag · Reverse',
+        caption:
+          'Four line icons guide the eye down the tag, each paired with a short care heading.',
+        imageUrl: '/assets/pranmaya/pranmaya-tag-back.webp',
+        assetFileName: 'pranmaya-tag-back.webp',
+        aspectRatio: '2:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'An illustrated identity for a garment tag that carries the brand on one side and care instructions on the other.',
+    resultsOutcomes:
+      'The finished set brings the PRANMAYA wordmark, illustrated emblem and two-sided garment tag together.',
+  },
+
+  {
+    id: 'revora-brand-introduction-poster',
+    slug: 'revora',
+    order: 11.7,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'REVORA',
+    brandName: 'REVORA',
+    subtitle: 'Brand Introduction Poster',
+    credit: 'Poster design by Shagun Singhal',
+    industry: 'Luxury Branding & Digital Agency',
+    mediaType: '4:5 Portrait Poster · 1080 × 1350 px',
+    shortDescription: 'A single letter frames the story of a luxury branding agency.',
+    primaryCategoryLabel: 'Graphic Design · Editorial Typography',
+    categories: ['Graphic Design', 'Branding & Art Direction'],
+    skills: ['Editorial Typography', 'Poster Layout', 'Visual Hierarchy'],
+    role: 'Poster design by Shagun Singhal',
+    tools: [],
+    yearLabel: 'Brand Introduction Poster',
+
+    coverImageUrl: '/assets/revora/revora-poster.webp',
+    coverAssetFileName: 'revora-poster.webp',
+    coverArtworkKey: 'aurana-luxury',
+    coverAlt:
+      'Revora poster with an oversized white R surrounding the agency introduction on a deep burgundy background.',
+    aspectRatioHint: '4:5',
+    ctaLabel: 'View Poster',
+
+    gallery: [
+      {
+        id: 'revora-poster-art',
+        title: 'REVORA — Brand Introduction Poster',
+        caption: 'A single letter frames the story of a luxury branding agency.',
+        imageUrl: '/assets/revora/revora-poster.webp',
+        assetFileName: 'revora-poster.webp',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'Introduce Revora and its services in a single portrait post, with a clear reading order from the first glance to the final line.',
+    creativeConcept:
+      'I used the R in Revora as the frame for the introduction. A break in the upright stroke makes space for the copy, while the long curved leg draws the eye towards the wordmark.',
+    colorPalette: [
+      { name: 'Deep Burgundy', hex: '#430103', usage: 'Poster background ground' },
+      { name: 'White', hex: '#FFFFFF', usage: 'Oversized R frame, body copy and wordmark' },
+    ],
+  },
+
+  {
+    id: 'product-advertising-colour-light-texture',
+    slug: 'product-advertising',
+    order: 11.8,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Product Advertising',
+    brandName: 'Product Advertising',
+    subtitle: 'Colour, Light & Texture',
+    credit: 'Social media ad design by Shagun Singhal',
+    format: 'Three square ads · 1080 × 1080 px each',
+    industry: 'Consumer & Lifestyle Advertising',
+    mediaType: 'Three square ads · 1080 × 1080 px each',
+    shortDescription:
+      'How do you make a product stand out in a busy feed? I explored three ways to draw the eye. Colour sets the scene for Holi, sunlight frames a jar of soap, and texture brings a leather bag into focus.',
+    primaryCategoryLabel: 'Graphic Design · Social Media Ads',
+    categories: [
+      'Graphic Design',
+      'Digital Marketing',
+      'Instagram Creatives',
+      'Social Media Management',
+    ],
+    skills: [
+      'Social Media Ad Design',
+      'Visual Hierarchy',
+      'Colour & Light Framing',
+      'Product Typography',
+    ],
+    role: 'Social media ad design by Shagun Singhal',
+    tools: [],
+    yearLabel: 'Colour, Light & Texture',
+
+    coverImageUrl: '/assets/product-ads/01-craft-vatika-holi.webp',
+    coverAssetFileName: '01-craft-vatika-holi.webp',
+    coverArtworkKey: 'pav-bhaji-cover',
+    coverAlt:
+      'Red Craft Vatika gulal box between bowls of coloured powder on a street during Holi.',
+    aspectRatioHint: '1:1',
+    ctaLabel: 'View designs',
+
+    gallery: [
+      {
+        id: 'product-ad-01-colour',
+        title: '01 Colour — Craft Vatika Holi Gulal',
+        caption:
+          'Red Craft Vatika gulal box between bowls of coloured powder on a street during Holi.',
+        imageUrl: '/assets/product-ads/01-craft-vatika-holi.webp',
+        assetFileName: '01-craft-vatika-holi.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'product-ad-02-light',
+        title: '02 Light — Devi Ayurveda Black Moroccan Beldi Soap',
+        caption:
+          'Devi Ayurveda Black Moroccan Beldi Soap in a gold-lidded jar, surrounded by sunlit leaves and olives.',
+        imageUrl: '/assets/product-ads/02-devi-ayurveda-soap.webp',
+        assetFileName: '02-devi-ayurveda-soap.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'product-ad-03-texture',
+        title: '03 Texture — Premium Leather Bags',
+        caption:
+          'Burgundy, brown and black leather work bags on a wooden desk beside a notebook and pen.',
+        imageUrl: '/assets/product-ads/03-premium-leather-bags.webp',
+        assetFileName: '03-premium-leather-bags.webp',
+        aspectRatio: '1:1',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'How do you make a product stand out in a busy feed? I explored three ways to draw the eye. Colour sets the scene for Holi, sunlight frames a jar of soap, and texture brings a leather bag into focus.',
+  },
+
+  {
+    id: 'snackezy-food-packaging-mockups',
+    slug: 'snackezy',
+    order: 11.91,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'SNACKEZY',
+    brandName: 'SNACKEZY',
+    subtitle: 'Food Packaging Mockups',
+    credit: 'Packaging mockup series by Shagun Singhal',
+    format: 'Brand mark & multi-format packaging mockups',
+    industry: 'Food & Snack Packaging',
+    mediaType: 'Brand Mark & Packaging Mockup Series',
+    shortDescription:
+      'One bite-shaped mark across a yogurt cup, two snack pouches and a biscuit wrapper.',
+    primaryCategoryLabel: 'Packaging Design · Brand Applications',
+    categories: ['Graphic Design', 'Branding & Art Direction'],
+    skills: ['Packaging Design', 'Brand Applications', 'Mockup Presentation', 'Visual Consistency'],
+    role: 'Packaging mockup series by Shagun Singhal',
+    tools: [],
+    yearLabel: 'Packaging Design · Brand Applications',
+
+    coverImageUrl: '/assets/snackezy/snackezy-yogurt-angled.webp',
+    coverAssetFileName: 'snackezy-yogurt-angled.webp',
+    coverArtworkKey: 'aurana-luxury',
+    coverAlt:
+      'Tilted SNACKEZY strawberry yogurt cup mockup showing the pink bite-shaped mark on both the lid and cup wrap.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'View Case Study',
+
+    gallery: [
+      {
+        id: 'snackezy-logo-art',
+        title: 'SNACKEZY Brand Mark',
+        caption: 'Circular pink bite-shaped mark paired with a half-bitten biscuit emblem.',
+        imageUrl: '/assets/snackezy/snackezy-logo.webp',
+        assetFileName: 'snackezy-logo.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'snackezy-yogurt-front-art',
+        title: 'Yogurt Cup — Front View',
+        caption: 'Strawberry wrap paired with the pink bite mark on the cup face.',
+        imageUrl: '/assets/snackezy/snackezy-yogurt-front.webp',
+        assetFileName: 'snackezy-yogurt-front.webp',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'snackezy-yogurt-lid-art',
+        title: 'Yogurt Cup — Lid View',
+        caption: 'Top lid application scaling the circular bite mark across the foil seal.',
+        imageUrl: '/assets/snackezy/snackezy-yogurt-lid.webp',
+        assetFileName: 'snackezy-yogurt-lid.webp',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'snackezy-yogurt-angled-art',
+        title: 'Yogurt Cup — Angled View',
+        caption: 'Angled mockup connecting the lid emblem to the front cup label.',
+        imageUrl: '/assets/snackezy/snackezy-yogurt-angled.webp',
+        assetFileName: 'snackezy-yogurt-angled.webp',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'snackezy-chips-art',
+        title: 'Chips Pouch Mockup',
+        caption: 'The pink circle mark applied above script packaging typography on a chips pouch.',
+        imageUrl: '/assets/snackezy/snackezy-chips.webp',
+        assetFileName: 'snackezy-chips.webp',
+        aspectRatio: '1:1',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'How can a snack brand stay recognisable when the shape of the pack changes? The pink circle carries the bite motif from the cup lid to the pouches and wrapper. Strawberries wrap around the white yogurt cup, while the same mark stands out against the blue namkeen pouch. On the clear biscuit wrapper, the biscuit itself becomes the background.',
+  },
+
+  {
+    id: 'veda-treat-website-launch-visuals',
+    slug: 'veda-treat',
+    order: 11.92,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Collaborative Agency Work',
+    creditOrigin: 'Collaborative Agency Work',
+
+    title: 'VEDA TREAT',
+    brandName: 'Veda Treat',
+    subtitle: 'Website Launch Visuals',
+    credit: 'Website by Unixo Digital · Launch graphics and mockup presentation by Shagun Singhal',
+    format: '3 Device Mockups · 5-Slide Launch Carousel · 5-Page PDF',
+    industry: 'Ayurvedic Wellness · Digital Campaigns',
+    mediaType: '3 Laptop Mockups · 5-Slide Launch Carousel',
+    shortDescription:
+      'A website launch told through three laptop mockups and a five-slide social carousel.',
+    primaryCategoryLabel: 'Digital Campaigns · Device Mockups',
+    categories: [
+      'Graphic Design',
+      'Digital Marketing',
+      'Instagram Creatives',
+      'Social Media Management',
+    ],
+    skills: ['Digital Campaigns', 'Device Mockups', 'Launch Carousel Design', 'Visual Storytelling'],
+    role: 'Launch graphics and mockup presentation',
+    tools: [],
+    yearLabel: 'Digital Campaigns · Device Mockups',
+
+    coverImageUrl: '/assets/vedatreat/vedatreat-steps.webp',
+    coverAssetFileName: 'vedatreat-steps.webp',
+    coverArtworkKey: 'lyef-wellness',
+    coverAlt:
+      'Laptop displaying the green and cream Veda Treat homepage resting on sunlit stone steps.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'View Case Study',
+
+    gallery: [
+      {
+        id: 'vedatreat-steps-art',
+        title: 'Sunlit Steps Mockup',
+        caption: 'Sunlit steps bring out the laptop silhouette with the green and cream homepage.',
+        imageUrl: '/assets/vedatreat/vedatreat-steps.webp',
+        assetFileName: 'vedatreat-steps.webp',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'vedatreat-living-room-art',
+        title: 'Living Room Mockup',
+        caption: 'The living room table gives the screen a familiar everyday scale.',
+        imageUrl: '/assets/vedatreat/vedatreat-living-room.webp',
+        assetFileName: 'vedatreat-living-room.webp',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'vedatreat-floating-art',
+        title: 'Floating Laptops Mockup',
+        caption: 'Two floating white laptops show two parts of the page at once.',
+        imageUrl: '/assets/vedatreat/vedatreat-floating.webp',
+        assetFileName: 'vedatreat-floating.webp',
+        aspectRatio: '16:9',
+      },
+      {
+        id: 'vedatreat-slide-01-art',
+        title: 'Launch Carousel Slide 01 — Cover',
+        caption: 'Cover slide with both logos and the laptop on the sunlit steps.',
+        imageUrl: '/assets/vedatreat/vedatreat-slide-01.webp',
+        assetFileName: 'vedatreat-slide-01.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'vedatreat-slide-02-art',
+        title: 'Launch Carousel Slide 02 — Launch Announcement',
+        caption: 'Launch announcement slide reading Experience innovation! Vedatreat.com is live, crafted by Unixo Digital.',
+        imageUrl: '/assets/vedatreat/vedatreat-slide-02.webp',
+        assetFileName: 'vedatreat-slide-02.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'vedatreat-slide-03-art',
+        title: 'Launch Carousel Slide 03 — Living Room',
+        caption: 'Laptop in the living room reading Elevate your digital presence Vedatreat.com by Unixo Digital is here!',
+        imageUrl: '/assets/vedatreat/vedatreat-slide-03.webp',
+        assetFileName: 'vedatreat-slide-03.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'vedatreat-slide-04-art',
+        title: 'Launch Carousel Slide 04 — Laptop and Tablet',
+        caption: 'Laptop and tablet together reading Innovation unleashed! Vedatreat.com is live, thanks to Unixo Digital!',
+        imageUrl: '/assets/vedatreat/vedatreat-slide-04.webp',
+        assetFileName: 'vedatreat-slide-04.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'vedatreat-slide-05-art',
+        title: 'Launch Carousel Slide 05 — Closing Slide',
+        caption: 'Floating laptops and closing message reading Unixo Digital presents Vedatreat.com – where creativity meets functionality!',
+        imageUrl: '/assets/vedatreat/vedatreat-slide-05.webp',
+        assetFileName: 'vedatreat-slide-05.webp',
+        aspectRatio: '1:1',
+      },
+    ],
+
+    pdfDocuments: [
+      {
+        title: 'Launch Carousel Deck (5 pages)',
+        summary: 'Complete 5-page square launch presentation PDF for Vedatreat.com.',
+        assetFileName: 'vedatreat-launch.pdf',
+        url: '/assets/vedatreat/vedatreat-launch.pdf',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'Website by Unixo Digital. Portfolio contribution shown here — launch graphics and mockup presentation. The green and cream homepage stays consistent as the scene changes. Sunlit steps bring out the laptop silhouette, the living room gives the screen a familiar scale, and the floating laptops show two parts of the page at once.',
+  },
+
+  {
+    id: 'house-of-aks-lustrous-legacy',
+    slug: 'house-of-aks',
+    order: 11.93,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Collaborative Agency Work',
+    creditOrigin: 'Collaborative Agency Work',
+
+    title: 'HOUSE OF AKS',
+    brandName: 'House of Aks',
+    subtitle: 'Lustrous Legacy',
+    credit: 'Banner design & typography layout by Shagun Singhal',
+    format: 'Two 1280 × 800 banner treatments (8:5)',
+    industry: 'Ethnic Wear · Fashion Advertising',
+    mediaType: '2 Campaign Banner Treatments · 1280 × 800 px',
+    shortDescription:
+      'Two treatments of a Banarasi silk banner, with and without campaign copy.',
+    primaryCategoryLabel: 'Fashion Advertising · Banner Design',
+    categories: ['Graphic Design', 'Branding & Art Direction', 'Digital Marketing'],
+    skills: ['Fashion Advertising', 'Banner Design', 'Campaign Typography', 'Visual Hierarchy'],
+    role: 'Banner design and typography layout',
+    tools: [],
+    yearLabel: 'Fashion Advertising · Banner Design',
+
+    coverImageUrl: '/assets/house-of-aks/aks-lustrous-legacy.webp',
+    coverAssetFileName: 'aks-lustrous-legacy.webp',
+    coverArtworkKey: 'aurelle-fashion',
+    coverAlt:
+      'House of Aks Lustrous Legacy banner featuring women draped in rose and gold Banarasi silk sarees with rose display headline.',
+    aspectRatioHint: '16:10',
+    ctaLabel: 'View Case Study',
+
+    gallery: [
+      {
+        id: 'aks-lustrous-legacy-art',
+        title: 'Campaign Layout — With Copy (Lustrous Legacy)',
+        caption:
+          'Lustrous Legacy banner pairing the House of Aks mark with rose display typography and smaller white copy above the seated figure.',
+        imageUrl: '/assets/house-of-aks/aks-lustrous-legacy.webp',
+        assetFileName: 'aks-lustrous-legacy.webp',
+        aspectRatio: '16:10',
+      },
+      {
+        id: 'aks-image-led-art',
+        title: 'Image-Led Layout — Without Copy',
+        caption:
+          'Clean image-led composition retaining the warm umber studio ground, models in silk sarees, and the House of Aks logo.',
+        imageUrl: '/assets/house-of-aks/aks-image-led.webp',
+        assetFileName: 'aks-image-led.webp',
+        aspectRatio: '16:10',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: null,
+      figmaUrl: null,
+    },
+
+    overview:
+      'The open space between the standing figures gives the headline a natural home. The rose lettering picks up the colour of the sarees, and the smaller line of white type sits above the seated figure.',
   },
 
   {

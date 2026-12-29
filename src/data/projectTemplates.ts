@@ -79,7 +79,7 @@ export interface ProjectGalleryItem {
   imageUrl?: string;
   assetFileName?: string;
   artworkKey?: ProjectArtworkKey;
-  aspectRatio?: '16:9' | '16:10' | '4:3' | '4:5' | '3:4' | '9:16' | '1:1';
+  aspectRatio?: '16:9' | '16:10' | '4:3' | '4:5' | '3:4' | '9:16' | '1:1' | '2:3';
   focusNotes?: string[];
   attribution?: string;
 }
@@ -619,6 +619,8 @@ export interface ProjectCaseStudy {
   platform?: string;
   ctaLabel?: string;
   secondaryCtaLabel?: string;
+  credit?: string;
+  format?: string;
   isTextOnlyConcept?: boolean;
   smmBrandSeriesSlug?: 'sonatura' | 'sana-barreja' | 'koashee-by-shubhitaa' | 'shanti' | 'amit-aggarwal';
   staticDetailHref?: string;

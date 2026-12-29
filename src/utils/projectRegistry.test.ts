@@ -37,7 +37,7 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
   assert.equal(published.some((p) => p.slug === 'draft-experiment'), false);
   assert.equal(published.some((p) => p.slug === 'elite-hospitality'), false);
   assert.equal(published.some((p) => p.slug === 'six-brands-six-stories'), false);
-  assert.equal(published.some((p) => p.slug === 'hangrr-india'), false);
+  assert.equal(published.some((p) => p.slug === 'hangrr-india'), true);
   assert.equal(published.some((p) => p.slug === 'lyef-meta-rebalance'), false);
   assert.deepEqual(
     published.map((p) => p.slug),
@@ -46,6 +46,7 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
       'hunky-dory',
+      'hangrr-india',
       'the-kurki-heritage',
       'the-elites',
       'darbar',
@@ -58,6 +59,13 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'after-hours',
       'aurana-luxury-beauty',
       'the-velvet-booth',
+      'meeoow-club',
+      'pranmaya',
+      'revora',
+      'product-advertising',
+      'snackezy',
+      'veda-treat',
+      'house-of-aks',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -73,14 +81,14 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
   );
 
   const restored = setProjectStatus(
-    setProjectStatus(PROJECTS_REGISTRY, 'hangrr-india', 'published'),
+    PROJECTS_REGISTRY,
     'lyef-meta-rebalance',
     'published',
   );
   const restoredPublished = getPublishedProjects(restored);
   assert.deepEqual(
     restoredPublished.filter((p) => p.featured).map((p) => p.slug),
-    ['mobile-photography', 'image-editing', 'hangrr-india', 'lyef-meta-rebalance'],
+    ['mobile-photography', 'image-editing', 'hangrr-india', 'lyef-meta-rebalance', 'meeoow-club', 'pranmaya'],
   );
 });
 
@@ -90,8 +98,7 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
   const publishedFiles = collectProjectAssetFilenames(published);
 
   const preservedAssets = [
-    // HANGRR + Lyef + 5 Elite static images + 5 Elite videos + 1 PDF
-    'hangr.webp',
+    // 5 Elite static images + 5 Elite videos + 1 PDF
     '4(1).webp',
     '1(1).webp',
     '2.webp',
@@ -117,9 +124,8 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 27);
-  assert.deepEqual(publishedFiles, ['01-cover.webp', 'campus_pulse_ai_logo_ef4af003.jpeg']);
-  assert.equal(PROJECTS_REGISTRY.length, 38);
+  assert.equal(published.length, 35);
+  assert.equal(PROJECTS_REGISTRY.length, 45);
 
   for (const preservedFile of preservedAssets) {
     assert.ok(
@@ -177,10 +183,10 @@ test('multi-category filter returns unique cards without duplicates and search w
   assert.equal(wellnessSearch[0].slug, 'lyef-meta-rebalance');
 });
 
-test('paginateProjects slices cleanly across the twenty-seven published projects', () => {
+test('paginateProjects slices cleanly across the published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 27);
-  assert.equal(pageOne.visibleItems.length, 27);
+  const pageOne = paginateProjects(published, 35);
+  assert.equal(pageOne.visibleItems.length, 35);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
@@ -188,6 +194,7 @@ test('paginateProjects slices cleanly across the twenty-seven published projects
       'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
       'hunky-dory',
+      'hangrr-india',
       'the-kurki-heritage',
       'the-elites',
       'darbar',
@@ -200,6 +207,13 @@ test('paginateProjects slices cleanly across the twenty-seven published projects
       'after-hours',
       'aurana-luxury-beauty',
       'the-velvet-booth',
+      'meeoow-club',
+      'pranmaya',
+      'revora',
+      'product-advertising',
+      'snackezy',
+      'veda-treat',
+      'house-of-aks',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -218,7 +232,7 @@ test('paginateProjects slices cleanly across the twenty-seven published projects
 });
 
 test('getProjectNeighbors computes circular previous/next and overlapping related items safely', () => {
-  assert.deepEqual(getProjectNeighbors(getPublishedProjects(PROJECTS_REGISTRY), 'hangrr-india'), {
+  assert.deepEqual(getProjectNeighbors(getPublishedProjects(PROJECTS_REGISTRY), 'lyef-meta-rebalance'), {
     current: null,
     previous: null,
     next: null,
@@ -282,15 +296,15 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 27);
-  assert.equal(counts['Social Media Management'], 24);
+  assert.equal(counts['All Projects'], 35);
+  assert.equal(counts['Social Media Management'], 27);
   assert.equal(counts['Image Editing'], 1);
   assert.equal(counts['Mobile Photography'], 1);
-  assert.equal(counts['Instagram Creatives'], 9);
-  assert.equal(counts['Digital Marketing'], 8);
-  assert.equal(counts['Reels & Video Content'], 12);
-  assert.equal(counts['Graphic Design'], 4);
-  assert.equal(counts['Branding & Art Direction'], 4);
+  assert.equal(counts['Instagram Creatives'], 12);
+  assert.equal(counts['Digital Marketing'], 12);
+  assert.equal(counts['Reels & Video Content'], 13);
+  assert.equal(counts['Graphic Design'], 12);
+  assert.equal(counts['Branding & Art Direction'], 10);
   assert.equal(counts['Web Development'], 1);
   assert.equal(counts['Full Stack Development'], 1);
   assert.equal(counts['Artificial Intelligence'], 1);
