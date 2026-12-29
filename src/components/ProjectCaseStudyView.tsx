@@ -47,15 +47,28 @@ import { ProductAdvertisingCaseStudy } from './ProductAdvertisingCaseStudy';
 import { SnackezyCaseStudy } from './SnackezyCaseStudy';
 import { VedaTreatCaseStudy } from './VedaTreatCaseStudy';
 import { HouseOfAksCaseStudy } from './HouseOfAksCaseStudy';
+import { SocialMediaDesignMotionCaseStudy } from './SocialMediaDesignMotionCaseStudy';
+import type { SocialMotionProjectSlug } from '../data/socialMediaDesignMotionData';
+
+const SOCIAL_MOTION_SLUGS = new Set<SocialMotionProjectSlug>([
+  'tell-a-tale-food',
+  'lyef-meta-rebalance',
+  'interiors-social-designs',
+  'campus-jecrc-motion',
+]);
 
 interface ProjectCaseStudyViewProps {
   project: ProjectCaseStudy;
   allPublishedProjects: ProjectCaseStudy[];
   initialSection?: '01' | '05' | null;
   initialSlide?: number;
+  initialVideoSlug?: string | null;
   onBackToProjects: () => void;
   onBackToSocialMedia?: () => void;
-  onSelectProject: (slug: string, options?: { section?: '01' | '05'; slide?: number }) => void;
+  onSelectProject: (
+    slug: string,
+    options?: { section?: '01' | '05'; slide?: number; video?: string | null },
+  ) => void;
   onLetsWorkTogether: () => void;
 }
 
@@ -64,6 +77,7 @@ export function ProjectCaseStudyView({
   allPublishedProjects,
   initialSection = null,
   initialSlide = 1,
+  initialVideoSlug = null,
   onBackToProjects,
   onBackToSocialMedia,
   onSelectProject,
@@ -248,6 +262,18 @@ export function ProjectCaseStudyView({
   if (project.slug === 'meeoow-club') {
     return (
       <MeeoowClubCaseStudy
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (SOCIAL_MOTION_SLUGS.has(project.slug as SocialMotionProjectSlug)) {
+    return (
+      <SocialMediaDesignMotionCaseStudy
+        projectSlug={project.slug as SocialMotionProjectSlug}
+        initialVideoSlug={initialVideoSlug}
+        onSelectProject={onSelectProject}
         onBackToProjects={onBackToProjects}
         onLetsWorkTogether={onLetsWorkTogether}
       />

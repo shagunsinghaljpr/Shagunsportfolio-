@@ -1221,6 +1221,31 @@ export function SelectedWorksSection({
                       )}
                     </div>
 
+                    {project.slug === 'campus-jecrc-motion' && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenCaseStudy('campus-jecrc-motion', { video: 'gandhi-jayanti' })
+                          }
+                          className="inline-flex min-h-[36px] items-center gap-1 border border-[#3A1014]/25 bg-[#F7EFE2] px-2.5 py-1 text-[11px] font-semibold text-[#5C3924] hover:border-[#3A1014] hover:text-[#3A1014] transition-colors whitespace-nowrap"
+                        >
+                          <Film className="h-3 w-3" aria-hidden="true" />
+                          <span>Gandhi Jayanti · 5s Silent</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenCaseStudy('campus-jecrc-motion', { video: 'dussehra' })
+                          }
+                          className="inline-flex min-h-[36px] items-center gap-1 border border-[#3A1014]/25 bg-[#F7EFE2] px-2.5 py-1 text-[11px] font-semibold text-[#5C3924] hover:border-[#3A1014] hover:text-[#3A1014] transition-colors whitespace-nowrap"
+                        >
+                          <Film className="h-3 w-3" aria-hidden="true" />
+                          <span>Happy Dussehra · 11.6s Audio</span>
+                        </button>
+                      </div>
+                    )}
+
                     {project.reelsCollection && (
                       <button
                         type="button"

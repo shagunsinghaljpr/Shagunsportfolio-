@@ -52,7 +52,8 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
 
   const rawPhotoshopMatches = findProjectsForSkill(PROJECTS_REGISTRY, photoshopSkill);
   assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'hangrr-india'));
-  assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'lyef-meta-rebalance'));
+  assert.ok(rawPhotoshopMatches.some((p) => p.slug === 'pav-bhaji-food-campaign'));
+  assert.equal(rawPhotoshopMatches.some((p) => p.slug === 'lyef-meta-rebalance'), false);
 
   const reactSkill = SKILLS_BY_DISCIPLINE.find((g) => g.id === 'development')?.skills.find(
     (s) => s.id === 'react',

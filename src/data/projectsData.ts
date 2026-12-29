@@ -3856,40 +3856,44 @@ Save this post for your next brand refresh and tell me which colour you would ke
   {
     id: 'lyef-meta-rebalance',
     slug: 'lyef-meta-rebalance',
-    order: 3,
-    // Temporarily unpublished — change publishStatus back to 'published' to restore Lyef Meta Re:Balance
-    publishStatus: 'draft',
-    featured: true,
-    featuredRank: 3,
+    order: 11.95,
+    publishStatus: 'published',
+    featured: false,
     conceptStatus: 'Collaborative Agency Work',
     creditOrigin: 'Collaborative Agency Work',
 
-    title: 'Lyef Meta Re:Balance — Nature Meets Modern Wellness',
-    brandName: 'Lyef Wellness',
-    subtitle: 'Dark Green & Gold Product Visualization · Tell-a-Tale Studios Collaboration',
-    industry: 'Modern Wellness & Nutrition Packaging',
-    mediaType: 'Product Advertising Graphic Creative',
+    title: 'Lyef Meta Re:Balance',
+    brandName: 'Tell-a-Tale Studios · Lyef Meta Re:Balance',
+    subtitle: 'Product advertisement, 4×5 · Tell-a-Tale Studios',
+    credit: 'Tell-a-Tale Studios',
+    format: '4:5 Portrait Product Advertisement · 1080 × 1350 px',
+    industry: 'Wellness Product Advertising',
+    mediaType: 'Product advertisement, 4×5',
     shortDescription:
-      'Atmospheric dark green and brushed gold wellness product advertising creative highlighting cinematic key lighting, natural ingredient framing, premium call-to-action placement, and collaborative production alongside Tell-a-Tale Studios.',
-    primaryCategoryLabel: 'Product Advertising · Graphic Design · Wellness Marketing',
-    categories: ['Graphic Design', 'Digital Marketing', 'Branding & Art Direction'],
+      'An emerald pack, a gold accent and a dark stone pedestal draw the eye to the label.',
+    primaryCategoryLabel: 'Social Media Design & Motion · 02 Wellness',
+    categories: [
+      'Graphic Design',
+      'Digital Marketing',
+      'Social Media Management',
+      'Instagram Creatives',
+    ],
     skills: [
       'Product Visualisation',
-      'Colour Psychology',
-      'Ingredient Storytelling',
       'Visual Hierarchy',
-      'Advertising Copy Layout',
+      'Advertising Layout',
     ],
-    role: 'Visual Designer & Product Creative Contributor (Collaboration)',
-    tools: ['Adobe Photoshop', 'Product Lighting Compositing', 'Advertising Typography'],
-    yearLabel: 'Featured Product Creative',
+    role: 'Visual Designer · Tell-a-Tale Studios',
+    tools: [],
+    yearLabel: 'Social Media Design & Motion',
 
-    coverImageUrl: null,
-    coverAssetFileName: '4(1).webp',
+    coverImageUrl: '/assets/social-motion/tell-a-tale-lyef.webp',
+    coverAssetFileName: 'tell-a-tale-lyef.webp',
     coverArtworkKey: 'lyef-wellness',
     coverAlt:
-      'Lyef Meta Re:Balance dark forest green and brushed gold wellness product advertising creative with Tell-a-Tale Studios credit',
+      'Lyef Meta Re:Balance 4:5 dark green and gold product advertisement on a tiered dark stone pedestal with Tell-a-Tale Studios emblem.',
     aspectRatioHint: '4:5',
+    ctaLabel: 'View Design',
 
     links: {
       liveUrl: null,
@@ -3901,95 +3905,26 @@ Save this post for your next brand refresh and tell me which colour you would ke
     gallery: [
       {
         id: 'lyef-product-plate',
-        title: 'Lyef Meta Re:Balance Advertising Key Visual (4(1).webp)',
+        title: 'Lyef Meta Re:Balance — Product advertisement, 4×5',
         caption:
-          'Cinematic dark green backdrop sculpted with warm gold typography highlights, botanical ingredient elements, and preserved Tell-a-Tale Studios collaboration mark.',
-        assetFileName: '4(1).webp',
+          'An emerald pack, a gold accent and a dark stone pedestal draw the eye to the label.',
+        imageUrl: '/assets/social-motion/tell-a-tale-lyef.webp',
+        assetFileName: 'tell-a-tale-lyef.webp',
         artworkKey: 'lyef-wellness',
         aspectRatio: '4:5',
       },
     ],
 
     overview:
-      'A wellness product advertising layout balancing moody botanical luxury lighting with clear visual scan hierarchy—developed in collaborative agency production with Tell-a-Tale Studios.',
-    brandIntroduction:
-      'Lyef Meta Re:Balance occupies modern daily wellness positioning—pairing botanical restraint with refined clinical polish.',
-    roleContribution:
-      'Contributed visual product composition, typography hierarchy refinement, dark-green/gold colour balance, and CTA alignment alongside the Tell-a-Tale Studios team.',
-    projectType: 'Collaborative Product Advertising & Visualisation Creative',
-    designBrief:
-      'Present a flagship wellness formulation hero shot framed around key natural ingredients without overcrowding the clean gold/forest layout.',
-    targetAudience:
-      'Modern wellness consumers who prefer quiet luxury botanical branding over loud neon supplement ads.',
-    creativeConcept:
-      '“Nature Meets Modern Wellness” — low-key studio chiaroscuro light carving out bottle geometry against deep forest green and gold accents.',
+      'An emerald pack, a gold accent and a dark stone pedestal draw the eye to the label. Presented strictly as a visual product advertisement design with preserved Tell-a-Tale Studios branding and zero health or efficacy claims.',
     colorPalette: [
-      { name: 'Botanical Pine Green', hex: '#14291E', usage: 'Moody studio backdrop & natural wellness cue' },
-      { name: 'Metabolic Gold', hex: '#C79B4B', usage: 'Headline sheen, border detail & CTA polish' },
-      { name: 'Warm Cream Highlight', hex: '#F3EAD8', usage: 'Legible advertising descriptor ink' },
-      { name: 'Studio Shadow', hex: '#0C1711', usage: 'Grounded bottle contact depth' },
-    ],
-    typography: [
-      {
-        role: 'Product Headline',
-        family: 'Playfair Display',
-        sample: 'Nature Meets Modern Wellness',
-        styleNote: 'Crisp light strokes illuminated warmly against deep forest green.',
-      },
-      {
-        role: 'Ingredient Tags & CTA',
-        family: 'Montserrat',
-        sample: 'META RE:BALANCE · EXPLORE WELLNESS',
-        styleNote: 'Clear scan hierarchy guiding eyes cleanly from bottle -> benefit -> action.',
-      },
+      { name: 'Emerald Green', hex: '#14291E', usage: 'Deep botanical pack and backdrop tone' },
+      { name: 'Gold Accent', hex: '#C79B4B', usage: 'Fine collar highlight and typographic warmth' },
+      { name: 'Warm Ivory', hex: '#F3EAD8', usage: 'Primary label and headline contrast' },
+      { name: 'Dark Stone', hex: '#0C1711', usage: 'Pedestal shadow and ground' },
     ],
     resultsOutcomes:
-      'Collaborative creative showcased transparently with Tell-a-Tale Studios branding preserved intact. Strictly avoids inventing unverified health claims, clinical efficacy benefits, or commercial campaign results.',
-    keyLearnings: [
-      'Deep pine green + restrained gold creates immediate premium supplement trust when bottle rim highlights remain crisp.',
-      'Interactive lens magnification lets art directors inspect edge masking, ingredient placement, and CTA contrast cleanly.',
-    ],
-
-    productMagnifierShowcase: {
-      assetFileName: '4(1).webp',
-      artworkKey: 'lyef-wellness',
-      mode: 'magnifier',
-      badgeCredit: 'Collaborative Agency Creative · Tell-a-Tale Studios Branding Preserved',
-      disclaimer:
-        'Design elements & collaborative credit preserved authentically. No product medical claims, unverified health benefits, or live commercial campaign metrics are fabricated.',
-      designElements: [
-        'Product-focused center composition anchoring immediate bottle recognition',
-        'Colour psychology: Deep forest pine green & brushed gold signalling natural calm luxury',
-        'Disciplined visual hierarchy moving smoothly from brand mark -> hero product -> CTA',
-        'Concise advertising copy framed inside breathable negative space',
-        'Visual ingredient storytelling grounded cleanly around the container base',
-        'Distinctive premium positioning elevating daily wellness nutrition',
-        'Restrained, high-contrast Call-to-Action placement along lower optical exit',
-      ],
-      zoomZones: [
-        {
-          id: 'full',
-          label: '1x Full Composition',
-          detail: 'Inspects full edge-to-edge forest green & gold negative space balance.',
-          origin: '50% 50%',
-          scale: 1,
-        },
-        {
-          id: 'hero-product',
-          label: '1.8x Bottle & Light Rig',
-          detail: 'Examines studio key lighting highlights along package edges and label crispness.',
-          origin: '50% 42%',
-          scale: 1.85,
-        },
-        {
-          id: 'ingredients-cta',
-          label: '2.2x Ingredients & CTA',
-          detail: 'Focuses on botanical prop storytelling, Tell-a-Tale Studios credit, and CTA legibility.',
-          origin: '50% 78%',
-          scale: 2.15,
-        },
-      ],
-    },
+      'Presented transparently as visual product advertisement work for Tell-a-Tale Studios, without health or clinical efficacy claims.',
   },
 
   {
@@ -5638,6 +5573,221 @@ Save this post for your next brand refresh and tell me which colour you would ke
 
     overview:
       'The open space between the standing figures gives the headline a natural home. The rose lettering picks up the colour of the sarees, and the smaller line of white type sits above the seated figure.',
+  },
+
+  {
+    id: 'tell-a-tale-food-collection',
+    slug: 'tell-a-tale-food',
+    order: 11.94,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Collaborative Agency Work',
+    creditOrigin: 'Collaborative Agency Work',
+
+    title: 'Tell-a-Tale Studios — Food & Carousel Design',
+    brandName: 'Tell-a-Tale Studios',
+    subtitle: '01 Food · Square feed posts & 2×3 portrait carousel cover',
+    credit: 'Tell-a-Tale Studios & Standalone Carousel Cover',
+    format: 'Square feed posts · 2×3 Portrait carousel cover',
+    industry: 'Food & Culinary Social Media',
+    mediaType: 'Social Media Posts & Carousel Cover',
+    shortDescription:
+      'Kebabs with green chutney, Indian thali, and a standalone Pav Bhaji portrait carousel cover curated under Food.',
+    primaryCategoryLabel: 'Social Media Design & Motion · 01 Food',
+    categories: ['Graphic Design', 'Social Media Management', 'Instagram Creatives'],
+    skills: ['Social Media Design', 'Food Visual Hierarchy', 'Carousel Cover Design'],
+    role: 'Visual & Social Media Designer',
+    tools: [],
+    yearLabel: 'Social Media Design & Motion',
+
+    coverImageUrl: '/assets/social-motion/tell-a-tale-kebabs.webp',
+    coverAssetFileName: 'tell-a-tale-kebabs.webp',
+    coverArtworkKey: 'pav-bhaji-cover',
+    coverAlt:
+      'Kebabs with green chutney square feed post for Tell-a-Tale Studios showing spiced kebabs against dark wood.',
+    aspectRatioHint: '1:1',
+    ctaLabel: 'View Food Series',
+
+    gallery: [
+      {
+        id: 'tell-a-tale-kebabs-item',
+        title: 'Kebabs with green chutney',
+        caption:
+          'Square feed post · White serif lettering opens the line, and a handwritten yellow phrase finishes it against the dark wood.',
+        imageUrl: '/assets/social-motion/tell-a-tale-kebabs.webp',
+        assetFileName: 'tell-a-tale-kebabs.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'tell-a-tale-thali-item',
+        title: 'Indian thali',
+        caption:
+          'Square feed post · Terracotta bowls and folded flatbread frame the meal. The arrows visible in this artwork are part of the image.',
+        imageUrl: '/assets/social-motion/tell-a-tale-thali.webp',
+        assetFileName: 'tell-a-tale-thali.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'pav-bhaji-cover-item',
+        title: 'Pav Bhaji — Portrait carousel cover, 2×3',
+        caption: 'Standalone design (2×3 portrait carousel cover).',
+        imageUrl: '/assets/social-motion/pav-bhaji-cover.webp',
+        assetFileName: 'pav-bhaji-cover.webp',
+        aspectRatio: '2:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'Food social media designs for Tell-a-Tale Studios paired with a standalone 2×3 portrait Pav Bhaji carousel cover comparing headline-first and dish-first framing.',
+  },
+
+  {
+    id: 'interiors-social-designs-collection',
+    slug: 'interiors-social-designs',
+    order: 11.96,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Interiors — Retail Promotion & Instagram Mockup',
+    brandName: 'Interiors Collection',
+    subtitle: '03 Interiors · Two independent social media designs',
+    credit: 'Social media visual design by Shagun Singhal',
+    format: 'Square retail promotion · Uncropped Instagram mockup',
+    industry: 'Interiors & Living Spaces',
+    mediaType: 'Two Independent Interior Designs',
+    shortDescription:
+      'Two independent interior social media designs: Modern Furniture Sale square promotion and a complete GoodHomes Instagram post mockup.',
+    primaryCategoryLabel: 'Social Media Design & Motion · 03 Interiors',
+    categories: ['Graphic Design', 'Social Media Management', 'Instagram Creatives'],
+    skills: ['Retail Promotion Layout', 'Collage Composition', 'Instagram Mockup Design'],
+    role: 'Visual & Social Media Designer',
+    tools: [],
+    yearLabel: 'Social Media Design & Motion',
+
+    coverImageUrl: '/assets/social-motion/modern-furniture-sale.webp',
+    coverAssetFileName: 'modern-furniture-sale.webp',
+    coverArtworkKey: 'zero-wood-homes',
+    coverAlt:
+      'Modern Furniture Sale square retail promotion framing the offer over a neutral velvet sofa.',
+    aspectRatioHint: '1:1',
+    ctaLabel: 'View Designs',
+
+    gallery: [
+      {
+        id: 'modern-furniture-sale-item',
+        title: 'Modern Furniture Sale',
+        caption: 'Square retail promotion · A fine border frames the offer over a neutral sofa.',
+        imageUrl: '/assets/social-motion/modern-furniture-sale.webp',
+        assetFileName: 'modern-furniture-sale.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'goodhomes-mockup-item',
+        title: 'GoodHomes',
+        caption:
+          'Instagram post mockup · A warm collage brings a home bar, dining area and bedroom into one composition.',
+        imageUrl: '/assets/social-motion/goodhomes-mockup.webp',
+        assetFileName: 'goodhomes-mockup.webp',
+        aspectRatio: '3:4',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'Two independent interior compositions: Modern Furniture Sale (square retail offer layout) and a full GoodHomes Instagram post mockup frame.',
+  },
+
+  {
+    id: 'campus-jecrc-motion-collection',
+    slug: 'campus-jecrc-motion',
+    order: 11.97,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'JECRC University & JU Makerspace Club — Poster & Motion',
+    brandName: 'JECRC University · JU Makerspace Club',
+    subtitle: '04 Campus · Maker-X Bootcamp poster & two 9:16 vertical festival videos',
+    credit: 'JECRC University & JU Makerspace Club',
+    format: '1:1 Poster · Two 9:16 Vertical Motion Videos',
+    industry: 'Campus Technical Club & University Greetings',
+    mediaType: 'Poster & Vertical Motion Greetings (9:16)',
+    shortDescription:
+      'Maker-X Bootcamp robotics workshop poster paired with two vertical festival greetings: Gandhi Jayanti (5s, silent) and Happy Dussehra (11.6s, with audio).',
+    primaryCategoryLabel: 'Social Media Design & Motion · 04 Campus & Reels',
+    categories: [
+      'Graphic Design',
+      'Social Media Management',
+      'Instagram Creatives',
+      'Reels & Video Content',
+    ],
+    skills: ['Poster Design', 'Vertical Motion Greetings', 'Campus Visual Identity'],
+    role: 'Poster & Motion Designer',
+    tools: [],
+    yearLabel: 'Social Media Design & Motion',
+
+    coverImageUrl: '/assets/social-motion/maker-x-bootcamp.webp',
+    coverAssetFileName: 'maker-x-bootcamp.webp',
+    coverArtworkKey: 'campus-pulse-ai',
+    coverAlt:
+      'Maker-X Bootcamp robotics workshop poster featuring cobalt blue and yellow paint strokes, robots, and JECRC University and JU Makerspace Club emblems.',
+    aspectRatioHint: '1:1',
+    ctaLabel: 'Open Campus & Reels',
+
+    gallery: [
+      {
+        id: 'maker-x-bootcamp-item',
+        title: 'Maker-X Bootcamp',
+        caption:
+          'Robotics workshop poster · Blue and yellow brush strokes frame the robots and the event details.',
+        imageUrl: '/assets/social-motion/maker-x-bootcamp.webp',
+        assetFileName: 'maker-x-bootcamp.webp',
+        aspectRatio: '1:1',
+      },
+      {
+        id: 'gandhi-jayanti-poster-item',
+        title: 'Gandhi Jayanti — 5 seconds, vertical, silent',
+        caption:
+          'An illustrated walk toward a monument with a message about truth and peace.',
+        imageUrl: '/assets/social-motion/gandhi-jayanti-poster.webp',
+        assetFileName: 'gandhi-jayanti-poster.webp',
+        aspectRatio: '9:16',
+      },
+      {
+        id: 'dussehra-poster-item',
+        title: 'Happy Dussehra — 11.6 seconds, vertical, with audio',
+        caption: 'A red and orange composition reveals an archer silhouette.',
+        imageUrl: '/assets/social-motion/dussehra-poster.webp',
+        assetFileName: 'dussehra-poster.webp',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'Campus visual design and vertical greetings for JECRC University and JU Makerspace Club, uniting the past Maker-X Bootcamp poster with the Gandhi Jayanti and Happy Dussehra 9:16 motion reels.',
   },
 
   {

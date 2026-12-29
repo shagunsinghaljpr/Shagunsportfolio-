@@ -38,7 +38,8 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
   assert.equal(published.some((p) => p.slug === 'elite-hospitality'), false);
   assert.equal(published.some((p) => p.slug === 'six-brands-six-stories'), false);
   assert.equal(published.some((p) => p.slug === 'hangrr-india'), true);
-  assert.equal(published.some((p) => p.slug === 'lyef-meta-rebalance'), false);
+  assert.equal(published.some((p) => p.slug === 'lyef-meta-rebalance'), true);
+  assert.equal(published.some((p) => p.slug === 'multilingual-diwali-creative'), false);
   assert.deepEqual(
     published.map((p) => p.slug),
     [
@@ -66,6 +67,10 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'snackezy',
       'veda-treat',
       'house-of-aks',
+      'tell-a-tale-food',
+      'lyef-meta-rebalance',
+      'interiors-social-designs',
+      'campus-jecrc-motion',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -82,13 +87,13 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
 
   const restored = setProjectStatus(
     PROJECTS_REGISTRY,
-    'lyef-meta-rebalance',
+    'multilingual-diwali-creative',
     'published',
   );
   const restoredPublished = getPublishedProjects(restored);
   assert.deepEqual(
     restoredPublished.filter((p) => p.featured).map((p) => p.slug),
-    ['mobile-photography', 'image-editing', 'hangrr-india', 'lyef-meta-rebalance', 'meeoow-club', 'pranmaya'],
+    ['mobile-photography', 'image-editing', 'hangrr-india', 'meeoow-club', 'pranmaya'],
   );
 });
 
@@ -99,7 +104,6 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
 
   const preservedAssets = [
     // 5 Elite static images + 5 Elite videos + 1 PDF
-    '4(1).webp',
     '1(1).webp',
     '2.webp',
     '3.webp',
@@ -111,7 +115,7 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     '4.mp4',
     '5.mp4',
     'kurki-heritage-presentation.pdf',
-    // Pav Bhaji + Diwali + Moodboards + Reels + Concept Suite
+    // Pav Bhaji draft + Diwali + Moodboards + Reels + Concept Suite
     'ChatGPT Image Jul 14, 2025, 01_11_29 PM.webp',
     'Frohes Diwali.webp',
     '1.webp',
@@ -124,8 +128,8 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 35);
-  assert.equal(PROJECTS_REGISTRY.length, 45);
+  assert.equal(published.length, 39);
+  assert.equal(PROJECTS_REGISTRY.length, 48);
 
   for (const preservedFile of preservedAssets) {
     assert.ok(
@@ -185,8 +189,8 @@ test('multi-category filter returns unique cards without duplicates and search w
 
 test('paginateProjects slices cleanly across the published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 35);
-  assert.equal(pageOne.visibleItems.length, 35);
+  const pageOne = paginateProjects(published, 39);
+  assert.equal(pageOne.visibleItems.length, 39);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
@@ -214,6 +218,10 @@ test('paginateProjects slices cleanly across the published projects', () => {
       'snackezy',
       'veda-treat',
       'house-of-aks',
+      'tell-a-tale-food',
+      'lyef-meta-rebalance',
+      'interiors-social-designs',
+      'campus-jecrc-motion',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -232,7 +240,7 @@ test('paginateProjects slices cleanly across the published projects', () => {
 });
 
 test('getProjectNeighbors computes circular previous/next and overlapping related items safely', () => {
-  assert.deepEqual(getProjectNeighbors(getPublishedProjects(PROJECTS_REGISTRY), 'lyef-meta-rebalance'), {
+  assert.deepEqual(getProjectNeighbors(getPublishedProjects(PROJECTS_REGISTRY), 'multilingual-diwali-creative'), {
     current: null,
     previous: null,
     next: null,
@@ -296,14 +304,14 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 35);
-  assert.equal(counts['Social Media Management'], 27);
+  assert.equal(counts['All Projects'], 39);
+  assert.equal(counts['Social Media Management'], 31);
   assert.equal(counts['Image Editing'], 1);
   assert.equal(counts['Mobile Photography'], 1);
-  assert.equal(counts['Instagram Creatives'], 12);
-  assert.equal(counts['Digital Marketing'], 12);
-  assert.equal(counts['Reels & Video Content'], 13);
-  assert.equal(counts['Graphic Design'], 12);
+  assert.equal(counts['Instagram Creatives'], 16);
+  assert.equal(counts['Digital Marketing'], 13);
+  assert.equal(counts['Reels & Video Content'], 14);
+  assert.equal(counts['Graphic Design'], 16);
   assert.equal(counts['Branding & Art Direction'], 10);
   assert.equal(counts['Web Development'], 1);
   assert.equal(counts['Full Stack Development'], 1);

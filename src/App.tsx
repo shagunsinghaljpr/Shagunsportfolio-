@@ -944,6 +944,7 @@ export default function App() {
           allPublishedProjects={publishedProjects}
           initialSection={caseStudyTarget.section}
           initialSlide={caseStudyTarget.slide}
+          initialVideoSlug={activeVideoSlug}
           onBackToProjects={handleBackToProjects}
           onBackToSocialMedia={handleBackToSocialMedia}
           onSelectProject={handleOpenCaseStudy}
