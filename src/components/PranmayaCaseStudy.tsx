@@ -104,7 +104,7 @@ export function PranmayaCaseStudy({
   return (
     <div className="animate-case-study-enter min-h-screen bg-[#F7EFE2] text-[#422515]">
       {/* Top Action Bar */}
-      <div className="sticky top-0 z-30 border-b border-[#A3713E]/35 bg-[#FBF6EE]/95 backdrop-blur-sm">
+      <div className="sticky top-[64px] z-30 border-b border-[#A3713E]/35 bg-[#FBF6EE]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-8">
           <button
             type="button"

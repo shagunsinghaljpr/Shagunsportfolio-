@@ -112,43 +112,45 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: Hero identity & primary CTAs */}
           <div className="order-1 lg:col-span-6">
-            <p className="text-sm font-semibold tracking-wide text-[#5C3924]">
-              01 · Cover · {PORTFOLIO_DATA.brand.locationFull}
-            </p>
+            <div className="animate-hero-enter">
+              <p className="text-sm font-semibold tracking-wide text-[#5C3924]">
+                01 · Cover · {PORTFOLIO_DATA.brand.locationFull}
+              </p>
 
-            <h1
-              id="hero-heading"
-              className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#3A1014] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-            >
-              {PORTFOLIO_DATA.brand.name}
-            </h1>
-
-            <p className="mt-3 text-lg sm:text-xl font-semibold text-[#3A1014]">
-              {PORTFOLIO_DATA.brand.role}
-            </p>
-
-            {/* Fixed-height specialisation container (zero layout jump during crossfade) */}
-            <div className="mt-1.5 min-h-[1.75rem] flex items-center text-sm sm:text-base font-medium text-[#5C3924]">
-              <span className="mr-2 text-[#A3713E]" aria-hidden="true">
-                ·
-              </span>
-              <span
-                key={currentRole}
-                className="animate-specialisation-swap inline-block"
+              <h1
+                id="hero-heading"
+                className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#3A1014] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
               >
-                {currentRole}
-              </span>
+                {PORTFOLIO_DATA.brand.name}
+              </h1>
+
+              <p className="mt-3 text-lg sm:text-xl font-semibold text-[#3A1014]">
+                {PORTFOLIO_DATA.brand.role}
+              </p>
+
+              {/* Fixed-height specialisation container (zero layout jump during crossfade) */}
+              <div className="mt-1.5 min-h-[1.75rem] flex items-center text-sm sm:text-base font-medium text-[#5C3924]">
+                <span className="mr-2 text-[#A3713E]" aria-hidden="true">
+                  ·
+                </span>
+                <span
+                  key={currentRole}
+                  className="animate-specialisation-swap inline-block"
+                >
+                  {currentRole}
+                </span>
+              </div>
+
+              <div className="editorial-rule my-6 w-24" aria-hidden="true" />
+
+              <blockquote className="font-serif text-2xl sm:text-[1.75rem] leading-snug text-[#3A1014]">
+                “{PORTFOLIO_DATA.brand.heroQuoteLead}{' '}
+                <em className="italic font-medium text-[#422515]">
+                  {PORTFOLIO_DATA.brand.heroQuoteItalic}
+                </em>
+                ”
+              </blockquote>
             </div>
-
-            <div className="editorial-rule my-6 w-24" aria-hidden="true" />
-
-            <blockquote className="font-serif text-2xl sm:text-[1.75rem] leading-snug text-[#3A1014]">
-              “{PORTFOLIO_DATA.brand.heroQuoteLead}{' '}
-              <em className="italic font-medium text-[#422515]">
-                {PORTFOLIO_DATA.brand.heroQuoteItalic}
-              </em>
-              ”
-            </blockquote>
 
             {/* Primary Actions: work immediately even before 3D loads (Motion #17) */}
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">

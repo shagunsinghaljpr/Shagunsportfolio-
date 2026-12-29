@@ -46,12 +46,8 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'mobile-photography',
       'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
-      'hunky-dory',
       'hangrr-india',
-      'the-kurki-heritage',
       'the-elites',
-      'darbar',
-      'swarn-mahal',
       'hair-masters-salon',
       'vilasa-jaipur',
       'zero-wood-homes',
@@ -71,6 +67,13 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'lyef-meta-rebalance',
       'interiors-social-designs',
       'campus-jecrc-motion',
+      'the-world-speaks-more-than-english',
+      'spa-and-wellness-trifold-brochure',
+      'frosted-edge-march-2025',
+      'maaza-mango-in-motion',
+      'adobe-illustrator-portfolio',
+      'nugget-jewels-coreldraw-portfolio',
+      'adobe-photoshop-portfolio',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -82,6 +85,10 @@ test('getPublishedProjects hides draft entries and prioritizes top 3 featured wo
       'shanti',
       'koashee-by-shubhitaa',
       'amit-aggarwal',
+      'hunky-dory',
+      'the-kurki-heritage',
+      'darbar',
+      'swarn-mahal',
     ],
   );
 
@@ -128,8 +135,8 @@ test('all preserved assets remain mapped in raw registry while unpublished asset
     'aurelle_fashion_editorial_1798264028891.jpg',
   ];
 
-  assert.equal(published.length, 39);
-  assert.equal(PROJECTS_REGISTRY.length, 48);
+  assert.equal(published.length, 46);
+  assert.equal(PROJECTS_REGISTRY.length, 55);
 
   for (const preservedFile of preservedAssets) {
     assert.ok(
@@ -189,20 +196,16 @@ test('multi-category filter returns unique cards without duplicates and search w
 
 test('paginateProjects slices cleanly across the published projects', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const pageOne = paginateProjects(published, 39);
-  assert.equal(pageOne.visibleItems.length, 39);
+  const pageOne = paginateProjects(published, 46);
+  assert.equal(pageOne.visibleItems.length, 46);
   assert.deepEqual(
     pageOne.visibleItems.map((p) => p.slug),
     [
       'mobile-photography',
       'image-editing',
       'the-beige-edit-2025-aesthetic-shift',
-      'hunky-dory',
       'hangrr-india',
-      'the-kurki-heritage',
       'the-elites',
-      'darbar',
-      'swarn-mahal',
       'hair-masters-salon',
       'vilasa-jaipur',
       'zero-wood-homes',
@@ -222,6 +225,13 @@ test('paginateProjects slices cleanly across the published projects', () => {
       'lyef-meta-rebalance',
       'interiors-social-designs',
       'campus-jecrc-motion',
+      'the-world-speaks-more-than-english',
+      'spa-and-wellness-trifold-brochure',
+      'frosted-edge-march-2025',
+      'maaza-mango-in-motion',
+      'adobe-illustrator-portfolio',
+      'nugget-jewels-coreldraw-portfolio',
+      'adobe-photoshop-portfolio',
       'dinner-light',
       'the-roast-room',
       'home-craves-menu',
@@ -233,10 +243,32 @@ test('paginateProjects slices cleanly across the published projects', () => {
       'shanti',
       'koashee-by-shubhitaa',
       'amit-aggarwal',
+      'hunky-dory',
+      'the-kurki-heritage',
+      'darbar',
+      'swarn-mahal',
     ],
   );
   assert.equal(pageOne.hasMore, false);
   assert.equal(pageOne.remainingCount, 0);
+
+  // Confirm pagination before the end holds trailing four off page 1
+  const truncated = paginateProjects(published, 12);
+  assert.equal(truncated.visibleItems.some((p) => p.slug === 'swarn-mahal'), false);
+  assert.equal(truncated.visibleItems.some((p) => p.slug === 'hunky-dory'), false);
+
+  // Confirm filtered lists keep matching trailing items last in exact order
+  const smm = filterAndSearchProjects(published, {
+    category: 'Social Media Management',
+    query: '',
+  });
+  const smmTrailing = smm
+    .map((p) => p.slug)
+    .filter((slug) =>
+      ['hunky-dory', 'the-kurki-heritage', 'darbar', 'swarn-mahal'].includes(slug),
+    );
+  assert.deepEqual(smmTrailing, ['hunky-dory', 'the-kurki-heritage', 'darbar', 'swarn-mahal']);
+  assert.deepEqual(smm.slice(-smmTrailing.length).map((p) => p.slug), smmTrailing);
 });
 
 test('getProjectNeighbors computes circular previous/next and overlapping related items safely', () => {
@@ -253,7 +285,7 @@ test('getProjectNeighbors computes circular previous/next and overlapping relate
 
   assert.equal(firstSlug, 'mobile-photography');
   assert.equal(neighbors.current?.slug, firstSlug);
-  assert.equal(neighbors.previous?.slug, 'amit-aggarwal');
+  assert.equal(neighbors.previous?.slug, 'swarn-mahal');
   assert.equal(neighbors.next?.slug, 'image-editing');
   assert.equal(neighbors.related.length, 3);
 });
@@ -304,14 +336,14 @@ test('registry management operations add, publish/draft, feature, reorder, and r
 test('getCategoryCounts dynamically reflects published counts and hides empty categories', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
   const counts = getCategoryCounts(published, PROJECT_CATEGORIES);
-  assert.equal(counts['All Projects'], 39);
-  assert.equal(counts['Social Media Management'], 31);
+  assert.equal(counts['All Projects'], 46);
+  assert.equal(counts['Social Media Management'], 32);
   assert.equal(counts['Image Editing'], 1);
   assert.equal(counts['Mobile Photography'], 1);
-  assert.equal(counts['Instagram Creatives'], 16);
+  assert.equal(counts['Instagram Creatives'], 17);
   assert.equal(counts['Digital Marketing'], 13);
-  assert.equal(counts['Reels & Video Content'], 14);
-  assert.equal(counts['Graphic Design'], 16);
+  assert.equal(counts['Reels & Video Content'], 15);
+  assert.equal(counts['Graphic Design'], 23);
   assert.equal(counts['Branding & Art Direction'], 10);
   assert.equal(counts['Web Development'], 1);
   assert.equal(counts['Full Stack Development'], 1);

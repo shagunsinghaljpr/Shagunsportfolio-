@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { AboutSkillsTools } from './components/AboutSkillsTools';
 import { AuranaCaseStudyView } from './components/AuranaCaseStudyView';
 import { BlogPreviewSection } from './components/BlogPreviewSection';
@@ -106,12 +107,40 @@ export default function App() {
     initialRoute.kind === 'home' ? mapHashToNavKey(initialRoute.hashSection) : 'cover',
   );
 
+  const [activeTransitionSlug, setActiveTransitionSlug] = useState<string | null>(null);
+  const transitionTimerRef = useRef<number | null>(null);
   const savedScrollYRef = useRef<number>(0);
   const returnFocusElementRef = useRef<HTMLElement | null>(null);
+  const returnFocusSlugRef = useRef<string | null>(null);
   const pendingScrollRestoreRef = useRef<'saved' | 'projects' | null>(null);
   const pendingSectionScrollRef = useRef<string | null>(
     initialRoute.kind === 'home' ? initialRoute.hashSection : null,
   );
+
+  const runViewTransition = useCallback((update: () => void) => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      update();
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    if (reduced || typeof docWithVT.startViewTransition !== 'function') {
+      update();
+      return;
+    }
+    try {
+      const transition = docWithVT.startViewTransition(() => {
+        flushSync(update);
+      });
+      transition.finished.catch(() => {
+        // Ignore aborted transition promises cleanly
+      });
+    } catch {
+      update();
+    }
+  }, []);
 
   const activeProject = useMemo(
     () =>
@@ -300,7 +329,15 @@ export default function App() {
           block: 'start',
         });
       }
-      returnFocusElementRef.current?.focus({ preventScroll: true });
+      const focusTarget =
+        returnFocusElementRef.current && returnFocusElementRef.current.isConnected
+          ? returnFocusElementRef.current
+          : returnFocusSlugRef.current
+            ? (document.querySelector(
+                `[data-project-slug="${CSS.escape(returnFocusSlugRef.current)}"] button, [data-project-slug="${CSS.escape(returnFocusSlugRef.current)}"] a`,
+              ) as HTMLElement | null)
+            : null;
+      focusTarget?.focus({ preventScroll: true });
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -432,6 +469,9 @@ export default function App() {
       }
       if (scrollAnimRafRef.current !== null) {
         window.cancelAnimationFrame(scrollAnimRafRef.current);
+      }
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
       }
     };
   }, []);
@@ -637,6 +677,7 @@ export default function App() {
       if (typeof window !== 'undefined') {
         if (!activeProjectSlug && isHomepageRendered) {
           savedScrollYRef.current = window.scrollY;
+          returnFocusSlugRef.current = slug;
           if (document.activeElement instanceof HTMLElement) {
             returnFocusElementRef.current = document.activeElement;
           }
@@ -661,16 +702,28 @@ export default function App() {
         );
       }
 
-      setIsBlogRoute(false);
-      setActiveBlogSlug(null);
-      setActiveConceptSlug(null);
-      setCaseStudyTarget({ section: nextSection, slide: nextSlide });
-      setActiveVideoSlug(nextVideo);
-      setActivePhotoId(nextPhoto);
-      setActiveProjectHash(nextHash);
-      setActiveProjectSlug(slug);
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      setActiveTransitionSlug(slug);
+      runViewTransition(() => {
+        setIsBlogRoute(false);
+        setActiveBlogSlug(null);
+        setActiveConceptSlug(null);
+        setCaseStudyTarget({ section: nextSection, slide: nextSlide });
+        setActiveVideoSlug(nextVideo);
+        setActivePhotoId(nextPhoto);
+        setActiveProjectHash(nextHash);
+        setActiveProjectSlug(slug);
+      });
+      if (typeof window !== 'undefined') {
+        transitionTimerRef.current = window.setTimeout(() => {
+          setActiveTransitionSlug(null);
+          transitionTimerRef.current = null;
+        }, 500);
+      }
     },
-    [activeProjectSlug, isHomepageRendered],
+    [activeProjectSlug, isHomepageRendered, runViewTransition],
   );
 
   const handleSelectBrandVideo = useCallback((brandSlug: string, videoSlug: string) => {
@@ -710,21 +763,36 @@ export default function App() {
         buildHomeSectionUrl('section-projects'),
       );
     }
+    const returningSlug = activeProjectSlug ?? returnFocusSlugRef.current;
     scrollSpyLockUntilRef.current = Date.now() + 800;
     setActiveHomeNavKey('projects');
     pendingScrollRestoreRef.current = savedScrollYRef.current > 0 ? 'saved' : 'projects';
-    setActiveCategory((prev) =>
-      prev === 'Mobile Photography' || prev === 'Image Editing' ? 'All Projects' : prev,
-    );
-    setIsBlogRoute(false);
-    setActiveBlogSlug(null);
-    setActiveProjectSlug(null);
-    setActiveVideoSlug(null);
-    setActivePhotoId(null);
-    setActiveProjectHash(null);
-    setActiveConceptSlug(null);
-    setCaseStudyTarget({ section: null, slide: 1 });
-  }, []);
+    if (returningSlug) {
+      setActiveTransitionSlug(returningSlug);
+    }
+    runViewTransition(() => {
+      setActiveCategory((prev) =>
+        prev === 'Mobile Photography' || prev === 'Image Editing' ? 'All Projects' : prev,
+      );
+      setIsBlogRoute(false);
+      setActiveBlogSlug(null);
+      setActiveProjectSlug(null);
+      setActiveVideoSlug(null);
+      setActivePhotoId(null);
+      setActiveProjectHash(null);
+      setActiveConceptSlug(null);
+      setCaseStudyTarget({ section: null, slide: 1 });
+    });
+    if (typeof window !== 'undefined') {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      transitionTimerRef.current = window.setTimeout(() => {
+        setActiveTransitionSlug(null);
+        transitionTimerRef.current = null;
+      }, 500);
+    }
+  }, [activeProjectSlug, runViewTransition]);
 
   const handleBackToSocialMedia = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -736,18 +804,20 @@ export default function App() {
     }
     scrollSpyLockUntilRef.current = Date.now() + 800;
     setActiveHomeNavKey('projects');
-    setActiveCategory('Social Media Management');
-    setSearchQuery('');
     pendingScrollRestoreRef.current = 'projects';
-    setIsBlogRoute(false);
-    setActiveBlogSlug(null);
-    setActiveProjectSlug(null);
-    setActiveVideoSlug(null);
-    setActivePhotoId(null);
-    setActiveProjectHash(null);
-    setActiveConceptSlug(null);
-    setCaseStudyTarget({ section: null, slide: 1 });
-  }, []);
+    runViewTransition(() => {
+      setActiveCategory('Social Media Management');
+      setSearchQuery('');
+      setIsBlogRoute(false);
+      setActiveBlogSlug(null);
+      setActiveProjectSlug(null);
+      setActiveVideoSlug(null);
+      setActivePhotoId(null);
+      setActiveProjectHash(null);
+      setActiveConceptSlug(null);
+      setCaseStudyTarget({ section: null, slide: 1 });
+    });
+  }, [runViewTransition]);
 
   const handleOpenConcept = useCallback(
     (conceptSlug: string) => {
@@ -981,19 +1051,24 @@ export default function App() {
           searchQuery={searchQuery}
           visibleCount={visibleCount}
           onCategoryChange={(cat) => {
-            setActiveCategory(cat);
-            setVisibleCount(publishedProjects.length);
+            runViewTransition(() => {
+              setActiveCategory(cat);
+              setVisibleCount(publishedProjects.length);
+            });
           }}
           onSearchChange={setSearchQuery}
           onLoadMore={() => setVisibleCount((prev) => prev + 6)}
           onResetAll={() => {
-            setActiveCategory('All Projects');
-            setSearchQuery('');
-            setVisibleCount(publishedProjects.length);
+            runViewTransition(() => {
+              setActiveCategory('All Projects');
+              setSearchQuery('');
+              setVisibleCount(publishedProjects.length);
+            });
           }}
           onOpenCaseStudy={handleOpenCaseStudy}
           onOpenConcept={handleOpenConcept}
           onLetsWorkTogether={handleLetsWorkTogether}
+          activeTransitionSlug={activeTransitionSlug}
         />
         <WorkShowcase />
         <StrategyAndReporting

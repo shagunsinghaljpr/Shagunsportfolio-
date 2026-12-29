@@ -6,14 +6,39 @@ import type {
 } from '../data/projectTemplates';
 
 /**
+ * Projects pinned to the end of My Projects in exact order, with Swarn Mahal last.
+ * Applied before pagination and preserved inside every filtered category view.
+ */
+export const TRAILING_PROJECT_SLUGS = [
+  'hunky-dory',
+  'the-kurki-heritage',
+  'darbar',
+  'swarn-mahal',
+] as const;
+
+const TRAILING_SLUG_RANK = new Map<string, number>(
+  TRAILING_PROJECT_SLUGS.map((slug, index) => [slug, index]),
+);
+
+/**
  * Returns only published projects ordered consistently by `order` ascending
- * (with featured items prioritized cleanly ahead when orders tie).
+ * (with featured items prioritized cleanly ahead when orders tie), while
+ * placing the four trailing projects last in exact configured order.
  */
 export function getPublishedProjects(projects: readonly ProjectCaseStudy[]): ProjectCaseStudy[] {
   return projects
     .filter((project) => project.publishStatus === 'published')
     .slice()
-    .sort((a, b) => a.order - b.order || Number(b.featured) - Number(a.featured));
+    .sort((a, b) => {
+      const aTrail = TRAILING_SLUG_RANK.get(a.slug) ?? -1;
+      const bTrail = TRAILING_SLUG_RANK.get(b.slug) ?? -1;
+      if (aTrail !== bTrail) {
+        if (aTrail === -1) return -1;
+        if (bTrail === -1) return 1;
+        return aTrail - bTrail;
+      }
+      return a.order - b.order || Number(b.featured) - Number(a.featured);
+    });
 }
 
 /**

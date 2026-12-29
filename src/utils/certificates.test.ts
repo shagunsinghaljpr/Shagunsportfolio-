@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   CERTIFICATES_REGISTRY,
   filterCertificatesByCategory,
+  getActiveCertifications,
   getAvailableCertificateCategories,
+  HIDDEN_CERTIFICATE_REASONS,
 } from '../data/certificatesData';
 import { PROJECTS_REGISTRY } from '../data/projectsData';
 import {
@@ -47,6 +49,7 @@ test('findProjectsForSkill matches interactive skills to published portfolio cas
       'zero-wood-homes',
       'aurana-luxury-beauty',
       'meeoow-club',
+      'adobe-photoshop-portfolio',
     ],
   );
 
@@ -85,4 +88,24 @@ test('certificates helpers omit empty categories and avoid fabricated credential
   assert.equal(pastCerts.length, 9);
   assert.ok(pastCerts.some((c) => c.issuer === 'HubSpot Academy'));
   assert.ok(pastCerts.some((c) => c.issuer === 'Semrush Academy'));
+});
+
+test('getActiveCertifications returns only valid non-duplicate credentials while preserving all 23 source records', () => {
+  assert.equal(CERTIFICATES_REGISTRY.length, 23);
+  const active = getActiveCertifications(CERTIFICATES_REGISTRY);
+  assert.deepEqual(
+    active.map((c) => c.id),
+    [
+      'tgc-graphic-pro-digital-marketing',
+      'business-analytics-excel-simplilearn',
+      'bachelor-computer-applications',
+      'mca-mern-specialization',
+    ],
+  );
+  assert.equal(Object.keys(HIDDEN_CERTIFICATE_REASONS).length, 19);
+  assert.equal(active.length + Object.keys(HIDDEN_CERTIFICATE_REASONS).length, 23);
+  for (const cert of active) {
+    assert.equal(cert.isPast ?? false, false);
+    assert.notEqual(cert.status, 'expired');
+  }
 });

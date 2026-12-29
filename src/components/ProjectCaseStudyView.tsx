@@ -49,6 +49,10 @@ import { VedaTreatCaseStudy } from './VedaTreatCaseStudy';
 import { HouseOfAksCaseStudy } from './HouseOfAksCaseStudy';
 import { SocialMediaDesignMotionCaseStudy } from './SocialMediaDesignMotionCaseStudy';
 import type { SocialMotionProjectSlug } from '../data/socialMediaDesignMotionData';
+import { EditorialFourProjectsView } from './EditorialFourProjectsView';
+import { EDITORIAL_FOUR_SLUGS, type EditorialFourSlug } from '../data/editorialFourProjectsData';
+import { SoftwarePdfPortfolioView } from './SoftwarePdfPortfolioView';
+import { getSoftwarePdfPortfolioBySlug } from '../data/softwarePdfPortfoliosData';
 
 const SOCIAL_MOTION_SLUGS = new Set<SocialMotionProjectSlug>([
   'tell-a-tale-food',
@@ -274,6 +278,27 @@ export function ProjectCaseStudyView({
         projectSlug={project.slug as SocialMotionProjectSlug}
         initialVideoSlug={initialVideoSlug}
         onSelectProject={onSelectProject}
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  if (EDITORIAL_FOUR_SLUGS.has(project.slug as EditorialFourSlug)) {
+    return (
+      <EditorialFourProjectsView
+        projectSlug={project.slug as EditorialFourSlug}
+        onBackToProjects={onBackToProjects}
+        onLetsWorkTogether={onLetsWorkTogether}
+      />
+    );
+  }
+
+  const softwarePdfPortfolio = getSoftwarePdfPortfolioBySlug(project.slug);
+  if (softwarePdfPortfolio) {
+    return (
+      <SoftwarePdfPortfolioView
+        portfolio={softwarePdfPortfolio}
         onBackToProjects={onBackToProjects}
         onLetsWorkTogether={onLetsWorkTogether}
       />
@@ -587,12 +612,16 @@ export function ProjectCaseStudyView({
             ) && (
               <div className="lg:col-span-6">
                 {project.aspectRatioHint === '4:5' ? (
-                  <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[#A3713E]/50 bg-[#3A1014] shadow-md">
+                  <div
+                    style={{ viewTransitionName: 'active-project-cover' }}
+                    className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[#B79E8C]/70 bg-[#3B2A24] shadow-md"
+                  >
                     <ProjectCoverMedia project={project} eager />
                   </div>
                 ) : (
                   <div
-                    className={`aspect-[4/3] overflow-hidden border border-[#A3713E]/50 bg-[#EFE0C9] shadow-md ${
+                    style={{ viewTransitionName: 'active-project-cover' }}
+                    className={`aspect-[4/3] overflow-hidden border border-[#B79E8C]/70 bg-[#F7F3EE] shadow-md ${
                       project.festiveLightReveal ? 'festive-diwali-aura' : ''
                     }`}
                   >
@@ -995,31 +1024,61 @@ export function ProjectCaseStudyView({
                 </div>
 
                 {gallery.length > 1 && (
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGalleryDirection('prev');
-                        setGalleryIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
-                      }}
-                      aria-label="Previous gallery frame"
-                      className="btn-press inline-flex min-h-[44px] items-center gap-1 border border-[#3A1014]/35 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                  <div className="space-y-4">
+                    <div
+                      role="tablist"
+                      aria-label="Gallery slides"
+                      className="flex flex-wrap items-center gap-1.5"
                     >
-                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                      <span>Prev</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGalleryDirection('next');
-                        setGalleryIndex((prev) => (prev + 1) % gallery.length);
-                      }}
-                      aria-label="Next gallery frame"
-                      className="btn-press inline-flex min-h-[44px] items-center gap-1 border border-[#3A1014]/35 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
-                    >
-                      <span>Next</span>
-                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                      {gallery.map((item, idx) => {
+                        const isActive = idx === galleryIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-label={`View slide ${idx + 1}: ${item.title}`}
+                            onClick={() => {
+                              setGalleryDirection(idx >= galleryIndex ? 'next' : 'prev');
+                              setGalleryIndex(idx);
+                            }}
+                            className={`h-2 rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] ${
+                              isActive
+                                ? 'w-7 bg-[#5B0F1A]'
+                                : 'w-2 bg-[#B79E8C]/70 hover:bg-[#6B4E42]'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGalleryDirection('prev');
+                          setGalleryIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
+                        }}
+                        aria-label="Previous gallery frame"
+                        className="btn-press inline-flex min-h-[44px] items-center gap-1 border border-[#3A1014]/35 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                        <span>Prev</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGalleryDirection('next');
+                          setGalleryIndex((prev) => (prev + 1) % gallery.length);
+                        }}
+                        aria-label="Next gallery frame"
+                        className="btn-press inline-flex min-h-[44px] items-center gap-1 border border-[#3A1014]/35 bg-[#F7EFE2] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                      >
+                        <span>Next</span>
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

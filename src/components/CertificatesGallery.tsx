@@ -5,43 +5,33 @@ import {
   Download,
   ExternalLink,
   Eye,
-  GraduationCap,
   X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
 import {
   CERTIFICATES_REGISTRY,
-  filterCertificatesByCategory,
-  getAvailableCertificateCategories,
-  type CertificateCategory,
+  getActiveCertifications,
   type CertificateEntry,
 } from '../data/certificatesData';
-import { EDUCATION_RECORDS } from '../data/skillsToolsData';
 import { resolveUploadedAsset } from '../utils/uploadedAssets';
 
 /**
- * Section 15: Education, Certifications & Achievements
- * Features interactive category filters, certificate artwork resolution from
- * `src/assets/uploads/`, zoomable modal preview, Escape key close, and
- * full focus restoration (Motion #16).
+ * Unified Certifications section.
+ * Displays one "Certifications" heading and one responsive grid of relevant,
+ * non-expired, non-duplicate credentials with a zoomable modal viewer, Escape
+ * close, and focus restoration. All 23 source records remain preserved in
+ * `src/data/certificatesData.ts`.
  */
 export function CertificatesGallery() {
-  const [activeCategory, setActiveCategory] =
-    useState<CertificateCategory>('All Credentials');
   const [selectedCert, setSelectedCert] = useState<CertificateEntry | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  const availableCategories = useMemo(
-    () => getAvailableCertificateCategories(CERTIFICATES_REGISTRY),
+  const activeCertifications = useMemo(
+    () => getActiveCertifications(CERTIFICATES_REGISTRY),
     [],
-  );
-
-  const filteredCerts = useMemo(
-    () => filterCertificatesByCategory(CERTIFICATES_REGISTRY, activeCategory),
-    [activeCategory],
   );
 
   const openModal = (cert: CertificateEntry, triggerEl: HTMLButtonElement) => {
@@ -72,78 +62,26 @@ export function CertificatesGallery() {
   }, [selectedCert]);
 
   return (
-    <div id="section-education-certifications" className="mt-14 border-t border-[#A3713E]/35 pt-12">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide text-[#5C3924]">
-            <GraduationCap className="h-4 w-4 text-[#A3713E]" aria-hidden="true" />
-            <span>Education &amp; Certifications</span>
-          </p>
-          <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#3A1014]">
-            Academic foundations &amp; verified credentials
-          </h3>
-        </div>
-        <p className="text-xs font-medium text-[#5C3924]">
-          Original certificate scans mount automatically once added to workspace uploads
+    <section
+      id="section-education-certifications"
+      aria-labelledby="certifications-heading"
+      className="mt-14 border-t border-[#B79E8C]/45 pt-12"
+    >
+      <div className="max-w-2xl">
+        <h3
+          id="certifications-heading"
+          className="font-serif text-3xl font-semibold tracking-tight text-[#5B0F1A] sm:text-4xl"
+        >
+          Certifications
+        </h3>
+        <p className="mt-2 font-sans text-sm leading-relaxed text-[#6B4E42]">
+          Relevant credentials and formal qualifications in design, digital marketing,
+          analytics, and computer applications.
         </p>
       </div>
 
-      {/* Education Strip */}
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {EDUCATION_RECORDS.map((edu) => (
-          <article
-            key={edu.id}
-            className="border border-[#A3713E]/35 bg-[#F7EFE2] p-5"
-          >
-            <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-              <span className="text-[#5C3924]">{edu.location}</span>
-              <span
-                className={
-                  edu.status === 'Currently Pursuing'
-                    ? 'bg-[#3A1014] px-2 py-0.5 text-[11px] text-[#E7CBA4]'
-                    : 'text-[#3A1014]'
-                }
-              >
-                {edu.status}
-              </span>
-            </div>
-            <h4 className="mt-2 font-serif text-lg font-semibold text-[#3A1014]">
-              {edu.degree}
-            </h4>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#422515]">{edu.focus}</p>
-          </article>
-        ))}
-      </div>
-
-      {/* Certificate Filter Buttons */}
-      <div
-        role="group"
-        aria-label="Filter certifications by discipline"
-        className="mt-8 flex flex-wrap gap-2"
-      >
-        {availableCategories.map((category) => {
-          const active = activeCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setActiveCategory(category)}
-              className={`btn-press min-h-[38px] border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                active
-                  ? 'border-[#3A1014] bg-[#3A1014] text-[#E7CBA4]'
-                  : 'border-[#A3713E]/40 bg-[#F7EFE2] text-[#422515] hover:border-[#3A1014]'
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Certificates Lists grouped by section */}
-      {(() => {
-        const renderCertCard = (cert: CertificateEntry) => {
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {activeCertifications.map((cert) => {
           const resolved = resolveUploadedAsset(cert.assetFileName);
           const isPdf = cert.assetFileName?.toLowerCase().endsWith('.pdf');
           const hasImagePreview = Boolean(resolved.url && !isPdf);
@@ -151,11 +89,11 @@ export function CertificatesGallery() {
           return (
             <article
               key={cert.id}
-              className="project-card-frame flex flex-col justify-between border border-[#A3713E]/40 bg-[#F7EFE2]"
+              className="flex flex-col justify-between border border-[#B79E8C]/55 bg-[#F7F3EE] shadow-[0_6px_18px_-12px_rgba(59,42,36,0.28)] transition-colors hover:border-[#5B0F1A]/55"
             >
               <div>
-                {/* Credential Thumbnail */}
-                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#A3713E]/30 bg-[#EFE0C9] p-4">
+                {/* Credential Artwork or Clean Title-Only Plate */}
+                <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-[#B79E8C]/45 bg-[#EFE8DF] p-4">
                   {hasImagePreview && resolved.url ? (
                     <img
                       src={resolved.url}
@@ -164,50 +102,44 @@ export function CertificatesGallery() {
                       className="h-full w-full object-contain"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center border border-[#A3713E]/45 bg-[#3A1014] p-4 text-center text-[#E7CBA4]">
-                      <Award className="h-7 w-7 text-[#A3713E]" aria-hidden="true" />
-                      <p className="mt-2 font-serif text-base font-semibold leading-snug">
+                    <div className="flex h-full w-full flex-col items-center justify-center border border-[#B79E8C]/50 bg-[#5B0F1A] px-6 py-5 text-center text-[#F7F3EE]">
+                      <Award className="h-6 w-6 text-[#E7CBA4]" aria-hidden="true" />
+                      <p className="mt-3 max-w-sm font-serif text-lg font-semibold leading-snug sm:text-xl">
                         {cert.title}
                       </p>
-                      <p className="mt-1 text-[11px] text-[#E7CBA4]/80">
-                        {isPdf ? 'Official PDF Credential' : 'Credential Scan Slot Prepared'}
+                      <p className="mt-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#E7CBA4]">
+                        {cert.completionDate}
                       </p>
                     </div>
                   )}
-                  {cert.isPast && (
-                    <span className="absolute top-3 right-3 rounded border border-[#3A1014]/40 bg-[#3A1014] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#E7CBA4] shadow">
-                      Expired
-                    </span>
-                  )}
                 </div>
 
-                <div className="p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#5C3924]">
-                    <span>{cert.category}</span>
-                    <span className={cert.isPast ? 'text-[#8C4A32]' : ''}>{cert.completionDate}</span>
+                <div className="p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B4E42]">
+                    <span>{cert.issuer}</span>
+                    <span className="normal-case tracking-normal text-[#3B2A24]">
+                      {cert.completionDate}
+                    </span>
                   </div>
-                  <h4 className="mt-1.5 font-serif text-xl font-semibold text-[#3A1014]">
+                  <h4 className="mt-2 font-serif text-xl font-semibold leading-snug text-[#5B0F1A]">
                     {cert.title}
                   </h4>
-                  <p className="mt-0.5 text-xs font-medium text-[#5C3924]">{cert.issuer}</p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#422515]">{cert.summary}</p>
-                  <p className="mt-3 text-[11px] font-medium text-[#5C3924]">
-                    <strong className="text-[#3A1014]">Skills: </strong>
-                    {cert.skills.join(' · ')}
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-[#3B2A24] sm:text-sm">
+                    {cert.summary}
                   </p>
                   {cert.credentialId && (
-                    <p className="mt-1 font-mono text-[11px] text-[#5C3924]">
-                      ID: {cert.credentialId}
+                    <p className="mt-3 font-mono text-[11px] text-[#6B4E42]">
+                      Credential ID: {cert.credentialId}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 border-t border-[#A3713E]/25 px-5 py-3.5">
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#B79E8C]/35 px-5 py-3.5 sm:px-6">
                 <button
                   type="button"
                   onClick={(e) => openModal(cert, e.currentTarget)}
-                  className="btn-press inline-flex min-h-[40px] items-center gap-1.5 bg-[#3A1014] px-3.5 py-2 text-xs font-semibold text-[#E7CBA4] hover:bg-[#4E181D] transition-colors"
+                  className="btn-press inline-flex min-h-[40px] items-center gap-1.5 bg-[#5B0F1A] px-4 py-2 font-sans text-xs font-semibold text-[#F7F3EE] transition-colors hover:bg-[#3B2A24]"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>View Certificate</span>
@@ -217,7 +149,7 @@ export function CertificatesGallery() {
                   <a
                     href={resolved.url}
                     download
-                    className="inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-3.5 py-2 font-sans text-xs font-semibold text-[#5B0F1A] transition-colors hover:bg-[#EFE8DF]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Download</span>
@@ -229,7 +161,7 @@ export function CertificatesGallery() {
                     href={cert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-3.5 py-2 font-sans text-xs font-semibold text-[#5B0F1A] transition-colors hover:bg-[#EFE8DF]"
                   >
                     <span>Verify</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -238,61 +170,10 @@ export function CertificatesGallery() {
               </div>
             </article>
           );
-        };
+        })}
+      </div>
 
-        const groupOrder = [
-          'Professional Learning',
-          'Publications',
-          'Open Mic',
-          'Academic Quizzes',
-          'National Initiatives',
-          'Past certifications',
-        ];
-
-        const groupDescriptions: Record<string, string> = {
-          'Professional Learning': 'Advanced diplomas and professional training certificates earned by Shagun Singhal.',
-          'Publications': 'Anthology contributions and published literary works featuring Shagun Singhal as a contributing writer.',
-          'Open Mic': 'Certificates of participation and performance recognition from open mic events.',
-          'Academic Quizzes': 'Participation certificates in institutional knowledge quizzes and awareness campaigns.',
-          'National Initiatives': 'Recognition and participation in government-led national campaigns and initiatives.',
-          'Past certifications': 'Historical professional credentials from HubSpot Academy and Semrush Academy that have expired according to printed validity dates.',
-        };
-
-        const groupsMap = new Map<string, CertificateEntry[]>();
-        for (const cert of filteredCerts) {
-          const g = cert.group || 'Professional Learning';
-          if (!groupsMap.has(g)) groupsMap.set(g, []);
-          groupsMap.get(g)!.push(cert);
-        }
-
-        return (
-          <div key={activeCategory} className="mt-8 space-y-12">
-            {groupOrder.map((groupName) => {
-              const items = groupsMap.get(groupName);
-              if (!items || items.length === 0) return null;
-              return (
-                <div key={groupName} className="space-y-6">
-                  <div className="border-b border-[#A3713E]/30 pb-3">
-                    <h4 className="font-serif text-2xl font-semibold text-[#3A1014]">
-                      {groupName}
-                    </h4>
-                    {groupDescriptions[groupName] && (
-                      <p className="mt-1 text-xs font-medium text-[#5C3924]">
-                        {groupDescriptions[groupName]}
-                      </p>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    {items.map(renderCertCard)}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        );
-      })()}
-
-      {/* Motion #16: Readable Zoomable Certificate Viewer Modal */}
+      {/* Readable Zoomable Certificate Viewer Modal */}
       {selectedCert &&
         typeof document !== 'undefined' &&
         createPortal(
@@ -300,19 +181,19 @@ export function CertificatesGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={`Certificate viewer: ${selectedCert.title}`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#311B0E]/92 p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#231612]/92 p-4 sm:p-8"
             onClick={closeModal}
           >
             <div
-              className="animate-case-study-enter flex w-full max-w-4xl flex-col border border-[#A3713E]/60 bg-[#FBF6EE] p-5 sm:p-6 shadow-2xl"
+              className="animate-case-study-enter flex w-full max-w-4xl flex-col border border-[#B79E8C]/70 bg-[#F7F3EE] p-5 shadow-2xl sm:p-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#A3713E]/30 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#B79E8C]/40 pb-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#5C3924]">
+                  <p className="font-sans text-xs font-semibold text-[#6B4E42]">
                     {selectedCert.issuer} · {selectedCert.completionDate}
                   </p>
-                  <h4 className="font-serif text-xl sm:text-2xl font-semibold text-[#3A1014]">
+                  <h4 className="font-serif text-xl font-semibold text-[#5B0F1A] sm:text-2xl">
                     {selectedCert.title}
                   </h4>
                 </div>
@@ -321,18 +202,18 @@ export function CertificatesGallery() {
                     type="button"
                     aria-label="Zoom out certificate"
                     onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#3A1014]/35 bg-[#F7EFE2] text-[#3A1014] hover:bg-[#E7CBA4]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[3.2rem] text-center text-xs font-semibold tabular-nums text-[#3A1014]">
+                  <span className="min-w-[3.2rem] text-center font-sans text-xs font-semibold tabular-nums text-[#3B2A24]">
                     {Math.round(zoomLevel * 100)}%
                   </span>
                   <button
                     type="button"
                     aria-label="Zoom in certificate"
                     onClick={() => setZoomLevel((z) => Math.min(2, Number((z + 0.25).toFixed(2))))}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#3A1014]/35 bg-[#F7EFE2] text-[#3A1014] hover:bg-[#E7CBA4]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
@@ -341,14 +222,14 @@ export function CertificatesGallery() {
                     type="button"
                     onClick={closeModal}
                     aria-label="Close certificate preview"
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#3A1014]/35 bg-[#3A1014] text-[#E7CBA4] hover:bg-[#4E181D]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE] hover:bg-[#3B2A24]"
                   >
                     <X className="h-5 w-5" />
                   </button>
                 </div>
               </div>
 
-              <div className="mt-4 max-h-[66vh] overflow-auto border border-[#A3713E]/30 bg-[#EFE0C9] p-4">
+              <div className="mt-4 max-h-[66vh] overflow-auto border border-[#B79E8C]/40 bg-[#EFE8DF] p-4">
                 {(() => {
                   const resolved = resolveUploadedAsset(selectedCert.assetFileName);
                   const isPdf = selectedCert.assetFileName?.toLowerCase().endsWith('.pdf');
@@ -371,7 +252,7 @@ export function CertificatesGallery() {
                   if (resolved.url && isPdf) {
                     return (
                       <div className="space-y-4">
-                        <div className="aspect-[4/3] w-full overflow-hidden border border-[#A3713E]/40 bg-white">
+                        <div className="aspect-[4/3] w-full overflow-hidden border border-[#B79E8C]/50 bg-white">
                           <iframe
                             src={`${resolved.url}#view=FitH`}
                             title={selectedCert.title}
@@ -383,7 +264,7 @@ export function CertificatesGallery() {
                             href={resolved.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-[#3A1014] px-4 py-2 text-xs font-semibold text-[#E7CBA4] hover:bg-[#4E181D]"
+                            className="inline-flex items-center gap-2 bg-[#5B0F1A] px-4 py-2 font-sans text-xs font-semibold text-[#F7F3EE] hover:bg-[#3B2A24]"
                           >
                             <span>Open Official PDF</span>
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -391,7 +272,7 @@ export function CertificatesGallery() {
                           <a
                             href={resolved.url}
                             download
-                            className="inline-flex items-center gap-2 border border-[#3A1014]/35 bg-[#FBF6EE] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                            className="inline-flex items-center gap-2 border border-[#5B0F1A]/35 bg-[#F7F3EE] px-4 py-2 font-sans text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE8DF]"
                           >
                             <Download className="h-3.5 w-3.5" />
                             <span>Download PDF</span>
@@ -407,31 +288,25 @@ export function CertificatesGallery() {
                         transformOrigin: 'top center',
                         transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)',
                       }}
-                      className="mx-auto max-w-xl border border-[#A3713E]/55 bg-[#3A1014] p-8 text-center text-[#E7CBA4]"
+                      className="mx-auto max-w-xl border border-[#B79E8C]/55 bg-[#5B0F1A] p-8 text-center text-[#F7F3EE]"
                     >
-                      <Award className="mx-auto h-10 w-10 text-[#A3713E]" aria-hidden="true" />
+                      <Award className="mx-auto h-10 w-10 text-[#E7CBA4]" aria-hidden="true" />
                       <h5 className="mt-4 font-serif text-2xl font-semibold">
                         {selectedCert.title}
                       </h5>
-                      <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#E7CBA4]/80">
+                      <p className="mt-2 font-sans text-xs uppercase tracking-[0.18em] text-[#E7CBA4]">
                         {selectedCert.issuer}
                       </p>
-                      <p className="mt-4 text-sm leading-relaxed text-[#F7EFE2]">
+                      <p className="mt-2 font-sans text-xs text-[#F7F3EE]/85">
+                        {selectedCert.completionDate}
+                      </p>
+                      <p className="mt-4 font-sans text-sm leading-relaxed text-[#F7F3EE]/95">
                         {selectedCert.summary}
                       </p>
-                      <p className="mt-4 text-xs text-[#E7CBA4]/85">
-                        Verified Competencies: {selectedCert.skills.join(' · ')}
-                      </p>
-                      {resolved.url && isPdf && (
-                        <a
-                          href={resolved.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-6 inline-flex items-center gap-2 bg-[#E7CBA4] px-4 py-2 text-xs font-semibold text-[#3A1014]"
-                        >
-                          <span>Open Official PDF</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
+                      {selectedCert.skills.length > 0 && (
+                        <p className="mt-4 font-sans text-xs text-[#E7CBA4]">
+                          {selectedCert.skills.join(' · ')}
+                        </p>
                       )}
                     </div>
                   );
@@ -441,6 +316,6 @@ export function CertificatesGallery() {
           </div>,
           document.body,
         )}
-    </div>
+    </section>
   );
 }

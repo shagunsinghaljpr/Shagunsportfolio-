@@ -240,7 +240,7 @@ export const CERTIFICATES_REGISTRY: CertificateEntry[] = [
     skills: ['Graphic Pro', 'Digital Marketing', 'Digital Illustrations', 'Typography', 'Brand Identity'],
     credentialId: '03-002319',
     verificationUrl: null,
-    assetFileName: '01-tgc-graphic-pro-digital-marketing.webp',
+    assetFileName: '10-ekta-shrinkhala.webp',
     summary: 'Advanced Diploma in Graphic Pro & Digital Marketing covering digital illustrations, advanced digital imaging, photo corrections, color management, and social media advertising. Supporting record: GK Education Board of Vocational Training Centre · Grade A+ · Issued 24 Jul 2024.',
     status: 'verified',
     group: 'Professional Learning',
@@ -255,7 +255,7 @@ export const CERTIFICATES_REGISTRY: CertificateEntry[] = [
     skills: ['Business Analytics', 'Excel', 'Data Analysis'],
     credentialId: '3110143',
     verificationUrl: null,
-    assetFileName: '02-business-analytics-excel.webp',
+    assetFileName: null,
     summary: 'Online course completion certificate in Business Analytics with Excel demonstrating analytical initiative and data proficiency.',
     status: 'verified',
     group: 'Professional Learning',
@@ -396,6 +396,54 @@ export const CERTIFICATES_REGISTRY: CertificateEntry[] = [
     group: 'National Initiatives',
   },
 ];
+
+/**
+ * Audit map explaining why specific preserved records are excluded from the
+ * unified public "Certifications" grid. All 23 source records remain intact
+ * in CERTIFICATES_REGISTRY above.
+ */
+export const HIDDEN_CERTIFICATE_REASONS: Record<string, string> = {
+  'diploma-graphic-digital-marketing':
+    'Duplicate of verified Advanced Diploma in Graphic Pro & Digital Marketing (TGC, ID 03-002319); lacks scan and date.',
+  'social-media-certified-hubspot': 'Expired 2026-09-21 without a current renewal on file.',
+  'social-media-marketing-ii-certified': 'Expired 2026-09-21 without a current renewal on file.',
+  'digital-marketing-certified-hubspot': 'Expired 2025-09-20 without a current renewal on file.',
+  'email-marketing-certified-hubspot': 'Expired 2026-09-23 without a current renewal on file.',
+  'mastering-youtube-search-semrush': 'Expired 2025-08-20 without a current renewal on file.',
+  'crafting-winning-seo-semrush': 'Expired 2025-08-20 without a current renewal on file.',
+  'seo-principles-semrush': 'Expired 2025-08-20 without a current renewal on file.',
+  'lead-generation-accelerator-semrush': 'Expired 2025-08-20 without a current renewal on file.',
+  'boost-lead-generation-seo-semrush': 'Expired 2025-08-20 without a current renewal on file.',
+  'under-the-moonlight-anthology':
+    'Creative writing anthology publication (not a certification); preserved in source records.',
+  '11-11-wishes-anthology':
+    'Creative writing anthology publication (not a certification); preserved in source records.',
+  'humor-house-open-mic': 'Open-mic event participation (not a certification).',
+  'poetiyapa-open-mic': 'Open-mic performance participation (not a certification).',
+  'azadi-ka-amrit-mahotsav-quiz': 'Unrelated heritage quiz participation.',
+  'hindi-diwas-2021-quiz': 'Unrelated language/literature quiz participation.',
+  'cyber-security-quiz-2020': 'Online awareness quiz participation rather than a credential.',
+  'ekta-shrinkhala-campaign': 'Generic national campaign participation record.',
+  'har-ghar-tiranga-campaign': 'Selfie/campaign participation record.',
+};
+
+/**
+ * Returns only relevant, non-expired, non-duplicate credentials for the
+ * unified "Certifications" grid, ordered with verified credentials first.
+ */
+export function getActiveCertifications(
+  items: readonly CertificateEntry[],
+): CertificateEntry[] {
+  return items
+    .filter((item) => !item.isPast && item.status !== 'expired' && !(item.id in HIDDEN_CERTIFICATE_REASONS))
+    .slice()
+    .sort((a, b) => {
+      const aVerified = a.status === 'verified' ? 0 : 1;
+      const bVerified = b.status === 'verified' ? 0 : 1;
+      if (aVerified !== bVerified) return aVerified - bVerified;
+      return (a.featuredRank ?? 99) - (b.featuredRank ?? 99);
+    });
+}
 
 export function filterCertificatesByCategory(
   items: readonly CertificateEntry[],

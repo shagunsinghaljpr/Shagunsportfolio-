@@ -14,20 +14,22 @@ import {
 import type { ProjectCaseStudy } from '../data/projectTemplates';
 import { CampusPulseCardDeviceMockup } from './CampusPulseDevicePreview';
 import { MagneticActionWrap } from './ProjectArtwork';
+import { PortfolioFolderCover } from './PortfolioFolderCover';
 
 interface CampusPulseShowcaseCardProps {
   project: ProjectCaseStudy;
   delayMs?: number;
   onOpenCaseStudy: (slug: string, options?: { section?: '01' | '05'; slide?: number }) => void;
+  viewTransitionName?: string;
 }
 
 export function CampusPulseShowcaseCard({
   project,
   delayMs = 0,
   onOpenCaseStudy,
+  viewTransitionName,
 }: CampusPulseShowcaseCardProps) {
   const cardRef = useRef<HTMLElement>(null);
-  const [tiltStyle, setTiltStyle] = useState<string>('');
   const [activeTechId, setActiveTechId] = useState<string>(CAMPUS_PULSE_TECH_STACK[0].id);
 
   const liveUrl = project.links.liveUrl ?? CAMPUS_PULSE_LIVE_URL;
@@ -35,46 +37,18 @@ export function CampusPulseShowcaseCard({
   const activeTech =
     CAMPUS_PULSE_TECH_STACK.find((item) => item.id === activeTechId) ?? CAMPUS_PULSE_TECH_STACK[0];
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) return;
-
-    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    const maxDeg = 3.2;
-    const rotX = (-normY * maxDeg).toFixed(2);
-    const rotY = (normX * maxDeg).toFixed(2);
-
-    setTiltStyle(
-      `perspective(1040px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-3px)`,
-    );
-  };
-
-  const handlePointerLeave = () => {
-    setTiltStyle('');
-  };
-
   return (
     <article
       ref={cardRef}
       data-project-card="campus-pulse-ai"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      data-project-slug={project.slug}
       style={{
-        transform: tiltStyle || undefined,
         animationDelay: `${delayMs}ms`,
       }}
-      className="group animate-editorial-enter md:col-span-2 lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 border border-[#2563EB]/45 bg-[#FBF6EE] shadow-[0_14px_40px_-16px_rgba(37,99,235,0.28)] transition-[transform,box-shadow,border-color] duration-300 hover:border-[#2563EB]/75 hover:shadow-[0_24px_56px_-14px_rgba(37,99,235,0.44)]"
+      className="group project-card-frame md:col-span-2 lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 border border-[#B79E8C]/75 bg-[#FBF6EE] shadow-[0_14px_40px_-16px_rgba(37,99,235,0.22)] transition-[border-color,box-shadow] duration-300 hover:border-[#2563EB]/65"
     >
-      {/* Left Interactive Stage: Original Uncropped Emblem Thumbnail + Paired Laptop/Mobile Mockups */}
-      <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#2563EB]/30 bg-gradient-to-br from-[#040B24] via-[#071238] to-[#120B30] p-5 sm:p-7 lg:col-span-6 lg:border-r lg:border-b-0">
+      {/* Left Interactive Stage: Folder Cover Emblem Thumbnail + Paired Laptop/Mobile Mockups */}
+      <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#B79E8C]/50 bg-gradient-to-br from-[#040B24] via-[#071238] to-[#120B30] p-5 sm:p-7 lg:col-span-6 lg:border-r lg:border-b-0">
         {/* Soft Ambient Blue/Violet Glow */}
         <div
           aria-hidden="true"
@@ -92,7 +66,7 @@ export function CampusPulseShowcaseCard({
           </span>
         </div>
 
-        {/* Clickable Surface #1: Full Uncropped Project Thumbnail Link */}
+        {/* Clickable Surface #1: Folder-framed Project Thumbnail Link */}
         <div className="relative z-10 my-4 flex flex-col items-center">
           <a
             href={liveUrl}
@@ -100,9 +74,16 @@ export function CampusPulseShowcaseCard({
             rel="noopener noreferrer"
             data-cp-live-link="thumbnail"
             aria-label="Open CampusPulse AI live website from project logo thumbnail"
-            className="group/thumb relative flex w-full max-w-[238px] items-center justify-center overflow-hidden border border-[#3B82F6]/45 bg-[#040B24] p-2 shadow-[0_0_32px_-6px_rgba(59,130,246,0.55)] transition-all duration-300 hover:scale-[1.02] hover:border-[#60A5FA] focus-visible:outline-2 focus-visible:outline-[#60A5FA]"
+            className="block w-full max-w-[270px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
           >
-            <div className="aspect-square w-full overflow-hidden bg-[#040B24]">
+            <PortfolioFolderCover
+              categoryLabel="AI & Web Platform"
+              title={project.title}
+              aspectClass="aspect-[4/3]"
+              hasAsset={Boolean(logoUrl)}
+              sheetTone="espresso"
+              viewTransitionName={viewTransitionName}
+            >
               <img
                 src={logoUrl}
                 alt={project.coverAlt}
@@ -110,11 +91,7 @@ export function CampusPulseShowcaseCard({
                 decoding="async"
                 className="h-full w-full object-contain"
               />
-            </div>
-            <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-[#040B24]/90 px-1.5 py-0.5 font-sans text-[9px] font-semibold text-[#93C5FD] opacity-0 transition-opacity group-hover/thumb:opacity-100">
-              <span>vercel.app</span>
-              <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-            </span>
+            </PortfolioFolderCover>
           </a>
         </div>
 

@@ -5791,6 +5791,523 @@ Save this post for your next brand refresh and tell me which colour you would ke
   },
 
   {
+    id: 'the-world-speaks-more-than-english',
+    slug: 'the-world-speaks-more-than-english',
+    order: 11.981,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'The World Speaks More Than English',
+    brandName: 'Educational Carousel',
+    subtitle: 'Six-slide educational carousel · Social Media Design',
+    format: 'Six portrait slides (1350 × 1688 px) · PDF source',
+    industry: 'Education & Foreign Languages',
+    mediaType: 'Educational Carousel (6 Slides)',
+    shortDescription:
+      'What can one word express that takes a whole sentence to explain? This six-slide carousel uses numbered cards, a soft lilac gradient and bold serif headings to introduce expressions from three languages.',
+    primaryCategoryLabel: 'Social Media Design · Educational Carousel',
+    categories: ['Social Media Management', 'Graphic Design', 'Instagram Creatives'],
+    skills: ['Carousel Storytelling', 'Editorial Typography', 'Card Hierarchy'],
+    role: 'Social Media & Visual Designer',
+    tools: [],
+    yearLabel: 'Educational Carousel',
+
+    coverImageUrl: '/assets/media/previews/languages-01.jpg',
+    coverAssetFileName: 'languages-01.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Slide 1 of 6: White framed card on a soft lilac gradient asking “What if the words you know aren’t enough to feel everything the world has to say?” above a rounded badge reading “WORLD’S TOP 3 SECRETS”.',
+    aspectRatioHint: '4:5',
+    ctaLabel: 'View carousel',
+
+    gallery: [
+      {
+        id: 'languages-slide-01',
+        title: 'Slide 1 — Opening question',
+        caption: 'Opening hook over a soft lilac gradient.',
+        imageUrl: '/assets/media/previews/languages-01.jpg',
+        assetFileName: 'languages-01.jpg',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'languages-slide-02',
+        title: 'Slide 2 — Card 01 Introduction',
+        caption: 'The World Speaks More Than English.',
+        imageUrl: '/assets/media/previews/languages-02.jpg',
+        assetFileName: 'languages-02.jpg',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'languages-slide-03',
+        title: 'Slide 3 — Card 02 L’esprit d’escalier',
+        caption: 'French expression introduced with serif heading.',
+        imageUrl: '/assets/media/previews/languages-03.jpg',
+        assetFileName: 'languages-03.jpg',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'languages-slide-04',
+        title: 'Slide 4 — Card 03 Komorebi',
+        caption: 'Japanese expression for sunlight filtering through leaves.',
+        imageUrl: '/assets/media/previews/languages-04.jpg',
+        assetFileName: 'languages-04.jpg',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'languages-slide-05',
+        title: 'Slide 5 — Card 04 Fernweh',
+        caption: 'German card in the numbered lilac series.',
+        imageUrl: '/assets/media/previews/languages-05.jpg',
+        assetFileName: 'languages-05.jpg',
+        aspectRatio: '4:5',
+      },
+      {
+        id: 'languages-slide-06',
+        title: 'Slide 6 — Card 05 Closing invitation',
+        caption: 'Final invitation to the Centre for Foreign Languages.',
+        imageUrl: '/assets/media/previews/languages-06.jpg',
+        assetFileName: 'languages-06.jpg',
+        aspectRatio: '4:5',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'What can one word express that takes a whole sentence to explain? This six-slide carousel uses numbered cards, a soft lilac gradient and bold serif headings to introduce expressions from three languages.',
+  },
+
+  {
+    id: 'spa-and-wellness-trifold-brochure',
+    slug: 'spa-and-wellness-trifold-brochure',
+    order: 11.982,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Spa & Wellness',
+    brandName: 'Spa & Wellness Brochure',
+    subtitle: 'Tri-fold brochure · Six panels across two landscape sheets',
+    format: 'Two landscape tri-fold sheets (11 × 8.5 in) · PDF source',
+    industry: 'Hospitality & Wellness Print Design',
+    mediaType: 'Tri-fold Brochure (2 Sheets)',
+    shortDescription:
+      'Candlelit photography, curved panels and warm browns set a quiet tone. Six panels guide the reader from the spa introduction to treatments and reservation details.',
+    primaryCategoryLabel: 'Graphic Design · Tri-fold Brochure',
+    categories: ['Graphic Design'],
+    skills: ['Print Layout', 'Tri-fold Panel Flow', 'Typography & Imagery'],
+    role: 'Graphic & Print Designer',
+    tools: [],
+    yearLabel: 'Tri-fold Brochure',
+
+    coverImageUrl: '/assets/media/previews/spa-01.jpg',
+    coverAssetFileName: 'spa-01.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Complete outside tri-fold brochure sheet showing three landscape panels with candlelit bath imagery, herbal poultices, massage and facial highlights, spa introduction, QR code, and front cover panel.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'Explore brochure',
+
+    gallery: [
+      {
+        id: 'spa-sheet-outside',
+        title: 'Sheet 1 — Outside (3 panels)',
+        caption: 'Complete outside tri-fold sheet preserved intact.',
+        imageUrl: '/assets/media/previews/spa-01.jpg',
+        assetFileName: 'spa-01.jpg',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'spa-sheet-inside',
+        title: 'Sheet 2 — Inside (3 panels)',
+        caption: 'Complete inside tri-fold sheet preserved intact.',
+        imageUrl: '/assets/media/previews/spa-02.jpg',
+        assetFileName: 'spa-02.jpg',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'Candlelit photography, curved panels and warm browns set a quiet tone. Six panels guide the reader from the spa introduction to treatments and reservation details.',
+  },
+
+  {
+    id: 'frosted-edge-march-2025',
+    slug: 'frosted-edge-march-2025',
+    order: 11.983,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Frosted Edge | March 2025',
+    brandName: 'Frosted Edge',
+    subtitle: 'Food magazine issue · 12 PDF views (covers & wide spreads)',
+    format: '2 portrait covers & 10 wide two-page spreads · PDF source',
+    industry: 'Food Editorial & Print Design',
+    mediaType: 'Food Magazine (12 Views)',
+    shortDescription:
+      'A waffle cover opens this dessert issue. Inside, full-page photographs sit beside colour-coded recipe columns that separate ingredients from method.',
+    primaryCategoryLabel: 'Graphic Design · Food Magazine',
+    categories: ['Graphic Design'],
+    skills: ['Editorial Layout', 'Magazine Spreads', 'Colour-Coded Columns'],
+    role: 'Editorial & Graphic Designer',
+    tools: [],
+    yearLabel: 'March 2025',
+
+    coverImageUrl: '/assets/media/previews/frosted-edge-01.jpg',
+    coverAssetFileName: 'frosted-edge-01.jpg',
+    coverArtworkKey: 'pav-bhaji-cover',
+    coverAlt:
+      'Frosted Edge March 2025 portrait front cover featuring a stack of syrup-drizzled waffles with fresh raspberries and strawberries.',
+    aspectRatioHint: '4:5',
+    ctaLabel: 'Browse magazine',
+
+    gallery: [
+      {
+        id: 'frosted-view-01',
+        title: 'View 1 — Front cover',
+        caption: 'Portrait waffle cover.',
+        imageUrl: '/assets/media/previews/frosted-edge-01.jpg',
+        assetFileName: 'frosted-edge-01.jpg',
+        aspectRatio: '3:4',
+      },
+      {
+        id: 'frosted-view-02',
+        title: 'View 2 — Table of Contents',
+        caption: 'Wide two-page Contents spread.',
+        imageUrl: '/assets/media/previews/frosted-edge-02.jpg',
+        assetFileName: 'frosted-edge-02.jpg',
+        aspectRatio: '16:10',
+      },
+      {
+        id: 'frosted-view-04',
+        title: 'View 4 — Coffee & Walnut Cake',
+        caption: 'Wide two-page recipe spread with colour-coded columns.',
+        imageUrl: '/assets/media/previews/frosted-edge-04.jpg',
+        assetFileName: 'frosted-edge-04.jpg',
+        aspectRatio: '16:10',
+      },
+      {
+        id: 'frosted-view-12',
+        title: 'View 12 — Back cover',
+        caption: 'Portrait blueberry cheesecake back cover.',
+        imageUrl: '/assets/media/previews/frosted-edge-12.jpg',
+        assetFileName: 'frosted-edge-12.jpg',
+        aspectRatio: '3:4',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A waffle cover opens this dessert issue. Inside, full-page photographs sit beside colour-coded recipe columns that separate ingredients from method.',
+  },
+
+  {
+    id: 'maaza-mango-in-motion',
+    slug: 'maaza-mango-in-motion',
+    order: 11.984,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Maaza | Mango in Motion',
+    brandName: 'Maaza (Concept Study)',
+    subtitle: 'Product ad concept · 8-second vertical 9:16 spot with audio',
+    format: 'Vertical video (1080 × 1920 px, ~8s, original audio)',
+    industry: 'Beverage Motion Design Concept',
+    mediaType: 'Product Ad Concept (9:16)',
+    shortDescription:
+      'A yellow sunburst draws the eye to a ring of mangoes. The eight-second spot moves from the fruit to a bottle reveal against oversized red lettering.',
+    primaryCategoryLabel: 'Reels & Video Content · Product Ad Concept',
+    categories: ['Reels & Video Content', 'Graphic Design'],
+    skills: ['Motion Design', 'Product Reveal Pacing', 'Vertical Video Framing'],
+    role: 'Motion & Visual Concept Designer',
+    tools: [],
+    yearLabel: 'Product Ad Concept',
+
+    coverImageUrl: '/assets/media/previews/maaza-poster.jpg',
+    coverAssetFileName: 'maaza-poster.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Vertical 9:16 Maaza product ad concept poster showing chilled mango drink bottles revealed in front of oversized red lettering on a sunlit yellow backdrop.',
+    aspectRatioHint: '4:5',
+    ctaLabel: 'Play ad',
+
+    gallery: [
+      {
+        id: 'maaza-poster-frame',
+        title: 'Product reveal frame (near 7.1s)',
+        caption: 'Poster frame from the 8-second vertical product ad concept.',
+        imageUrl: '/assets/media/previews/maaza-poster.jpg',
+        assetFileName: 'maaza-poster.jpg',
+        aspectRatio: '9:16',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A yellow sunburst draws the eye to a ring of mangoes. The eight-second spot moves from the fruit to a bottle reveal against oversized red lettering.',
+  },
+
+  {
+    id: 'adobe-illustrator-portfolio',
+    slug: 'adobe-illustrator-portfolio',
+    order: 11.985,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Adobe Illustrator Portfolio',
+    brandName: 'Adobe Illustrator',
+    subtitle: 'Vector Illustration & Packaging · 16-page PDF portfolio',
+    format: '16 landscape pages (1440 × 810 pt) · Original PDF',
+    industry: 'Vector Illustration, Print & Packaging Design',
+    mediaType: 'PDF Portfolio (16 Pages)',
+    shortDescription:
+      'Vector stickers, product danglers, Haldi ceremony invitations, gradient mesh art, digital inking, line art, character infographics and Serene Glow packaging designs across 16 pages.',
+    primaryCategoryLabel: 'Graphic Design · Vector Illustration & Packaging',
+    categories: ['Graphic Design'],
+    skills: ['Vector Illustration', 'Digital Inking', 'Line Art', 'Infographics', 'Packaging Design'],
+    role: 'Graphic & Vector Illustrator',
+    tools: ['Adobe Illustrator'],
+    yearLabel: '16 Pages',
+
+    coverImageUrl: '/assets/portfolios/previews/illustrator/page-01.jpg',
+    coverAssetFileName: 'page-01.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Adobe Illustrator Portfolio cover featuring deep blue and teal marbled fluid artwork with translucent horizontal title band.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'View Illustrator Portfolio',
+
+    gallery: [
+      {
+        id: 'illustrator-page-01',
+        title: 'Page 1 — Cover',
+        caption: 'Adobe Illustrator Portfolio cover.',
+        imageUrl: '/assets/portfolios/previews/illustrator/page-01.jpg',
+        assetFileName: 'page-01.jpg',
+        aspectRatio: '16:9',
+      },
+      {
+        id: 'illustrator-page-06',
+        title: 'Page 6 — Digital Inking (Mandala Owl)',
+        caption: 'Detailed mandala owl vector digital inking.',
+        imageUrl: '/assets/portfolios/previews/illustrator/page-06.jpg',
+        assetFileName: 'page-06.jpg',
+        aspectRatio: '16:9',
+      },
+      {
+        id: 'illustrator-page-11',
+        title: 'Page 11 — Packaging Dieline (Serene Glow)',
+        caption: 'Flat packaging carton dieline design.',
+        imageUrl: '/assets/portfolios/previews/illustrator/page-11.jpg',
+        assetFileName: 'page-11.jpg',
+        aspectRatio: '16:9',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A 16-page vector design showcase spanning character stickers, retail danglers, Haldi ceremony invitations, gradient mesh product art, digital inking, continuous line art, character infographics, and Serene Glow packaging dielines with mockups.',
+  },
+
+  {
+    id: 'nugget-jewels-coreldraw-portfolio',
+    slug: 'nugget-jewels-coreldraw-portfolio',
+    order: 11.988,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Client & Brand Portfolio',
+    creditOrigin: 'Original Work',
+
+    title: 'Nugget Jewels – Branding & Visual Identity',
+    brandName: 'Nugget Jewels',
+    subtitle: 'Brand Identity & Print Design · 52-page CorelDRAW portfolio',
+    format: '52 A4 landscape pages (842 × 595 pt) · Original PDF',
+    industry: 'Jewellery Branding, Print Collateral & Digital Marketing',
+    mediaType: 'PDF Portfolio (52 Pages)',
+    shortDescription:
+      'A jewellery branding and visual identity portfolio showcasing logo variations, colour palette, typography, business stationery, brochures, posters, table tents, billboards, web layouts and social creatives across 52 pages.',
+    primaryCategoryLabel: 'Graphic Design · Branding & Visual Identity',
+    categories: ['Graphic Design'],
+    skills: [
+      'Brand Identity',
+      'Logo Variations',
+      'Stationery Design',
+      'Print Collateral',
+      'Advertising & Billboards',
+      'Digital & Social Design',
+    ],
+    role: 'Brand Identity & Print Designer',
+    tools: ['CorelDRAW'],
+    yearLabel: '52 Pages',
+
+    coverImageUrl: '/assets/portfolios/coreldraw/page-25.jpg',
+    coverAssetFileName: 'page-25.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Complete stationery suite for Nugget Jewels featuring letterhead, five logo colourway variations, envelope, business cards, paperclips, and branded pens.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'View Portfolio',
+
+    gallery: [
+      {
+        id: 'coreldraw-page-25',
+        title: 'Page 25 — Complete Stationery Set',
+        caption: 'Unified Nugget Jewels stationery suite.',
+        imageUrl: '/assets/portfolios/coreldraw/page-25.jpg',
+        assetFileName: 'page-25.jpg',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'coreldraw-page-01',
+        title: 'Page 1 — Portfolio Cover',
+        caption: 'CorelDRAW portfolio cover for Shagun Singhal.',
+        imageUrl: '/assets/portfolios/coreldraw/page-01.jpg',
+        assetFileName: 'page-01.jpg',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'coreldraw-page-49',
+        title: 'Page 49 — Highway Billboard Mockup',
+        caption: 'Outdoor billboard advertising installation for Nugget Jewels.',
+        imageUrl: '/assets/portfolios/coreldraw/page-49.jpg',
+        assetFileName: 'page-49.jpg',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'Nugget Jewels is a jewellery branding and visual identity project exploring the relationship between elegance, creativity and consistent brand communication across logo development, colour palette, typography, stationery, print advertising, and digital marketing applications.',
+  },
+
+  {
+    id: 'adobe-photoshop-portfolio',
+    slug: 'adobe-photoshop-portfolio',
+    order: 11.989,
+    publishStatus: 'published',
+    featured: false,
+    conceptStatus: 'Self-Initiated Concept',
+    creditOrigin: 'Original Work',
+
+    title: 'Adobe Photoshop – Creative Advertising & Digital Design',
+    brandName: 'Adobe Photoshop',
+    subtitle: 'Digital Advertising & Visual Communication · 21-page portfolio',
+    format: '21 landscape pages (1403 × 1123 px · 5:4) · Original PDF',
+    industry: 'Advertising, Print Media & Digital Marketing Creatives',
+    mediaType: 'PDF Portfolio (21 Pages)',
+    shortDescription:
+      'A creative collection of advertising and graphic design projects developed using Adobe Photoshop, exploring visual storytelling, image manipulation, typography, composition and brand communication across 21 pages.',
+    primaryCategoryLabel: 'Graphic Design · Creative Advertising & Digital Design',
+    categories: ['Graphic Design'],
+    skills: [
+      'Social Media Design',
+      'Photo Manipulation',
+      'Digital Advertising',
+      'Typography',
+      'Visual Hierarchy',
+      'Creative Composition',
+      'Print Media Design',
+      'Outdoor Advertising',
+      'Brand Communication',
+      'Promotional Design',
+      'Mockup Presentation',
+    ],
+    role: 'Graphic & Digital Advertising Designer',
+    tools: ['Adobe Photoshop'],
+    yearLabel: '21 Pages',
+
+    coverImageUrl: '/assets/portfolios/photoshop/page-11.jpg',
+    coverAssetFileName: 'page-11.jpg',
+    coverArtworkKey: 'portfolio-hero',
+    coverAlt:
+      'Outdoor brick-wall billboard advertisement for Delicious Pizza featuring overhead pizza photography, 20% off offer badge, and delivery scooter illustration.',
+    aspectRatioHint: '4:3',
+    ctaLabel: 'View Portfolio',
+
+    gallery: [
+      {
+        id: 'photoshop-page-11',
+        title: 'Page 11 — Delicious Pizza Billboard',
+        caption: 'Wide-format outdoor brick-wall billboard advertisement.',
+        imageUrl: '/assets/portfolios/photoshop/page-11.jpg',
+        assetFileName: 'page-11.jpg',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'photoshop-page-01',
+        title: 'Page 1 — Portfolio Cover',
+        caption: 'Adobe Photoshop portfolio cover for Shagun Singhal.',
+        imageUrl: '/assets/portfolios/photoshop/page-01.jpg',
+        assetFileName: 'page-01.jpg',
+        aspectRatio: '4:3',
+      },
+      {
+        id: 'photoshop-page-17',
+        title: 'Page 17 — iPhone 14 Pro Max Web Banner',
+        caption: 'Angled hero web banner composition on deep violet backdrop.',
+        imageUrl: '/assets/portfolios/photoshop/page-17.jpg',
+        assetFileName: 'page-17.jpg',
+        aspectRatio: '4:3',
+      },
+    ],
+
+    links: {
+      liveUrl: null,
+      githubUrl: null,
+      behanceUrl: 'https://www.behance.net/shagunsinghal3',
+      figmaUrl: null,
+    },
+
+    overview:
+      'A creative collection of advertising and graphic design projects developed using Adobe Photoshop, exploring visual storytelling, image manipulation, typography, composition and brand communication across social media marketing, print advertising, outdoor campaigns, promotional designs and digital platforms.',
+  },
+
+  {
     id: 'nexora-ecommerce',
     slug: 'nexora-ecommerce',
     order: 12,

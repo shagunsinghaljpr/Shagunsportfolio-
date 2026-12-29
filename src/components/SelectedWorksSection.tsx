@@ -1,7 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Download,
   ExternalLink,
   Eye,
   Film,
@@ -27,9 +28,17 @@ import {
   paginateProjects,
 } from '../utils/projectRegistry';
 import { MagneticActionWrap, ProjectCoverMedia } from './ProjectArtwork';
+import { PortfolioFolderCover } from './PortfolioFolderCover';
 import { ProjectLightbox } from './ProjectLightbox';
 import { getSmmBrandProjectVideos } from '../data/smmBrandVideosSeries';
 import { CampusPulseShowcaseCard } from './CampusPulseShowcaseCard';
+import {
+  buildPortfolioAssetUrl,
+  getPortfolioAspectClass,
+  getPortfolioCoverPage,
+  getSoftwarePdfPortfolioBySlug,
+} from '../data/softwarePdfPortfoliosData';
+import { resolveUploadedAsset } from '../utils/uploadedAssets';
 
 interface SelectedWorksSectionProps {
   projects: ProjectCaseStudy[];
@@ -46,68 +55,80 @@ interface SelectedWorksSectionProps {
   ) => void;
   onOpenConcept?: (slug: string) => void;
   onLetsWorkTogether: () => void;
+  activeTransitionSlug?: string | null;
 }
 
 /**
- * Interactive 3D tilt wrapper (±4° desktop hover, compositor-only transform,
- * gracefully neutral on touch / reduced-motion).
+ * Run-once row reveal wrapper with 50ms stagger.
+ * Keeps content immediately visible if IntersectionObserver is unavailable
+ * or prefers-reduced-motion is enabled. Avoids competing 3D tilt against folder motion.
  */
 function InteractiveTiltCard({
   children,
   className = '',
   delayMs = 0,
   festiveGlow = false,
+  projectSlug,
 }: {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
   festiveGlow?: boolean;
+  projectSlug?: string;
 }) {
   const cardRef = useRef<HTMLElement>(null);
-  const [tiltStyle, setTiltStyle] = useState<string>('');
+  const [revealed, setRevealed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return typeof IntersectionObserver === 'undefined';
+  });
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+  useEffect(() => {
+    if (revealed) return;
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRevealed(true);
       return;
     }
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) return;
 
-    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    const maxDeg = 4;
-    const rotX = (-normY * maxDeg).toFixed(2);
-    const rotY = (normX * maxDeg).toFixed(2);
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98) {
+      setRevealed(true);
+      return;
+    }
 
-    setTiltStyle(
-      `perspective(920px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`,
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
     );
-  };
-
-  const handlePointerLeave = () => {
-    setTiltStyle('');
-  };
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [revealed]);
 
   return (
     <article
       ref={cardRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      data-project-slug={projectSlug}
       style={{
-        transform: tiltStyle || undefined,
-        animationDelay: `${delayMs}ms`,
+        transitionDelay: revealed ? `${Math.min(delayMs, 200)}ms` : '0ms',
       }}
-      className={`group animate-editorial-enter project-card-frame ${
-        festiveGlow ? 'festive-diwali-aura' : ''
-      } ${className}`}
+      className={`group project-card-frame ${
+        revealed ? 'reveal-row-visible' : 'reveal-row-pending'
+      } ${festiveGlow ? 'festive-diwali-aura' : ''} ${className}`}
     >
       {children}
     </article>
   );
+}
+
+function projectHasRealCover(project: ProjectCaseStudy): boolean {
+  const uploaded = resolveUploadedAsset(project.coverAssetFileName);
+  return Boolean(uploaded.url ?? project.coverImageUrl);
 }
 
 export function SelectedWorksSection({
@@ -122,6 +143,7 @@ export function SelectedWorksSection({
   onOpenCaseStudy,
   onOpenConcept,
   onLetsWorkTogether,
+  activeTransitionSlug = null,
 }: SelectedWorksSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -324,13 +346,31 @@ export function SelectedWorksSection({
                 {featuredProjects.map((project, idx) => (
                   <InteractiveTiltCard
                     key={project.id}
-                    className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE]"
-                    delayMs={idx * 75}
+                    projectSlug={project.slug}
+                    className="flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
+                    delayMs={(idx % 2) * 50}
                   >
                     <div>
-                      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#A3713E]/30 bg-[#EFE0C9]">
-                        <ProjectCoverMedia project={project} hoverZoom />
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenCaseStudy(project.slug)}
+                        aria-label={`Open case study: ${project.title}`}
+                        className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
+                      >
+                        <PortfolioFolderCover
+                          categoryLabel={project.primaryCategoryLabel}
+                          title={project.title}
+                          aspectClass="aspect-[4/3]"
+                          hasAsset={projectHasRealCover(project)}
+                          viewTransitionName={
+                            activeTransitionSlug === project.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
+                        >
+                          <ProjectCoverMedia project={project} eager />
+                        </PortfolioFolderCover>
+                      </button>
                       <div className="p-6 sm:p-8">
                         <p className="text-xs font-semibold text-[#5C3924]">
                           Featured {String(idx + 1).padStart(2, '0')} · {project.industry} ·{' '}
@@ -385,13 +425,31 @@ export function SelectedWorksSection({
                 {/* Primary Lead Featured Card */}
                 {leadFeatured && (
                   <InteractiveTiltCard
-                    className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE] lg:col-span-7"
-                    delayMs={40}
+                    projectSlug={leadFeatured.slug}
+                    className="flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] lg:col-span-7"
+                    delayMs={0}
                   >
                     <div>
-                      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#A3713E]/30 bg-[#EFE0C9]">
-                        <ProjectCoverMedia project={leadFeatured} hoverZoom />
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenCaseStudy(leadFeatured.slug)}
+                        aria-label={`Open case study: ${leadFeatured.title}`}
+                        className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
+                      >
+                        <PortfolioFolderCover
+                          categoryLabel={leadFeatured.primaryCategoryLabel}
+                          title={leadFeatured.title}
+                          aspectClass="aspect-[4/3]"
+                          hasAsset={projectHasRealCover(leadFeatured)}
+                          viewTransitionName={
+                            activeTransitionSlug === leadFeatured.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
+                        >
+                          <ProjectCoverMedia project={leadFeatured} eager />
+                        </PortfolioFolderCover>
+                      </button>
                       <div className="p-6 sm:p-8">
                         <p className="text-xs font-semibold text-[#5C3924]">
                           Featured 01 · {leadFeatured.industry} · {leadFeatured.primaryCategoryLabel}
@@ -445,13 +503,31 @@ export function SelectedWorksSection({
                   {secondaryFeatured.map((project, idx) => (
                     <InteractiveTiltCard
                       key={project.id}
-                      delayMs={(idx + 1) * 75}
-                      className="flex flex-1 flex-col justify-between border border-[#A3713E]/40 bg-[#FBF6EE] p-5"
+                      projectSlug={project.slug}
+                      delayMs={(idx + 1) * 50}
+                      className="flex flex-1 flex-col justify-between border border-[#B79E8C]/65 bg-[#FBF6EE] p-5"
                     >
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-center">
-                        <div className="aspect-[4/3] overflow-hidden border border-[#A3713E]/30 bg-[#EFE0C9] sm:col-span-5">
-                          <ProjectCoverMedia project={project} hoverZoom />
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onOpenCaseStudy(project.slug)}
+                          aria-label={`Open case study: ${project.title}`}
+                          className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] sm:col-span-5"
+                        >
+                          <PortfolioFolderCover
+                            categoryLabel={project.primaryCategoryLabel}
+                            title={project.title}
+                            aspectClass="aspect-[4/3]"
+                            hasAsset={projectHasRealCover(project)}
+                            viewTransitionName={
+                              activeTransitionSlug === project.slug
+                                ? 'active-project-cover'
+                                : undefined
+                            }
+                          >
+                            <ProjectCoverMedia project={project} eager />
+                          </PortfolioFolderCover>
+                        </button>
                         <div className="sm:col-span-7">
                           <p className="text-[11px] font-semibold text-[#5C3924]">
                             Featured 0{idx + 2} · {project.industry}
@@ -631,9 +707,127 @@ export function SelectedWorksSection({
                   <CampusPulseShowcaseCard
                     key={project.id}
                     project={project}
-                    delayMs={Math.min(index * 55, 280)}
+                    delayMs={(index % 2) * 50}
                     onOpenCaseStudy={onOpenCaseStudy}
+                    viewTransitionName={
+                      activeTransitionSlug === project.slug ? 'active-project-cover' : undefined
+                    }
                   />
+                );
+              }
+
+              const softwarePdfPortfolio = getSoftwarePdfPortfolioBySlug(project.slug);
+              if (softwarePdfPortfolio) {
+                const pdfUrl = buildPortfolioAssetUrl(softwarePdfPortfolio.pdfPath);
+                const coverPage = getPortfolioCoverPage(softwarePdfPortfolio);
+                const previewSrc = buildPortfolioAssetUrl(coverPage.previewUrl);
+                const aspectClass = getPortfolioAspectClass(softwarePdfPortfolio.aspectRatio);
+                return (
+                  <InteractiveTiltCard
+                    key={project.id}
+                    projectSlug={project.slug}
+                    delayMs={(index % 2) * 50}
+                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
+                  >
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenCaseStudy(project.slug, { section: '01' })}
+                        aria-label={`Open ${softwarePdfPortfolio.title} viewer`}
+                        className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
+                      >
+                        <PortfolioFolderCover
+                          categoryLabel={softwarePdfPortfolio.softwareName}
+                          title={softwarePdfPortfolio.title}
+                          tabMeta={`${softwarePdfPortfolio.totalPages}p PDF`}
+                          aspectClass={aspectClass}
+                          hasAsset={Boolean(previewSrc)}
+                          sheetTone="espresso"
+                          viewTransitionName={
+                            activeTransitionSlug === project.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
+                        >
+                          <img
+                            src={previewSrc}
+                            alt={coverPage.alt}
+                            className="h-full w-full object-contain"
+                          />
+                        </PortfolioFolderCover>
+                      </button>
+
+                      <div className="p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#5C3924]">
+                          <span>
+                            {softwarePdfPortfolio.softwareName} · {softwarePdfPortfolio.categoryLabel}
+                          </span>
+                          <span className="font-mono text-[#5B0F1A]">
+                            {softwarePdfPortfolio.totalPages} Pages
+                          </span>
+                        </div>
+
+                        <h4 className="mt-2 font-serif text-2xl font-semibold text-[#3A1014]">
+                          <button
+                            type="button"
+                            onClick={() => onOpenCaseStudy(project.slug, { section: '01' })}
+                            className="text-left underline-offset-4 hover:underline"
+                          >
+                            {softwarePdfPortfolio.title}
+                          </button>
+                        </h4>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#422515] sm:text-base">
+                          {project.shortDescription}
+                        </p>
+
+                        <dl className="mt-4 space-y-1.5 border-t border-[#A3713E]/25 pt-4 text-xs text-[#422515]">
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Focus: </dt>
+                            <dd className="inline">{project.skills.join(' · ')}</dd>
+                          </div>
+                          <div>
+                            <dt className="inline font-semibold text-[#3A1014]">Format: </dt>
+                            <dd className="inline">
+                              {softwarePdfPortfolio.dimensionsLabel} · {softwarePdfPortfolio.fileSizeLabel}
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 border-t border-[#A3713E]/25 px-6 py-4">
+                      <MagneticActionWrap>
+                        <button
+                          type="button"
+                          onClick={() => onOpenCaseStudy(project.slug, { section: '01' })}
+                          className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap bg-[#5B0F1A] px-4 py-2 text-xs font-semibold text-[#F7F3EE] transition-colors hover:bg-[#3A1014]"
+                        >
+                          <span>{softwarePdfPortfolio.ctaLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </MagneticActionWrap>
+
+                      <a
+                        href={pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap border border-[#5B0F1A] bg-[#F7F3EE] px-3.5 py-2 text-xs font-semibold text-[#5B0F1A] transition-colors hover:bg-[#EFE0C9]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Open Original PDF</span>
+                      </a>
+
+                      <a
+                        href={pdfUrl}
+                        download={softwarePdfPortfolio.downloadFilename}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap border border-[#A3713E]/60 bg-[#FBF6EE] px-3.5 py-2 text-xs font-semibold text-[#422515] transition-colors hover:bg-[#EFE0C9]"
+                      >
+                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Download PDF</span>
+                      </a>
+                    </div>
+                  </InteractiveTiltCard>
                 );
               }
 
@@ -641,23 +835,40 @@ export function SelectedWorksSection({
                 return (
                   <InteractiveTiltCard
                     key={project.id}
-                    delayMs={Math.min(index * 55, 280)}
-                    className={`flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE] ${colSpanClass}`}
+                    projectSlug={project.slug}
+                    delayMs={(index % 2) * 50}
+                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
                   >
                     <div>
-                      <div className="relative aspect-[21/9] w-full overflow-hidden border-b border-[#A3713E]/30 bg-[#1B1310] p-2 sm:p-3">
-                        <video
-                          muted
-                          playsInline
-                          preload="metadata"
-                          aria-label={project.coverAlt}
-                          src="/assets/aistudio/concepts/omasra-at-the-waterline.mp4#t=2"
-                          className="h-full w-full object-contain"
-                        />
-                        <span className="pointer-events-none absolute top-3 left-3 border border-[#A3713E]/60 bg-[#3A1014]/90 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7CBA4]">
-                          Video Content · 2 Independent Videos
-                        </span>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenConcept?.('omasra-at-the-waterline')}
+                        aria-label={`Open ${project.title}`}
+                        className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
+                      >
+                        <PortfolioFolderCover
+                          categoryLabel={project.primaryCategoryLabel}
+                          title={project.title}
+                          tabMeta="2 Videos"
+                          aspectClass="aspect-[21/9]"
+                          hasAsset={true}
+                          sheetTone="espresso"
+                          viewTransitionName={
+                            activeTransitionSlug === project.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
+                        >
+                          <video
+                            muted
+                            playsInline
+                            preload="metadata"
+                            aria-label={project.coverAlt}
+                            src="/assets/aistudio/concepts/omasra-at-the-waterline.mp4#t=2"
+                            className="h-full w-full object-contain"
+                          />
+                        </PortfolioFolderCover>
+                      </button>
 
                       <div className="p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#5C3924]">
@@ -764,32 +975,48 @@ export function SelectedWorksSection({
                 return (
                   <InteractiveTiltCard
                     key={project.id}
-                    delayMs={Math.min(index * 55, 280)}
-                    className={`flex flex-col justify-between border border-[#A3713E]/45 bg-[#FBF6EE] ${colSpanClass}`}
+                    projectSlug={project.slug}
+                    delayMs={(index % 2) * 50}
+                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
                   >
                     <div>
-                      <div className="relative flex h-[270px] w-full items-center justify-center overflow-hidden border-b border-[#A3713E]/30 bg-[#1B1310] p-3 sm:h-[290px] sm:p-4">
-                        <div
-                          className={`h-full overflow-hidden bg-black ${
-                            isFourByFive ? 'aspect-[4/5]' : 'aspect-[9/16]'
-                          }`}
+                      <button
+                        type="button"
+                        onClick={() => onOpenCaseStudy(project.slug)}
+                        aria-label={`Open Brand Project: ${project.title}`}
+                        className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
+                      >
+                        <PortfolioFolderCover
+                          categoryLabel={project.primaryCategoryLabel}
+                          title={project.title}
+                          tabMeta={`${brandVideos.length} ${brandVideos.length === 1 ? 'Video' : 'Videos'}`}
+                          aspectClass="aspect-[4/3]"
+                          hasAsset={Boolean(leadVideo)}
+                          sheetTone="espresso"
+                          viewTransitionName={
+                            activeTransitionSlug === project.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
                         >
                           {leadVideo && (
-                            <video
-                              muted
-                              playsInline
-                              preload="metadata"
-                              aria-label={project.coverAlt}
-                              src={`${leadVideo.assetPath}#t=${previewSecond}`}
-                              className="h-full w-full object-contain"
-                            />
+                            <div
+                              className={`h-full max-h-full overflow-hidden bg-black ${
+                                isFourByFive ? 'aspect-[4/5]' : 'aspect-[9/16]'
+                              }`}
+                            >
+                              <video
+                                muted
+                                playsInline
+                                preload="metadata"
+                                aria-label={project.coverAlt}
+                                src={`${leadVideo.assetPath}#t=${previewSecond}`}
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
                           )}
-                        </div>
-                        <span className="pointer-events-none absolute top-3 left-3 border border-[#A3713E]/60 bg-[#3A1014]/90 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7CBA4]">
-                          Professional Brand Work · {brandVideos.length}{' '}
-                          {brandVideos.length === 1 ? 'Video' : 'Videos'}
-                        </span>
-                      </div>
+                        </PortfolioFolderCover>
+                      </button>
 
                       <div className="p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#5C3924]">
@@ -969,24 +1196,34 @@ export function SelectedWorksSection({
                 return (
                   <InteractiveTiltCard
                     key={project.id}
-                    delayMs={40}
+                    projectSlug={project.slug}
+                    delayMs={0}
                     festiveGlow={Boolean(project.festiveLightReveal)}
-                    className={`grid grid-cols-1 border border-[#A3713E]/40 bg-[#FBF6EE] lg:grid-cols-12 ${colSpanClass}`}
+                    className={`grid grid-cols-1 border border-[#B79E8C]/70 bg-[#FBF6EE] lg:grid-cols-12 ${colSpanClass}`}
                   >
-                    <div
-                      className={`relative flex w-full items-center justify-center overflow-hidden border-b border-[#A3713E]/30 bg-[#EFE0C9] p-4 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0`}
-                    >
+                    <div className="relative flex w-full items-center justify-center overflow-hidden border-b border-[#B79E8C]/55 bg-[#EFE7DC] p-3 sm:p-5 lg:col-span-6 lg:border-r lg:border-b-0">
                       <button
                         type="button"
                         onClick={() => onOpenCaseStudy(project.slug)}
                         aria-label={`Open case study for ${project.title}`}
-                        className={`block w-full overflow-hidden focus:outline-2 focus:outline-[#3A1014] ${
-                          isPortrait45
-                            ? 'mx-auto aspect-[4/5] max-w-[380px] bg-[#3A1014] shadow-md'
-                            : `${aspectClass} bg-[#EFE0C9]`
+                        className={`block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] ${
+                          isPortrait45 ? 'mx-auto max-w-[380px]' : ''
                         }`}
                       >
-                        <ProjectCoverMedia project={project} hoverZoom eager />
+                        <PortfolioFolderCover
+                          categoryLabel={project.primaryCategoryLabel}
+                          title={project.title}
+                          aspectClass={isPortrait45 ? 'aspect-[4/5]' : aspectClass}
+                          hasAsset={projectHasRealCover(project)}
+                          sheetTone={isPortrait45 ? 'espresso' : 'ivory'}
+                          viewTransitionName={
+                            activeTransitionSlug === project.slug
+                              ? 'active-project-cover'
+                              : undefined
+                          }
+                        >
+                          <ProjectCoverMedia project={project} eager />
+                        </PortfolioFolderCover>
                       </button>
                     </div>
 
@@ -1115,24 +1352,38 @@ export function SelectedWorksSection({
               return (
                 <InteractiveTiltCard
                   key={project.id}
-                  delayMs={Math.min(index * 55, 280)}
+                  projectSlug={project.slug}
+                  delayMs={(index % 2) * 50}
                   festiveGlow={Boolean(project.festiveLightReveal)}
-                  className={`flex flex-col justify-between border border-[#A3713E]/40 bg-[#FBF6EE] ${colSpanClass}`}
+                  className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
                 >
                   <div>
                     <button
                       type="button"
                       onClick={() => onOpenCaseStudy(project.slug, { section: '01' })}
                       aria-label={`Open case study for ${project.title}`}
-                      className={`relative block w-full overflow-hidden border-b border-[#A3713E]/30 focus:outline-2 focus:outline-[#3A1014] ${
-                        isSquareCard
-                          ? 'aspect-square bg-[#EFE0C9]'
-                          : isPortraitCard
-                            ? 'aspect-[4/5] max-h-[420px] bg-[#241A16] p-3'
-                            : `bg-[#EFE0C9] ${aspectClass}`
-                      }`}
+                      className="block w-full border-b border-[#B79E8C]/55 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A]"
                     >
-                      <ProjectCoverMedia project={project} hoverZoom eager />
+                      <PortfolioFolderCover
+                        categoryLabel={project.primaryCategoryLabel}
+                        title={project.title}
+                        aspectClass={
+                          isSquareCard
+                            ? 'aspect-square'
+                            : isPortraitCard
+                              ? 'aspect-[4/5] max-h-[460px]'
+                              : aspectClass
+                        }
+                        hasAsset={projectHasRealCover(project)}
+                        sheetTone={isPortraitCard ? 'espresso' : 'ivory'}
+                        viewTransitionName={
+                          activeTransitionSlug === project.slug
+                            ? 'active-project-cover'
+                            : undefined
+                        }
+                      >
+                        <ProjectCoverMedia project={project} eager />
+                      </PortfolioFolderCover>
                     </button>
 
                     <div className="p-6">

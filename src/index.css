@@ -221,6 +221,139 @@
   box-shadow: 0 12px 28px -12px rgba(49, 27, 14, 0.16);
 }
 
+/* Hero one-time entrance (12px rise, 450ms fade; keeps CTAs immediately usable) */
+@keyframes heroOneTimeRise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroOneTimeRise 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Project grid row staggered reveal (runs once via IntersectionObserver class toggle) */
+.reveal-row-pending {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.reveal-row-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Portfolio Folder Cover — responsive container sizing & tactile lift/open */
+.folder-cover-stage {
+  container-type: inline-size;
+  perspective: 900px;
+}
+
+.folder-artwork-sheet {
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.folder-artwork-sheet img,
+.folder-artwork-sheet video {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+}
+
+.folder-front-flap {
+  transform-origin: bottom center;
+  transform: rotateX(0deg) translate3d(0, 0, 0);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.folder-rear-sheet {
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keyboard focus always lifts folder sheet & eases front flap */
+.group:focus-within .folder-artwork-sheet,
+button:focus-visible .folder-artwork-sheet,
+a:focus-visible .folder-artwork-sheet {
+  transform: translate3d(0, -7px, 0);
+  box-shadow: 0 12px 20px -8px rgba(59, 42, 36, 0.36);
+}
+
+.group:focus-within .folder-front-flap,
+button:focus-visible .folder-front-flap,
+a:focus-visible .folder-front-flap {
+  transform: rotateX(-16deg) translate3d(0, 2px, 0);
+  box-shadow: 0 -6px 14px -5px rgba(59, 42, 36, 0.34);
+}
+
+.group:focus-within .folder-rear-sheet,
+button:focus-visible .folder-rear-sheet,
+a:focus-visible .folder-rear-sheet {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* Pointer hover only on real hover-capable devices (prevents sticky double-tap on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .folder-artwork-sheet,
+  .folder-cover-stage:hover .folder-artwork-sheet {
+    transform: translate3d(0, -7px, 0);
+    box-shadow: 0 12px 20px -8px rgba(59, 42, 36, 0.36);
+  }
+
+  .group:hover .folder-front-flap,
+  .folder-cover-stage:hover .folder-front-flap {
+    transform: rotateX(-16deg) translate3d(0, 2px, 0);
+    box-shadow: 0 -6px 14px -5px rgba(59, 42, 36, 0.34);
+  }
+
+  .group:hover .folder-rear-sheet,
+  .folder-cover-stage:hover .folder-rear-sheet {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* Subtle editorial link underline & arrow glide */
+.editorial-link-arrow svg {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.editorial-link-arrow:focus-visible svg {
+  transform: translateX(3px);
+}
+
+/* Shared cover-to-detail View Transition (~350ms) */
+::view-transition-old(active-project-cover),
+::view-transition-new(active-project-cover) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Preserve smooth reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -228,6 +361,14 @@
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .reveal-row-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
   }
 }
