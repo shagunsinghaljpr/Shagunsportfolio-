@@ -68,7 +68,7 @@ export function BlogPreviewSection({
           {/* Featured Story */}
           <article
             data-blur-reveal
-            className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#F7EFE2] p-6 sm:p-8 lg:col-span-7"
+            className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#F7EFE2] p-6 sm:p-8 lg:col-span-7 transition-colors hover:border-[#5B0F1A]/55"
           >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#5C3924]">
@@ -123,7 +123,7 @@ export function BlogPreviewSection({
                   e.preventDefault();
                   onOpenArticle(featured.slug);
                 }}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                className="editorial-link-arrow inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
               >
                 <span>Read article</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function BlogPreviewSection({
                 <article
                   key={post.slug}
                   data-blur-reveal
-                  className="flex flex-1 flex-col justify-between border border-[#A3713E]/40 bg-[#F7EFE2] p-6"
+                  className="flex flex-1 flex-col justify-between border border-[#A3713E]/40 bg-[#F7EFE2] p-6 transition-colors hover:border-[#5B0F1A]/55"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[#5C3924]">
@@ -181,7 +181,7 @@ export function BlogPreviewSection({
                         e.preventDefault();
                         onOpenArticle(post.slug);
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                      className="editorial-link-arrow inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A1014] hover:underline underline-offset-4"
                     >
                       <span>Read article</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

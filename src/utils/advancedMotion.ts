@@ -138,8 +138,18 @@ export function useGlobalEditorialMotion(isHomepageRendered: boolean, routeKey =
 
     // 1. A66 / A67 / A04 / A18 / A63 — IntersectionObserver-based once-per-element reveals
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      '[data-motion-reveal], [data-svg-draw], [data-editorial-rule-draw], [data-blur-reveal], [data-habit-item], [data-education-item], [data-tool-wave], [data-workflow-card], [data-arch-echo], [data-split-flap]',
+      '[data-motion-reveal], [data-svg-draw], [data-editorial-rule-draw], [data-blur-reveal], [data-habit-item], [data-education-item], [data-tool-wave], [data-workflow-card], [data-arch-echo], [data-split-flap], [data-calendar-row]',
     );
+
+    const syncVisibleReveals = () => {
+      revealTargets.forEach((el) => {
+        if (el.classList.contains('is-revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.98 && rect.bottom > 0) {
+          el.classList.add('is-revealed');
+        }
+      });
+    };
 
     if (typeof IntersectionObserver !== 'undefined' && revealTargets.length > 0) {
       const io = new IntersectionObserver(
@@ -164,7 +174,11 @@ export function useGlobalEditorialMotion(isHomepageRendered: boolean, routeKey =
         }
       });
 
-      cleanupFns.push(() => io.disconnect());
+      const syncRaf = window.requestAnimationFrame(syncVisibleReveals);
+      cleanupFns.push(() => {
+        window.cancelAnimationFrame(syncRaf);
+        io.disconnect();
+      });
     } else {
       revealTargets.forEach((el) => el.classList.add('is-revealed'));
     }
@@ -289,7 +303,7 @@ export function useGlobalEditorialMotion(isHomepageRendered: boolean, routeKey =
     return () => {
       cleanupFns.forEach((fn) => fn());
     };
-  }, [isHomepageRendered]);
+  }, [isHomepageRendered, routeKey]);
 }
 
 /**

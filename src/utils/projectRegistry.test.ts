@@ -340,9 +340,9 @@ test('getCategoryCounts dynamically reflects published counts and hides empty ca
   assert.equal(counts['Social Media Management'], 32);
   assert.equal(counts['Image Editing'], 1);
   assert.equal(counts['Mobile Photography'], 1);
-  assert.equal(counts['Instagram Creatives'], 17);
+  assert.equal(counts['Instagram Creatives'], 25);
   assert.equal(counts['Digital Marketing'], 13);
-  assert.equal(counts['Reels & Video Content'], 15);
+  assert.equal(counts['Reels & Video Content'], 18);
   assert.equal(counts['Graphic Design'], 23);
   assert.equal(counts['Branding & Art Direction'], 10);
   assert.equal(counts['Web Development'], 1);
@@ -351,32 +351,34 @@ test('getCategoryCounts dynamically reflects published counts and hides empty ca
   assert.equal(counts['Moodboards'], 0);
 });
 
-test('eight standalone dining concepts remain text-only and OMASRA appears as one unified Professional Brand Work card', () => {
+test('eight standalone dining concepts render as folder cards with unique covers and OMASRA appears as one unified Professional Brand Work card', () => {
   const published = getPublishedProjects(PROJECTS_REGISTRY);
-  const expectedTextConcepts = [
-    { slug: 'at-the-pass', title: 'At the Pass', skill: 'Hook writing', staticHref: 'smm-food.html#at-the-pass', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'after-hours', title: 'After Hours', skill: 'Social copywriting', staticHref: 'smm-food.html#after-hours', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'the-velvet-booth', title: 'The Velvet Booth', skill: 'Composition', staticHref: 'smm-food.html#the-velvet-booth', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'dinner-light', title: 'Dinner Light', skill: 'Call-to-action writing', staticHref: 'smm-food.html#dinner-light', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'the-roast-room', title: 'The Roast Room', skill: 'Café storytelling', staticHref: 'smm-food.html#the-roast-room', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'home-craves-menu', title: 'Home Craves', skill: 'Sound-led pacing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'the-s-lounge-dining', title: 'The S Lounge by Swagath', skill: 'Kinetic typography', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
-    { slug: 'the-colony-and-co-cocktails', title: 'The Colony & Co.', skill: 'Mood sequencing', staticHref: undefined, typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+  const expectedConceptCards = [
+    { slug: 'at-the-pass', title: 'At the Pass', skill: 'Hook writing', cover: '/assets/aistudio/1_bd55addd.jpeg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'after-hours', title: 'After Hours', skill: 'Social copywriting', cover: '/assets/aistudio/Cinematic_Style___Mood_ee6161a0.jpg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-velvet-booth', title: 'The Velvet Booth', skill: 'Composition', cover: '/assets/aistudio/COVE_FOOD_PHOTO_para_STUD_Recoleta_27a1df95.jpg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'dinner-light', title: 'Dinner Light', skill: 'Call-to-action writing', cover: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_11.50.27_PM_66680722.jpeg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-roast-room', title: 'The Roast Room', skill: 'Café storytelling', cover: '/assets/aistudio/WhatsApp_Image_2026-11-11_at_11.50.45_PM_02bf50ca.jpeg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'home-craves-menu', title: 'Home Craves', skill: 'Sound-led pacing', cover: '/assets/aistudio/concepts/home-craves-menu-poster.jpg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-s-lounge-dining', title: 'The S Lounge by Swagath', skill: 'Kinetic typography', cover: '/assets/aistudio/concepts/the-s-lounge-dining-poster.jpg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
+    { slug: 'the-colony-and-co-cocktails', title: 'The Colony & Co.', skill: 'Mood sequencing', cover: '/assets/aistudio/concepts/the-colony-and-co-cocktails-poster.jpg', typeLabel: 'Self-initiated concept', ctaLabel: 'View concept' },
   ];
 
-  for (const item of expectedTextConcepts) {
+  const coverSet = new Set<string>();
+  for (const item of expectedConceptCards) {
     const byTitle = filterAndSearchProjects(published, {
       category: 'Social Media Management',
       query: item.title,
     });
     assert.equal(byTitle.length, 1, `Expected 1 result searching "${item.title}"`);
     assert.equal(byTitle[0].slug, item.slug);
-    assert.equal(byTitle[0].isTextOnlyConcept, true);
-    assert.equal(byTitle[0].coverImageUrl, null);
+    assert.equal(byTitle[0].isTextOnlyConcept, false);
+    assert.equal(byTitle[0].coverImageUrl, item.cover);
+    assert.equal(coverSet.has(item.cover), false, `Duplicate cover ${item.cover}`);
+    coverSet.add(item.cover);
     assert.equal(byTitle[0].projectTypeLabel, item.typeLabel);
     assert.equal(byTitle[0].ctaLabel, item.ctaLabel);
-    assert.equal(byTitle[0].staticDetailHref, item.staticHref);
-    assert.equal(byTitle[0].gallery.length, 0);
+    assert.equal(byTitle[0].gallery.length, 1);
 
     const bySkill = filterAndSearchProjects(published, {
       category: 'All Projects',
@@ -387,6 +389,12 @@ test('eight standalone dining concepts remain text-only and OMASRA appears as on
       `Expected skill "${item.skill}" to match ${item.slug}`,
     );
   }
+
+  assert.equal(
+    published.some((p) => p.isTextOnlyConcept),
+    false,
+    'No published entries should remain text-only concepts',
+  );
 
   const omasraProjects = published.filter((p) =>
     `${p.brandName ?? ''} ${p.title} ${p.subtitle}`.toLowerCase().includes('omasra'),

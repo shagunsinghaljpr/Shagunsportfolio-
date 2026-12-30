@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import type { ProjectCaseStudy } from '../data/projectTemplates';
@@ -11,6 +11,10 @@ import { resolvePortrait } from '../data/portraitsData';
 import { PortraitMedia } from './PortraitMedia';
 import { CertificatesGallery } from './CertificatesGallery';
 import { JaipurArchMonogram } from './ScarfArtwork';
+import {
+  computeDiagonalToolDelayMs,
+  getGridColumnCountForWidth,
+} from '../utils/motionHelpers';
 
 interface AboutSkillsToolsProps {
   projects?: ProjectCaseStudy[];
@@ -25,6 +29,17 @@ export function AboutSkillsTools({
     SKILLS_BY_DISCIPLINE[0]?.skills[0] ?? null,
   );
   const [archRevealDone, setArchRevealDone] = useState(false);
+  const [toolCols, setToolCols] = useState<number>(() =>
+    typeof window !== 'undefined' ? getGridColumnCountForWidth(window.innerWidth) : 3,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setToolCols(getGridColumnCountForWidth(window.innerWidth));
+    onResize();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const matchingProjects = useMemo(() => {
     if (!selectedSkill || projects.length === 0) return [];
@@ -80,18 +95,6 @@ export function AboutSkillsTools({
                     />
                   </svg>
 
-                  {/* A65: Restrained orbital dots emblem tucked beside the arch shoulder */}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 64 64"
-                    className="decorative-orbit-ring pointer-events-none absolute -right-5 -top-4 z-10 h-14 w-14 opacity-60 hidden sm:block"
-                  >
-                    <circle cx="32" cy="32" r="24" fill="none" stroke="#A3713E" strokeWidth="0.75" strokeDasharray="2 7" />
-                    <circle cx="32" cy="8" r="2.2" fill="#5B0F1A" />
-                    <circle cx="56" cy="32" r="1.6" fill="#A3713E" />
-                    <circle cx="32" cy="56" r="1.6" fill="#A3713E" />
-                  </svg>
-
                   <div className="relative z-10 arch-frame overflow-hidden border border-[#A3713E]/60 bg-[#3A1014] p-3.5 shadow-lg">
                     {/* A17 echo: subtle tonal burgundy arch stroke */}
                     <svg
@@ -126,14 +129,6 @@ export function AboutSkillsTools({
                 </div>
               ) : (
                 <div className="relative">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 80 80"
-                    className="decorative-orbit-ring pointer-events-none absolute -right-2 -top-2 z-10 h-16 w-16 opacity-60"
-                  >
-                    <circle cx="40" cy="40" r="32" fill="none" stroke="#A3713E" strokeWidth="0.9" strokeDasharray="3 8" />
-                    <circle cx="40" cy="8" r="2.5" fill="#5B0F1A" />
-                  </svg>
                   <JaipurArchMonogram />
                 </div>
               )}
@@ -174,21 +169,30 @@ export function AboutSkillsTools({
               </div>
 
               <dl className="mt-6 space-y-4">
-                {PORTFOLIO_DATA.about.credentials.map((item, idx) => (
-                  <div
-                    key={item.label}
-                    data-education-item
-                    style={{ '--stagger-delay': `${idx * 60}ms` } as React.CSSProperties}
-                    className="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:gap-4"
-                  >
-                    <dt className="text-sm font-semibold text-[#3A1014] sm:col-span-3">
-                      {item.label}
-                    </dt>
-                    <dd className="text-base text-[#422515] sm:col-span-9">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
+                {PORTFOLIO_DATA.about.credentials.map((item, idx) => {
+                  const isPursuing = /pursuing|current/i.test(`${item.label} ${item.detail}`);
+                  return (
+                    <div
+                      key={item.label}
+                      data-education-item
+                      style={{ '--stagger-delay': `${idx * 60}ms` } as React.CSSProperties}
+                      className="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:gap-4"
+                    >
+                      <dt className="flex items-center gap-2 text-sm font-semibold text-[#3A1014] sm:col-span-3">
+                        {isPursuing && (
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-2 w-2 rounded-full bg-[#5B0F1A]"
+                          />
+                        )}
+                        <span>{item.label}</span>
+                      </dt>
+                      <dd className="text-base text-[#422515] sm:col-span-9">
+                        {item.detail}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </div>
           </div>
@@ -300,9 +304,9 @@ export function AboutSkillsTools({
                           type="button"
                           aria-pressed={active}
                           onClick={() => setSelectedSkill(skill)}
-                          className={`btn-press border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+                          className={`btn-press border px-2.5 py-1.5 text-left text-xs font-semibold transition-all duration-200 ${
                             active
-                              ? 'border-[#3A1014] bg-[#3A1014] text-[#E7CBA4]'
+                              ? 'border-[#3A1014] bg-[#3A1014] text-[#E7CBA4] ring-1 ring-[#A3713E]/60'
                               : 'border-[#A3713E]/40 bg-[#F7EFE2] text-[#422515] hover:border-[#3A1014]'
                           }`}
                         >
@@ -336,7 +340,8 @@ export function AboutSkillsTools({
                 {matchingProjects.length > 0 ? (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {matchingProjects.map((match, mIdx) =>
-                      match.isTextOnlyConcept ? (
+                      match.isTextOnlyConcept ||
+                      match.projectTypeLabel === 'Self-initiated concept' ? (
                         <a
                           key={`${selectedSkill.id}-${match.id}`}
                           href={`${import.meta.env.BASE_URL}?concept=${encodeURIComponent(match.slug)}`}
@@ -446,8 +451,12 @@ export function AboutSkillsTools({
               <div
                 key={tool.name}
                 data-tool-wave
-                style={{ '--wave-delay': `${Math.min(180, (Math.floor(idx / 3) + (idx % 3)) * 45)}ms` } as React.CSSProperties}
-                className="border border-[#A3713E]/30 bg-[#F7EFE2] px-5 py-4 hover:border-[#5B0F1A]/45"
+                style={
+                  {
+                    '--wave-delay': `${computeDiagonalToolDelayMs(idx, toolCols)}ms`,
+                  } as React.CSSProperties
+                }
+                className="border border-[#A3713E]/30 bg-[#F7EFE2] px-5 py-4 transition-colors hover:border-[#5B0F1A]/45"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-serif text-lg font-semibold text-[#3A1014]">

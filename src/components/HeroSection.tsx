@@ -3,6 +3,7 @@ import { ArrowDownRight, BookOpen, Download } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { resolvePortrait } from '../data/portraitsData';
 import { useMagneticInnerProps } from '../utils/advancedMotion';
+import { shouldPlayFreshHomeEntrance } from '../utils/motionHelpers';
 import { PortraitMedia } from './PortraitMedia';
 import { StaticFolioFallback } from './StaticFolioFallback';
 
@@ -21,6 +22,7 @@ const LazyFolioScene3D = lazy(async () => {
           isOpen: boolean;
           sealPressed?: boolean;
           reducedMotion: boolean;
+          entranceSkipped?: boolean;
           isVisible: boolean;
           onFolioClick: () => void;
           onContextLost: () => void;
@@ -98,8 +100,19 @@ export function HeroSection({
   const [isVisible, setIsVisible] = useState(true);
   const [mounted3D, setMounted3D] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [hasSwappedRole, setHasSwappedRole] = useState(false);
   const [sealPressed, setSealPressed] = useState(false);
   const [peekHoverActive, setPeekHoverActive] = useState(false);
+  const [entranceSkipped, setEntranceSkipped] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      const seen = window.sessionStorage.getItem('ss_home_entrance_seen');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return !shouldPlayFreshHomeEntrance(seen, reduced);
+    } catch {
+      return false;
+    }
+  });
   const sealTimerRef = useRef<number | null>(null);
   const primaryMagnet = useMagneticInnerProps(3);
   const secondaryMagnet = useMagneticInnerProps(2.5);
@@ -133,6 +146,9 @@ export function HeroSection({
     const syncEnv = () => {
       setIsDesktop(desktopMq.matches);
       setReducedMotion(motionMq.matches);
+      if (motionMq.matches) {
+        setEntranceSkipped(true);
+      }
     };
 
     syncEnv();
@@ -147,12 +163,47 @@ export function HeroSection({
     };
   }, []);
 
+  // Gate once-per-session fresh entrance & skip early on user interaction during initial 1400ms
+  useEffect(() => {
+    if (typeof window === 'undefined' || entranceSkipped) return;
+    try {
+      window.sessionStorage.setItem('ss_home_entrance_seen', '1');
+    } catch {
+      // Ignore storage failures cleanly
+    }
+
+    const handleSkip = () => {
+      setEntranceSkipped(true);
+    };
+
+    const stopListeningTimer = window.setTimeout(() => {
+      window.removeEventListener('wheel', handleSkip);
+      window.removeEventListener('touchstart', handleSkip);
+      window.removeEventListener('keydown', handleSkip);
+      window.removeEventListener('pointerdown', handleSkip);
+    }, 1400);
+
+    window.addEventListener('wheel', handleSkip, { passive: true, once: true });
+    window.addEventListener('touchstart', handleSkip, { passive: true, once: true });
+    window.addEventListener('keydown', handleSkip, { once: true });
+    window.addEventListener('pointerdown', handleSkip, { passive: true, once: true });
+
+    return () => {
+      window.clearTimeout(stopListeningTimer);
+      window.removeEventListener('wheel', handleSkip);
+      window.removeEventListener('touchstart', handleSkip);
+      window.removeEventListener('keydown', handleSkip);
+      window.removeEventListener('pointerdown', handleSkip);
+    };
+  }, [entranceSkipped]);
+
   // Motion #04: Crossfade supporting specialisations smoothly in fixed reserved height
   useEffect(() => {
     if (reducedMotion || roles.length <= 1) return;
     const timer = window.setInterval(() => {
+      setHasSwappedRole(true);
       setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2800);
+    }, 3400);
     return () => window.clearInterval(timer);
   }, [reducedMotion, roles.length]);
 
@@ -182,13 +233,15 @@ export function HeroSection({
       ref={sectionRef}
       aria-labelledby="hero-heading"
       data-spotlight-surface
-      className="relative scroll-mt-20 overflow-hidden border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+      className={`relative scroll-mt-20 overflow-x-clip overflow-y-hidden border-b border-[#A3713E]/30 bg-[#F7EFE2] ${
+        entranceSkipped ? 'hero-entrance-skipped' : ''
+      }`}
     >
       {/* A05: Subtle hero decorative ambient shadow parallax layer */}
       <div
         aria-hidden="true"
         data-hero-parallax
-        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(58,16,20,0.055),transparent_70%)] opacity-80"
+        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-full max-w-[520px] rounded-full bg-[radial-gradient(circle,rgba(58,16,20,0.055),transparent_70%)] opacity-80"
       />
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -218,7 +271,7 @@ export function HeroSection({
                 </span>
                 <span
                   key={currentRole}
-                  className="animate-specialisation-swap inline-block"
+                  className={hasSwappedRole && !reducedMotion ? 'animate-specialisation-swap inline-block' : 'inline-block'}
                 >
                   {currentRole}
                 </span>
@@ -285,7 +338,7 @@ export function HeroSection({
 
           {/* Right column on desktop / third on phones: Tactile Wine Folio */}
           <div className="order-3 lg:order-2 lg:col-span-6">
-            <div className="relative overflow-hidden">
+            <div className="relative overflow-hidden" data-hero-seal-source>
               {/* A12: Temporary soft ivory reflected sweep layer behind book */}
               <div
                 aria-hidden="true"
@@ -299,6 +352,7 @@ export function HeroSection({
                       isOpen={folioOpen}
                       sealPressed={sealPressed}
                       peekActive={peekHoverActive}
+                      entranceSkipped={entranceSkipped}
                       onToggleOpen={handleSealToggleFolio}
                       onOpenAndGoToWork={onViewWork}
                     />
@@ -310,6 +364,7 @@ export function HeroSection({
                         isOpen={folioOpen}
                         sealPressed={sealPressed}
                         peekActive={peekHoverActive}
+                        entranceSkipped={entranceSkipped}
                         onToggleOpen={handleSealToggleFolio}
                         onOpenAndGoToWork={onViewWork}
                       />
@@ -320,6 +375,7 @@ export function HeroSection({
                         isOpen={folioOpen}
                         sealPressed={sealPressed}
                         reducedMotion={reducedMotion}
+                        entranceSkipped={entranceSkipped}
                         isVisible={isVisible}
                         onFolioClick={onViewWork}
                         onContextLost={() => setContextLost(true)}
@@ -345,6 +401,7 @@ export function HeroSection({
                   isOpen={folioOpen}
                   sealPressed={sealPressed}
                   peekActive={peekHoverActive}
+                  entranceSkipped={entranceSkipped}
                   onToggleOpen={handleSealToggleFolio}
                   onOpenAndGoToWork={onViewWork}
                 />

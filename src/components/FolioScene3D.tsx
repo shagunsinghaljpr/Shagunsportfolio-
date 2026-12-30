@@ -16,6 +16,7 @@ interface FolioScene3DProps {
   isOpen: boolean;
   sealPressed?: boolean;
   reducedMotion: boolean;
+  entranceSkipped?: boolean;
   isVisible: boolean;
   onFolioClick: () => void;
   onContextLost: () => void;
@@ -68,6 +69,7 @@ function TactileFolioModel({
   sealPressed = false,
   isSoftwareGl,
   reducedMotion,
+  entranceSkipped = false,
   isVisible,
   onFolioClick,
 }: {
@@ -75,6 +77,7 @@ function TactileFolioModel({
   sealPressed?: boolean;
   isSoftwareGl: boolean;
   reducedMotion: boolean;
+  entranceSkipped?: boolean;
   isVisible: boolean;
   onFolioClick: () => void;
 }) {
@@ -89,7 +92,7 @@ function TactileFolioModel({
   const archWaveRef = useRef<THREE.Mesh>(null);
   const archWaveMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const pointerTarget = useRef<{ rotX: number; rotY: number }>({ rotX: 0, rotY: 0 });
-  const entranceProgress = useRef({ yOffset: 0, yAngle: 0 });
+  const entranceProgress = useRef({ yOffset: 0, yAngle: 0, scale: 1 });
   const isAnimating = useRef(false);
   const hasPlayedCrestSweep = useRef(false);
   const hasPlayedEntrance = useRef(false);
@@ -239,16 +242,27 @@ function TactileFolioModel({
     };
   }, [isOpen, reducedMotion, invalidate]);
 
-  // A01: Coordinated 3D book entrance settle (7deg rotation + 10px equivalent lift over 740ms)
+  // A01: Coordinated 3D book entrance settle (1.12 scale -> 1, 7deg rotation + 10px lift over 740ms)
   useEffect(() => {
-    if (reducedMotion || hasPlayedEntrance.current) return;
+    if (reducedMotion || entranceSkipped) {
+      entranceProgress.current.yOffset = 0;
+      entranceProgress.current.yAngle = 0;
+      entranceProgress.current.scale = 1;
+      isAnimating.current = false;
+      hasPlayedEntrance.current = true;
+      invalidate();
+      return;
+    }
+    if (hasPlayedEntrance.current) return;
     hasPlayedEntrance.current = true;
     entranceProgress.current.yOffset = -0.14;
     entranceProgress.current.yAngle = THREE.MathUtils.degToRad(-7);
+    entranceProgress.current.scale = 1.12;
     isAnimating.current = true;
     const tween = gsap.to(entranceProgress.current, {
       yOffset: 0,
       yAngle: 0,
+      scale: 1,
       duration: 0.74,
       ease: 'power3.out',
       onUpdate: () => invalidate(),
@@ -260,7 +274,7 @@ function TactileFolioModel({
     return () => {
       tween.kill();
     };
-  }, [reducedMotion, invalidate]);
+  }, [reducedMotion, entranceSkipped, invalidate]);
 
   // A82: Embossed SS seal brief Z-depression & release (160ms)
   useEffect(() => {
@@ -288,37 +302,62 @@ function TactileFolioModel({
 
   // Motion #03 + A81: Soft one-time light sweep across gold SS crest & Jaipur arch window
   useEffect(() => {
-    if (reducedMotion || hasPlayedCrestSweep.current) return;
     const sweepMesh = crestSweepRef.current;
     const sweepMat = crestMaterialRef.current;
     const waveMesh = archWaveRef.current;
     const waveMat = archWaveMatRef.current;
-    if (!sweepMesh || !sweepMat) return;
+
+    if (reducedMotion || entranceSkipped) {
+      hasPlayedCrestSweep.current = true;
+      if (sweepMesh && sweepMat) {
+        sweepMat.opacity = 0;
+        sweepMesh.visible = false;
+      }
+      if (waveMesh && waveMat) {
+        waveMat.opacity = 0;
+        waveMesh.visible = false;
+      }
+      invalidate();
+      return;
+    }
+
+    if (hasPlayedCrestSweep.current || !sweepMesh || !sweepMat) return;
 
     hasPlayedCrestSweep.current = true;
-    sweepMesh.position.x = -0.52;
+    sweepMesh.visible = true;
+    sweepMesh.position.x = -0.45;
     sweepMat.opacity = 0;
 
     const tl = gsap.timeline({
-      delay: 0.45,
+      delay: 0.35,
       onUpdate: () => invalidate(),
+      onComplete: () => {
+        sweepMat.opacity = 0;
+        sweepMesh.visible = false;
+        if (waveMesh && waveMat) {
+          waveMat.opacity = 0;
+          waveMesh.visible = false;
+        }
+        invalidate();
+      },
     });
-    tl.to(sweepMat, { opacity: 0.52, duration: 0.28, ease: 'power2.out' })
-      .to(sweepMesh.position, { x: 0.52, duration: 0.65, ease: 'power2.inOut' }, '<')
-      .to(sweepMat, { opacity: 0, duration: 0.26, ease: 'power2.in' }, '-=0.22');
+    tl.to(sweepMat, { opacity: 0.42, duration: 0.24, ease: 'power2.out' })
+      .to(sweepMesh.position, { x: 0.45, duration: 0.56, ease: 'power2.inOut' }, '<')
+      .to(sweepMat, { opacity: 0, duration: 0.22, ease: 'power2.in' }, '-=0.22');
 
-    if (waveMesh && waveMat && !isSoftwareGl) {
-      waveMesh.position.x = -0.75;
+    if (waveMesh && waveMat) {
+      waveMesh.visible = true;
+      waveMesh.position.x = -0.7;
       waveMat.opacity = 0;
-      tl.to(waveMat, { opacity: 0.34, duration: 0.16, ease: 'power2.out' }, 0.12)
-        .to(waveMesh.position, { x: 0.75, duration: 0.45, ease: 'power2.inOut' }, 0.12)
-        .to(waveMat, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.39);
+      tl.to(waveMat, { opacity: 0.26, duration: 0.16, ease: 'power2.out' }, 0.1)
+        .to(waveMesh.position, { x: 0.7, duration: 0.44, ease: 'power2.inOut' }, 0.1)
+        .to(waveMat, { opacity: 0, duration: 0.16, ease: 'power2.in' }, 0.38);
     }
 
     return () => {
       tl.kill();
     };
-  }, [reducedMotion, isSoftwareGl, invalidate]);
+  }, [reducedMotion, entranceSkipped, isSoftwareGl, invalidate]);
 
   // Motion #02 + A108: Max 3° yaw / 1.5° pitch fine pointer tilt on desktop; disable on touch
   useEffect(() => {
@@ -360,16 +399,20 @@ function TactileFolioModel({
       (reducedMotion ? 0 : pointerTarget.current.rotY) +
       entranceProgress.current.yAngle;
     const targetPosY = entranceProgress.current.yOffset;
+    const targetScale = entranceProgress.current.scale;
 
     const prevX = rootRef.current.rotation.x;
     const prevY = rootRef.current.rotation.y;
     const prevPosX = rootRef.current.position.x;
     const prevPosY = rootRef.current.position.y;
+    const prevScale = rootRef.current.scale.x;
 
     rootRef.current.rotation.x = THREE.MathUtils.damp(prevX, targetX, 7, delta);
     rootRef.current.rotation.y = THREE.MathUtils.damp(prevY, targetY, 7, delta);
     rootRef.current.position.x = THREE.MathUtils.damp(prevPosX, targetPosX, 7, delta);
     rootRef.current.position.y = THREE.MathUtils.damp(prevPosY, targetPosY, 9, delta);
+    const nextScale = THREE.MathUtils.damp(prevScale, targetScale, 8, delta);
+    rootRef.current.scale.setScalar(nextScale);
 
     // A76: Sync dynamic contact shadow shift & scale with folio pose
     if (shadowMeshRef.current) {
@@ -394,6 +437,7 @@ function TactileFolioModel({
       Math.abs(rootRef.current.rotation.y - targetY) > 0.0005 ||
       Math.abs(rootRef.current.position.x - targetPosX) > 0.0005 ||
       Math.abs(rootRef.current.position.y - targetPosY) > 0.0005 ||
+      Math.abs(rootRef.current.scale.x - targetScale) > 0.0005 ||
       isAnimating.current;
 
     if (stillMoving) {
@@ -479,19 +523,23 @@ function TactileFolioModel({
               <meshStandardMaterial {...wineMaterialProps} />
             </mesh>
 
-            {/* A81 + A109: Hardware-GL gated soft sheen wave inside the arched cutout */}
-            {!isSoftwareGl && (
-              <mesh ref={archWaveRef} position={[-0.75, 0.25, BOARD_T - 0.035]}>
-                <planeGeometry args={[0.38, 1.32]} />
-                <meshBasicMaterial
-                  ref={archWaveMatRef}
-                  color="#FFF4DF"
-                  transparent
-                  opacity={0}
-                  depthWrite={false}
-                />
-              </mesh>
-            )}
+            {/* Genuine block-print scarf artwork inlay inside cover arch window */}
+            <mesh position={[0, 0.35, 0.006]}>
+              <planeGeometry args={[1.34, 1.52]} />
+              <meshStandardMaterial map={textures.scarf} roughness={0.78} />
+            </mesh>
+
+            {/* A81 + A109: Soft sheen wave inside the arched cutout (self-hides on completion) */}
+            <mesh ref={archWaveRef} visible={false} position={[-0.7, 0.25, BOARD_T - 0.025]}>
+              <planeGeometry args={[0.26, 1.24]} />
+              <meshBasicMaterial
+                ref={archWaveMatRef}
+                color="#FFF4DF"
+                transparent
+                opacity={0}
+                depthWrite={false}
+              />
+            </mesh>
 
             {/* Gold Arch Rim */}
             <mesh geometry={geometries.archRimGeo} position={[0, 0, BOARD_T + 0.002]}>
@@ -515,8 +563,8 @@ function TactileFolioModel({
               </mesh>
 
               {/* One-time soft light sweep across embossed SS crest on initial settle */}
-              <mesh ref={crestSweepRef} position={[-0.52, -0.96, BOARD_T + 0.027]} rotation={[0, 0, -0.35]}>
-                <planeGeometry args={[0.16, 0.72]} />
+              <mesh ref={crestSweepRef} visible={false} position={[-0.45, -0.96, BOARD_T + 0.027]} rotation={[0, 0, -0.35]}>
+                <planeGeometry args={[0.1, 0.56]} />
                 <meshBasicMaterial
                   ref={crestMaterialRef}
                   color="#FFF5DF"
@@ -549,6 +597,7 @@ export function FolioScene3D({
   isOpen,
   sealPressed = false,
   reducedMotion,
+  entranceSkipped = false,
   isVisible,
   onFolioClick,
   onContextLost,
@@ -595,6 +644,7 @@ export function FolioScene3D({
           sealPressed={sealPressed}
           isSoftwareGl={isSoftwareGl}
           reducedMotion={reducedMotion}
+          entranceSkipped={entranceSkipped}
           isVisible={isVisible}
           onFolioClick={onFolioClick}
         />

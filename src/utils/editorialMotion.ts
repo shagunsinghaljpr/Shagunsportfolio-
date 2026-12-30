@@ -132,7 +132,7 @@ export function useProjectsSectionMotion(
  * and Motion #07 (editorial divider rules: scaleX 0 -> 1 once on section enter).
  * Cleans up automatically on unmount and respects prefers-reduced-motion.
  */
-export function useEditorialPageReveals() {
+export function useEditorialPageReveals(routeKey = '') {
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
@@ -145,6 +145,11 @@ export function useEditorialPageReveals() {
       const headings = gsap.utils.toArray<HTMLElement>('main section h2');
       for (const heading of headings) {
         if (heading.closest('[data-no-reveal]')) continue;
+        const rect = heading.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          gsap.set(heading, { opacity: 1, y: 0, clearProps: 'transform,opacity' });
+          continue;
+        }
         gsap.fromTo(
           heading,
           { opacity: 0, y: 8 },
@@ -165,6 +170,11 @@ export function useEditorialPageReveals() {
 
       const rules = gsap.utils.toArray<HTMLElement>('.editorial-rule');
       for (const rule of rules) {
+        const rect = rule.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          gsap.set(rule, { scaleX: 1, clearProps: 'transform' });
+          continue;
+        }
         gsap.fromTo(
           rule,
           { scaleX: 0, transformOrigin: 'left center' },
@@ -184,5 +194,5 @@ export function useEditorialPageReveals() {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [routeKey]);
 }

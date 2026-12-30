@@ -178,6 +178,8 @@ export function BlogView({
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [articleSlug, listState.scrollY, listState.focusSlug]);
 
+  const [articleProgress, setArticleProgress] = useState(0);
+
   // Scroll to top & reset transient UI state when opening an individual article
   useEffect(() => {
     if (!articleSlug || typeof window === 'undefined') return;
@@ -185,6 +187,25 @@ export function BlogView({
     setCopiedSlug(null);
     setManualCopyUrl(null);
     setSelectedQuizChoice(null);
+    setArticleProgress(0);
+  }, [articleSlug]);
+
+  useEffect(() => {
+    if (!articleSlug || typeof window === 'undefined') return;
+    const updateProgress = () => {
+      const scrollable = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      setArticleProgress(Math.max(0, Math.min(1, window.scrollY / scrollable)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
   }, [articleSlug]);
 
   const handleCopyArticleLink = async (slug: string) => {
@@ -277,6 +298,16 @@ export function BlogView({
 
     return (
       <main id="main-content" className="min-h-screen bg-[#F7EFE2] text-[#422515]">
+        <div
+          data-testid="article-reading-progress"
+          aria-hidden="true"
+          className="sticky top-[57px] sm:top-[61px] z-30 h-[2px] w-full bg-[#A3713E]/20 overflow-hidden"
+        >
+          <div
+            style={{ transform: `scaleX(${articleProgress})` }}
+            className="h-full origin-left bg-[#5B0F1A] transition-transform duration-75"
+          />
+        </div>
         <article className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
           {/* Top Breadcrumb Return Link */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#A3713E]/30 pb-5">
@@ -406,7 +437,10 @@ export function BlogView({
 
           {/* Optional Clean Article Media Frame */}
           {activeArticle.coverImageUrl && (
-            <figure className="mt-8 border border-[#A3713E]/40 bg-[#FBF6EE] p-3 sm:p-4">
+            <figure
+              style={{ viewTransitionName: `blog-cover-${activeArticle.slug}` }}
+              className="mt-8 border border-[#A3713E]/40 bg-[#FBF6EE] p-3 sm:p-4"
+            >
               <img
                 src={activeArticle.coverImageUrl}
                 alt={activeArticle.coverImageAlt ?? activeArticle.title}
@@ -724,6 +758,7 @@ export function BlogView({
     if (post.coverImageUrl) {
       return (
         <div
+          style={{ viewTransitionName: `blog-cover-${post.slug}` }}
           className={`overflow-hidden border border-[#A3713E]/30 bg-[#FBF6EE] ${
             isFeaturedCard ? 'aspect-[16/10]' : 'aspect-[4/3]'
           } flex items-center justify-center p-2`}
@@ -966,7 +1001,7 @@ export function BlogView({
                         e.preventDefault();
                         onOpenArticle(featuredInFilter.slug, e.currentTarget);
                       }}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                      className="editorial-link-arrow inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
                     >
                       <span>Read article</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1068,7 +1103,7 @@ export function BlogView({
                             e.preventDefault();
                             onOpenArticle(post.slug, e.currentTarget);
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                          className="editorial-link-arrow inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A1014] hover:underline underline-offset-4"
                         >
                           <span>Read article</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

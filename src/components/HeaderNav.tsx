@@ -39,6 +39,7 @@ export function HeaderNav({
   const { progress: scrollProgress, active: scrollBarActive } = useHeaderScrollProgress();
 
   const navRef = useRef<HTMLElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
@@ -68,15 +69,42 @@ export function HeaderNav({
     return () => window.removeEventListener('resize', updateIndicator);
   }, [activeKey]);
 
-  // Close mobile drawer on Escape key and return focus to toggle button
+  // Close mobile drawer on Escape, trap Tab focus inside drawer, and restore focus to toggle button
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const drawerEl = drawerRef.current;
+    if (drawerEl) {
+      const firstFocusable = drawerEl.querySelector<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      window.requestAnimationFrame(() => firstFocusable?.focus());
+    }
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         setMobileMenuOpen(false);
         window.requestAnimationFrame(() => {
           menuToggleRef.current?.focus();
         });
+        return;
+      }
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusables = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -135,7 +163,7 @@ export function HeaderNav({
         <nav
           ref={navRef}
           aria-label="Primary navigation"
-          className="relative hidden md:flex items-center md:gap-3 lg:gap-5 xl:gap-6"
+          className="relative hidden md:flex items-center md:gap-2.5 lg:gap-4 xl:gap-5"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const isActive = activeKey === item.key;
@@ -210,18 +238,23 @@ export function HeaderNav({
         className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-[#5B0F1A] transition-opacity duration-300"
       />
 
-      {/* Mobile navigation drawer (T14) */}
+      {/* Mobile navigation drawer (T14 + focus trap + 40ms staggered entrance) */}
       {mobileMenuOpen && (
         <nav
+          ref={drawerRef}
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
           className="animate-mobile-drawer border-t border-[#A3713E]/25 bg-[#FBF6EE] px-5 py-4 md:hidden"
         >
           <ul className="space-y-1">
-            {PRIMARY_NAV_ITEMS.map((item) => {
+            {PRIMARY_NAV_ITEMS.map((item, idx) => {
               const isActive = activeKey === item.key;
               return (
-                <li key={item.key}>
+                <li
+                  key={item.key}
+                  style={{ '--drawer-delay': `${idx * 40}ms` } as React.CSSProperties}
+                  className="mobile-drawer-stagger"
+                >
                   <a
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
@@ -238,11 +271,12 @@ export function HeaderNav({
           </ul>
           <button
             type="button"
+            style={{ '--drawer-delay': `${PRIMARY_NAV_ITEMS.length * 40}ms` } as React.CSSProperties}
             onClick={() => {
               setMobileMenuOpen(false);
               onViewWork();
             }}
-            className="btn-press mt-3 w-full bg-[#3A1014] px-4 py-3 text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D]"
+            className="mobile-drawer-stagger btn-press mt-3 w-full bg-[#3A1014] px-4 py-3 text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D]"
           >
             Explore My Work
           </button>

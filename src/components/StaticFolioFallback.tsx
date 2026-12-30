@@ -5,6 +5,7 @@ interface StaticFolioFallbackProps {
   isOpen: boolean;
   sealPressed?: boolean;
   peekActive?: boolean;
+  entranceSkipped?: boolean;
   onToggleOpen: () => void;
   onOpenAndGoToWork: () => void;
 }
@@ -19,6 +20,7 @@ export function StaticFolioFallback({
   isOpen,
   sealPressed = false,
   peekActive = false,
+  entranceSkipped = false,
   onToggleOpen,
   onOpenAndGoToWork,
 }: StaticFolioFallbackProps) {
@@ -30,20 +32,24 @@ export function StaticFolioFallback({
   const [edgeRippleActive, setEdgeRippleActive] = useState(false);
 
   useEffect(() => {
+    if (entranceSkipped) {
+      if (shutterPhase !== 'done') setShutterPhase('done');
+      return;
+    }
     if (isOpen || peekActive || shutterPhase === 'done') return;
     if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShutterPhase('done');
       return;
     }
-    const openTimer = window.setTimeout(() => setShutterPhase('open'), 920);
-    const closeTimer = window.setTimeout(() => setShutterPhase('closed'), 1500);
-    const doneTimer = window.setTimeout(() => setShutterPhase('done'), 1820);
+    const openTimer = window.setTimeout(() => setShutterPhase('open'), 780);
+    const closeTimer = window.setTimeout(() => setShutterPhase('closed'), 1300);
+    const doneTimer = window.setTimeout(() => setShutterPhase('done'), 1540);
     return () => {
       window.clearTimeout(openTimer);
       window.clearTimeout(closeTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [isOpen, peekActive, shutterPhase]);
+  }, [isOpen, peekActive, shutterPhase, entranceSkipped]);
 
   // Immediately end A121 when A122 takes control of the arch window
   useEffect(() => {
@@ -182,19 +188,25 @@ export function StaticFolioFallback({
                     {/* Revealed interior campaign frame behind shutters (A121) & filmstrip (A122) */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-colors duration-300"
+                      className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-3 text-center transition-colors duration-300"
                       style={{
                         backgroundColor: peekActive ? activeLook.bg : '#FBF6EE',
                         color: peekActive ? activeLook.ink : '#3A1014',
                       }}
                     >
+                      {!peekActive && (
+                        <svg viewBox="0 0 180 180" className="pointer-events-none absolute inset-0 h-full w-full opacity-25">
+                          <BlockPrintPatternDefs id="static-folio-backdrop" />
+                          <rect width="180" height="180" fill="url(#static-folio-backdrop)" />
+                        </svg>
+                      )}
                       <span
-                        className="font-sans text-[9px] font-bold uppercase tracking-[0.18em]"
+                        className="relative z-10 font-sans text-[9px] font-bold uppercase tracking-[0.18em]"
                         style={{ color: peekActive ? activeLook.accent : '#6B4E42' }}
                       >
                         {peekActive ? activeLook.time : 'CAMPAIGN'}
                       </span>
-                      <p className="mt-1 font-serif text-sm font-semibold leading-tight">
+                      <p className="relative z-10 mt-1 font-serif text-sm font-semibold leading-tight">
                         {peekActive ? activeLook.label : 'One Scarf, Three Plans'}
                       </p>
                       <span

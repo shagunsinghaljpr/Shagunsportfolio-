@@ -25,6 +25,7 @@ import type { BlogProjectLink } from './utils/blogEngine';
 import { SectionProgressDots, DesktopCursorAccent } from './components/AmbientMotionLayer';
 import { useGlobalEditorialMotion } from './utils/advancedMotion';
 import { useEditorialPageReveals } from './utils/editorialMotion';
+import { computeTravellingSealDelta } from './utils/motionHelpers';
 import {
   buildBlogUrl,
   buildHomeSectionUrl,
@@ -112,7 +113,14 @@ export default function App() {
   const [activeTransitionSlug, setActiveTransitionSlug] = useState<string | null>(null);
   const [returnRibbonSlug, setReturnRibbonSlug] = useState<string | null>(null);
   const [sealTransferTargetActive, setSealTransferTargetActive] = useState(false);
-  const [travellingSealVisible, setTravellingSealVisible] = useState(false);
+  const [travellingSealState, setTravellingSealState] = useState<{
+    visible: boolean;
+    moving: boolean;
+    startX: number;
+    startY: number;
+    dx: number;
+    dy: number;
+  }>({ visible: false, moving: false, startX: 0, startY: 0, dx: 0, dy: 0 });
   const transitionTimerRef = useRef<number | null>(null);
   const ribbonTimerRef = useRef<number | null>(null);
   const sealTransferTimerRef = useRef<number | null>(null);
@@ -181,17 +189,36 @@ export default function App() {
     !isMobilePhotoView &&
     (activeProjectSlug === 'image-editing' || activeCategory === 'Image Editing');
 
+  const conceptWorkSlugs = useMemo(
+    () =>
+      new Set([
+        'at-the-pass',
+        'after-hours',
+        'the-velvet-booth',
+        'dinner-light',
+        'the-roast-room',
+        'home-craves-menu',
+        'the-s-lounge-dining',
+        'the-colony-and-co-cocktails',
+      ]),
+    [],
+  );
+
   const isSubProjectView =
     Boolean(activeConcept) ||
     isMobilePhotoView ||
     isImageEditView ||
-    Boolean(activeProject && !activeProject.isTextOnlyConcept);
+    Boolean(
+      activeProject &&
+        !activeProject.isTextOnlyConcept &&
+        !conceptWorkSlugs.has(activeProject.slug),
+    );
 
   const isHomepageRendered = !isBlogRoute && !isSubProjectView;
   const activeMotionRouteKey = `${activeHomeNavKey}|${isBlogRoute ? 'blog' : 'main'}|${activeBlogSlug ?? ''}|${activeProjectSlug ?? ''}|${activeConceptSlug ?? ''}|${activeCategory}`;
 
-  // Motion #06 & #07: Section headings reveal + editorial divider draw
-  useEditorialPageReveals();
+  // Motion #06 & #07: Section headings reveal + editorial divider draw across route changes
+  useEditorialPageReveals(activeMotionRouteKey);
   // Coordinated global ambient motion (A04/A05/A18/A63/A66/A67/A70/A104/A114/A119/A120)
   useGlobalEditorialMotion(isHomepageRendered, activeMotionRouteKey);
 
@@ -261,7 +288,12 @@ export default function App() {
   // Safely redirect old/unpublished ?project= links back to the Selected Works section
   useEffect(() => {
     if (typeof window === 'undefined' || isBlogRoute) return;
-    if (activeProject?.isTextOnlyConcept || activeProject?.slug === 'omasra-wellness-centre') {
+    if (
+      activeProject &&
+      (activeProject.isTextOnlyConcept ||
+        conceptWorkSlugs.has(activeProject.slug) ||
+        activeProject.slug === 'omasra-wellness-centre')
+    ) {
       const targetConcept =
         activeProject.slug === 'omasra-wellness-centre'
           ? 'omasra-at-the-waterline'
@@ -583,13 +615,33 @@ export default function App() {
 
     setFolioOpen(true);
 
-    // A124: Trigger travelling SS seal impression from Home book toward Projects
+    // A124: Trigger travelling SS seal impression from live Hero folio source toward Projects
     if (!reduced) {
-      setTravellingSealVisible(true);
+      const sourceEl = document.querySelector<HTMLElement>('[data-hero-seal-source]');
+      const targetEl = document.getElementById('section-projects');
+      const delta = computeTravellingSealDelta(
+        sourceEl?.getBoundingClientRect() ?? null,
+        targetEl?.getBoundingClientRect() ?? null,
+      );
+      setTravellingSealState({
+        visible: true,
+        moving: false,
+        startX: delta.startX || Math.round(window.innerWidth * 0.65),
+        startY: delta.startY || Math.round(window.innerHeight * 0.28),
+        dx: delta.dx,
+        dy: delta.dy,
+      });
       setSealTransferTargetActive(true);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setTravellingSealState((prev) =>
+            prev.visible ? { ...prev, moving: true } : prev,
+          );
+        });
+      });
       if (sealTransferTimerRef.current !== null) window.clearTimeout(sealTransferTimerRef.current);
       sealTransferTimerRef.current = window.setTimeout(() => {
-        setTravellingSealVisible(false);
+        setTravellingSealState((prev) => ({ ...prev, visible: false, moving: false }));
         setSealTransferTargetActive(false);
         sealTransferTimerRef.current = null;
       }, 950);
@@ -1055,7 +1107,7 @@ export default function App() {
     );
   }
 
-  if (activeProject && !activeProject.isTextOnlyConcept) {
+  if (activeProject && !activeProject.isTextOnlyConcept && !conceptWorkSlugs.has(activeProject.slug)) {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
@@ -1104,19 +1156,15 @@ export default function App() {
           searchQuery={searchQuery}
           visibleCount={visibleCount}
           onCategoryChange={(cat) => {
-            runViewTransition(() => {
-              setActiveCategory(cat);
-              setVisibleCount(publishedProjects.length);
-            });
+            setActiveCategory(cat);
+            setVisibleCount(publishedProjects.length);
           }}
           onSearchChange={setSearchQuery}
           onLoadMore={() => setVisibleCount((prev) => prev + 6)}
           onResetAll={() => {
-            runViewTransition(() => {
-              setActiveCategory('All Projects');
-              setSearchQuery('');
-              setVisibleCount(publishedProjects.length);
-            });
+            setActiveCategory('All Projects');
+            setSearchQuery('');
+            setVisibleCount(publishedProjects.length);
           }}
           onOpenCaseStudy={handleOpenCaseStudy}
           onOpenConcept={handleOpenConcept}
@@ -1125,16 +1173,19 @@ export default function App() {
           returnRibbonSlug={returnRibbonSlug}
           sealTransferTargetActive={sealTransferTargetActive}
         />
-        {travellingSealVisible && (
+        {travellingSealState.visible && (
           <div
             aria-hidden="true"
             data-testid="a124-travelling-seal"
             className="ss-travelling-seal"
             style={{
-              left: '50%',
-              top: '28%',
-              transform: 'translate(-50%, 0) scale(1)',
-              transition: 'top 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 440ms ease',
+              left: `${travellingSealState.startX}px`,
+              top: `${travellingSealState.startY}px`,
+              transform: travellingSealState.moving
+                ? `translate3d(calc(-50% + ${travellingSealState.dx * 0.35}px), ${Math.min(340, travellingSealState.dy * 0.45)}px, 0) scale(0.9)`
+                : 'translate3d(-50%, -50%, 0) scale(1)',
+              opacity: travellingSealState.moving ? 0.15 : 0.96,
+              transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease',
             }}
           >
             SS

@@ -71,7 +71,7 @@ export function getFolderToneForProject(idOrSlug: string, category?: string): Fo
     return 'espresso';
   }
   if (
-    /vilasa|frosted-edge|languages|the-world-speaks|swarn-mahal|darbar|kurki|hunky-dory|elites|meeoow|revora|mobile-photography/.test(
+    /vilasa|frosted-edge|languages|the-world-speaks|swarn-mahal|darbar|kurki|hunky-dory|elites|meeoow|revora|mobile-photography|at-the-pass|after-hours|the-velvet-booth|dinner-light|the-roast-room|home-craves-menu|the-s-lounge-dining|the-colony-and-co-cocktails/.test(
       key,
     )
   ) {

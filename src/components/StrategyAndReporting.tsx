@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Mail, RotateCcw, Send } from 'lucide-react';
 import { resolvePortrait } from '../data/portraitsData';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
@@ -51,6 +51,39 @@ export function StrategyAndReporting({
     PORTFOLIO_DATA.analytics.datasets,
   );
   const contactPortrait = useMemo(() => resolvePortrait('P08'), []);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const [chartRevealed, setChartRevealed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return typeof IntersectionObserver === 'undefined';
+  });
+  const reportChartRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (chartRevealed) return;
+    const el = reportChartRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setChartRevealed(true);
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      setChartRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setChartRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [chartRevealed]);
+
   const [copiedEmail, setCopiedEmail] = useState<'copied' | 'fallback' | null>(null);
   const [liveStatus, setLiveStatus] = useState('');
   const [formName, setFormName] = useState('');
@@ -206,45 +239,67 @@ export function StrategyAndReporting({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#A3713E]/25 text-[#422515]">
-                {PORTFOLIO_DATA.calendar.map((row) => (
-                  <tr key={row.day} className="hover:bg-[#EFE0C9]/55 transition-colors">
-                    <td className="px-4 py-4 font-semibold text-[#3A1014] whitespace-nowrap">
-                      {row.day}
-                    </td>
-                    <td className="px-4 py-4">
-                      <span className="block font-semibold text-[#3A1014]">{row.platform}</span>
-                      <span className="text-xs text-[#5C3924]">{row.format}</span>
-                    </td>
-                    <td className="px-4 py-4 font-medium text-[#3A1014]">{row.hook}</td>
-                    <td className="px-4 py-4">
-                      <span className="block">{row.purpose}</span>
-                      <span className="mt-1 block text-xs font-medium text-[#5C3924]">
-                        CTA: {row.cta}
-                      </span>
-                    </td>
-                    <td className="px-4 py-4 text-xs font-medium">{row.metric}</td>
-                    <td className="px-4 py-4 text-xs font-semibold text-[#3A1014]">
-                      {row.status}
-                    </td>
-                    <td className="px-4 py-4 whitespace-nowrap">
-                      <a
-                        href={row.sampleHref}
-                        className="text-xs font-semibold text-[#3A1014] underline underline-offset-4 hover:text-[#4E181D]"
-                      >
-                        {row.sampleLabel}
-                      </a>
-                    </td>
-                  </tr>
-                ))}
+                {PORTFOLIO_DATA.calendar.map((row, idx) => {
+                  const isRowActive = selectedDay === row.day;
+                  return (
+                    <tr
+                      key={row.day}
+                      data-calendar-row
+                      tabIndex={0}
+                      aria-selected={isRowActive}
+                      onClick={() => setSelectedDay(isRowActive ? null : row.day)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedDay(isRowActive ? null : row.day);
+                        }
+                      }}
+                      style={{ '--stagger-delay': `${idx * 40}ms` } as React.CSSProperties}
+                      className={`cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#5B0F1A] ${
+                        isRowActive ? 'bg-[#EFE0C9]' : 'hover:bg-[#EFE0C9]/55'
+                      }`}
+                    >
+                      <td className="px-4 py-4 font-semibold text-[#3A1014] whitespace-nowrap">
+                        {row.day}
+                      </td>
+                      <td className="px-4 py-4">
+                        <span className="block font-semibold text-[#3A1014]">{row.platform}</span>
+                        <span className="text-xs text-[#5C3924]">{row.format}</span>
+                      </td>
+                      <td className="px-4 py-4 font-medium text-[#3A1014]">{row.hook}</td>
+                      <td className="px-4 py-4">
+                        <span className="block">{row.purpose}</span>
+                        <span className="mt-1 block text-xs font-medium text-[#5C3924]">
+                          CTA: {row.cta}
+                        </span>
+                      </td>
+                      <td className="px-4 py-4 text-xs font-medium">{row.metric}</td>
+                      <td className="px-4 py-4 text-xs font-semibold text-[#3A1014]">
+                        {row.status}
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap">
+                        <a
+                          href={row.sampleHref}
+                          onClick={(e) => e.stopPropagation()}
+                          className="editorial-link-arrow text-xs font-semibold text-[#3A1014] underline underline-offset-4 hover:text-[#4E181D]"
+                        >
+                          {row.sampleLabel}
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
           {/* Mobile Day-by-Day List */}
           <div className="mt-8 space-y-4 md:hidden">
-            {PORTFOLIO_DATA.calendar.map((row) => (
+            {PORTFOLIO_DATA.calendar.map((row, idx) => (
               <article
                 key={row.day}
+                data-calendar-row
+                style={{ '--stagger-delay': `${idx * 40}ms` } as React.CSSProperties}
                 className="border border-[#A3713E]/40 bg-[#F7EFE2] p-5"
               >
                 <div className="flex items-baseline justify-between gap-2 border-b border-[#A3713E]/25 pb-2">
@@ -316,6 +371,8 @@ export function StrategyAndReporting({
             ))}
           </div>
 
+          <div data-editorial-rule-draw className="editorial-rule mt-10" />
+
           {/* Comment-to-Content Loop */}
           <div className="mt-10 border border-[#3A1014]/30 bg-[#3A1014] p-6 sm:p-8 text-[#E7CBA4]">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#E7CBA4]/85">
@@ -350,6 +407,8 @@ export function StrategyAndReporting({
               </div>
             </div>
           </div>
+
+          <div data-editorial-rule-draw className="editorial-rule mt-10" />
 
           {/* Instagram vs Facebook Copy Comparison */}
           <div className="mt-10">
@@ -592,7 +651,7 @@ export function StrategyAndReporting({
 
             {/* Accessible Chart + Text Summary + Reach vs Views + Next Test */}
             <div className="space-y-6 lg:col-span-6">
-              <div className="border border-[#A3713E]/40 bg-[#FBF6EE] p-6">
+              <div ref={reportChartRef} className="border border-[#A3713E]/40 bg-[#FBF6EE] p-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#5C3924]">
                   Illustrative Save-Rate Comparison Chart
                 </p>
@@ -614,7 +673,17 @@ export function StrategyAndReporting({
 
                     return (
                       <g key={item.id}>
-                        <rect x={x} y={y} width={barWidth} height={barHeight} fill={fill} />
+                        <rect
+                          x={x}
+                          y={y}
+                          width={barWidth}
+                          height={barHeight}
+                          fill={fill}
+                          className={chartRevealed ? 'report-bar-grow' : undefined}
+                          style={{
+                            transition: 'height 280ms cubic-bezier(0.22, 1, 0.36, 1), y 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+                          }}
+                        />
                         <text
                           x={x + barWidth / 2}
                           y={y - 10}
@@ -623,6 +692,7 @@ export function StrategyAndReporting({
                           fontFamily="'Montserrat', sans-serif"
                           fontSize="14"
                           fontWeight="700"
+                          style={{ transition: 'y 280ms cubic-bezier(0.22, 1, 0.36, 1)' }}
                         >
                           {item.saveRate}%
                         </text>
@@ -756,7 +826,7 @@ export function StrategyAndReporting({
                   </div>
 
                   {copiedEmail === 'copied' && (
-                    <div className="animate-sealed-envelope mt-2 flex items-center gap-2 text-xs font-medium text-[#E7CBA4]" data-testid="a140-envelope-seal">
+                    <div className="animate-sealed-envelope mt-2 flex items-center gap-2 text-xs font-medium text-[#E7CBA4]" data-testid="a140-copy-seal">
                       <span
                         aria-hidden="true"
                         className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E5B76D] bg-[#5B0F1A] font-serif text-[9px] italic font-bold text-[#F7F3EE]"
@@ -802,7 +872,7 @@ export function StrategyAndReporting({
                           href={item.href}
                           target={item.external ? '_blank' : undefined}
                           rel={item.external ? 'noopener noreferrer' : undefined}
-                          className="btn-press inline-flex min-h-[44px] w-full items-center justify-between border border-[#E7CBA4]/45 bg-[#3A1014]/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#E7CBA4] hover:border-[#E7CBA4] hover:bg-[#3A1014] transition-colors"
+                          className="btn-press editorial-link-arrow inline-flex min-h-[44px] w-full items-center justify-between border border-[#E7CBA4]/45 bg-[#3A1014]/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#E7CBA4] hover:border-[#E7CBA4] hover:bg-[#3A1014] transition-colors"
                         >
                           <span className="truncate">{actionLabel}</span>
                           {item.id === 'email' ? (
@@ -850,7 +920,7 @@ export function StrategyAndReporting({
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="Your name"
-                      className="mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
+                      className="contact-editorial-input mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
                     />
                     {formErrors.name && (
                       <p role="alert" className="mt-1 text-xs font-medium text-[#8B1E24]">
@@ -873,7 +943,7 @@ export function StrategyAndReporting({
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
+                      className="contact-editorial-input mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
                     />
                     {formErrors.email && (
                       <p role="alert" className="mt-1 text-xs font-medium text-[#8B1E24]">
@@ -897,7 +967,7 @@ export function StrategyAndReporting({
                       value={formCompany}
                       onChange={(e) => setFormCompany(e.target.value)}
                       placeholder="Studio, agency, or brand"
-                      className="mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
+                      className="contact-editorial-input mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
                     />
                   </div>
 
@@ -912,7 +982,7 @@ export function StrategyAndReporting({
                       id="contact-type"
                       value={formProjectType}
                       onChange={(e) => setFormProjectType(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014]"
+                      className="contact-editorial-input mt-1 min-h-[42px] w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014]"
                     >
                       {PROJECT_TYPE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -937,7 +1007,7 @@ export function StrategyAndReporting({
                     value={formMessage}
                     onChange={(e) => setFormMessage(e.target.value)}
                     placeholder="Share a brief overview of your project, role, or collaboration idea..."
-                    className="mt-1 w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
+                    className="contact-editorial-input mt-1 w-full border border-[#A3713E]/45 bg-[#F7EFE2] px-3 py-2 text-sm text-[#3A1014] placeholder:text-[#5C3924]/70"
                   />
                   {formErrors.message && (
                     <p role="alert" className="mt-1 text-xs font-medium text-[#8B1E24]">
@@ -960,12 +1030,36 @@ export function StrategyAndReporting({
                 </div>
 
                 {inquiryNotice && (
-                  <p
+                  <div
                     role="status"
-                    className="animate-copy-toast mt-4 border border-[#A3713E]/45 bg-[#EFE0C9] p-3 text-xs font-medium leading-relaxed text-[#3A1014]"
+                    data-testid="a140-envelope-seal"
+                    className="animate-sealed-envelope mt-4 border border-[#A3713E]/55 bg-[#EFE0C9] p-3.5 text-xs font-medium leading-relaxed text-[#3A1014]"
                   >
-                    {inquiryNotice}
-                  </p>
+                    <div className="mb-2 flex items-center justify-between border-b border-[#A3713E]/30 pb-2">
+                      <span className="inline-flex items-center gap-2 font-semibold text-[#3A1014]">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 40 20"
+                          className="animate-envelope-flap h-4 w-8 text-[#5B0F1A]"
+                        >
+                          <path
+                            d="M2 2 L20 16 L38 2 Z"
+                            fill="#FBF6EE"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                          />
+                        </svg>
+                        Sealed inquiry prepared
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E5B76D] bg-[#5B0F1A] font-serif text-[9px] italic font-bold text-[#F7F3EE]"
+                      >
+                        SS
+                      </span>
+                    </div>
+                    <p>{inquiryNotice}</p>
+                  </div>
                 )}
               </form>
             </div>

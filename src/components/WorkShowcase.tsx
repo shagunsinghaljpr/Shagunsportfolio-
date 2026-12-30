@@ -110,7 +110,7 @@ export function WorkShowcase() {
                 <article
                   key={piece.id}
                   id={piece.anchorId}
-                  className="flex flex-col justify-between border border-[#A3713E]/40 bg-[#FBF6EE] p-6"
+                  className="flex flex-col justify-between border border-[#A3713E]/40 bg-[#FBF6EE] p-6 transition-colors hover:border-[#5B0F1A]/55"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -165,7 +165,7 @@ export function WorkShowcase() {
                     {!isThinking ? (
                       <div key="creative" className="animate-panel-fade mt-5 space-y-4">
                         {piece.id === 'sample-carousel' && (
-                          <div className="mx-auto aspect-[4/5] max-w-[240px] overflow-hidden border border-[#3A1014]/25">
+                          <div data-scroll-crop className="mx-auto aspect-[4/5] max-w-[240px] overflow-hidden border border-[#3A1014]/25">
                             <CarouselSlideIllustration
                               sceneType="cover"
                               headline="One scarf. Three plans."
@@ -174,7 +174,7 @@ export function WorkShowcase() {
                         )}
 
                         {piece.id === 'sample-reel' && (
-                          <div className="mx-auto flex aspect-[9/16] max-h-[300px] w-full max-w-[180px] flex-col justify-between border border-[#3A1014]/35 bg-[#3A1014] p-4 text-[#E7CBA4]">
+                          <div data-scroll-crop className="mx-auto flex aspect-[9/16] max-h-[300px] w-full max-w-[180px] flex-col justify-between border border-[#3A1014]/35 bg-[#3A1014] p-4 text-[#E7CBA4]">
                             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E7CBA4]/85">
                               Storyboard · 0–2s
                             </span>
@@ -279,7 +279,7 @@ export function WorkShowcase() {
 
                   <a
                     href={piece.deepLinkHref}
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                    className="editorial-link-arrow mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
                   >
                     <span>{piece.deepLinkLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -324,6 +324,7 @@ export function WorkShowcase() {
                 onKeyDown={handleCarouselKeyDown}
                 onPointerDown={handlePointerDown}
                 onPointerUp={handlePointerUp}
+                data-scroll-crop
                 className="relative mx-auto aspect-[4/5] w-full max-w-[360px] cursor-grab overflow-hidden border border-[#3A1014]/35 bg-[#FBF6EE] active:cursor-grabbing touch-pan-y"
               >
                 <div
@@ -460,7 +461,7 @@ export function WorkShowcase() {
                 className="grid grid-cols-1 gap-6 border border-[#A3713E]/40 bg-[#F7EFE2] p-6 sm:grid-cols-12"
               >
                 <div className="sm:col-span-5">
-                  <div className="aspect-[4/5] overflow-hidden border border-[#3A1014]/30">
+                  <div data-scroll-crop className="aspect-[4/5] overflow-hidden border border-[#3A1014]/30">
                     <CompanionPostIllustration variant={post.variant} />
                   </div>
                 </div>
@@ -582,7 +583,7 @@ export function WorkShowcase() {
                   className="flex flex-col border border-[#A3713E]/40 bg-[#FBF6EE]"
                 >
                   {/* 9:16 Storyboard Frame (No play button) */}
-                  <div className="relative flex aspect-[9/16] max-h-[300px] flex-col justify-between overflow-hidden bg-[#3A1014] p-4 text-[#E7CBA4]">
+                  <div data-scroll-crop className="relative flex aspect-[9/16] max-h-[300px] flex-col justify-between overflow-hidden bg-[#3A1014] p-4 text-[#E7CBA4]">
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="tabular-nums">{beat.timing}</span>
                       <span className="text-[#E7CBA4]/80">Storyboard</span>

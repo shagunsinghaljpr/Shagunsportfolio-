@@ -1,0 +1,289 @@
+SHAGUN SINGHAL   /   CINEMATIC PORTFOLIO MOTION
+Google AI Studio   ·   Existing project   ·   Private preview only
+
+Act as a senior creative frontend developer, motion designer and interaction designer. Work directly in my existing Shagun Singhal portfolio. Inspect the running site, edit the components visitors actually see, run the build, exercise the interactions, fix regressions and leave the working private preview open. Continue past any plan, dependency installation or utility file. Do not create a replacement site, publish, deploy, push, change sharing settings or send live messages.
+
+01   THE CREATIVE DIRECTION
+
+Make the portfolio feel like opening a handcrafted burgundy folio in Jaipur. Use the physical details already on my site. The book has a spine, the gold arch catches light, the folders hold prints and the reader can pull a print into a project. Keep the typography easy to read and the rest of the screen quiet.
+
+Give me three moments a visitor will remember.
+
+• Home. Shagun Singhal settles into view as the book turns towards the reader. Its gold arch traces upwards and briefly reveals a campaign image.
+• Projects. The folders settle onto the desk. The visitor lifts a clipped print and it becomes the first image in the selected project.
+• About. The silhouette of the book’s Jaipur window returns in the arched portrait. A brief line of light follows its outline.
+
+Keep these moments distinct. One main movement at a time in each viewport. Make input immediate, even halfway through an entrance. Use the restraint of Apple product pages, the precision of Linear, the responsiveness of Stripe and the inventive storytelling of strong Framer and Awwwards portfolios. Make the visual language original to my work.
+
+02   INSPECT THE REAL APP AND PROTECT IT
+
+Before editing, open the actual preview. Follow every navigation link and inspect all page components, shared layouts, visible sections, project data, filters, detail routes, drawers, galleries, media viewers, forms and existing animation hooks. Locate the actual book renderer and the folder renderer used by Darbar and Swarn Mahal. Inspect package files, animation dependencies, route transitions, scroll owners, responsive styles and asset loading. Capture baseline desktop and phone screenshots for comparison. Check the app inside the preview frame as well as at full width.
+
+Retain these separate destinations and their current URL handling, including any base path, aliases or hash routing already required by the host.
+
+Home /   ·   Projects /projects   ·   Work /work   ·   About /about
+Strategy /strategy   ·   Reporting /reporting   ·   Blog /blog   ·   Contact /contact
+
+The wordmark leads Home. Explore My Work opens Projects. Let’s Connect opens Contact. Read more in About Me opens About. Jump to Selected Works opens Work. Keep Projects and Work distinct. Preserve every working deep link, filter, project ID, media file, caption, detail page, approved certificate, credit, arrangement, SEO field, chat feature, form and backend connection. Never collapse the site into one scrolling page. Preserve all approved visibility decisions and the saved project order.
+
+Keep the current layouts, spacing, crops, breakpoints, fonts, branding and resting appearance. Use the website’s own tokens, including its muted gold. Reference colours are Burgundy #5B0F1A, Ivory #F7F3EE, Espresso #3B2A24, Mocha #6B4E42 and Taupe #B79E8C. Retain Playfair Display for headings and Montserrat for body text. Keep any existing signature accents. No new fonts, slogans, stock images, unverified metrics, background music or invented client claims.
+
+Treat this as a motion upgrade. Retain working interactions. Repair missing bindings, clipping, hidden states, duplicate listeners and motion conflicts. Never restore an outdated cover style, remove content or make unrelated structural changes to demonstrate an effect. If an expected element is absent, use the closest compatible element on the correct page and report the adaptation. Continue the rest of the work.
+
+03   ENGINE, TIMING AND INPUT
+
+Use the smallest implementation that fits the existing stack. Reuse GSAP and ScrollTrigger for coordinated timelines and scroll-linked motion if available, Motion for React for keyed transitions and layout, and CSS or the Web Animations API for small states. Use the current Three.js or WebGL scene when it adds genuine spatial depth. For a flat asset, use a restrained perspective wrapper and masks aligned to real artwork. Never load a new 3D engine just for a card tilt.
+
+Keep native scrolling. If Lenis already runs well, integrate it once with the current animation clock and retain keyboard, touch, anchors, Back and nested scrolling. Do not add another smooth-scroll layer. Assign one owner per animated property. Use separate outer and inner layers for layout, pickup, pointer tilt and media. Reuse the existing node hierarchy wherever possible.
+
+• Micro feedback 150–300ms. Hover 250–450ms. Section entrances 600–1000ms. Home sequence 800–1400ms. Stagger 40–100ms, with a short cap for long lists.
+• Use cubic-bezier(0.16, 1, 0.3, 1) or power3.out, power4.out and expo.out where suitable. Use a damped spring for pickup and settling. Direct dragging, scrubbing, zooming and focus must follow input immediately.
+• Cancel stale motion on a new action. Restore a clean final state on pointer leave, blur, interruption, resize, route change and unmount. A user grabbing a card immediately takes control from any hover or entrance effect.
+
+04   HOME   /   A 1.35-SECOND OPENING
+
+Preserve the two-column desktop hero, the current mobile order, location line, Shagun Singhal, Creative Technologist, rotating specialities, both buttons, original book, campaign folio and introductory photograph. The approved introduction belongs exactly once between the rotating specialities and the buttons. Verify the following copy verbatim, with four lines on desktop and natural wrapping on narrow screens.
+
+I design for the moment you recognise
+a brand before you see its logo.
+It’s in the cadence of a caption,
+the colours and the way a page unfolds.
+
+Never restore the old “I bring brands to life” sentence. Do not use a typing cursor or a rotating replacement for the introduction.
+
+Coordinate the first visit on one clock.
+
+• 0–240ms. Paint the real page immediately. Let the wordmark, navigation and existing location label settle in reading order. All links and buttons must already work. No loading overlay or fake progress.
+• 0–900ms. Turn the burgundy book from 7° beyond its resting angle around its spine. Ease the book visual from 1.12 to its existing scale of 1 inside its reserved space. If that clips the cover, reduce the starting scale. Move the ground shadow in sync. Keep the gold border, spine, arch and SS seal aligned.
+• 60–740ms. Reveal “Shagun” then “Singhal” 70ms apart behind baseline masks. Start up to 60px below the baseline on large screens and 16–24px on phones. Resolve a local blur of at most 3px to sharp text. Allow room for ascenders and descenders. Keep one semantic, selectable heading.
+• 210–880ms. Introduce Creative Technologist, the current speciality, the two sentences and both CTAs with 55ms spacing. Keep the subtitle’s own controller intact. Preserve line breaks without making the buttons jump.
+• 360–850ms. Trace both sides of the existing arch from the base to the crown. Let the small printed motifs catch light in a single centre-out wave. Let a soft ivory reflection pass behind the book.
+• 850–1350ms. If a matching campaign image is already decoded, part the pattern within the arch like two shutters, show a glimpse of the real campaign and close it. Otherwise finish with one glint along the SS seal. Leave the original cover intact. Never wait for a network request.
+
+Play once on a fresh Home visit. Skip replay on browser Back, restored scroll, deep links or rapid navigation. If the book starts below the fold on a phone, play its shorter local reveal when visible. Skip to the final state on immediate interaction. Use the existing scroll cue or header hairline for a single directional pulse.
+
+After settling, fine-pointer movement can turn the book up to 3° horizontally and 1.5° vertically. On “Peek inside folio”, press the SS seal, let the fore-edge ripple and open the current One Scarf, Three Plans viewer from the spine. If suitable campaign frames exist, run a short preview inside the arch on deliberate focus or hover. A click or first tap takes priority. Return focus on close. Give the small introduction photograph one gentle, framed-print entrance.
+
+05   PROJECTS   /   THE FOLDER AND THE PRINT
+
+Use the current Darbar and Swarn Mahal cards as the visual reference. Retain the burgundy tab, layered ivory sheets, thin gold lines, SS branding, category, project title, clipped preview, card copy, drag handle and dimensions. Show the finished folder with its own real artwork before hover, including on mobile. A blank tile, hidden preview or name-only replacement fails this requirement. If a matching artwork asset is missing, keep an elegant, readable folder and identify that record in the private report.
+
+Check At the Pass, After Hours, The Velvet Booth, Dinner Light, The Roast Room, Home Craves and The S Lounge by Swagath. Preserve the existing independent concept pages and self-initiated labels. Apply the same folder interactions wherever these already use visual cards. If any still appear as text-only entries, preserve their current content and working links, animate the existing row lightly and identify the pending layout conversion separately. Never create a duplicate entry or mislabel a concept as client work. Keep Hunky Dory, The Kurki Heritage, Darbar and Swarn Mahal in their approved final positions where present.
+
+Implement a coordinated sequence for the existing folders.
+
+• Arrival. On Explore My Work, transfer a temporary impression from the hero SS seal to the first visible folder seal in roughly 420ms if both anchors are measurable. Otherwise use a local gold glint at the destination. Let the other visible folders settle as if dealt onto a desk, up to 32px of travel and 3° of rotation, 65ms apart. Keep their real hit areas stable. Never repeat the deal after filtering or returning.
+• Hover or keyboard focus. Lift the pocket slightly, rotate the clip at its joint and straighten the pinned print. Fan up to two verified previews from the same project behind it. Use a soft pointer light only on the folder surface. For flat image cards, substitute a 2° tilt, fine border highlight and 1.035 image zoom. Avoid stacking all effects on one card.
+• Open. Lift the actual pinned print out of the pocket. Let its cream border retract as the matching artwork expands into the existing detail view in 350–420ms. If the assets differ, use a short crossfade. Keep the correct aspect ratio and a single real player or viewer.
+• Return. Restore the previous filter, scroll position and keyboard focus. Let the print settle back into its source folder. A small burgundy ribbon may mark the last viewed project briefly, then withdraw. Handle a missing source gracefully.
+• Filter. Update results immediately. Let outgoing prints slip back into their pockets while retained folders move to their new grid cells. Use stable IDs. Cancel earlier transitions on fast changes. Do not leave invisible cards focusable.
+• Reorder. Preserve the existing handle, grip-only touch drag, mouse pickup, keyboard pickup with Space or Enter, arrow movement, drop, Escape cancellation and announcement. Lift the active card, animate the gold insertion guide, move neighbours and use one controlled spring on drop. Keep buttons and ordinary taps functional. During filtering, rearrange only visible IDs within their existing slots. Refresh must restore the saved order. Never persist a visitor’s rearrangement to the backend.
+
+06   REAL PROJECT VIEWERS   /   PRESERVE THE ARTWORK
+
+Use these treatments only on the matching projects already in the app. Keep controls outside artwork, previous and next actions predictable, zoom and pinch directly responsive, Escape available and focus restored. Never create a second viewer for an effect.
+
+• The World Speaks More Than English. Keep all six portrait slides in order. Roll the changing digit of “1 of 6” in the correct direction. Fold a tiny paper index beside the counter if there is room. Preserve manual swipe and arrows. No automatic advance.
+• Spa & Wellness. Keep Outside and Inside as complete three-panel landscape sheets. On a switch, let two faint crease shadows appear briefly. A miniature fold may animate near the selected control. Keep the sheet flat, complete and readable while zooming and panning.
+• Frosted Edge | March 2025. Preserve all 12 PDF views, portrait covers at 1 and 12 and unsplit wide spreads at 2–11. Move the thumbnail bookmark and transfer a little paper thickness from right to left. Keep “View 1 of 12”, Contents at 2, Coffee & Walnut Cake at 4, Back cover at 12 and every existing Open original PDF link working.
+• Maaza | Mango in Motion. Keep the vertical 9:16 video, poster, original audio and native playback controls. On genuine playback, dissolve the poster only once the first frame is ready. Let a brief gold sunburst appear in the outer margin. Never obscure controls, autoplay or change the footage. Pause on close.
+• Vilasa Jaipur. Use real jewellery details for a controlled three-image preview only on deliberate horizontal movement. Use existing gallery controls on touch. Do not run the preview fan simultaneously.
+• SNACKEZY. Let the existing front, overhead and tilted yoghurt mockups appear to turn around the lid as visitors change views. Keep each final printed package intact. Keep the chips and pouch separate.
+• Image editing. Reveal a genuine before-and-after pair through a fine comparison seam. If no original is available, use the existing focal-point zoom without implying a before image.
+
+07   WORK AND ABOUT   /   TWO DIFFERENT RHYTHMS
+
+Work. Treat Selected Works like a curated contact sheet. Reveal a photograph through its existing frame, then its caption. Alternate the direction of masks by editorial group. Let a suitable layered mockup move 4–8px relative to its frame on desktop. Use native horizontal movement only inside existing strips, carousels and thumbnail rails. Leave normal grids, original media proportions and scroll direction intact. Preserve captions, controls, audio and media order. Stop animated overlays during playback.
+
+About. Trace the existing portrait arch in burgundy for 600ms. Open the mask from the centre towards the shoulders. Let a faint Jaipur lattice shadow cross only the empty margin. Preserve the original photograph and face exactly. Leave biography paragraphs still.
+
+• Plan, Create, Engage, Measure. The four existing dividing rules pass a small gold accent from one card to the next at 65ms intervals. Emphasise the active card alone when focused. On phones use the visible card only.
+• Interactive Skills by Discipline. Move the selected burgundy background between chips, then show the actual related project rows. If a relevant thumbnail exists, let a brief print impression connect the selected tool to its first result. Keep the results accessible immediately and preserve every link.
+• Working habits behind the posts. Reveal the six headings in reading order, leaving paragraph content stationary.
+• Tools I Use. Pass a single diagonal highlight through the existing grid from Canva to VS Code. Compute the order from the real column count. Keep all tool labels readable and stationary afterward.
+• Education and certifications. Let the MCA, Diploma and BCA cards settle in their original order. Reveal the existing pursuing badge once. Preserve the approved combined certificate area, filters and visible records. Open the selected scan from its own thumbnail and keep it uncropped. Never restore removed certificates.
+
+08   STRATEGY, REPORTING, BLOG AND CONTACT
+
+Strategy. Let a fine rule connect the existing brief, content pillars and campaign plan in their real reading order. Reveal visible calendar rows by week, keeping dates and captions sharp. On an existing day selection, bring in the matching content without moving the grid. Use desktop sticky positioning only within a suitable long narrative that already has space for a supporting visual. Release it at the parent boundary. Disable it on small screens. Never trap the wheel or lock vertical scrolling.
+
+Reporting. Draw existing editable chart paths against stationary axes. Grow bars from their correct baseline. Animate eligible numeric KPIs once to the exact original value, retaining decimals, signs, currency, units and all sample-data labels. Expose the final accessible value immediately. Static screenshots remain untouched. Never animate numbers inside images or invent results.
+
+Blog. Introduce each existing article image with a local mask, then the editorial headline. On article open, carry the matching image into its destination when geometry allows. Use the existing header line for reading progress. Restore article-list position on Back. Keep body copy stationary, links selectable and image captions visible.
+
+Contact. Give the contact links a fine underline and small arrow movement. Use a warm focus edge on inputs. Preserve validation, typed values, chat and submission states. Only after a confirmed successful response may a small ivory envelope fold and receive the SS seal in the confirmation area. Keep the text immediate. For links alone use an opening envelope on focus. Never show success on an error. Verify with mocks only.
+
+09   NAVIGATION, TYPE AND LIGHT
+
+Keep the shared header mounted during route changes. Glide one underline to the active item. Retain the sticky header’s height and ivory colour. Apply very light translucency only if contrast and the existing design hold up. Update the current page indicator and browser history correctly. Animate the existing progress line and side dots against actual route content. Keep hash links, refresh, Back, Forward, normal link behaviour and focus restoration working.
+
+Use one route transition at a time. A normal page can settle by 6–10px over 220–300ms. A shared print transition replaces the generic transition. The mobile drawer should open and close smoothly, with links staggered 40ms apart. Verify its rendered bounds and tappable links after opening. Check clipping, stacking, focus containment, Escape, focus return and scroll unlock. An aria-expanded value alone cannot prove visibility.
+
+Give buttons a local colour fill, arrow travel of 3–5px, a 0.985 press response and at most 3px magnetic attraction on the inner content. Keep hit areas fixed. Preserve the native cursor. Use the existing focus treatment for keyboard access.
+
+For selected headings, use line masks, a single accented keyword or an existing italic phrase. Animate letters only where typography and reading order survive. Keep real text, accents, kerning, screen-reader output and mobile wrapping correct. Use local, short-lived lighting on the book, paper and gold edges. Reserve experimental ripple, mosaic, particle, shader or cursor effects for compatible artwork and existing interactions. Never scatter them across reading areas, forms, documents or portraits.
+
+10   PERFORMANCE, ACCESSIBILITY AND EXISTING MOTION
+
+Use the previous portfolio effects as a compatibility checklist. Keep working behaviour and repair broken triggers in the components actually mounted on each route. The older IDs are A01–A20, T01–T20 and A61–A140. They represent 120 references. Several can share one visual interaction. Avoid adding 120 independent timelines or applying every effect everywhere. The compact index below names them so no prior prompt file is needed. Preserve a working equivalent. Adapt effects that conflict with the current page, readability or input. Record any unavailable target honestly.
+
+Aim for 60 fps on capable devices. Prioritise transforms and opacity. Avoid full-screen blur, repeated layout reads, long-running filters and permanent will-change. Use requestAnimationFrame only for active input or scroll work. Defer expensive effects and interior pages until needed. Keep the hero image discoverable immediately. Reserve media dimensions, refresh measurements after fonts and images settle, pause off-screen and background-tab work, and clean up observers, timers, animation frames, media listeners, WebGL resources and route-scoped triggers.
+
+Start from visible, usable content. Apply motion only after its controller is ready. If animation code fails or the page restores mid-scroll, expose the complete final state. Preserve native keyboard navigation, visible focus, touch scrolling, first-tap opening and pinch zoom. Avoid global CSS that clips overflow to hide layout defects.
+
+On tablets and phones shorten travel, remove cursor tracking, reduce 3D work and keep the normal mobile layout. React immediately to prefers-reduced-motion changes. Skip parallax, spins, masks, blur, counting, lifts, smooth scrolling and long transitions under reduced motion. Show final values, clear focus and immediate state changes. Preserve controls and access to all content.
+
+11   VERIFY IN THE ACTUAL PRIVATE PREVIEW
+
+Run the existing production build and available tests. Inspect every route, including actual project and article detail pages, at 1440×900, 1024×768, 390×844 and 360×800. Check normal and reduced motion. Test each component on its real route. A Home-only check cannot verify About or Projects.
+
+Check fresh load, hard refresh, direct links, rapid scrolling, route changes during motion, navigation Back, mobile drawer, filters, hover, pointer leave, keyboard focus, click, touch, drag, cancel, open and close, PDF links and page order, video sound controls, failed media and mocked form states. Inspect for clipped text, horizontal overflow, layout shifts, lingering overlays, stale listeners, broken requests and console errors. Fix issues, repeat affected tests and leave the working private preview open.
+
+Show me the Home book, a resting folder grid, a folder opening into its project and the About portrait. Use short preview captures or start, middle and end frames where supported. Compare the settled layout with the baseline. Report the actual routes tested, changed files, dependencies, build outcome and any limitations. Distinguish working code from motion observed in the browser. Do not claim a frame rate without measuring it.
+
+Return a short summary first. Put the detailed private checklist outside the public site. For each effect ID give its real component, trigger, status, evidence or limitation and a simple reproduction step. Distinguish already present, implemented, adapted and unavailable from verified, failed and untested. If the environment prevents a check, state exactly which one and continue independent work. Do not publish, deploy or push.
+
+REFERENCE   /   EXISTING MOTION CHECKLIST
+
+The page directions above take priority over an effect name. Keep the same intent when the literal effect would compete with content. For instance, A09 uses the existing Tools grid wave, A20 uses the opening Home scene, and the pointer effects keep native input intact. Group verification by interaction where helpful and retain the ID references.
+
+CORE MOTION
+A01   3D Book Rotation
+A02   Text Reveal Animation
+A03   Staggered Fade-In
+A04   Scroll-Triggered Reveal
+A05   Parallax Scrolling
+A06   Magnetic Cursor Effect
+A07   3D Card Tilt
+A08   Image Mask Reveal
+A09   Infinite Marquee
+A10   Number Counter Animation
+A11   Floating Elements
+A12   Gradient Background Animation
+A13   Horizontal Scroll Animation
+A14   3D Flip Animation
+A15   Circular Text Rotation
+A16   Scroll Progress Animation
+A17   SVG Path Drawing
+A18   Blur-to-Focus Reveal
+A19   Animated Timeline
+A20   Cinematic Preloader
+
+TRANSITIONS
+T01   Smooth Page Transition
+T02   Fade Transition
+T03   Slide-Up Transition
+T04   Slide-Left / Right
+T05   Clip-Path Reveal
+T06   Circular Wipe Transition
+T07   Blur Transition
+T08   Scale-In / Scale-Out
+T09   Morphing Transition
+T10   Shared Element Transition
+T11   Crossfade Transition
+T12   Elastic Transition
+T13   Accordion Transition
+T14   Drawer Transition
+T15   Underline Slide Transition
+T16   Border Expand Transition
+T17   Image Zoom Transition
+T18   Tab Switching Transition
+T19   Modal Reveal Transition
+T20   Smooth Color Transition
+
+TYPOGRAPHY, DEPTH AND INPUT
+A61   Scroll-Driven Pin & Release
+A62   Text on Motion Path
+A63   Split-Flap Typography
+A64   Variable Font Animation
+A65   3D Orbiting Elements
+A66   Animated SVG Line Icons
+A67   Drawing Line Animation
+A68   Spotlight Underline
+A69   Multi-Layer Image Depth
+A70   Scroll-Driven Image Crop
+A71   3D Rotating Project Carousel
+A72   Depth-of-Field Focus
+A73   Hover Image Swap
+A74   Fluid Cursor Trail
+A75   Animated Gradient Border
+A76   Dynamic Page Shadow
+A77   Flexible Book Spine Animation
+A78   Scroll-Synced Progress Dots
+A79   Drag-and-Drop Project Reordering
+A80   Spring Physics Interaction
+
+PORTFOLIO DETAILS
+A81   Jaipur Jharokha Pattern Reveal
+A82   Embossed SS Seal Press
+A83   Arched Portrait Reveal
+A84   Project Folder Preview Fan
+A85   Animated Project Insertion Guide
+A86   Language Carousel Counter Roll
+A87   Tri-Fold Brochure Crease Shadows
+A88   Magazine Thumbnail Bookmark
+A89   Maaza Poster-to-Playback Transition
+A90   Focal Point Zoom
+
+ARTWORK TREATMENTS
+A91   Displacement Map Image Transition
+A92   Pixel Sorting Reveal
+A93   Shattered Image Reconstruction
+A94   Mosaic Image Assembly
+A95   Curtain Reveal Animation
+A96   Image Liquid Ripple
+A97   Image Depth Parallax Layers
+A98   3D Image Plane Rotation
+A99   Animated Reflection Sweep
+A100   Image Perspective Folding
+
+INTERACTION AND LIGHT
+A101   Custom Cursor Morphing
+A102   Cursor Gravity Effect
+A103   Magnetic Image Attraction
+A104   Interactive Spotlight Following
+A105   Physics-Based Floating Objects
+A106   Gooey Blob Interaction
+A107   Elastic SVG Interaction
+A108   Interactive 3D Object Rotation
+A109   WebGL Shader Transition
+A110   Mouse-Responsive Perspective
+
+SCROLL AND NAVIGATION
+A111   Horizontal Text Conveyor
+A112   Scroll-Driven 3D Rotation
+A113   Vertical-to-Horizontal Gallery Transition
+A114   Scroll-Triggered Background Morphing
+A115   Stacked Section Unfolding
+A116   Scroll-Linked Image Rotation
+A117   Animated Navigation Indicator Trail
+A118   Multi-Panel Curtain Transition
+A119   Depth-Based Section Transition
+A120   Cinematic Scroll Storytelling
+
+PROJECT-SPECIFIC INTERACTIONS
+A121   The Jaipur window opens
+A122   Three looks in one window
+A123   Gilded page ripple
+A124   A travelling SS seal
+A125   The archive deals itself
+A126   Paperclip release
+A127   Scrub through the shoot
+A128   Unmount the print
+A129   Filing by category
+A130   A ribbon remembers your place
+A131   The retouch seam
+A132   Packaging turntable
+A133   Six-leaf accordion
+A134   The weight of a magazine
+A135   Tri-fold in miniature
+A136   Mango sunburst frame
+A137   Jaipur afternoon light
+A138   A campaign travels through four hands
+A139   From tool to finished work
+A140   A sealed letter
+
+Begin in the existing project now. Finish the edits and verification, then show the private rendered result. Keep the portfolio unpublished.
+
+
+
