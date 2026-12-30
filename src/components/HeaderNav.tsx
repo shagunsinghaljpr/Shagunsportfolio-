@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useHeaderScrollProgress } from '../utils/advancedMotion';
 import {
   PRIMARY_NAV_ITEMS,
   type NavDestinationKey,
@@ -34,7 +35,11 @@ export function HeaderNav({
     visible: false,
   });
 
+  const [shimmerKey, setShimmerKey] = useState(0);
+  const { progress: scrollProgress, active: scrollBarActive } = useHeaderScrollProgress();
+
   const navRef = useRef<HTMLElement | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   // Sync gliding indicator bar position strictly from route/scroll-spy activeKey (Motion #08)
@@ -55,6 +60,7 @@ export function HeaderNav({
         width: linkRect.width,
         visible: true,
       });
+      setShimmerKey((prev) => prev + 1);
     };
 
     updateIndicator();
@@ -62,12 +68,15 @@ export function HeaderNav({
     return () => window.removeEventListener('resize', updateIndicator);
   }, [activeKey]);
 
-  // Close mobile drawer on Escape key
+  // Close mobile drawer on Escape key and return focus to toggle button
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        window.requestAnimationFrame(() => {
+          menuToggleRef.current?.focus();
+        });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -150,15 +159,16 @@ export function HeaderNav({
             );
           })}
 
-          {/* Gliding Active Indicator */}
+          {/* Gliding Active Indicator + A68/A117 spotlight shimmer */}
           <span
+            key={shimmerKey}
             aria-hidden="true"
             style={{
               transform: `translate3d(${indicatorStyle.left}px, 0, 0)`,
               width: `${indicatorStyle.width}px`,
               opacity: indicatorStyle.visible ? 1 : 0,
             }}
-            className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#3A1014] transition-[transform,width,opacity] duration-300 ease-out"
+            className="nav-indicator-shimmer pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#3A1014] transition-[transform,width,opacity] duration-300 ease-out"
           />
         </nav>
 
@@ -176,24 +186,36 @@ export function HeaderNav({
           </button>
 
           <button
+            ref={menuToggleRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#A3713E]/45 text-[#3A1014] md:hidden"
+            className="elastic-icon-btn inline-flex h-10 w-10 items-center justify-center border border-[#A3713E]/45 text-[#3A1014] md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* A16: Hairline reading scroll progress bar along bottom edge */}
+      <div
+        aria-hidden="true"
+        data-testid="header-scroll-progress"
+        style={{
+          transform: `scaleX(${scrollProgress})`,
+          opacity: scrollBarActive ? 0.92 : 0,
+        }}
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-[#5B0F1A] transition-opacity duration-300"
+      />
+
+      {/* Mobile navigation drawer (T14) */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-[#A3713E]/25 bg-[#FBF6EE] px-5 py-4 md:hidden"
+          className="animate-mobile-drawer border-t border-[#A3713E]/25 bg-[#FBF6EE] px-5 py-4 md:hidden"
         >
           <ul className="space-y-1">
             {PRIMARY_NAV_ITEMS.map((item) => {

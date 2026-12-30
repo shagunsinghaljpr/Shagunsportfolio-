@@ -14,6 +14,7 @@ import { clampPointerTilt } from '../utils/analytics';
 
 interface FolioScene3DProps {
   isOpen: boolean;
+  sealPressed?: boolean;
   reducedMotion: boolean;
   isVisible: boolean;
   onFolioClick: () => void;
@@ -64,11 +65,15 @@ function StudioEnvironment({ isSoftwareGl }: { isSoftwareGl: boolean }) {
 
 function TactileFolioModel({
   isOpen,
+  sealPressed = false,
+  isSoftwareGl,
   reducedMotion,
   isVisible,
   onFolioClick,
 }: {
   isOpen: boolean;
+  sealPressed?: boolean;
+  isSoftwareGl: boolean;
   reducedMotion: boolean;
   isVisible: boolean;
   onFolioClick: () => void;
@@ -76,11 +81,18 @@ function TactileFolioModel({
   const { gl, invalidate } = useThree();
   const rootRef = useRef<THREE.Group>(null);
   const coverPivotRef = useRef<THREE.Group>(null);
+  const spineGroupRef = useRef<THREE.Group>(null);
+  const shadowMeshRef = useRef<THREE.Mesh>(null);
+  const crestGroupRef = useRef<THREE.Group>(null);
   const crestSweepRef = useRef<THREE.Mesh>(null);
   const crestMaterialRef = useRef<THREE.MeshBasicMaterial>(null);
+  const archWaveRef = useRef<THREE.Mesh>(null);
+  const archWaveMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const pointerTarget = useRef<{ rotX: number; rotY: number }>({ rotX: 0, rotY: 0 });
+  const entranceProgress = useRef({ yOffset: 0, yAngle: 0 });
   const isAnimating = useRef(false);
   const hasPlayedCrestSweep = useRef(false);
+  const hasPlayedEntrance = useRef(false);
 
   const maxAniso = useMemo(() => {
     try {
@@ -227,11 +239,60 @@ function TactileFolioModel({
     };
   }, [isOpen, reducedMotion, invalidate]);
 
-  // Motion #03: Soft one-time light sweep across gold SS crest on settle
+  // A01: Coordinated 3D book entrance settle (7deg rotation + 10px equivalent lift over 740ms)
+  useEffect(() => {
+    if (reducedMotion || hasPlayedEntrance.current) return;
+    hasPlayedEntrance.current = true;
+    entranceProgress.current.yOffset = -0.14;
+    entranceProgress.current.yAngle = THREE.MathUtils.degToRad(-7);
+    isAnimating.current = true;
+    const tween = gsap.to(entranceProgress.current, {
+      yOffset: 0,
+      yAngle: 0,
+      duration: 0.74,
+      ease: 'power3.out',
+      onUpdate: () => invalidate(),
+      onComplete: () => {
+        isAnimating.current = false;
+        invalidate();
+      },
+    });
+    return () => {
+      tween.kill();
+    };
+  }, [reducedMotion, invalidate]);
+
+  // A82: Embossed SS seal brief Z-depression & release (160ms)
+  useEffect(() => {
+    const crest = crestGroupRef.current;
+    if (!crest || reducedMotion) return;
+    gsap.to(crest.position, {
+      z: sealPressed ? -0.014 : 0,
+      duration: sealPressed ? 0.08 : 0.16,
+      ease: 'power2.out',
+      onUpdate: () => invalidate(),
+    });
+  }, [sealPressed, reducedMotion, invalidate]);
+
+  // A77: Subtle spine flex during folio open/close
+  useEffect(() => {
+    const spine = spineGroupRef.current;
+    if (!spine || reducedMotion) return;
+    const tl = gsap.timeline({ onUpdate: () => invalidate() });
+    tl.to(spine.scale, { x: 1.07, duration: 0.25, ease: 'power2.out' })
+      .to(spine.scale, { x: 1, duration: 0.55, ease: 'power3.out' });
+    return () => {
+      tl.kill();
+    };
+  }, [isOpen, reducedMotion, invalidate]);
+
+  // Motion #03 + A81: Soft one-time light sweep across gold SS crest & Jaipur arch window
   useEffect(() => {
     if (reducedMotion || hasPlayedCrestSweep.current) return;
     const sweepMesh = crestSweepRef.current;
     const sweepMat = crestMaterialRef.current;
+    const waveMesh = archWaveRef.current;
+    const waveMat = archWaveMatRef.current;
     if (!sweepMesh || !sweepMat) return;
 
     hasPlayedCrestSweep.current = true;
@@ -246,12 +307,20 @@ function TactileFolioModel({
       .to(sweepMesh.position, { x: 0.52, duration: 0.65, ease: 'power2.inOut' }, '<')
       .to(sweepMat, { opacity: 0, duration: 0.26, ease: 'power2.in' }, '-=0.22');
 
+    if (waveMesh && waveMat && !isSoftwareGl) {
+      waveMesh.position.x = -0.75;
+      waveMat.opacity = 0;
+      tl.to(waveMat, { opacity: 0.34, duration: 0.16, ease: 'power2.out' }, 0.12)
+        .to(waveMesh.position, { x: 0.75, duration: 0.45, ease: 'power2.inOut' }, 0.12)
+        .to(waveMat, { opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.39);
+    }
+
     return () => {
       tl.kill();
     };
-  }, [reducedMotion, invalidate]);
+  }, [reducedMotion, isSoftwareGl, invalidate]);
 
-  // Motion #02: Max 4° fine pointer tilt on desktop; disable on touch and ease back to neutral on exit
+  // Motion #02 + A108: Max 3° yaw / 1.5° pitch fine pointer tilt on desktop; disable on touch
   useEffect(() => {
     if (reducedMotion || !isVisible) return;
 
@@ -259,7 +328,8 @@ function TactileFolioModel({
       if (e.pointerType === 'touch') return;
       const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
       const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-      pointerTarget.current = clampPointerTilt(nx, ny, 4);
+      pointerTarget.current = clampPointerTilt(nx, ny, 3);
+      pointerTarget.current.rotX *= 0.5;
       invalidate();
     };
 
@@ -285,20 +355,45 @@ function TactileFolioModel({
     const targetPosX = isOpen ? 0.65 : 0.18;
 
     const targetX = baseTiltX + (reducedMotion ? 0 : pointerTarget.current.rotX);
-    const targetY = baseTiltY + (reducedMotion ? 0 : pointerTarget.current.rotY);
+    const targetY =
+      baseTiltY +
+      (reducedMotion ? 0 : pointerTarget.current.rotY) +
+      entranceProgress.current.yAngle;
+    const targetPosY = entranceProgress.current.yOffset;
 
     const prevX = rootRef.current.rotation.x;
     const prevY = rootRef.current.rotation.y;
     const prevPosX = rootRef.current.position.x;
+    const prevPosY = rootRef.current.position.y;
 
     rootRef.current.rotation.x = THREE.MathUtils.damp(prevX, targetX, 7, delta);
     rootRef.current.rotation.y = THREE.MathUtils.damp(prevY, targetY, 7, delta);
     rootRef.current.position.x = THREE.MathUtils.damp(prevPosX, targetPosX, 7, delta);
+    rootRef.current.position.y = THREE.MathUtils.damp(prevPosY, targetPosY, 9, delta);
+
+    // A76: Sync dynamic contact shadow shift & scale with folio pose
+    if (shadowMeshRef.current) {
+      const targetShadowX = isOpen ? 0.42 : 0.18 + rootRef.current.rotation.y * 0.25;
+      const targetShadowScaleX = isOpen ? 1.24 : 1 + Math.abs(pointerTarget.current.rotY) * 0.35;
+      shadowMeshRef.current.position.x = THREE.MathUtils.damp(
+        shadowMeshRef.current.position.x,
+        targetShadowX,
+        7,
+        delta,
+      );
+      shadowMeshRef.current.scale.x = THREE.MathUtils.damp(
+        shadowMeshRef.current.scale.x,
+        targetShadowScaleX,
+        7,
+        delta,
+      );
+    }
 
     const stillMoving =
       Math.abs(rootRef.current.rotation.x - targetX) > 0.0005 ||
       Math.abs(rootRef.current.rotation.y - targetY) > 0.0005 ||
       Math.abs(rootRef.current.position.x - targetPosX) > 0.0005 ||
+      Math.abs(rootRef.current.position.y - targetPosY) > 0.0005 ||
       isAnimating.current;
 
     if (stillMoving) {
@@ -320,8 +415,12 @@ function TactileFolioModel({
 
   return (
     <group position={[0, 0.1, 0]}>
-      {/* Soft radial contact shadow beneath the folio */}
-      <mesh position={[0.18, -FOLIO_H / 2 - 0.18, -0.2]} rotation={[-Math.PI / 2, 0, 0]}>
+      {/* Soft radial contact shadow beneath the folio (A76 dynamic shadow) */}
+      <mesh
+        ref={shadowMeshRef}
+        position={[0.18, -FOLIO_H / 2 - 0.18, -0.2]}
+        rotation={[-Math.PI / 2, 0, 0]}
+      >
         <planeGeometry args={[4.8, 2.4]} />
         <meshBasicMaterial map={textures.shadow} transparent opacity={0.82} depthWrite={false} />
       </mesh>
@@ -358,8 +457,8 @@ function TactileFolioModel({
           <meshStandardMaterial attach="material-5" color="#E7CBA4" roughness={0.88} />
         </mesh>
 
-        {/* 4. Rounded Wine Spine & Gold Foil Bands */}
-        <group position={[-FOLIO_W / 2, 0, -PAPER_T / 4]}>
+        {/* 4. Rounded Wine Spine & Gold Foil Bands (A77 subtle flex) */}
+        <group ref={spineGroupRef} position={[-FOLIO_W / 2, 0, -PAPER_T / 4]}>
           <mesh castShadow receiveShadow>
             <cylinderGeometry args={[0.13, 0.13, FOLIO_H + 0.01, 20]} />
             <meshStandardMaterial {...wineMaterialProps} />
@@ -380,6 +479,20 @@ function TactileFolioModel({
               <meshStandardMaterial {...wineMaterialProps} />
             </mesh>
 
+            {/* A81 + A109: Hardware-GL gated soft sheen wave inside the arched cutout */}
+            {!isSoftwareGl && (
+              <mesh ref={archWaveRef} position={[-0.75, 0.25, BOARD_T - 0.035]}>
+                <planeGeometry args={[0.38, 1.32]} />
+                <meshBasicMaterial
+                  ref={archWaveMatRef}
+                  color="#FFF4DF"
+                  transparent
+                  opacity={0}
+                  depthWrite={false}
+                />
+              </mesh>
+            )}
+
             {/* Gold Arch Rim */}
             <mesh geometry={geometries.archRimGeo} position={[0, 0, BOARD_T + 0.002]}>
               <meshStandardMaterial {...goldFoilProps} />
@@ -390,33 +503,35 @@ function TactileFolioModel({
               <meshStandardMaterial {...goldFoilProps} />
             </mesh>
 
-            {/* Embossed Gold SS Monogram Crest below the Arch Cutout */}
-            <mesh position={[0, -0.96, BOARD_T + 0.022]}>
-              <circleGeometry args={[0.38, 32]} />
-              <meshStandardMaterial
-                map={textures.crest}
-                roughness={0.35}
-                metalness={0.45}
-              />
-            </mesh>
+            {/* Embossed Gold SS Monogram Crest below the Arch Cutout (A82 interactive press group) */}
+            <group ref={crestGroupRef}>
+              <mesh position={[0, -0.96, BOARD_T + 0.022]}>
+                <circleGeometry args={[0.38, 32]} />
+                <meshStandardMaterial
+                  map={textures.crest}
+                  roughness={0.35}
+                  metalness={0.45}
+                />
+              </mesh>
 
-            {/* One-time soft light sweep across embossed SS crest on initial settle */}
-            <mesh ref={crestSweepRef} position={[-0.52, -0.96, BOARD_T + 0.027]} rotation={[0, 0, -0.35]}>
-              <planeGeometry args={[0.16, 0.72]} />
-              <meshBasicMaterial
-                ref={crestMaterialRef}
-                color="#FFF5DF"
-                transparent
-                opacity={0}
-                depthWrite={false}
-              />
-            </mesh>
+              {/* One-time soft light sweep across embossed SS crest on initial settle */}
+              <mesh ref={crestSweepRef} position={[-0.52, -0.96, BOARD_T + 0.027]} rotation={[0, 0, -0.35]}>
+                <planeGeometry args={[0.16, 0.72]} />
+                <meshBasicMaterial
+                  ref={crestMaterialRef}
+                  color="#FFF5DF"
+                  transparent
+                  opacity={0}
+                  depthWrite={false}
+                />
+              </mesh>
 
-            {/* Metallic Gold Crest Bezel Ring */}
-            <mesh position={[0, -0.96, BOARD_T + 0.02]}>
-              <ringGeometry args={[0.37, 0.4, 36]} />
-              <meshStandardMaterial {...goldFoilProps} />
-            </mesh>
+              {/* Metallic Gold Crest Bezel Ring */}
+              <mesh position={[0, -0.96, BOARD_T + 0.02]}>
+                <ringGeometry args={[0.37, 0.4, 36]} />
+                <meshStandardMaterial {...goldFoilProps} />
+              </mesh>
+            </group>
 
             {/* Inside cover backplane when swung open */}
             <mesh position={[0, 0, -0.003]} rotation={[0, Math.PI, 0]}>
@@ -432,6 +547,7 @@ function TactileFolioModel({
 
 export function FolioScene3D({
   isOpen,
+  sealPressed = false,
   reducedMotion,
   isVisible,
   onFolioClick,
@@ -476,6 +592,8 @@ export function FolioScene3D({
 
         <TactileFolioModel
           isOpen={isOpen}
+          sealPressed={sealPressed}
+          isSoftwareGl={isSoftwareGl}
           reducedMotion={reducedMotion}
           isVisible={isVisible}
           onFolioClick={onFolioClick}

@@ -213,7 +213,10 @@ export function ImageEditingView({
                       className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#A3713E]"
                       style={{ left: `${sliderPosition}%` }}
                     >
-                      <div className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#A3713E] bg-[#3A1014] text-[#E7CBA4] shadow-md">
+                      <div
+                        key={activeEdit.id}
+                        className="animate-retouch-seam absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#A3713E] bg-[#3A1014] text-[#E7CBA4] shadow-md"
+                      >
                         <MoveHorizontal className="h-4 w-4" />
                       </div>
                     </div>

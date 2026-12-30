@@ -22,6 +22,8 @@ import {
 import { PROJECTS_REGISTRY } from './data/projectsData';
 import type { ProjectCategory } from './data/projectTemplates';
 import type { BlogProjectLink } from './utils/blogEngine';
+import { SectionProgressDots, DesktopCursorAccent } from './components/AmbientMotionLayer';
+import { useGlobalEditorialMotion } from './utils/advancedMotion';
 import { useEditorialPageReveals } from './utils/editorialMotion';
 import {
   buildBlogUrl,
@@ -108,7 +110,12 @@ export default function App() {
   );
 
   const [activeTransitionSlug, setActiveTransitionSlug] = useState<string | null>(null);
+  const [returnRibbonSlug, setReturnRibbonSlug] = useState<string | null>(null);
+  const [sealTransferTargetActive, setSealTransferTargetActive] = useState(false);
+  const [travellingSealVisible, setTravellingSealVisible] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
+  const ribbonTimerRef = useRef<number | null>(null);
+  const sealTransferTimerRef = useRef<number | null>(null);
   const savedScrollYRef = useRef<number>(0);
   const returnFocusElementRef = useRef<HTMLElement | null>(null);
   const returnFocusSlugRef = useRef<string | null>(null);
@@ -181,9 +188,12 @@ export default function App() {
     Boolean(activeProject && !activeProject.isTextOnlyConcept);
 
   const isHomepageRendered = !isBlogRoute && !isSubProjectView;
+  const activeMotionRouteKey = `${activeHomeNavKey}|${isBlogRoute ? 'blog' : 'main'}|${activeBlogSlug ?? ''}|${activeProjectSlug ?? ''}|${activeConceptSlug ?? ''}|${activeCategory}`;
 
   // Motion #06 & #07: Section headings reveal + editorial divider draw
   useEditorialPageReveals();
+  // Coordinated global ambient motion (A04/A05/A18/A63/A66/A67/A70/A104/A114/A119/A120)
+  useGlobalEditorialMotion(isHomepageRendered, activeMotionRouteKey);
 
   const scrollToSectionElement = useCallback((sectionId: string, instant = false) => {
     if (typeof window === 'undefined') return;
@@ -573,11 +583,23 @@ export default function App() {
 
     setFolioOpen(true);
 
+    // A124: Trigger travelling SS seal impression from Home book toward Projects
+    if (!reduced) {
+      setTravellingSealVisible(true);
+      setSealTransferTargetActive(true);
+      if (sealTransferTimerRef.current !== null) window.clearTimeout(sealTransferTimerRef.current);
+      sealTransferTimerRef.current = window.setTimeout(() => {
+        setTravellingSealVisible(false);
+        setSealTransferTargetActive(false);
+        sealTransferTimerRef.current = null;
+      }, 950);
+    }
+
     if (isDesktop && !reduced && has3DCanvas && isCoverVisible && !folioOpen) {
       scrollTimerRef.current = window.setTimeout(() => {
         navigateToSection('section-05-work');
         scrollTimerRef.current = null;
-      }, 850);
+      }, 450);
     } else {
       navigateToSection('section-05-work');
     }
@@ -769,6 +791,13 @@ export default function App() {
     pendingScrollRestoreRef.current = savedScrollYRef.current > 0 ? 'saved' : 'projects';
     if (returningSlug) {
       setActiveTransitionSlug(returningSlug);
+      // A130: Burgundy bookmark ribbon peeks briefly out of last opened folder
+      setReturnRibbonSlug(returningSlug);
+      if (ribbonTimerRef.current !== null) window.clearTimeout(ribbonTimerRef.current);
+      ribbonTimerRef.current = window.setTimeout(() => {
+        setReturnRibbonSlug(null);
+        ribbonTimerRef.current = null;
+      }, 1250);
     }
     runViewTransition(() => {
       setActiveCategory((prev) =>
@@ -908,17 +937,20 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2] text-[#422515]">
         {renderGlobalHeader()}
-        <BlogView
-          articleSlug={activeBlogSlug}
-          listState={savedBlogListState}
-          onListStateChange={(patch) =>
-            setSavedBlogListState((prev) => ({ ...prev, ...patch }))
-          }
-          onOpenArticle={handleOpenArticleFromIndex}
-          onBackToBlogIndex={handleBackToBlogIndex}
-          onOpenProjectLink={handleOpenBlogProjectLink}
-          onLetsConnect={handleLetsWorkTogether}
-        />
+        <div className="animate-page-settle">
+          <BlogView
+            articleSlug={activeBlogSlug}
+            listState={savedBlogListState}
+            onListStateChange={(patch) =>
+              setSavedBlogListState((prev) => ({ ...prev, ...patch }))
+            }
+            onOpenArticle={handleOpenArticleFromIndex}
+            onBackToBlogIndex={handleBackToBlogIndex}
+            onOpenProjectLink={handleOpenBlogProjectLink}
+            onLetsConnect={handleLetsWorkTogether}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -927,11 +959,14 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7F3EE]">
         {renderGlobalHeader()}
-        <ConceptWorkDetailView
-          entry={activeConcept}
-          onBackToConceptWork={handleBackToConceptWork}
-          onSelectConcept={handleOpenConcept}
-        />
+        <div className="animate-page-settle">
+          <ConceptWorkDetailView
+            entry={activeConcept}
+            onBackToConceptWork={handleBackToConceptWork}
+            onSelectConcept={handleOpenConcept}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -940,10 +975,13 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
-        <MobilePhotographyView
-          initialPhotoId={activePhotoId}
-          onBackToProjects={handleBackToProjects}
-        />
+        <div className="animate-page-settle">
+          <MobilePhotographyView
+            initialPhotoId={activePhotoId}
+            onBackToProjects={handleBackToProjects}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -952,7 +990,10 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
-        <ImageEditingView onBackToProjects={handleBackToProjects} />
+        <div className="animate-page-settle">
+          <ImageEditingView onBackToProjects={handleBackToProjects} />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -961,14 +1002,17 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7F3EA]">
         {renderGlobalHeader()}
-        <AuranaCaseStudyView
-          project={activeProject}
-          allPublishedProjects={publishedProjects}
-          initialHashSection={activeProjectHash}
-          onBackToProjects={handleBackToProjects}
-          onSelectProject={handleOpenCaseStudy}
-          onLetsWorkTogether={handleLetsWorkTogether}
-        />
+        <div className="animate-page-settle">
+          <AuranaCaseStudyView
+            project={activeProject}
+            allPublishedProjects={publishedProjects}
+            initialHashSection={activeProjectHash}
+            onBackToProjects={handleBackToProjects}
+            onSelectProject={handleOpenCaseStudy}
+            onLetsWorkTogether={handleLetsWorkTogether}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -977,13 +1021,16 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
-        <CampusPulseCaseStudyView
-          project={activeProject}
-          allPublishedProjects={publishedProjects}
-          onBackToProjects={handleBackToProjects}
-          onSelectProject={handleOpenCaseStudy}
-          onLetsWorkTogether={handleLetsWorkTogether}
-        />
+        <div className="animate-page-settle">
+          <CampusPulseCaseStudyView
+            project={activeProject}
+            allPublishedProjects={publishedProjects}
+            onBackToProjects={handleBackToProjects}
+            onSelectProject={handleOpenCaseStudy}
+            onLetsWorkTogether={handleLetsWorkTogether}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -993,14 +1040,17 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
-        <SmmBrandProjectView
-          brandSlug={brandSlug}
-          activeVideoSlug={activeVideoSlug}
-          onSelectVideo={(videoSlug) => handleSelectBrandVideo(brandSlug, videoSlug)}
-          onBackToBrand={() => handleBackToBrandOverview(brandSlug)}
-          onBackToSocialMedia={handleBackToSocialMedia}
-          onLetsWorkTogether={handleLetsWorkTogether}
-        />
+        <div className="animate-page-settle">
+          <SmmBrandProjectView
+            brandSlug={brandSlug}
+            activeVideoSlug={activeVideoSlug}
+            onSelectVideo={(videoSlug) => handleSelectBrandVideo(brandSlug, videoSlug)}
+            onBackToBrand={() => handleBackToBrandOverview(brandSlug)}
+            onBackToSocialMedia={handleBackToSocialMedia}
+            onLetsWorkTogether={handleLetsWorkTogether}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -1009,17 +1059,20 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F7EFE2]">
         {renderGlobalHeader()}
-        <ProjectCaseStudyView
-          project={activeProject}
-          allPublishedProjects={publishedProjects}
-          initialSection={caseStudyTarget.section}
-          initialSlide={caseStudyTarget.slide}
-          initialVideoSlug={activeVideoSlug}
-          onBackToProjects={handleBackToProjects}
-          onBackToSocialMedia={handleBackToSocialMedia}
-          onSelectProject={handleOpenCaseStudy}
-          onLetsWorkTogether={handleLetsWorkTogether}
-        />
+        <div className="animate-page-settle">
+          <ProjectCaseStudyView
+            project={activeProject}
+            allPublishedProjects={publishedProjects}
+            initialSection={caseStudyTarget.section}
+            initialSlide={caseStudyTarget.slide}
+            initialVideoSlug={activeVideoSlug}
+            onBackToProjects={handleBackToProjects}
+            onBackToSocialMedia={handleBackToSocialMedia}
+            onSelectProject={handleOpenCaseStudy}
+            onLetsWorkTogether={handleLetsWorkTogether}
+          />
+        </div>
+        <DesktopCursorAccent />
       </div>
     );
   }
@@ -1069,7 +1122,24 @@ export default function App() {
           onOpenConcept={handleOpenConcept}
           onLetsWorkTogether={handleLetsWorkTogether}
           activeTransitionSlug={activeTransitionSlug}
+          returnRibbonSlug={returnRibbonSlug}
+          sealTransferTargetActive={sealTransferTargetActive}
         />
+        {travellingSealVisible && (
+          <div
+            aria-hidden="true"
+            data-testid="a124-travelling-seal"
+            className="ss-travelling-seal"
+            style={{
+              left: '50%',
+              top: '28%',
+              transform: 'translate(-50%, 0) scale(1)',
+              transition: 'top 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 440ms ease',
+            }}
+          >
+            SS
+          </div>
+        )}
         <WorkShowcase />
         <StrategyAndReporting
           onNavigateHome={navigateToHome}
@@ -1083,6 +1153,14 @@ export default function App() {
           }
         />
       </main>
+      <SectionProgressDots
+        activeKey={persistentActiveNavKey}
+        onNavigateHome={navigateToHome}
+        onNavigateSection={navigateToSection}
+        onNavigateBlog={navigateToBlog}
+        visible={isHomepageRendered}
+      />
+      <DesktopCursorAccent />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   Download,
   ExternalLink,
   Eye,
+  RotateCcw,
   X,
   ZoomIn,
   ZoomOut,
@@ -15,6 +16,7 @@ import {
   type CertificateEntry,
 } from '../data/certificatesData';
 import { resolveUploadedAsset } from '../utils/uploadedAssets';
+import { computeFocalZoomPan } from '../utils/viewerMath';
 
 /**
  * Unified Certifications section.
@@ -26,6 +28,10 @@ import { resolveUploadedAsset } from '../utils/uploadedAssets';
 export function CertificatesGallery() {
   const [selectedCert, setSelectedCert] = useState<CertificateEntry | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const dragRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const zoomAreaRef = useRef<HTMLDivElement | null>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -37,14 +43,33 @@ export function CertificatesGallery() {
   const openModal = (cert: CertificateEntry, triggerEl: HTMLButtonElement) => {
     returnFocusRef.current = triggerEl;
     setZoomLevel(1);
+    setPan({ x: 0, y: 0 });
+    setDragging(false);
     setSelectedCert(cert);
   };
 
   const closeModal = () => {
     setSelectedCert(null);
+    setPan({ x: 0, y: 0 });
+    setDragging(false);
     window.requestAnimationFrame(() => {
       returnFocusRef.current?.focus();
     });
+  };
+
+  const handleFocalZoom = (nextZoom: number, clientX?: number, clientY?: number) => {
+    const clamped = Math.min(2.5, Math.max(1, Number(nextZoom.toFixed(2))));
+    if (clamped <= 1) {
+      setZoomLevel(1);
+      setPan({ x: 0, y: 0 });
+      return;
+    }
+    const el = zoomAreaRef.current;
+    if (el && clientX !== undefined && clientY !== undefined) {
+      const rect = el.getBoundingClientRect();
+      setPan((prev) => computeFocalZoomPan(clientX, clientY, rect, zoomLevel, clamped, prev));
+    }
+    setZoomLevel(clamped);
   };
 
   useEffect(() => {
@@ -55,11 +80,20 @@ export function CertificatesGallery() {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeModal();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        handleFocalZoom(zoomLevel + 0.25);
+      } else if (e.key === '-') {
+        e.preventDefault();
+        handleFocalZoom(zoomLevel - 0.25);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        handleFocalZoom(1);
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [selectedCert]);
+  }, [selectedCert, zoomLevel]);
 
   return (
     <section
@@ -181,11 +215,11 @@ export function CertificatesGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={`Certificate viewer: ${selectedCert.title}`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#231612]/92 p-4 sm:p-8"
+            className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#231612]/92 p-4 sm:p-8"
             onClick={closeModal}
           >
             <div
-              className="animate-case-study-enter flex w-full max-w-4xl flex-col border border-[#B79E8C]/70 bg-[#F7F3EE] p-5 shadow-2xl sm:p-6"
+              className="animate-modal-panel flex w-full max-w-4xl flex-col border border-[#B79E8C]/70 bg-[#F7F3EE] p-5 shadow-2xl sm:p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#B79E8C]/40 pb-3">
@@ -201,8 +235,9 @@ export function CertificatesGallery() {
                   <button
                     type="button"
                     aria-label="Zoom out certificate"
-                    onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50"
+                    disabled={zoomLevel <= 1}
+                    onClick={() => handleFocalZoom(zoomLevel - 0.25)}
+                    className="elastic-icon-btn inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50 disabled:opacity-40"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
@@ -212,24 +247,74 @@ export function CertificatesGallery() {
                   <button
                     type="button"
                     aria-label="Zoom in certificate"
-                    onClick={() => setZoomLevel((z) => Math.min(2, Number((z + 0.25).toFixed(2))))}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50"
+                    disabled={zoomLevel >= 2.5}
+                    onClick={() => handleFocalZoom(zoomLevel + 0.25)}
+                    className="elastic-icon-btn inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50 disabled:opacity-40"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
+                  {zoomLevel > 1 && (
+                    <button
+                      type="button"
+                      aria-label="Reset certificate zoom"
+                      onClick={() => handleFocalZoom(1)}
+                      className="elastic-icon-btn inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A]/35 bg-[#EFE8DF] text-[#5B0F1A] hover:bg-[#E7CBA4]/50"
+                    >
+                      <RotateCcw className="h-4 w-4" />
+                    </button>
+                  )}
                   <button
                     ref={closeButtonRef}
                     type="button"
                     onClick={closeModal}
                     aria-label="Close certificate preview"
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE] hover:bg-[#3B2A24]"
+                    className="elastic-icon-btn inline-flex h-10 w-10 items-center justify-center border border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE] hover:bg-[#3B2A24]"
                   >
                     <X className="h-5 w-5" />
                   </button>
                 </div>
               </div>
 
-              <div className="mt-4 max-h-[66vh] overflow-auto border border-[#B79E8C]/40 bg-[#EFE8DF] p-4">
+              <div
+                ref={zoomAreaRef}
+                data-focal-zoom-area
+                style={{
+                  cursor: zoomLevel > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in',
+                  touchAction: zoomLevel > 1 ? 'none' : 'pan-y',
+                }}
+                onDoubleClick={(e) => {
+                  const target = e.target as HTMLElement;
+                  if (target.closest('a, iframe, button')) return;
+                  if (zoomLevel > 1) handleFocalZoom(1);
+                  else handleFocalZoom(1.75, e.clientX, e.clientY);
+                }}
+                onPointerDown={(e) => {
+                  if (zoomLevel <= 1) return;
+                  const target = e.target as HTMLElement;
+                  if (target.closest('a, iframe, button')) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  setDragging(true);
+                  dragRef.current = { x: e.clientX, y: e.clientY, ox: pan.x, oy: pan.y };
+                }}
+                onPointerMove={(e) => {
+                  if (!dragging || !dragRef.current) return;
+                  setPan({
+                    x: dragRef.current.ox + (e.clientX - dragRef.current.x),
+                    y: dragRef.current.oy + (e.clientY - dragRef.current.y),
+                  });
+                }}
+                onPointerUp={(e) => {
+                  if (!dragging) return;
+                  try {
+                    e.currentTarget.releasePointerCapture(e.pointerId);
+                  } catch {
+                    // ignore
+                  }
+                  setDragging(false);
+                  dragRef.current = null;
+                }}
+                className="mt-4 max-h-[66vh] overflow-hidden border border-[#B79E8C]/40 bg-[#EFE8DF] p-4 select-none"
+              >
                 {(() => {
                   const resolved = resolveUploadedAsset(selectedCert.assetFileName);
                   const isPdf = selectedCert.assetFileName?.toLowerCase().endsWith('.pdf');
@@ -239,10 +324,11 @@ export function CertificatesGallery() {
                         <img
                           src={resolved.url}
                           alt={selectedCert.title}
+                          draggable={false}
                           style={{
-                            transform: `scale(${zoomLevel})`,
-                            transformOrigin: 'top center',
-                            transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+                            transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoomLevel})`,
+                            transformOrigin: 'center center',
+                            transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
                           }}
                           className="max-h-[58vh] object-contain"
                         />
@@ -284,9 +370,9 @@ export function CertificatesGallery() {
                   return (
                     <div
                       style={{
-                        transform: `scale(${zoomLevel})`,
-                        transformOrigin: 'top center',
-                        transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+                        transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoomLevel})`,
+                        transformOrigin: 'center center',
+                        transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
                       }}
                       className="mx-auto max-w-xl border border-[#B79E8C]/55 bg-[#5B0F1A] p-8 text-center text-[#F7F3EE]"
                     >

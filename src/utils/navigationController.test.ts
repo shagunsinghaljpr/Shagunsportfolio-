@@ -11,21 +11,22 @@ import {
   type SectionPosition,
 } from './navigationController.ts';
 
-test('PRIMARY_NAV_ITEMS preserves exact 7-item order with Blog between Reporting and Contact', () => {
+test('PRIMARY_NAV_ITEMS preserves exact 8-item multi-page order with Home first and Blog between Reporting and Contact', () => {
   assert.deepEqual(
     PRIMARY_NAV_ITEMS.map((item) => item.label),
-    ['Projects', 'Work', 'About', 'Strategy', 'Reporting', 'Blog', 'Contact'],
+    ['Home', 'Projects', 'Work', 'About', 'Strategy', 'Reporting', 'Blog', 'Contact'],
   );
   assert.deepEqual(
     PRIMARY_NAV_ITEMS.map((item) => item.href),
     [
-      '/#section-projects',
-      '/#section-05-work',
-      '/#section-02-about',
-      '/#section-09-strategy',
-      '/#section-11-reporting',
+      '/',
+      '/projects',
+      '/work',
+      '/about',
+      '/strategy',
+      '/reporting',
       '/blog',
-      '/#section-12-contact',
+      '/contact',
     ],
   );
 });
@@ -67,7 +68,7 @@ test('parseAppRoute resolves home, section hashes, project deep links, concepts,
 test('buildHomeSectionUrl and buildBlogUrl strip stale query strings cleanly', () => {
   assert.equal(buildHomeSectionUrl('section-01-cover'), '/');
   assert.equal(buildHomeSectionUrl(null), '/');
-  assert.equal(buildHomeSectionUrl('#section-05-work'), '/#section-05-work');
+  assert.equal(buildHomeSectionUrl('#section-05-work'), '/work');
   assert.equal(buildBlogUrl(), '/blog');
   assert.equal(buildBlogUrl('the-page-i-didnt-turn'), '/blog/the-page-i-didnt-turn');
   assert.equal(

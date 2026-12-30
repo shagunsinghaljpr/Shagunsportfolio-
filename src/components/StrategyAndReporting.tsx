@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Mail, RotateCcw, Send } from 'lucide-react';
 import { resolvePortrait } from '../data/portraitsData';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
@@ -13,6 +13,17 @@ import {
   getVisibleContactLinks,
   type CarouselMetricEntry,
 } from '../utils/analytics';
+import { useKpiCountOnce } from '../utils/advancedMotion';
+
+function SaveRateBadge({ rate }: { rate: number }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const animated = useKpiCountOnce(rate, ref, 550);
+  return (
+    <span ref={ref} className="font-serif text-2xl font-semibold text-[#3A1014] tabular-nums">
+      {animated}% save rate
+    </span>
+  );
+}
 
 const PROJECT_TYPE_OPTIONS = [
   'Creative Technologist / Full-Time Role',
@@ -172,6 +183,7 @@ export function StrategyAndReporting({
             </p>
             <h2
               id="calendar-heading"
+              data-split-flap
               className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
             >
               Seven-day publishing plan for{' '}
@@ -279,6 +291,7 @@ export function StrategyAndReporting({
             </p>
             <h2
               id="strategy-heading"
+              data-split-flap
               className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
             >
               Audience insight, community replies &amp;{' '}
@@ -481,16 +494,21 @@ export function StrategyAndReporting({
       <section
         id="section-11-reporting"
         aria-labelledby="reporting-heading"
+        data-spotlight-surface
         className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div
+            data-editorial-rule-draw
+            className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-6 sm:flex-row sm:items-end sm:justify-between"
+          >
             <div>
               <p className="text-sm font-semibold tracking-wide text-[#3A1014]">
                 11 · Analytics &amp; Reporting · {PORTFOLIO_DATA.analytics.badge}
               </p>
               <h2
                 id="reporting-heading"
+                data-split-flap
                 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
               >
                 Save rate comparison &amp;{' '}
@@ -501,7 +519,7 @@ export function StrategyAndReporting({
             <button
               type="button"
               onClick={resetMetrics}
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#3A1014]/35 bg-[#FBF6EE] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
+              className="elastic-icon-btn inline-flex min-h-[40px] items-center gap-1.5 border border-[#3A1014]/35 bg-[#FBF6EE] px-4 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4] transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset illustrative dataset</span>
@@ -531,9 +549,7 @@ export function StrategyAndReporting({
                       <h3 className="font-serif text-xl font-semibold text-[#3A1014]">
                         {entry.label}
                       </h3>
-                      <span className="font-serif text-2xl font-semibold text-[#3A1014] tabular-nums">
-                        {rate}% save rate
-                      </span>
+                      <SaveRateBadge rate={rate} />
                     </div>
                     <p className="mt-1 text-xs text-[#5C3924]">{entry.note}</p>
 
@@ -722,7 +738,7 @@ export function StrategyAndReporting({
                       <button
                         type="button"
                         onClick={handleCopyEmail}
-                        className="btn-press inline-flex min-h-[40px] items-center gap-1.5 border border-[#E7CBA4]/50 bg-[#E7CBA4] px-3.5 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#F7EFE2] whitespace-nowrap shrink-0"
+                        className="btn-press elastic-icon-btn inline-flex min-h-[40px] items-center gap-1.5 border border-[#E7CBA4]/50 bg-[#E7CBA4] px-3.5 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#F7EFE2] whitespace-nowrap shrink-0"
                       >
                         {copiedEmail === 'copied' ? (
                           <>
@@ -740,9 +756,15 @@ export function StrategyAndReporting({
                   </div>
 
                   {copiedEmail === 'copied' && (
-                    <p className="animate-copy-toast mt-2 text-xs font-medium text-[#E7CBA4]">
-                      Copied {PORTFOLIO_DATA.contact.email} to your clipboard.
-                    </p>
+                    <div className="animate-sealed-envelope mt-2 flex items-center gap-2 text-xs font-medium text-[#E7CBA4]" data-testid="a140-envelope-seal">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E5B76D] bg-[#5B0F1A] font-serif text-[9px] italic font-bold text-[#F7F3EE]"
+                      >
+                        SS
+                      </span>
+                      <p>Copied {PORTFOLIO_DATA.contact.email} to your clipboard.</p>
+                    </div>
                   )}
                   {copiedEmail === 'fallback' && (
                     <p className="animate-copy-toast mt-2 text-xs font-medium text-[#E7CBA4]">

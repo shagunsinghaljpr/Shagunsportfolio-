@@ -219,7 +219,7 @@ export const ILLUSTRATOR_PORTFOLIO_DATA: SoftwarePdfPortfolioConfig = {
   description:
     'A 16-page vector design showcase spanning character stickers, retail danglers, Haldi ceremony invitations, gradient mesh product art, digital inking, continuous line art, character infographics, and Serene Glow packaging dielines with mockups.',
   ctaLabel: 'View Illustrator Portfolio',
-  pdfPath: 'assets/portfolios/illustrator.pdf',
+  pdfPath: 'assets/aistudio/ADOBE_ILLUSTRATOR_PORTFOLIO_94801c24.pdf',
   downloadFilename: 'ADOBE-ILLUSTRATOR-PORTFOLIO.pdf',
   fileSizeLabel: '34.4 MB PDF',
   dimensionsLabel: '1440 × 810 pt · 16:9',

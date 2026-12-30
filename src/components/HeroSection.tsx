@@ -2,12 +2,66 @@ import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'rea
 import { ArrowDownRight, BookOpen, Download } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { resolvePortrait } from '../data/portraitsData';
+import { useMagneticInnerProps } from '../utils/advancedMotion';
 import { PortraitMedia } from './PortraitMedia';
 import { StaticFolioFallback } from './StaticFolioFallback';
 
-const LazyFolioScene3D = lazy(() =>
-  import('./FolioScene3D').then((mod) => ({ default: mod.FolioScene3D })),
-);
+const LazyFolioScene3D = lazy(async () => {
+  try {
+    const mod = await import('./FolioScene3D');
+    return { default: mod.FolioScene3D };
+  } catch {
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 250));
+      const mod = await import('./FolioScene3D');
+      return { default: mod.FolioScene3D };
+    } catch {
+      return {
+        default: function UnavailableFolioScene3D(props: {
+          isOpen: boolean;
+          sealPressed?: boolean;
+          reducedMotion: boolean;
+          isVisible: boolean;
+          onFolioClick: () => void;
+          onContextLost: () => void;
+        }) {
+          useEffect(() => {
+            props.onContextLost();
+          }, [props.onContextLost]);
+          return <></>;
+        },
+      };
+    }
+  }
+});
+
+interface Folio3DErrorBoundaryProps {
+  fallback: React.ReactNode;
+  onError?: () => void;
+  children: React.ReactNode;
+}
+
+class Folio3DErrorBoundary extends React.Component<
+  Folio3DErrorBoundaryProps,
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError?.();
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
 
 interface HeroSectionProps {
   folioOpen: boolean;
@@ -44,9 +98,30 @@ export function HeroSection({
   const [isVisible, setIsVisible] = useState(true);
   const [mounted3D, setMounted3D] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [sealPressed, setSealPressed] = useState(false);
+  const [peekHoverActive, setPeekHoverActive] = useState(false);
+  const sealTimerRef = useRef<number | null>(null);
+  const primaryMagnet = useMagneticInnerProps(3);
+  const secondaryMagnet = useMagneticInnerProps(2.5);
 
   const homePortraitWide = useMemo(() => resolvePortrait('P01'), []);
   const homePortraitNarrow = useMemo(() => resolvePortrait('P02'), []);
+
+  useEffect(() => {
+    return () => {
+      if (sealTimerRef.current !== null) window.clearTimeout(sealTimerRef.current);
+    };
+  }, []);
+
+  const handleSealToggleFolio = () => {
+    setSealPressed(true);
+    if (sealTimerRef.current !== null) window.clearTimeout(sealTimerRef.current);
+    sealTimerRef.current = window.setTimeout(() => {
+      setSealPressed(false);
+      sealTimerRef.current = null;
+    }, 160);
+    onToggleFolio();
+  };
 
   const roles = PORTFOLIO_DATA.brand.supportingRoles;
   const currentRole = roles[roleIndex % roles.length] ?? roles[0];
@@ -106,8 +181,15 @@ export function HeroSection({
       id="section-01-cover"
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
+      data-spotlight-surface
+      className="relative scroll-mt-20 overflow-hidden border-b border-[#A3713E]/30 bg-[#F7EFE2]"
     >
+      {/* A05: Subtle hero decorative ambient shadow parallax layer */}
+      <div
+        aria-hidden="true"
+        data-hero-parallax
+        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(58,16,20,0.055),transparent_70%)] opacity-80"
+      />
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: Hero identity & primary CTAs */}
@@ -121,15 +203,16 @@ export function HeroSection({
                 id="hero-heading"
                 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#3A1014] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
               >
-                {PORTFOLIO_DATA.brand.name}
+                <span className="hero-mask-word">Shagun</span>{' '}
+                <span className="hero-mask-word hero-mask-word-2">Singhal</span>
               </h1>
 
-              <p className="mt-3 text-lg sm:text-xl font-semibold text-[#3A1014]">
+              <p className="hero-stagger-1 mt-3 text-lg sm:text-xl font-semibold text-[#3A1014]">
                 {PORTFOLIO_DATA.brand.role}
               </p>
 
               {/* Fixed-height specialisation container (zero layout jump during crossfade) */}
-              <div className="mt-1.5 min-h-[1.75rem] flex items-center text-sm sm:text-base font-medium text-[#5C3924]">
+              <div className="hero-stagger-2 mt-1.5 min-h-[1.75rem] flex items-center text-sm sm:text-base font-medium text-[#5C3924]">
                 <span className="mr-2 text-[#A3713E]" aria-hidden="true">
                   ·
                 </span>
@@ -142,22 +225,48 @@ export function HeroSection({
               </div>
             </div>
 
-            {/* Primary Actions: work immediately even before 3D loads (Motion #17) */}
+            {/* Four-line Playfair Display editorial introduction */}
+            <p
+              data-testid="hero-intro-quote"
+              className="mt-6 font-serif text-[1.22rem] sm:text-[1.45rem] lg:text-[1.52rem] leading-[1.38] tracking-[-0.01em] text-[#3A1014] overflow-visible"
+            >
+              <span className="hero-intro-line hero-intro-line-1 font-medium">
+                I design for the moment you recognise
+              </span>
+              <span className="hero-intro-line hero-intro-line-2 font-medium">
+                a brand before you see its logo.
+              </span>
+              <span className="hero-intro-line hero-intro-line-3 mt-1.5 italic font-normal">
+                It’s in the cadence of a caption,
+              </span>
+              <span className="hero-intro-line hero-intro-line-4 italic font-normal">
+                the colours and the way a page unfolds.
+              </span>
+            </p>
+
+            {/* Primary Actions: work immediately even before 3D loads (Motion #17, A06, A102, T12) */}
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 type="button"
-                onClick={onViewWork}
-                className="btn-press inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-6 py-3 text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] whitespace-nowrap shrink-0"
+                {...primaryMagnet.hostHandlers}
+                onClick={() => {
+                  primaryMagnet.hostHandlers.onClick();
+                  onViewWork();
+                }}
+                className="btn-press elastic-icon-btn inline-flex min-h-[44px] items-center gap-2 bg-[#3A1014] px-6 py-3 text-sm font-semibold text-[#E7CBA4] hover:bg-[#4E181D] whitespace-nowrap shrink-0"
               >
-                <span>Explore My Work</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2" style={primaryMagnet.innerStyle}>
+                  <span>Explore My Work</span>
+                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </button>
 
               <a
                 href="#section-12-contact"
+                {...secondaryMagnet.hostHandlers}
                 className="btn-press inline-flex min-h-[44px] items-center justify-center border border-[#3A1014] bg-[#E7CBA4] px-6 py-3 text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] whitespace-nowrap shrink-0"
               >
-                Let's Connect
+                <span style={secondaryMagnet.innerStyle}>Let's Connect</span>
               </a>
 
               {PORTFOLIO_DATA.contact.resumeUrl && (
@@ -165,7 +274,7 @@ export function HeroSection({
                   href={PORTFOLIO_DATA.contact.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press inline-flex min-h-[44px] items-center gap-1.5 border border-[#3A1014]/35 bg-[#FBF6EE] px-5 py-3 text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] whitespace-nowrap shrink-0"
+                  className="btn-press elastic-icon-btn inline-flex min-h-[44px] items-center gap-1.5 border border-[#3A1014]/35 bg-[#FBF6EE] px-5 py-3 text-sm font-semibold text-[#3A1014] hover:bg-[#EFE0C9] whitespace-nowrap shrink-0"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume</span>
@@ -176,42 +285,86 @@ export function HeroSection({
 
           {/* Right column on desktop / third on phones: Tactile Wine Folio */}
           <div className="order-3 lg:order-2 lg:col-span-6">
-            <div className="relative">
+            <div className="relative overflow-hidden">
+              {/* A12: Temporary soft ivory reflected sweep layer behind book */}
+              <div
+                aria-hidden="true"
+                className="hero-reflected-sweep pointer-events-none absolute inset-y-4 inset-x-0 rounded-full bg-[linear-gradient(105deg,transparent_25%,rgba(255,250,240,0.95)_50%,transparent_75%)]"
+              />
               {show3DFolio ? (
-                <Suspense
+                <Folio3DErrorBoundary
+                  onError={() => setContextLost(true)}
                   fallback={
                     <StaticFolioFallback
                       isOpen={folioOpen}
-                      onToggleOpen={onToggleFolio}
+                      sealPressed={sealPressed}
+                      peekActive={peekHoverActive}
+                      onToggleOpen={handleSealToggleFolio}
                       onOpenAndGoToWork={onViewWork}
                     />
                   }
                 >
-                  <LazyFolioScene3D
-                    isOpen={folioOpen}
-                    reducedMotion={reducedMotion}
-                    isVisible={isVisible}
-                    onFolioClick={onViewWork}
-                    onContextLost={() => setContextLost(true)}
-                  />
-                </Suspense>
+                  <Suspense
+                    fallback={
+                      <StaticFolioFallback
+                        isOpen={folioOpen}
+                        sealPressed={sealPressed}
+                        peekActive={peekHoverActive}
+                        onToggleOpen={handleSealToggleFolio}
+                        onOpenAndGoToWork={onViewWork}
+                      />
+                    }
+                  >
+                    <div className="relative">
+                      <LazyFolioScene3D
+                        isOpen={folioOpen}
+                        sealPressed={sealPressed}
+                        reducedMotion={reducedMotion}
+                        isVisible={isVisible}
+                        onFolioClick={onViewWork}
+                        onContextLost={() => setContextLost(true)}
+                      />
+                      {/* A122: Subtle three-look campaign filmstrip strip when hovering/focusing Peek inside folio */}
+                      {peekHoverActive && !folioOpen && !reducedMotion && (
+                        <div
+                          aria-hidden="true"
+                          data-testid="a122-filmstrip-preview"
+                          className="pointer-events-none absolute right-6 bottom-6 z-20 flex items-center gap-2 border border-[#A3713E]/65 bg-[#3A1014]/92 px-3 py-2 text-[#F7EFE2] shadow-lg backdrop-blur-xs"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-[#E5B76D]" />
+                          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E7CBA4]">
+                            9 AM · 4 PM · 8 PM · One Scarf, Three Plans
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </Suspense>
+                </Folio3DErrorBoundary>
               ) : (
                 <StaticFolioFallback
                   isOpen={folioOpen}
-                  onToggleOpen={onToggleFolio}
+                  sealPressed={sealPressed}
+                  peekActive={peekHoverActive}
+                  onToggleOpen={handleSealToggleFolio}
                   onOpenAndGoToWork={onViewWork}
                 />
               )}
 
-              {/* Subtle accessible caption & direct cover toggle below folio */}
+              {/* Subtle accessible caption & direct cover toggle below folio (A82 seal press + A122 peek strip trigger) */}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#A3713E]/25 pt-3 text-xs sm:text-sm text-[#5C3924]">
                 <span>
                   Campaign Folio · {PORTFOLIO_DATA.brand.campaignName} ({PORTFOLIO_DATA.brand.campaignBadge})
                 </span>
                 <button
                   type="button"
-                  onClick={onToggleFolio}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                  data-testid="peek-inside-folio"
+                  aria-pressed={folioOpen}
+                  onMouseEnter={() => setPeekHoverActive(true)}
+                  onMouseLeave={() => setPeekHoverActive(false)}
+                  onFocus={() => setPeekHoverActive(true)}
+                  onBlur={() => setPeekHoverActive(false)}
+                  onClick={handleSealToggleFolio}
+                  className="btn-press elastic-icon-btn inline-flex items-center gap-1.5 font-semibold text-[#3A1014] hover:underline underline-offset-4"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   <span>{folioOpen ? 'Close folio cover' : 'Peek inside folio'}</span>
@@ -224,7 +377,7 @@ export function HeroSection({
           <div className="order-2 lg:order-3 lg:col-span-12 border-t border-[#A3713E]/30 pt-8">
             <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-10">
               <div className="md:col-span-4 lg:col-span-3">
-                <figure className="mx-auto w-full max-w-[260px] md:mx-0 md:max-w-none overflow-hidden border border-[#A3713E]/50 bg-[#FBF6EE] p-1.5 shadow-sm">
+                <figure className="animate-print-place mx-auto w-full max-w-[260px] md:mx-0 md:max-w-none overflow-hidden border border-[#A3713E]/50 bg-[#FBF6EE] p-1.5 shadow-sm">
                   <PortraitMedia
                     primary={homePortraitNarrow}
                     wide={homePortraitWide}

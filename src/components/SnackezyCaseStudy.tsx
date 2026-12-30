@@ -448,6 +448,13 @@ export function SnackezyCaseStudy({
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-9">
                 <div className="relative flex aspect-[16/13] w-full items-center justify-center overflow-hidden bg-[#F7EFE2] p-1 sm:p-2">
+                  {/* A132: Moving soft desk shadow during packaging turntable view switches */}
+                  <div
+                    key={`shadow-${activeYogurt.id}`}
+                    aria-hidden="true"
+                    data-testid="snackezy-turntable-shadow"
+                    className="animate-turntable-shadow pointer-events-none absolute bottom-5 left-1/2 h-5 w-1/2 -translate-x-1/2 rounded-full bg-[#3A1014]/20 blur-md"
+                  />
                   <img
                     key={activeYogurt.id}
                     src={activeYogurt.src}
@@ -460,8 +467,15 @@ export function SnackezyCaseStudy({
                         target.src = activeYogurt.fallbackSrc;
                       }
                     }}
-                    className="h-full w-full object-contain block"
+                    className="relative z-10 h-full w-full object-contain block"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 border border-[#5B0F1A]/25 bg-[#FBF6EE]/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5B0F1A]"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C83E4D]" />
+                    <span>{activeYogurt.label}</span>
+                  </span>
                 </div>
               </div>
 

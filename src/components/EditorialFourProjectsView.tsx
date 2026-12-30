@@ -32,6 +32,11 @@ import {
   type EditorialFourSlug,
   type EditorialPdfPage,
 } from '../data/editorialFourProjectsData';
+import {
+  computeCounterRollDirection,
+  computeFocalZoomPan,
+  computeRailScrollLeft,
+} from '../utils/viewerMath';
 
 interface EditorialFourProjectsViewProps {
   projectSlug: EditorialFourSlug;
@@ -71,7 +76,26 @@ function PdfPageLightbox({
   const [loadError, setLoadError] = useState(false);
   const dragRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
+  const zoomAreaRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const applyLightboxZoom = useCallback(
+    (nextZoom: number, clientX?: number, clientY?: number) => {
+      const clamped = clampZoom(nextZoom);
+      if (clamped <= 1) {
+        setZoom(1);
+        setPan({ x: 0, y: 0 });
+        return;
+      }
+      const el = zoomAreaRef.current;
+      if (el && clientX !== undefined && clientY !== undefined) {
+        const rect = el.getBoundingClientRect();
+        setPan((prev) => computeFocalZoomPan(clientX, clientY, rect, zoom, clamped, prev));
+      }
+      setZoom(clamped);
+    },
+    [zoom],
+  );
 
   useEffect(() => {
     setZoom(1);
@@ -226,9 +250,16 @@ function PdfPageLightbox({
       </div>
 
       <div
+        ref={zoomAreaRef}
+        data-focal-zoom-area
         className="relative flex flex-1 items-center justify-center overflow-hidden p-3 sm:p-6 select-none"
-        style={{ cursor: zoom > 1 ? (dragging ? 'grabbing' : 'grab') : 'default', touchAction: zoom > 1 ? 'none' : 'pan-y' }}
+        style={{ cursor: zoom > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in', touchAction: zoom > 1 ? 'none' : 'pan-y' }}
         onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => {
+          e.stopPropagation();
+          if (zoom > 1) applyLightboxZoom(1);
+          else applyLightboxZoom(1.75, e.clientX, e.clientY);
+        }}
         onPointerDown={(e) => {
           if (zoom <= 1) return;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -281,7 +312,7 @@ function PdfPageLightbox({
             draggable={false}
             style={{
               transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-              transition: dragging ? 'none' : 'transform 180ms ease-out',
+              transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
             onError={() => setLoadError(true)}
             className="max-h-[82vh] max-w-[94vw] object-contain motion-reduce:transition-none"
@@ -338,6 +369,12 @@ function LanguagesCarouselViewer() {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const prevIndexRef = useRef<number>(0);
+
+  const rollDir = computeCounterRollDirection(prevIndexRef.current, activeIndex);
+  useEffect(() => {
+    prevIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const activeSlide = data.slides[activeIndex];
 
@@ -427,7 +464,7 @@ function LanguagesCarouselViewer() {
                 onError={() =>
                   setFailedPages((prev) => ({ ...prev, [activeSlide.pageNumber]: true }))
                 }
-                className="h-full w-full object-contain"
+                className="animate-curtain-split h-full w-full object-contain"
               />
             )}
           </button>
@@ -436,13 +473,55 @@ function LanguagesCarouselViewer() {
         {/* Navigation and caption strictly outside the artwork */}
         <div className="mt-4 space-y-4 border border-[#A3713E]/35 bg-[#FBF6EE] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span
-              aria-live="polite"
-              data-carousel-counter
-              className="font-mono text-sm font-semibold text-[#5B0F1A] tabular-nums"
-            >
-              {formatSimpleCounter(activeIndex, data.slides.length)}
-            </span>
+            <div className="flex items-center gap-3">
+              <span
+                aria-live="polite"
+                data-carousel-counter
+                className="inline-flex items-baseline overflow-hidden font-mono text-sm font-semibold text-[#5B0F1A] tabular-nums"
+              >
+                <span
+                  key={activeIndex}
+                  className={
+                    rollDir === 'up'
+                      ? 'animate-counter-roll-up'
+                      : rollDir === 'down'
+                        ? 'animate-counter-roll-down'
+                        : 'inline-block'
+                  }
+                >
+                  {activeIndex + 1}
+                </span>
+                <span>&nbsp;of {data.slides.length}</span>
+              </span>
+              {/* A133: Six-leaf paper accordion index synced with A86 */}
+              <div
+                aria-hidden="true"
+                data-testid="a133-six-leaf-accordion"
+                className="flex items-center gap-[3px]"
+              >
+                {data.slides.map((s, idx) => {
+                  const isActiveLeaf = idx === activeIndex;
+                  return (
+                    <span
+                      key={s.pageNumber}
+                      style={{
+                        transform: isActiveLeaf
+                          ? `perspective(80px) rotateY(${rollDir === 'down' ? -18 : 18}deg) scaleY(1.22)`
+                          : 'perspective(80px) rotateY(0deg) scaleY(1)',
+                        transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease',
+                      }}
+                      className={`h-4 w-2 rounded-[1px] border ${
+                        isActiveLeaf
+                          ? 'border-[#5B0F1A] bg-[#5B0F1A]'
+                          : idx < activeIndex
+                            ? 'border-[#A3713E]/60 bg-[#E7CBA4]'
+                            : 'border-[#B79E8C]/70 bg-[#F7F3EE]'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="flex items-center gap-2">
               <button
@@ -575,15 +654,45 @@ function SpaBrochureViewer() {
   const [dragging, setDragging] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [failedPages, setFailedPages] = useState<Record<number, boolean>>({});
+  const [creaseAnimKey, setCreaseAnimKey] = useState(0);
+  const [showCreaseOverlay, setShowCreaseOverlay] = useState(false);
   const dragRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const zoomAreaRef = useRef<HTMLDivElement | null>(null);
+  const creaseTimerRef = useRef<number | null>(null);
   const fullscreenBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const activeSheet = data.sheets[activeIndex];
+
+  const triggerCreaseEffect = useCallback(() => {
+    if (creaseTimerRef.current !== null) window.clearTimeout(creaseTimerRef.current);
+    setCreaseAnimKey((k) => k + 1);
+    setShowCreaseOverlay(true);
+    creaseTimerRef.current = window.setTimeout(() => {
+      setShowCreaseOverlay(false);
+      creaseTimerRef.current = null;
+    }, 290);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (creaseTimerRef.current !== null) window.clearTimeout(creaseTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
   }, [activeIndex]);
+
+  useEffect(() => {
+    if (zoom > 1 || dragging) {
+      setShowCreaseOverlay(false);
+      if (creaseTimerRef.current !== null) {
+        window.clearTimeout(creaseTimerRef.current);
+        creaseTimerRef.current = null;
+      }
+    }
+  }, [zoom, dragging]);
 
   const handleCloseLightbox = useCallback(() => {
     setLightboxOpen(false);
@@ -641,7 +750,12 @@ function SpaBrochureViewer() {
                 key={sheet.side}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  if (idx !== activeIndex) {
+                    setActiveIndex(idx);
+                    triggerCreaseEffect();
+                  }
+                }}
                 className={`inline-flex min-h-[40px] items-center gap-1.5 border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                   selected
                     ? 'border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE]'
@@ -653,6 +767,39 @@ function SpaBrochureViewer() {
               </button>
             );
           })}
+          {/* A135: Thumbnail-size three-panel folding brochure miniature synced with A87 */}
+          <div
+            aria-hidden="true"
+            data-testid="a135-trifold-miniature"
+            className="ml-1 hidden items-center gap-[2px] sm:flex"
+          >
+            {[0, 1, 2].map((panelIdx) => {
+              const angle =
+                panelIdx === 0
+                  ? activeIndex === 0
+                    ? 24
+                    : -24
+                  : panelIdx === 2
+                    ? activeIndex === 0
+                      ? -24
+                      : 24
+                    : 0;
+              return (
+                <span
+                  key={panelIdx}
+                  style={{
+                    transform: `perspective(80px) rotateY(${angle}deg)`,
+                    transition: 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                  className={`h-5 w-2.5 border ${
+                    activeIndex === 0
+                      ? 'border-[#5B0F1A]/50 bg-[#F7F3EE]'
+                      : 'border-[#A3713E]/70 bg-[#3B2A24]'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -710,10 +857,12 @@ function SpaBrochureViewer() {
         </div>
       </div>
 
-      {/* Landscape sheet viewport — supports zoom & pan cleanly */}
+      {/* Landscape sheet viewport — supports focal zoom & pan cleanly */}
       <div
+        ref={zoomAreaRef}
         data-spa-sheet-viewport
-        className="overflow-hidden border border-[#A3713E]/45 bg-[#2A1D18] p-2 sm:p-4 select-none"
+        data-focal-zoom-area
+        className="relative overflow-hidden border border-[#A3713E]/45 bg-[#2A1D18] p-2 sm:p-4 select-none"
         style={{
           cursor: zoom > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in',
           touchAction: zoom > 1 ? 'none' : 'pan-y',
@@ -741,11 +890,16 @@ function SpaBrochureViewer() {
           setDragging(false);
           dragRef.current = null;
         }}
-        onClick={() => {
-          if (zoom === 1) setZoom(1.5);
+        onClick={(e) => {
+          if (zoom === 1) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const nextZoom = 1.5;
+            setPan(computeFocalZoomPan(e.clientX, e.clientY, rect, 1, nextZoom, { x: 0, y: 0 }));
+            setZoom(nextZoom);
+          }
         }}
       >
-        <div style={{ aspectRatio: activeSheet.aspectRatioCss }} className="mx-auto w-full overflow-hidden">
+        <div style={{ aspectRatio: activeSheet.aspectRatioCss }} className="relative mx-auto w-full overflow-hidden">
           {failedPages[activeSheet.pageNumber] ? (
             <PdfPreviewFallback pdfUrl={pdfUrl} label={activeSheet.label} />
           ) : (
@@ -760,9 +914,23 @@ function SpaBrochureViewer() {
               }
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-                transition: dragging ? 'none' : 'transform 180ms ease-out',
+                transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
               className="h-full w-full object-contain motion-reduce:transition-none"
+            />
+          )}
+
+          {/* A87: Soft vertical tri-fold crease shadows at 33.33% & 66.66% on Outside ↔ Inside switch */}
+          {showCreaseOverlay && zoom <= 1 && !dragging && (
+            <div
+              key={creaseAnimKey}
+              aria-hidden="true"
+              data-testid="spa-crease-overlay"
+              className="brochure-crease-overlay pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 28%, rgba(42,29,24,0.34) 33.33%, transparent 39%, transparent 61%, rgba(42,29,24,0.34) 66.66%, transparent 72%)',
+              }}
             />
           )}
         </div>
@@ -806,14 +974,50 @@ function FrostedEdgeMagazineViewer() {
   const dragRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
   const fullscreenBtnRef = useRef<HTMLButtonElement | null>(null);
-  const activeThumbRef = useRef<HTMLButtonElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [bookmarkRect, setBookmarkRect] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
 
   const activeView = data.views[activeIndex];
 
   useEffect(() => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
-    activeThumbRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    const rail = railRef.current;
+    const thumb = thumbRefs.current[activeIndex];
+    if (rail && thumb) {
+      setBookmarkRect({
+        left: thumb.offsetLeft,
+        top: thumb.offsetTop,
+        width: thumb.offsetWidth,
+        height: thumb.offsetHeight,
+      });
+      const targetLeft = computeRailScrollLeft(
+        rail.scrollLeft,
+        rail.clientWidth,
+        thumb.offsetLeft,
+        thumb.offsetWidth,
+        24,
+      );
+      if (targetLeft !== rail.scrollLeft) {
+        rail.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+    }
+  }, [activeIndex]);
+
+  useEffect(() => {
+    const syncBookmark = () => {
+      const thumb = thumbRefs.current[activeIndex];
+      if (!thumb) return;
+      setBookmarkRect({
+        left: thumb.offsetLeft,
+        top: thumb.offsetTop,
+        width: thumb.offsetWidth,
+        height: thumb.offsetHeight,
+      });
+    };
+    window.addEventListener('resize', syncBookmark);
+    return () => window.removeEventListener('resize', syncBookmark);
   }, [activeIndex]);
 
   const handleCloseLightbox = useCallback(() => {
@@ -984,6 +1188,7 @@ function FrostedEdgeMagazineViewer() {
 
       {/* Single complete PDF view preserving natural portrait (1 & 12) or wide spread (2–11) proportions */}
       <div
+        data-focal-zoom-area
         className="overflow-hidden border border-[#A3713E]/45 bg-[#241A16] p-2 sm:p-5 select-none"
         style={{
           cursor: zoom > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in',
@@ -1028,34 +1233,64 @@ function FrostedEdgeMagazineViewer() {
             setActiveIndex((i) => stepPageIndex(i, dx < 0 ? 'next' : 'prev', data.views.length));
           }
         }}
-        onClick={() => {
-          if (zoom === 1) setZoom(1.5);
+        onClick={(e) => {
+          if (zoom === 1) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const nextZoom = 1.5;
+            setPan(computeFocalZoomPan(e.clientX, e.clientY, rect, 1, nextZoom, { x: 0, y: 0 }));
+            setZoom(nextZoom);
+          }
         }}
       >
-        <div
-          style={{ aspectRatio: activeView.aspectRatioCss }}
-          className={`mx-auto w-full overflow-hidden ${
-            activeView.isSpread ? 'max-w-[1040px]' : 'max-w-[520px]'
-          }`}
-        >
-          {failedPages[activeView.pageNumber] ? (
-            <PdfPreviewFallback pdfUrl={pdfUrl} label={activeView.label} />
-          ) : (
-            <img
-              key={activeView.previewFile}
-              src={buildMediaAssetUrl(activeView.previewFile)}
-              alt={activeView.alt}
-              draggable={false}
-              loading={activeView.pageNumber === 1 ? 'eager' : 'lazy'}
-              decoding="async"
-              onError={() =>
-                setFailedPages((prev) => ({ ...prev, [activeView.pageNumber]: true }))
-              }
+        <div className="relative mx-auto flex w-full items-stretch justify-center">
+          {/* A134: Dynamic left/right paper block thickness reflecting view 1–12 (hidden during zoom/pan) */}
+          {zoom <= 1 && !dragging && (
+            <span
+              aria-hidden="true"
+              data-testid="a134-left-block"
               style={{
-                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-                transition: dragging ? 'none' : 'transform 180ms ease-out',
+                width: `${Math.max(2, Math.round((activeIndex / Math.max(1, data.views.length - 1)) * 14))}px`,
+                transition: 'width 260ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-              className="h-full w-full object-contain motion-reduce:transition-none"
+              className="hidden sm:block shrink-0 bg-[repeating-linear-gradient(90deg,#F7F3EE_0,#F7F3EE_1px,#D8C8B3_2px)] border-y border-l border-[#A3713E]/40"
+            />
+          )}
+          <div
+            style={{ aspectRatio: activeView.aspectRatioCss }}
+            className={`w-full overflow-hidden ${
+              activeView.isSpread ? 'max-w-[1040px]' : 'max-w-[520px]'
+            }`}
+          >
+            {failedPages[activeView.pageNumber] ? (
+              <PdfPreviewFallback pdfUrl={pdfUrl} label={activeView.label} />
+            ) : (
+              <img
+                key={activeView.previewFile}
+                src={buildMediaAssetUrl(activeView.previewFile)}
+                alt={activeView.alt}
+                draggable={false}
+                loading={activeView.pageNumber === 1 ? 'eager' : 'lazy'}
+                decoding="async"
+                onError={() =>
+                  setFailedPages((prev) => ({ ...prev, [activeView.pageNumber]: true }))
+                }
+                style={{
+                  transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                  transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+                className="animate-curtain-split h-full w-full object-contain motion-reduce:transition-none"
+              />
+            )}
+          </div>
+          {zoom <= 1 && !dragging && (
+            <span
+              aria-hidden="true"
+              data-testid="a134-right-block"
+              style={{
+                width: `${Math.max(2, Math.round(((data.views.length - 1 - activeIndex) / Math.max(1, data.views.length - 1)) * 14))}px`,
+                transition: 'width 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="hidden sm:block shrink-0 bg-[repeating-linear-gradient(90deg,#F7F3EE_0,#F7F3EE_1px,#D8C8B3_2px)] border-y border-r border-[#A3713E]/40"
             />
           )}
         </div>
@@ -1080,16 +1315,34 @@ function FrostedEdgeMagazineViewer() {
           All 12 Views (Scroll on smaller screens)
         </p>
         <div
-          className="flex gap-2.5 overflow-x-auto pb-2"
+          ref={railRef}
+          className="relative flex gap-2.5 overflow-x-auto pb-2"
           role="list"
           aria-label="Magazine thumbnail strip"
         >
+          {/* A88: Gliding burgundy active thumbnail bookmark outline */}
+          {bookmarkRect && (
+            <div
+              aria-hidden="true"
+              data-testid="magazine-thumb-bookmark"
+              style={{
+                transform: `translate3d(${bookmarkRect.left}px, ${bookmarkRect.top}px, 0)`,
+                width: `${bookmarkRect.width}px`,
+                height: `${bookmarkRect.height}px`,
+                transition:
+                  'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="pointer-events-none absolute left-0 top-0 z-10 border-2 border-[#5B0F1A] shadow-[0_0_0_1px_rgba(231,203,164,0.45)] motion-reduce:transition-none"
+            />
+          )}
           {data.views.map((view, idx) => {
             const selected = idx === activeIndex;
             return (
               <button
                 key={view.pageNumber}
-                ref={selected ? activeThumbRef : undefined}
+                ref={(el) => {
+                  thumbRefs.current[idx] = el;
+                }}
                 type="button"
                 role="listitem"
                 aria-current={selected ? 'page' : undefined}
@@ -1097,7 +1350,7 @@ function FrostedEdgeMagazineViewer() {
                 onClick={() => setActiveIndex(idx)}
                 className={`flex shrink-0 flex-col border p-1.5 text-left transition-colors ${
                   selected
-                    ? 'border-[#5B0F1A] bg-[#EFE0C9]'
+                    ? 'border-transparent bg-[#EFE0C9]'
                     : 'border-[#A3713E]/35 bg-[#FBF6EE] hover:border-[#5B0F1A]'
                 }`}
               >
@@ -1148,11 +1401,38 @@ function MaazaVideoViewer() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [posterHidden, setPosterHidden] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(data.durationSeconds);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [sunburstActive, setSunburstActive] = useState(false);
+  const hasPlayedSunburstRef = useRef(false);
+  const sunburstTimerRef = useRef<number | null>(null);
+
+  const revealFirstVideoFrame = useCallback(() => {
+    const el = videoRef.current as (HTMLVideoElement & {
+      requestVideoFrameCallback?: (cb: () => void) => number;
+    }) | null;
+    if (el && typeof el.requestVideoFrameCallback === 'function') {
+      el.requestVideoFrameCallback(() => {
+        setPosterHidden(true);
+      });
+    } else {
+      setPosterHidden(true);
+    }
+    // A136: One-shot mango sunburst crown around outer frame margin on first confirmed play
+    if (!hasPlayedSunburstRef.current && !isFullscreen) {
+      hasPlayedSunburstRef.current = true;
+      setSunburstActive(true);
+      if (sunburstTimerRef.current !== null) window.clearTimeout(sunburstTimerRef.current);
+      sunburstTimerRef.current = window.setTimeout(() => {
+        setSunburstActive(false);
+        sunburstTimerRef.current = null;
+      }, 400);
+    }
+  }, [isFullscreen]);
 
   // Always pause on unmount / navigation away
   useEffect(() => {
@@ -1245,13 +1525,21 @@ function MaazaVideoViewer() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-6">
+        <div className="relative lg:col-span-6">
+          {/* A136: Gold mango sunburst rays around outer margin on first confirmed playing event */}
+          {sunburstActive && !isFullscreen && (
+            <div
+              aria-hidden="true"
+              data-testid="a136-mango-sunburst"
+              className="animate-mango-sunburst pointer-events-none absolute -inset-4 mx-auto max-w-[392px] rounded-sm border-2 border-[#E5B76D]/75 shadow-[0_0_32px_6px_rgba(229,183,109,0.45)]"
+            />
+          )}
           <div
             ref={containerRef}
             className="mx-auto w-full max-w-[360px] border border-[#A3713E]/45 bg-[#1B1310]"
           >
-            {/* True 9:16 uncropped video frame */}
-            <div className="relative aspect-[9/16] w-full bg-[#1B1310]">
+            {/* True 9:16 uncropped video frame with A89 poster-to-playback 140ms fade */}
+            <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#1B1310]">
               <video
                 ref={videoRef}
                 src={videoUrl}
@@ -1261,8 +1549,16 @@ function MaazaVideoViewer() {
                 aria-label={data.alt}
                 onClick={togglePlay}
                 onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
+                onPlaying={revealFirstVideoFrame}
+                onPause={() => {
+                  setIsPlaying(false);
+                  setSunburstActive(false);
+                }}
+                onEnded={() => {
+                  setIsPlaying(false);
+                  setPosterHidden(false);
+                  setSunburstActive(false);
+                }}
                 onLoadedMetadata={(e) => {
                   if (Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
                     setDuration(e.currentTarget.duration);
@@ -1274,6 +1570,17 @@ function MaazaVideoViewer() {
                   setVolume(e.currentTarget.volume);
                 }}
                 className="h-full w-full cursor-pointer object-contain"
+              />
+              <img
+                src={posterUrl}
+                alt=""
+                aria-hidden="true"
+                data-testid="maaza-poster-overlay"
+                style={{
+                  opacity: posterHidden ? 0 : 1,
+                  transition: 'opacity 140ms ease-out',
+                }}
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain motion-reduce:transition-none"
               />
             </div>
 
@@ -1464,7 +1771,7 @@ export function EditorialFourProjectsView({
 
       {/* Main Content */}
       <main data-no-reveal="true" className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12 space-y-10">
-        <header className="border-b border-[#A3713E]/30 pb-6 sm:pb-8">
+        <header className="animate-perspective-fold border-b border-[#A3713E]/30 pb-6 sm:pb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5B0F1A]">
             {meta.categoryHeading}
           </p>

@@ -237,17 +237,55 @@
   animation: heroOneTimeRise 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Hero poetic introduction: smooth line-by-line cinematic reveal with permanent final visibility */
+@keyframes heroIntroLineReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-intro-line {
+  display: block;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: opacity, transform;
+  animation-name: heroIntroLineReveal;
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.hero-intro-line-1 {
+  animation-delay: 140ms;
+}
+
+.hero-intro-line-2 {
+  animation-delay: 300ms;
+}
+
+.hero-intro-line-3 {
+  animation-delay: 480ms;
+}
+
+.hero-intro-line-4 {
+  animation-delay: 640ms;
+}
+
 /* Project grid row staggered reveal (runs once via IntersectionObserver class toggle) */
 .reveal-row-pending {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  opacity: 1;
+  transform: translate3d(0, 10px, 0);
 }
 
 .reveal-row-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Portfolio Folder Cover — responsive container sizing & tactile lift/open */
@@ -354,6 +392,971 @@ a:focus-visible .folder-rear-sheet {
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   COORDINATED MOTION SYSTEM — A01–A20, T01–T20, A61–A120
+   All resting states match original layout; GPU-composited only.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* A02: Baseline mask text reveal (Shagun Singhal & chapter headings) */
+@keyframes baselineMaskRise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 12px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 -18% 0);
+  }
+}
+
+.hero-mask-word {
+  display: inline-block;
+  animation: baselineMaskRise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-mask-word-2 {
+  animation-delay: 60ms;
+}
+
+/* A03: Staggered fade-in for existing hero identity lines (max 6px rise) */
+@keyframes heroStaggerItem {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroStaggerItem 360ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.hero-stagger-2 {
+  animation: heroStaggerItem 360ms cubic-bezier(0.22, 1, 0.36, 1) 155ms both;
+}
+
+/* A08 + T05: One-time inset clip-path cover reveal */
+@keyframes clipMaskReveal {
+  from {
+    opacity: 0.65;
+    clip-path: inset(6% 4% 6% 4%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+.animate-clip-reveal {
+  animation: clipMaskReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A09 + T16: Diagonal wave highlight across Tools tiles */
+[data-tool-wave] {
+  position: relative;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
+    border-color 220ms ease;
+}
+
+[data-tool-wave]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #5B0F1A, #A3713E, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes toolWaveEdge {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+[data-tool-wave].is-revealed::before {
+  animation: toolWaveEdge 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--wave-delay, 0ms) both;
+}
+
+/* A11: Introduction photograph print-placement floating entrance */
+@keyframes printPlaceEntrance {
+  from {
+    opacity: 0.92;
+    transform: translate3d(10px, 0, 0) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes printPlaceEntranceMobile {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-print-place {
+  animation: printPlaceEntrance 440ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+@media (max-width: 767px) {
+  .animate-print-place {
+    animation-name: printPlaceEntranceMobile;
+  }
+}
+
+/* A12: Temporary soft ivory reflected sweep behind hero book */
+@keyframes heroReflectedSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18%, 0, 0) skewX(-12deg);
+  }
+  42% {
+    opacity: 0.05;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26%, 0, 0) skewX(-12deg);
+  }
+}
+
+.hero-reflected-sweep {
+  animation: heroReflectedSweep 980ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* A15 + A17: Gold arch trace & SS seal glint */
+@keyframes archStrokeTrace {
+  from {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.arch-trace-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+}
+
+.is-revealed .arch-trace-path,
+.animate-arch-trace {
+  animation: archStrokeTrace 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A17 echo on About Me portrait border (burgundy tonal sweep) */
+@keyframes burgundyArchEcho {
+  0% {
+    stroke-dashoffset: 1400;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+[data-arch-echo].is-revealed .arch-echo-stroke {
+  animation: burgundyArchEcho 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A18: Editorial blur-to-focus reveal (desktop only; opacity only on mobile) */
+[data-blur-reveal] {
+  transition: opacity 240ms ease-out, filter 240ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-blur-reveal]:not(.is-revealed) {
+    filter: blur(2px);
+    opacity: 0.72;
+  }
+  [data-blur-reveal].is-revealed {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-blur-reveal]:not(.is-revealed) {
+    opacity: 0.85;
+  }
+  [data-blur-reveal].is-revealed {
+    opacity: 1;
+  }
+}
+
+/* A19: Education sequence & Currently Pursuing wipe */
+@keyframes educationItemSettle {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-education-item].is-revealed {
+  animation: educationItemSettle 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
+}
+
+/* A04: Working habits stagger */
+[data-habit-item].is-revealed {
+  animation: educationItemSettle 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
+}
+
+/* T03: Skills workflow cards (Plan, Create, Engage, Measure) */
+[data-workflow-card].is-revealed {
+  animation: educationItemSettle 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
+}
+
+/* A62: Subtle hero curved motion-path arc */
+.hero-motion-arc-text {
+  letter-spacing: 0.24em;
+}
+
+/* A63 / A64: Split-flap heading reveal & subtle variable weight settle */
+@keyframes splitFlapHeading {
+  0% {
+    opacity: 0.85;
+    transform: perspective(600px) rotateX(-8deg) translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+[data-split-flap].is-revealed {
+  animation: splitFlapHeading 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center bottom;
+}
+
+/* A65: Restrained decorative orbital dots ring around monogram emblem */
+@keyframes slowOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.decorative-orbit-ring {
+  animation: slowOrbitSpin 26s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* A66: SVG stroke drawing on visible line icons */
+[data-svg-draw] svg path,
+[data-svg-draw] svg circle,
+[data-svg-draw] svg polyline,
+[data-svg-draw] svg line {
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+/* A67: Left-to-right editorial divider draw */
+[data-editorial-rule-draw] {
+  transform-origin: left center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-editorial-rule-draw]:not(.is-revealed) {
+  transform: scaleX(0.15);
+}
+
+[data-editorial-rule-draw].is-revealed {
+  transform: scaleX(1);
+}
+
+/* A68 / T15 / A117: Spotlight shimmer trail along active navigation indicator */
+@keyframes navSpotlightTrail {
+  0% {
+    box-shadow: 0 0 0 rgba(163, 113, 62, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px 1px rgba(163, 113, 62, 0.48);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(163, 113, 62, 0);
+  }
+}
+
+.nav-indicator-shimmer {
+  animation: navSpotlightTrail 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A75: Restrained moving champagne-gold border highlight on Featured cards */
+@keyframes featuredBorderShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.featured-gradient-border {
+  position: relative;
+}
+
+.featured-gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background: linear-gradient(115deg, rgba(163, 113, 62, 0.15), rgba(231, 203, 164, 0.65), rgba(91, 15, 26, 0.28), rgba(163, 113, 62, 0.15)) border-box;
+  background-size: 260% 260%;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  transition: opacity 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .featured-gradient-border:hover::after,
+  .featured-gradient-border:focus-within::after {
+    opacity: 1;
+    animation: featuredBorderShimmer 4.5s ease infinite;
+  }
+}
+
+/* A81: Jaipur Jharokha pattern reveal (single wave light across motifs inside ivory window) */
+@keyframes jharokhaMotifWave {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40%, 0, 0) scale(0.88);
+  }
+  45% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(40%, 0, 0) scale(1.12);
+  }
+}
+
+.jharokha-light-wave {
+  animation: jharokhaMotifWave 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--jharokha-delay, 0ms) both;
+}
+
+/* A82: Embossed SS seal press on "Peek inside folio" */
+.ss-seal-emboss {
+  transition: box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ss-seal-emboss.is-pressed {
+  box-shadow: inset 0 4px 10px rgba(42, 10, 14, 0.72), 0 0 0 1px rgba(163, 113, 62, 0.42);
+  transform: scale(0.95);
+}
+
+/* A83: Arched portrait reveal from center towards curved shoulders */
+@keyframes archedPortraitOpen {
+  from {
+    clip-path: inset(12% 28% 8% 28% round 9999px 9999px 0 0);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 9999px 9999px 0 0);
+  }
+}
+
+.animate-arched-portrait-reveal {
+  animation: archedPortraitOpen 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A84: Project Folder Preview Fan — up to 2 real gallery previews fanning 3deg & 6deg */
+.folder-fan-sheet-1,
+.folder-fan-sheet-2 {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  opacity: 0.78;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:not([data-dragging='true']):hover .folder-fan-sheet-1,
+  .group:not([data-dragging='true']):focus-within .folder-fan-sheet-1 {
+    transform: translate3d(6px, -6px, 0) rotate(3deg);
+    opacity: 0.94;
+  }
+
+  .group:not([data-dragging='true']):hover .folder-fan-sheet-2,
+  .group:not([data-dragging='true']):focus-within .folder-fan-sheet-2 {
+    transform: translate3d(12px, -9px, 0) rotate(6deg);
+    opacity: 0.88;
+  }
+}
+
+/* A85: Animated burgundy project insertion guide */
+@keyframes insertionGuideGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes insertionGuideGrowY {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.dnd-insertion-bar-h {
+  transform-origin: center center;
+  animation: insertionGuideGrow 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dnd-insertion-bar-v {
+  transform-origin: center center;
+  animation: insertionGuideGrowY 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A79 + A80: Draggable card active lift & 3D perspective */
+[data-draggable-card][data-dragging='true'] {
+  z-index: 40;
+  box-shadow: 0 24px 48px -14px rgba(58, 16, 20, 0.34), 0 0 0 2px #5B0F1A;
+  cursor: grabbing !important;
+}
+
+[data-draggable-card][data-drop-settled='true'] {
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.04), box-shadow 260ms ease;
+}
+
+/* A86: Language Carousel Counter Roll (160ms up for Next, down for Prev) */
+@keyframes counterRollUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 75%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes counterRollDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -75%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-counter-roll-up {
+  display: inline-block;
+  animation: counterRollUp 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-counter-roll-down {
+  display: inline-block;
+  animation: counterRollDown 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A87: Tri-Fold Brochure Crease Shadows (280ms fold deepen & release) */
+@keyframes brochureCreaseShadow {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.brochure-crease-overlay {
+  animation: brochureCreaseShadow 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A99: Narrow angled reflection sweep across selected folio/cover artwork */
+@keyframes coverReflectionSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  75% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.cover-sheen-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.55), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cover-sheen-sweep::after {
+    animation: coverReflectionSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* A104: Interactive spotlight surface (desktop fine pointer only) */
+[data-spotlight-surface] {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight-surface]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(231, 203, 164, 0.14),
+      transparent 70%
+    );
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 280ms ease;
+    z-index: 0;
+  }
+
+  [data-spotlight-surface] > :not(.absolute):not(.fixed) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* A101: Contextual desktop cursor morph ring styling */
+.desktop-cursor-morph[data-cursor-mode='link'] {
+  border-color: rgba(163, 113, 62, 0.85);
+  background-color: rgba(163, 113, 62, 0.08);
+}
+
+.desktop-cursor-morph[data-cursor-mode='card'] {
+  border-color: rgba(91, 15, 26, 0.85);
+  background-color: rgba(91, 15, 26, 0.06);
+}
+
+.desktop-cursor-morph[data-cursor-mode='drag'] {
+  border-style: dashed;
+  border-color: rgba(91, 15, 26, 0.9);
+}
+
+.desktop-cursor-morph[data-cursor-mode='zoom'] {
+  border-color: rgba(231, 203, 164, 0.95);
+  background-color: rgba(231, 203, 164, 0.1);
+}
+
+/* A106: Subtle organic decorative SVG blob drift */
+@keyframes softBlobMorph {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4px, -5px, 0) scale(1.03);
+  }
+}
+
+.soft-blob-drift {
+  animation: softBlobMorph 14s ease-in-out infinite;
+}
+
+/* A107: Elastic icon response on hover/focus */
+@media (hover: hover) and (pointer: fine) {
+  .elastic-icon-btn:hover svg {
+    transform: scale(1.1);
+    transition: transform 200ms cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+}
+
+.elastic-icon-btn svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* T01: Smooth route page settle (6px / 220ms) */
+@keyframes pageRouteSettle {
+  from {
+    opacity: 0.78;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-settle {
+  animation: pageRouteSettle 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* T02: Content toggle fade (160ms incoming) */
+@keyframes panelContentFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-fade {
+  animation: panelContentFade 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* T06: Circular seal-origin wipe transition */
+@keyframes circularSealWipe {
+  from {
+    clip-path: circle(8% at 50% 72%);
+    opacity: 0.55;
+  }
+  to {
+    clip-path: circle(140% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+.animate-seal-wipe {
+  animation: circularSealWipe 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* T07 + T08 + T19: Modal backdrop blur fade & panel scale/rise reveal */
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(3px);
+  }
+}
+
+@keyframes modalPanelScaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropFade 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelScaleIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* T12: Soft elastic press (0.985 / 180ms) */
+.btn-press {
+  transition: transform 180ms cubic-bezier(0.22, 1.18, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.985);
+}
+
+/* T14: Mobile drawer smooth slide down / fade */
+@keyframes mobileDrawerEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-mobile-drawer {
+  animation: mobileDrawerEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* T16: Inset corner border expand on interactive project cards */
+.project-card-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #5B0F1A;
+  clip-path: inset(0 100% 100% 0);
+  opacity: 0;
+  transition: clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  z-index: 5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-frame:not([data-dragging='true']):hover::before,
+  .project-card-frame:not([data-dragging='true']):focus-within::before {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.35;
+  }
+}
+
+/* T17: Subtle zoom strictly for photographic previews without tilt/flip */
+@media (hover: hover) and (pointer: fine) {
+  .photo-zoom-safe img {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .photo-zoom-safe:hover img,
+  .photo-zoom-safe:focus-within img {
+    transform: scale(1.025);
+  }
+}
+
+/* A95 / A118: Two-panel subtle editorial curtain reveal for modal/gallery swaps */
+@keyframes curtainRevealSplit {
+  from {
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0.72;
+  }
+  to {
+    clip-path: inset(0 0% 0 0%);
+    opacity: 1;
+  }
+}
+
+.animate-curtain-split {
+  animation: curtainRevealSplit 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A94 / A100: Subtle perspective fold reveal on case study / preview panels */
+@keyframes perspectiveFoldReveal {
+  from {
+    opacity: 0.65;
+    transform: perspective(1000px) rotateX(3deg) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+.animate-perspective-fold {
+  animation: perspectiveFoldReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center top;
+}
+
+/* A123: Five-sheet gilded fore-edge ripple */
+@keyframes folioLeafRipple {
+  0% {
+    transform: translateX(0);
+  }
+  42% {
+    transform: translateX(var(--leaf-shift, 4px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.folio-leaf-ripple {
+  animation: folioLeafRipple 340ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* A131: Hairline retouch seam sweep in Image Editing */
+@keyframes retouchSeamSweep {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-18px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+.animate-retouch-seam {
+  animation: retouchSeamSweep 480ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* A132: SNACKEZY packaging turntable subtle desk shadow glide */
+@keyframes turntableShadowShift {
+  0% {
+    opacity: 0.35;
+    transform: scaleX(0.92) translateX(-10px);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scaleX(1.04) translateX(6px);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scaleX(1) translateX(0);
+  }
+}
+
+.animate-turntable-shadow {
+  animation: turntableShadowShift 360ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* A136: Maaza mango sunburst crown rays on first confirmed play (<= 400ms collapse) */
+@keyframes mangoSunburstCrown {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  30% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.animate-mango-sunburst {
+  animation: mangoSunburstCrown 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* A137: Jaipur afternoon jharokha lattice shadow pass beside About portrait */
+@keyframes jharokhaAfternoonShadow {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, -10px, 0);
+  }
+  35% {
+    opacity: 0.16;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(20px, 12px, 0);
+  }
+}
+
+.animate-jharokha-shadow {
+  animation: jharokhaAfternoonShadow 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* A138: Gold handoff mark across Plan / Create / Engage / Measure */
+@keyframes workflowGoldHandoff {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.animate-workflow-handoff {
+  animation: workflowGoldHandoff 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+}
+
+/* A139: Skill-to-project evidence print-edge impression */
+@keyframes evidencePrintPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(91, 15, 26, 0.35);
+    transform: translate3d(-6px, 0, 0);
+  }
+  60% {
+    box-shadow: 0 0 0 4px rgba(229, 183, 109, 0.25);
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(91, 15, 26, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-evidence-impression {
+  animation: evidencePrintPulse 380ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* A140: Sealed letter envelope unfold/press */
+@keyframes envelopeSealPress {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-sealed-envelope {
+  animation: envelopeSealPress 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Preserve smooth reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -363,9 +1366,43 @@ a:focus-visible .folder-rear-sheet {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-  .reveal-row-pending {
+  .reveal-row-pending,
+  .hero-intro-line,
+  .hero-mask-word,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .animate-print-place,
+  [data-blur-reveal],
+  [data-editorial-rule-draw],
+  [data-habit-item],
+  [data-education-item],
+  [data-workflow-card],
+  [data-tool-wave] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    animation-delay: 0ms !important;
+  }
+  .decorative-orbit-ring,
+  .soft-blob-drift,
+  .festive-diwali-aura,
+  .folio-leaf-ripple,
+  .animate-retouch-seam,
+  .animate-turntable-shadow,
+  .animate-workflow-handoff,
+  .animate-evidence-impression,
+  .animate-sealed-envelope {
+    animation: none !important;
+  }
+  .hero-reflected-sweep,
+  .jharokha-light-wave,
+  .brochure-crease-overlay,
+  .desktop-cursor-morph,
+  .animate-mango-sunburst,
+  .animate-jharokha-shadow {
+    display: none !important;
   }
   ::view-transition-old(*),
   ::view-transition-new(*) {

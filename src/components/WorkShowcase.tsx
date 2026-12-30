@@ -80,6 +80,7 @@ export function WorkShowcase() {
       <section
         id="section-05-work"
         aria-labelledby="samples-heading"
+        data-spotlight-surface
         className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#F7EFE2]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
@@ -90,6 +91,7 @@ export function WorkShowcase() {
               </p>
               <h2
                 id="samples-heading"
+                data-split-flap
                 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
               >
                 {PORTFOLIO_DATA.brand.campaignName} —{' '}
@@ -161,7 +163,7 @@ export function WorkShowcase() {
                     </div>
 
                     {!isThinking ? (
-                      <div className="mt-5 space-y-4">
+                      <div key="creative" className="animate-panel-fade mt-5 space-y-4">
                         {piece.id === 'sample-carousel' && (
                           <div className="mx-auto aspect-[4/5] max-w-[240px] overflow-hidden border border-[#3A1014]/25">
                             <CarouselSlideIllustration
@@ -239,7 +241,7 @@ export function WorkShowcase() {
                         </div>
                       </div>
                     ) : (
-                      <dl className="mt-5 space-y-3 text-sm">
+                      <dl key="thinking" className="animate-panel-fade mt-5 space-y-3 text-sm">
                         <div>
                           <dt className="font-semibold text-[#3A1014]">Audience Question</dt>
                           <dd className="mt-0.5 text-[#422515]">
@@ -293,6 +295,7 @@ export function WorkShowcase() {
       <section
         id="section-06-designs"
         aria-labelledby="designs-heading"
+        data-spotlight-surface
         className="border-b border-[#A3713E]/30 bg-[#FBF6EE]"
       >
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
@@ -302,6 +305,7 @@ export function WorkShowcase() {
             </p>
             <h2
               id="designs-heading"
+              data-split-flap
               className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
             >
               Five-slide styling carousel &amp;{' '}
@@ -341,7 +345,7 @@ export function WorkShowcase() {
                   type="button"
                   onClick={goToPrevSlide}
                   aria-label="Previous carousel slide"
-                  className="btn-press inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                  className="btn-press elastic-icon-btn inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Prev</span>
@@ -372,7 +376,7 @@ export function WorkShowcase() {
                   type="button"
                   onClick={goToNextSlide}
                   aria-label="Next carousel slide"
-                  className="btn-press inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
+                  className="btn-press elastic-icon-btn inline-flex min-h-[40px] items-center gap-1 border border-[#3A1014]/35 bg-[#FBF6EE] px-3 py-2 text-xs font-semibold text-[#3A1014] hover:bg-[#E7CBA4]"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -381,7 +385,7 @@ export function WorkShowcase() {
             </div>
 
             <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
-              <div>
+              <div key={activeSlide} className="animate-panel-fade">
                 <p className="text-sm font-semibold text-[#5C3924] tabular-nums">
                   {slides[activeSlide].beatLabel} ({activeSlide + 1} / {totalSlides})
                 </p>
@@ -553,7 +557,10 @@ export function WorkShowcase() {
             </div>
           </div>
 
-          <div className="mt-6 border border-[#A3713E]/35 bg-[#FBF6EE] p-4 sm:p-5">
+          <div
+            key={reelHookVariant}
+            className="animate-panel-fade mt-6 border border-[#A3713E]/35 bg-[#FBF6EE] p-4 sm:p-5"
+          >
             <p className="text-sm font-semibold text-[#3A1014]">
               Active {activeOpeningLine.label}:{' '}
               <span className="font-serif text-lg italic">“{activeOpeningLine.text}”</span>

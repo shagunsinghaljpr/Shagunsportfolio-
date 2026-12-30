@@ -41,7 +41,7 @@ test('pagination and direct page input helpers clamp and parse cleanly', () => {
 
   assert.equal(formatPortfolioPageCounter(0, 16), 'Page 1 of 16');
   assert.equal(formatPortfolioPageCounter(15, 16), 'Page 16 of 16');
-  assert.equal(buildPortfolioAssetUrl('/assets/portfolios/illustrator.pdf'), '/assets/portfolios/illustrator.pdf');
+  assert.equal(buildPortfolioAssetUrl('/assets/aistudio/ADOBE_ILLUSTRATOR_PORTFOLIO_94801c24.pdf'), '/assets/aistudio/ADOBE_ILLUSTRATOR_PORTFOLIO_94801c24.pdf');
 });
 
 test('Adobe Illustrator Portfolio PDF and all 16 preview JPEGs exist on disk and match registry', () => {
@@ -50,7 +50,7 @@ test('Adobe Illustrator Portfolio PDF and all 16 preview JPEGs exist on disk and
   if (!portfolio) throw new Error('Expected adobe-illustrator-portfolio config');
   assert.equal(portfolio.totalPages, 16);
   assert.equal(portfolio.pages.length, 16);
-  assert.equal(portfolio.pdfPath, 'assets/portfolios/illustrator.pdf');
+  assert.equal(portfolio.pdfPath, 'assets/aistudio/ADOBE_ILLUSTRATOR_PORTFOLIO_94801c24.pdf');
 
   const pdfDiskPath = path.resolve(process.cwd(), 'public', ILLUSTRATOR_PORTFOLIO_DATA.pdfPath);
   assert.ok(fs.existsSync(pdfDiskPath), `Missing PDF at ${pdfDiskPath}`);

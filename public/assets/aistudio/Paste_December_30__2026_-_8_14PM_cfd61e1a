@@ -1,0 +1,793 @@
+SHAGUN SINGHAL   /   ONE IMPLEMENTATION PROMPT FOR GOOGLE AI STUDIO
+Project covers first   ·   repair the original 100 effects   ·   add 20 new interactions   ·   private preview only
+
+Edit the source of my EXISTING portfolio in this workspace. Do the work, run the build, check the actual rendered pages, fix errors and return the evidence. Continue beyond a plan. Keep this project unpublished. Do not deploy, push, share, send a message, submit a live form or create a second site.
+
+My current problem is visible in the Projects grid. Project folders are still missing, and the site feels static despite earlier animation requests. Make the results easy to see from a fresh visit on both desktop and mobile. Three moments should stand out — the book window opening on Home, the first row of physical project folders coming into view on Projects, and a mounted print turning into the real project when opened.
+
+DECISION ORDER
+
+1. Save a private before view and trace the mounted components. Fix the visible project covers now. Check them once before any broad animation work. Even if a later effect or optional file is unavailable, keep the cover fix in place and continue the remaining work.
+2. Repair any missing, invisible or broken behaviours under A01–A20, T01–T20 and A61–A120. The completed A81–A90 definitions below are in scope. Do not renumber IDs or create A21–A60. Test A79 and all 18 reorder requirements individually.
+3. Implement A121–A140 below, coordinated with the first 100. This makes 120 distinct IDs, including 20 transitions. A behaviour already working well needs verification only. No duplicate animation handlers, routes or viewers.
+4. Preserve the approved multi-page design, content and interactions. The one intended visual change at rest is a finished cover for each visual project card that lacks one. Earlier instructions about preserving artwork, original appearance or adding no new cover art protect existing correct covers and the original project media. They expressly permit creating these missing card covers and the short-lived presentation layers specified here. Existing project galleries and source files must remain intact. This decision order controls the reference requirements below.
+5. Work in small saved batches, running focused checks after each. If the preview restarts, resume from the last verified component. Finish every applicable batch in this same task. Keep an internal checklist out of the UI. A failing optional upload must never block the code-based covers.
+
+PRESERVE MY PORTFOLIO
+
+Keep Home | Projects | Work | About | Strategy | Reporting | Blog | Contact as separate destinations in the existing router. Keep the wordmark linked to Home. Preserve direct entry, Back, Forward and refresh on every route. Keep “Explore My Work” connected to Projects and “Let's Connect” to Contact. Preserve the book, both photos, content, rotating specialities, CTAs, established links, breakpoints, spacing, cards, filters, details, media, documents, approved certificate visibility and grouping, SEO, backend, forms, chat, analytics, navigation and functioning motion. Leave the saved project order alone, including the end positions of Hunky Dory, The Kurki Heritage, Darbar and Swarn Mahal where present. Do not recreate any hidden or retired project from an asset file.
+
+Keep the approved Home introduction exactly once between the dynamic speciality and the two buttons. Preserve four lines on desktop and allow natural wrapping at narrow widths. Keep real, selectable text. The word “quote” in A03 means only this copy. Never restore the former slogan.
+
+I design for the moment you recognise
+a brand before you see its logo.
+It’s in the cadence of a caption,
+the colours and the way a page unfolds.
+
+Use the current theme tokens and existing gold from the folio. Reference shades are Burgundy #5B0F1A, Ivory #F7F3EE, Espresso #3B2A24, Mocha #6B4E42 and Taupe #B79E8C. Retain Playfair Display and Montserrat. Leave each work's own colours, proportions and lettering intact. No new section, font, navigation style, fabricated statistic, new client claim, autoplay, global particle field, forced scroll, full-screen intro or permanent floating decoration.
+
+FIRST FIX   /   SHOW ME THE FOLDERS IN PROJECTS
+
+Open the actual Projects route through both the menu and “Explore My Work”. Also open a filtered view and return from one project. Trace the data-to-screen chain including alternate card variants used by filters, search, mobile or featured work. Locate the media slot that is actually mounted. Inspect any existing cover, computed opacity, visibility, height, aspect ratio, overflow, stacking, opacity from entrance animations, stale build files, failed network requests, filename case, asset import and the base path. If cover code already exists, repair its rendering. Do not create a parallel grid. Record only a cause supported by what you can reproduce.
+
+1. Every full project card must show a recognisable physical folder in the initial, unhovered state, including at 360px, even if animations are disabled. A text-only link, plain thumbnail, CSS class on an empty div, shared generic folder icon or image visible only on hover does not satisfy this. Apply the fix to the shared visual card and all its real variants. Keep compact text links compact. Never substitute the Home book for a project cover.
+2. Use an actual project ID or immutable slug to associate each card with its exact project title, existing category and its own artwork. Preserve the existing accessible title and link. No index-based mapping. Use a tab, layered ivory papers, a burgundy, espresso or ivory folder face, fine muted-gold rule, SS seal, pinned print and a shallow taupe shadow. Use the front artwork from that record, the approved PDF first page or approved video poster. Exclude logos or generic images that belong to other projects. Do not alter or overwrite the underlying project data.
+3. For The World Speaks More Than English use the lilac opening question. For Spa & Wellness use the entire first landscape sheet. For Frosted Edge use the front waffle cover. For Maaza use its vertical bottle-reveal poster. For Vilasa Jaipur use the matched jewellery artwork. Apply to these projects only where they already exist. Other records must use their own first suitable preview, including the final four projects if present.
+4. Use the included source appendix even if the ZIP is unavailable. Bind it to the real data in the current project. The optional Shagun-Project-Covers.zip contains 30 matching candidates, a mapping guide and the same reusable code. Unpack only if available. Match by content and identity, then store a binding by the site's actual stable ID. Candidate names and category labels may be shortened. The site's real titles and categories take priority. A file in the kit is never permission to create a new project. Use the interactive inline folder as the preferred option. Use a complete WebP cover only where the imagery and text match and a flat asset is needed. Never put a precomposed folder image inside another folder.
+5. Keep the current media dimensions. Use an explicitly sized nonzero parent with the existing thumbnail ratio, falling back to 4 / 3 only when no size exists. Render the full responsive SVG with preserveAspectRatio="xMidYMid meet" or a full image with object-fit:contain. Adapt the internal composition when a slot is unusually wide or narrow. Keep the tab, title, image, pin and gold corner visible. Fit long names by wrapping and measuring with loaded fonts. Verify no cut-off words, tiny unreadable lines or overlapping type. Use an ivory backdrop for any spare space. No stretching or horizontal page overflow.
+6. Resolve all assets through the project's normal public base URL or bundled imports. Never use a local system path, a temporary signed URL or a path into an archive. Load above-fold covers early. Defer off-screen images and fetch extra fan images on intent or near visibility. Do not preload a PDF or video to build a card. If a record lacks usable media, render the complete title and arch folder immediately and flag that record for artwork review. Handle 404/decode errors in the component without a retry loop or blank card.
+7. Add data-ss-card and a stable project identifier to each actual card root. Use data-ss-cover on the rendered artwork. Keep the existing single click or tap action, native focus, Enter, keyboard navigation, drag handle and pointer cancellation. The decorative drawing cannot intercept input. Keep the bound project media in the viewer. Do not inject folders into a PDF, carousel or video.
+8. Verify before proceeding. For every item, scroll it into view and inspect its actual bounds, visible pixels, title, project ID and decoded preview or intentional arch fallback. Check computed visibility of its ancestors. Compare visible card and cover counts per filter, per viewport and after drag, Back and reload. Take unhovered desktop and mobile screenshots showing the first and final rows. Count newly added, previously correct, repaired, title-only fallback and still missing separately. Saving a file or passing a build alone cannot establish success.
+
+REPAIR THE EARLIER MOTION IN THE RIGHT PLACE
+
+Read the current router, mounted components and event handlers before writing tests. A previous Home-only check returned several empty selector results. Those results alone cannot prove an effect is absent. Inspect the right page with motion enabled, scroll the correct element into view and actually trigger it. Use accessible labels or stable component hooks. Check a visible intermediate state, the settled state, and what happens on cancellation.
+
+• Home. Check the original book and shadow, the name and exact introduction, split-flap heading where applicable, CTA attraction, spotlight and header progress during scroll. In a small preview pane, ensure the book remains reachable when stacked below the copy.
+• About or its actual mounted route. Check the portrait arch echo, section rules, Plan / Create / Engage / Measure, Interactive Skills by Discipline, the six working habits, tool wave, education and existing credential viewer. Never count these missing just because they are absent from Home.
+• Projects and its detail views. Verify folder rendering before hover, previews, temporary reordering, filter switching, progress indicators for real long views, restored focus and correct gallery states. Check the four document and video cases individually.
+• Work, Strategy, Reporting, Blog and Contact. Exercise real interactions on each destination, including keyboard use. Preserve real counters, analytics labels and forms.
+• Mobile navigation. After opening, wait for the transition to settle. Check aria-expanded, rendered bounds, stacking, clipping, visible tappable menu links, focus, close, Escape, focus return and normal scrolling after closure. An expanded attribute alone cannot prove the drawer is visible.
+• If a previous tool says “Failed to read file”, identify the exact file and the affected work before concluding that a project image is missing. Continue with local project data and the embedded folder component. Distinguish a development warning from an actual rendering failure.
+
+20 NEW INTERACTIONS    /    A121–A140
+
+Give each interaction a recognisable start, middle and end. Use the actual work as the subject. Let one focal action lead each viewport. Preserve the old controllers and use different triggers, destinations or inner layers where two effects would otherwise compete. Treat each time as an upper guide and settle immediately on interruption. Do not put these technical names or IDs on the website.
+
+A121 — The Jaipur window opens | Home, first visible book
+After the initial turn and the A81 centre-out light, hinge the pattern inside the gold arch into two narrow shutters. For one clear beat, reveal an actual “One Scarf, Three Plans” campaign visual behind them. Close back into the untouched original pattern. Keep the arch rim, cover, seal and silhouette fixed. Build a perspective-correct decorative mask aligned to the book window. Use a short 200ms opening, 380ms hold and 240ms close, once per visit. Show this only when the image is decoded. On phones trigger it at the first visible book. Keep controls live throughout.
+
+A122 — Three looks in one window | Peek inside folio
+On focus or intentional hover over the existing “Peek inside folio” action, show three real campaign frames moving one stop each through the arch like a filmstrip. Hold the selected image briefly. A click or first tap immediately opens the actual viewer. If the visitor opens straight away, carry the strip into the viewer entrance without delaying the first slide. Use only available frames. End A121 before A122 takes control of the arch.
+
+A123 — Gilded page ripple | Book edge
+On the first movement across the fore-edge, let five fine ivory leaf edges rise in succession and fall back. Give the first sheet a curved gold edge and the following sheets progressively shorter displacement. On keyboard or touch, use the existing open action. Restrict the ripple to the visible thickness of the book and coordinate it with A77. The spine stays fixed. No curling the entire cover image.
+
+A124 — A travelling SS seal | Home to Projects
+On “Explore My Work”, carry a single decorative impression from the actual book seal along a small arc into the matching seal on the first visible folder, finishing with a brief stamped indentation. Use a single shared transition, 400–480ms. Keep the header stable. Start routing immediately. Use a local seal press at the destination if either end is off screen. Skip the folder deal on that same card during the transfer.
+
+A125 — The archive deals itself | Projects entry
+As the first row appears, make the folders look like a set of printed files being dealt onto the desk. Give their back papers a common visual origin, then separate them into the existing cells with alternating 3° angles and a 65ms stagger. Limit translation to 40px and total time to 520ms. Keep final card bounds, titles and real artwork visible from the first frame. On phones use the first visible folder with two sheets slipping into register. Never repeat the deal during filtering, Back or drag.
+
+A126 — Paperclip release | Project folder
+On pointer entry or keyboard focus, swing the small metal clip around its top joint, flatten the featured print and lift it clear of the front pocket. Let the pin catch again on exit. Combine the print lift, A14 front flap and A84 secondary previews in one gesture. The supplied CSS implements the clip and lift and supports two optional fan images. Set data-dragging on pickup to suspend the gesture. No second tap to open.
+
+A127 — Scrub through the shoot | Projects with multiple photos
+On selected image-led projects such as Vilasa Jaipur, divide the pinned print into three invisible horizontal pointer positions. After deliberate lateral movement, glide a photographic strip to the matching real composition, detail or final shot. Use only distinct assets from the same record. Keep the title and pocket still. Use this on designated cards instead of A84. On phones and keyboard use the existing viewer's swipe or previous/next interaction. Never steal vertical scroll or make a card open on pointer movement.
+
+A128 — Unmount the print | Folder to project detail
+When a project opens, let the pinned print come free, rotate to level, and let its ivory mat retract to expose the artwork in the real viewer. Keep the actual project title stationary. Use the image inside the folder as T10's source when it matches the destination. Never expand the entire folder into the artwork. On close or Back, reattach the print only when the original card is still present. Respect direct URLs and the different-media fallback.
+
+A129 — Filing by category | Project filters
+When a category changes, retract outgoing prints into their own pockets as a temporary visual layer. Bring retained folders directly into their new places and let newly matching tabs rise 10px. One coordinated 300ms action per change. Update the real list and selected filter immediately. Supersede stale movement on rapid taps. Keep hidden records out of the tab order. Do not mutate the base project array.
+
+A130 — A ribbon remembers your place | Back to Projects
+When the visitor returns from a detail view, restore the previous filter, scroll position and focus. A narrow burgundy bookmark with a gold tip slips out of the last opened folder, pauses for 520ms, then withdraws. Keep it clear of text and media. If the card no longer exists, return focus to the appropriate list control. Use only transient navigation state. Never reset the grid on return.
+
+A131 — The retouch seam | Image Editing
+For a verified original and edited pair showing the same composition, let a hairline comparison seam travel across the matched region as the visitor switches between those two real assets. Hold a recognisable mid-frame and complete within 520ms. Honour existing manual comparison controls where present. Keep the selected final image unchanged. If only edited photos exist, use a moving comparison of the same photo at fit and detail scale in the existing zoom interaction. Never fabricate or label a false “before”.
+
+A132 — Packaging turntable | SNACKEZY
+Use the existing front, elevated and tilted strawberry-yogurt mockups as three stops of a product turntable. As a visitor changes view, use the red lid as an alignment cue and a soft moving desk shadow to make the angle change feel continuous. Keep each original complete when settled. Use the current order and controls. Never bend lettering, create an artificial rear view or mix in the chips or pouch.
+
+A133 — Six-leaf accordion | Language carousel
+On manual slide change, let a tiny six-leaf paper index fold one leaf across the crease to expose the active position. Put this decorative detail in the free space beside the existing counter, separate from the six portrait artworks. Reverse its direction on Previous. Sync it with A86 and the final counter announcement. On narrow screens use the space under the counter as a folded edge. No timer, new copy or enrolment action.
+
+A134 — The weight of a magazine | Frosted Edge
+Give the existing viewer a paper block along its outer edges. As a visitor moves from view 1 to 12, transfer a thin stack of sheets from the right edge to the left. Make jumps to Contents, Coffee & Walnut Cake and Back cover change the thickness proportionally. Keep both covers portrait and the ten complete wide spreads intact. One PDF view at a time. Hide the depth layer during zoom and pan.
+
+A135 — Tri-fold in miniature | Spa & Wellness
+During Outside / Inside switching, animate a thumbnail-size three-panel silhouette next to the active control, with the outer leaves folding in opposite directions around the middle. Use the existing warm browns and ivory. Compress to a three-part control underline on small screens. Synchronise with A87. The actual sheet remains one flat image with all three panels legible. No animated split, crop or distortion of either PDF page.
+
+A136 — Mango sunburst frame | Maaza
+On the first confirmed playing event, let a short crown of gold rays open around the outside of the vertical frame, echoing the mango sunburst. Collapse the rays neatly into the edge within 400ms. Use only the surrounding viewer margin, away from controls. Stop on pause, close or fullscreen. Keep the eight-second source, poster, 9:16 shape, native controls and original sound unchanged. Do not trigger playback through an animation.
+
+A137 — Jaipur afternoon light | About
+As the portrait enters, let a faint jharokha lattice shadow cross the empty ivory margin beside the arched frame. The shadow becomes crisp near the arch, softens and disappears into the margin after one pass. Align it with the geometry seen on the book. Clip the shadow outside the portrait and biography. Let A83 own the photograph. If the margin is too small, use only the inner frame edge.
+
+A138 — A campaign travels through four hands | Skills & Expertise
+When Plan, Create, Engage and Measure first appear together, let a small gold mark travel along their existing dividing rules in order. At each handoff, briefly emboss the corresponding heading. On focus within one card, highlight its own step only. On phones hand off as each card comes into view. Keep all four cards and links in their original positions. No connecting lines across paragraphs or fake percentages.
+
+A139 — From tool to finished work | Interactive Skills by Discipline
+When Photoshop, Figma or another existing skill is selected, let a tiny print impression emerge from the selected chip, then resolve into the first actual matching project in the evidence panel. Use a crop of that project's real thumbnail only when available. Keep the panel's text links compact. For distant targets, finish with a local print-edge flash beside the matching row instead of travelling across the page. Update results and accessibility state immediately. Cancel on fast chip changes.
+
+A140 — A sealed letter | Contact success
+After a genuine successful form response, fold a small decorative ivory sheet into an envelope and press the book's SS seal onto it. Use the existing confirmation area's free space for one short 600ms gesture. Keep the real success text visible and announced immediately. Never animate success on click, validation failure or error. Verify using a mocked response. If Contact has links only, use an unsealed envelope opening on focus or hover and let the real link work normally. Never imply a message was sent.
+
+REFERENCE    /    40 ORIGINAL EFFECTS TO KEEP, REPAIR AND TEST
+
+OPENING TIMING
+
+At 0ms show the real hero and working controls. Start A01 and A02 together. At 100ms begin A03. From 260–720ms trace the existing gold arch using A17. From 720–1050ms let one narrow reflection cross the SS seal. Finish the opening in about one second. Use A20 within this time only. Skip the intro on deep links, browser Back, restored scroll and return from a project. If the book begins below the fold on a phone, play its motion when it first becomes visible.
+
+20 ANIMATIONS
+
+A01 — 3D Book Rotation | Hero
+Start the original book 7° beyond its resting angle and 10px above its final position. Rotate around the spine and settle in 740ms. Adjust its existing shadow in sync. After settling, allow pointer movement within the book to add up to 3° yaw and 1.5° pitch. Ease back to neutral in 320ms. Preserve the camera, dimensions and original cover. Use half the entrance angle on mobile and disable pointer tracking there.
+
+A02 — Text Reveal Animation | Name and editorial headings
+Reveal “Shagun Singhal” through a baseline mask with 12px upward travel over 480ms. Let “Singhal” follow by 60ms if the current line wrapping is preserved. Else reveal the full heading together. Carry a smaller version into existing chapter headings. Keep real selectable text, accessible names, accents and descenders intact.
+
+A03 — Staggered Fade-In | Hero content
+Let “Creative Technologist”, the existing speciality line and the quote settle in their current reading order, 55ms apart, with 6px maximum movement. Keep the original role-changing logic and all buttons usable from first paint.
+
+A04 — Scroll-Triggered Reveal | Chapters and working habits
+Trigger each chapter once when its heading enters the viewport. Draw existing dividers from the left and bring in the section number with the heading. Apply a 45ms reading-order stagger to the six headings under “Working habits behind the posts”. Leave paragraphs readable and stationary. Include Strategy, Reporting, Blog and Contact where present. Never hide an entire section while waiting for a trigger.
+
+A05 — Parallax Scrolling | Existing decorative layers
+Move a separate decorative background up to 8px relative to its foreground during natural scroll. If there is no suitable background image, use the existing hero ground shadow with up to 4px movement after the opening. Keep portraits, text and project artwork fixed within their frames. Disable on mobile and while interacting with the book.
+
+A06 — Magnetic Cursor Effect | Primary buttons
+On fine pointers, let the inner label or arrow of “Explore My Work” and “Let’s Connect” respond to the pointer by at most 3px. Keep the button, native cursor and hit area fixed. Reset on leave, blur and activation. Keyboard users get the same emphasis through the existing focus treatment.
+
+A07 — 3D Card Tilt | Selected Works and project cards
+Tilt a flat project cover by at most 2.5° within its current frame on desktop hover. Keep the title and CTA still. Restore the original transform on leave. Exclude folder covers using A14. Touch must open the project in one tap.
+
+A08 — Image Mask Reveal | Project previews
+Reveal each ready cover inside its original frame using a short opening mask. Choose the existing silhouette. Preserve the full final crop and dimensions. Use T05 for the mask implementation. Never put a permanent mask on artwork or hide a slow-loading image behind a failed animation.
+
+A09 — Infinite Marquee | Skills and tools
+Keep continuous movement only on an existing moving strip with accessible pause and resume controls. Pause on hover, focus and off-screen. Keep duplicate visual copies hidden from assistive technology. For the current static Tools grid, adapt the travelling rhythm into one diagonal wave from Canva to VS Code. Delay each tile by 45ms × (row index + column index), capped at 180ms. Use real responsive columns. Leave all nine tools in place and readable.
+
+A10 — Number Counter Animation | Analytics and Reporting
+Animate only an existing standalone numeric KPI to its exact displayed value, once, over 550ms. Preserve formatting, units, decimals, signs and the original sample labels. Expose the final value once to screen readers. Never count dates, IDs, phone numbers, PDF indices, text within screenshots or skills percentages. If there are no real numeric widgets, leave the figures untouched.
+
+A11 — Floating Elements | Introduction photograph
+Give the small framed photo beside “INTRODUCTION · JAIPUR, INDIA” one floating entrance. Start 10px to the right with 1.5° rotation, then settle in 440ms like a print placed on a page. Move frame and photo together. No endless bobbing. Use a 5px vertical settle on narrow screens.
+
+A12 — Gradient Background Animation | Existing hero surface
+During the book turn, allow a single soft sweep of reflected light behind the book using a local, temporary ivory-to-transparent layer at 3–5% opacity. Fade it out completely. Keep the actual background colour and text contrast unchanged. Avoid moving the entire page background.
+
+A13 — Horizontal Scroll Animation | Existing galleries
+Enhance only an existing horizontal carousel, thumbnail rail or project track. Keep native swipe, arrow buttons, keyboard access and normal vertical page scrolling. Ease the selected thumbnail into view. If the work section is a grid, keep it a grid and use the existing viewer’s horizontal movement in T04. Never remap the mouse wheel or pin a section.
+
+A14 — 3D Flip Animation | Folder covers and campaign folio
+On existing layered folder covers, tip the front flap forward 5° on hover or focus, then close it on leave. Use a real front-to-back flip only for an existing two-sided control. For “Peek inside folio”, pivot the book cover from its spine into the current “One Scarf, Three Plans” viewer. If flat, use a brief whole-cover perspective change. Do not fabricate a reverse face, overwrite the existing folio art or mount a second viewer. Build the missing folder covers as required above.
+
+A15 — Circular Text Rotation | SS seal
+If the seal has separate circular lettering, turn that ring up to 6° once and return it to rest. Keep the central SS upright. If the seal is embedded in an image, move the reflection around the existing rim instead. Do not rotate the entire logo or add lettering. Combine with the final glint of A17.
+
+A16 — Scroll Progress Animation | Navigation
+Use the current header’s bottom hairline for a temporary burgundy reading-progress accent while scrolling, drawing with scaleX from the left. Fade the accent back to the original line after 600ms of inactivity. Keep the header height fixed. If the header has no suitable rule, show progress through the active-section underline in T15.
+
+A17 — SVG Path Drawing | Book and About Me arches
+Trace the two sides of the existing gold arch from the lower corners to its crown. Follow with the brief SS reflection. When the large About Me portrait first enters, echo that path in tonal burgundy along its existing border for 600ms. Use a responsive, aligned stroke or clipped highlight. If exact alignment is impossible, use the existing frame edge. Never redraw the artwork, morph faces or replace the portrait.
+
+A18 — Blur-to-Focus Reveal | Editorial imagery
+Use a brief 2px-to-0 focus change on a ready editorial image, such as a blog thumbnail, over 240ms. Use it only where A08 is absent. Keep headings, biographies, documents, artwork containing text and the hero immediately sharp. On mobile use opacity only.
+
+A19 — Animated Timeline | Experience or Education
+Animate an existing timeline’s connecting line and entries in sequence. If the site uses the three education cards, preserve that grid. Let MCA, Diploma and BCA settle by 8px in their existing order at 60ms intervals. Wipe in the existing “Currently Pursuing” badge once. Do not add dates, a new timeline or status markers.
+
+A20 — Cinematic Preloader | First visit only
+Use the actual hero as the opening scene. If real asset loading already has a loading state, let its existing cover or logo dissolve directly into A01. Otherwise the coordinated name, book and seal entrance is the cinematic introduction. No waiting screen, invented percentage, extra overlay, scroll lock, minimum loading delay or requirement to finish watching.
+
+20 TRANSITIONS
+
+T01 — Smooth Page Transition | Internal navigation
+For a genuine route change, keep the shared header stable while the new content settles by 6px over 220ms. Use T10 instead when a matching project cover is available. Preserve browser history, scroll restoration and focus. For same-page anchors keep native navigation with the correct sticky-header offset.
+
+T02 — Fade Transition | Content changes
+On existing alternating Strategy, Reporting or Blog panels, fade the outgoing content over 100ms and bring in the new content over 160ms. If panels are static, use a one-time fade of the section label within A04. Never fade the whole page while reading.
+
+T03 — Slide-Up Transition | Skills & Expertise
+Bring “Plan”, “Create”, “Engage” and “Measure” up by 8px with 65ms spacing. Their existing internal rules unfold as the titles settle. On mobile trigger only visible cards. Preserve current heights and CTA alignment.
+
+T04 — Slide-Left / Right | Next, Previous and swipe
+On manual gallery navigation move the incoming image 10–14px from the correct side over 200ms. Reverse direction on Previous. Keep counters, captions and controls fixed. Avoid double movement with an existing track animation. Disable slide motion while zoomed or panning.
+
+T05 — Clip-Path Reveal | Cover mask
+Implement A08 with a temporary inset clip that opens to the existing rectangular or arched bounds in 360ms. Remove the clip after reveal. Use a simple opacity fallback. Preserve the final artwork and focus outlines.
+
+T06 — Circular Wipe Transition | Folio opening
+If the existing book and its viewer are both ready, expand a subtle circular reveal from the SS seal into the viewer’s media area. Keep the effect local and under 350ms. Pair it with A14 as one continuous action. Use this instead of T10 or T19 on that opening. Fall back to a crossfade if the seal is off-screen.
+
+T07 — Blur Transition | Existing overlay backdrop
+When an existing viewer opens, soften its backdrop very slightly during the transition, then restore the original backdrop. Never blur controls, the selected image or an entire scrolling page. Use a brief opacity change if blur is expensive or unsupported.
+
+T08 — Scale-In / Scale-Out | Certificate preview
+Open an existing certificate preview from 0.985 to 1 and reverse on close in 200ms. Use this as the scale component of T19 where applicable. Keep the whole certificate readable and untinted. Preserve original files, title associations and zoom.
+
+T09 — Morphing Transition | Selected skill chip
+Carry the burgundy selected state smoothly between existing buttons under “Interactive Skills by Discipline”. Match each button’s existing bounds over 160ms. When crossing rows or columns, crossfade the selected styles in place. Keep label contrast, keyboard focus and hit areas stable.
+
+T10 — Shared Element Transition | Project grid to detail
+When the same image exists at both ends, move the selected cover from its card into its detail position in 350–420ms. Reverse on Back when the source is present. Preserve aspect ratio, selected filters, scroll and focus. For different assets, deep links, missing geometry or video, use T11. Never mount a second player.
+
+T11 — Crossfade Transition | Media changes
+Dissolve between different ready images or PDF previews in 180–220ms where a directional slide is inappropriate. Keep the last successful image visible until the next one is ready. If loading fails, retain the existing fallback and original link. Preserve the ability to jump directly to any page.
+
+T12 — Elastic Transition | Buttons and links
+On activation, compress the visual button to 0.985 and return with a single soft spring in 180ms. Let existing directional arrows move up to 4px on hover or focus, including “Read more in About Me” and “Jump to Selected Works”. Suspend A06 during the press. No repeated bounce or delayed navigation.
+
+T13 — Accordion Transition | Existing expandable details
+Animate the actual content height of existing FAQ, case study or “Read more” disclosures over 220ms. Preserve expanded state, keyboard behaviour and ARIA attributes. If a “Read more” control is a normal link, keep it a link. Never collapse visible content to create an accordion.
+
+T14 — Drawer Transition | Mobile menu
+If the current mobile menu is a drawer, ease it in from its original edge in 240ms and out in 180ms. For a dropdown, keep its actual direction. Preserve its close button, Escape, focus return, navigation and scroll restoration. Do not replace the existing menu.
+
+T15 — Underline Slide Transition | Sticky navigation
+Animate the existing active underline between Projects, Work, About, Strategy, Reporting, Blog and Contact according to actual section or route state. Match its current position and width in 200ms. Fade in place if links wrap. Preserve keyboard focus and active-link semantics.
+
+T16 — Border Expand Transition | Project cards and tools
+Trace the existing border from one corner on interactive project-card hover or keyboard focus. On tool tiles, emphasise only the top edge during A09, then restore it. Use an inset effect so no box dimensions change. Keep informational tiles non-interactive.
+
+T17 — Image Zoom Transition | Photographic previews
+On hover or focus of an existing photographic preview, ease from 1 to at most 1.025 in 300ms if its current frame safely allows it. Restore on leave. Exclude documents, logos, posters with text, portrait crops and covers already using tilt or flip. If cropping would occur, use a small lift of the intact frame.
+
+T18 — Tab Switching Transition | Skills, project and certificate filters
+When a skill changes, update the “Projects demonstrating…” results and preserve the heading position. For all existing filters, use stable IDs to animate retained items into their new positions. Fade new items in with 6px travel and fade removed items out. Finish within 300ms. On rapid switches cancel stale transitions and display the latest selection. Keep counts, order, filter logic and links accurate.
+
+T19 — Modal Reveal Transition | Existing viewers
+For an existing modal without a shared cover or circular wipe, fade the backdrop and settle its panel by 8px over 220ms. Reverse on close. Preserve focus containment, Escape, close controls and focus return. Stop video on close according to current behaviour. Do not turn project pages into modals.
+
+T20 — Smooth Color Transition | Interactive states
+Transition existing background, text, border and icon colours over 150–200ms on hover, focus, active and selected states. Retain original contrast, validation cues and visible focus outlines. No new colour scheme, global theme switch or transition applied to every CSS property.
+
+IMPLEMENTATION RULES
+
+• Inspect the stack before installing anything. Reuse the current motion library. If present, use GSAP and ScrollTrigger for the book sequence or scroll work, Motion for React for keyed layout and presence, and Three.js only for an existing 3D scene. Keep one existing Lenis or React Lenis integration if already used. Preserve native scrolling otherwise. Reuse Lottie only for existing illustrations. Avoid installing the entire list or adding CDN dependencies. CSS, the Web Animations API and IntersectionObserver are sufficient for many effects.
+• Use one motion owner per element. Let A08 and T05 share one mask, A09 and T16 share one wave, A14 and T06 share one folio opening, and T08 and T19 share one certificate reveal. Use one primary transition per navigation action. For card hover, choose folder flip, flat-cover tilt or photo zoom by asset type.
+• Use a common entrance easing such as cubic-bezier(0.22, 1, 0.36, 1). Prefer transforms and opacity. Keep expensive masks, reflections and filters small and temporary. No permanent animation loops except an existing controllable marquee. Stop work when hidden or off-screen. Clean up timers, scroll handlers, observers and animation instances when components unmount.
+• Make all content visible by default. Limit entrance delays to 180ms for ordinary groups. Finish an entrance immediately when a visitor tabs into it, navigates by anchor or scrolls past quickly. Preserve normal scrolling, responsive layout and every interactive hit target.
+• Respect prefers-reduced-motion on load and when changed. Show settled content immediately. Disable travel, tilt, parallax, blur, looping, wipes and animated counting. Keep final numbers and all user controls available. On touch, avoid hover-only actions and keep every first tap functional.
+• Keep the language carousel’s six slides, both complete spa sheets and all 12 Frosted Edge views in source order wherever present. Keep the magazine spreads intact. Preserve PDF opening, zoom, pan, arrows, thumbnails and counters. Keep the Maaza player vertical, user-initiated and uncropped, with its original audio, seek, volume and fullscreen controls. Never animate the video content itself. Create missing card covers only. Do not add new projects or replace the underlying media.
+
+REFERENCE    /    60 ADVANCED EFFECTS AND ALL REORDER REQUIREMENTS
+
+# 3. IMPLEMENT 60 ADVANCED ANIMATIONS
+
+## CATEGORY A — HERO & TYPOGRAPHY ANIMATIONS
+
+**A61 — Scroll-Driven Pin & Release**
+
+Use controlled pinning for existing project storytelling sections. Preserve natural page scrolling and release sections smoothly.
+
+**A62 — Text on Motion Path**
+
+Allow selected existing hero typography or decorative text to follow an elegant motion path.
+
+**A63 — Split-Flap Typography**
+
+Create a premium split-flap reveal for existing section headings without changing the actual wording.
+
+**A64 — Variable Font Animation**
+
+Animate existing typography weight or width subtly while maintaining its original font identity.
+
+**A65 — 3D Orbiting Elements**
+
+Introduce restrained orbital movement around suitable existing decorative or skill elements. Keep all labels readable.
+
+**A66 — Animated SVG Line Icons**
+
+Animate existing SVG icons using elegant stroke-drawing effects when their sections become visible.
+
+**A67 — Drawing Line Animation**
+
+Animate existing decorative dividers and connecting lines through smooth drawing effects.
+
+**A68 — Spotlight Underline**
+
+Create a smooth moving spotlight underline for existing navigation items.
+
+**A69 — Multi-Layer Image Depth**
+
+Create realistic depth using existing project image layers without replacing artwork.
+
+**A70 — Scroll-Driven Image Crop**
+
+Reveal existing project images through controlled scroll-based cropping while preserving their final dimensions and original artwork.
+
+## CATEGORY B — ADVANCED IMAGE & VISUAL ANIMATIONS
+
+**A71 — 3D Rotating Project Carousel**
+
+Enhance existing carousels with subtle perspective and smooth rotation. Preserve existing swipe, arrow and keyboard controls. Do not convert ordinary grids into carousels.
+
+**A72 — Depth-of-Field Focus**
+
+Create subtle foreground and background focus effects for selected existing project previews.
+
+**A73 — Hover Image Swap**
+
+Transition between existing alternate project images on hover and keyboard focus. Never invent replacement images.
+
+**A74 — Fluid Cursor Trail**
+
+Add a lightweight pointer-following decorative trail on appropriate desktop sections. Disable it on touch devices.
+
+**A75 — Animated Gradient Border**
+
+Add a restrained moving gradient highlight to selected featured project borders without changing their dimensions.
+
+**A76 — Dynamic Page Shadow**
+
+Create realistic synchronized shadow movement around the existing hero book and folio.
+
+**A77 — Flexible Book Spine Animation**
+
+Add subtle realistic spine flexibility and perspective during the existing book interaction. Preserve its original design and dimensions.
+
+**A78 — Scroll-Synced Progress Dots**
+
+Introduce unobtrusive progress indicators for suitable existing long-form sections.
+
+**A79 — Drag-and-Drop Project Reordering**
+
+Upgrade the existing Project Showcase with fully functional drag-and-drop interactions. Follow the dedicated requirements in Section 4.
+
+**A80 — Spring Physics Interaction**
+
+Apply controlled spring physics to draggable project cards and their return positions. Avoid excessive bouncing.
+
+**A81 — Jaipur Jharokha Pattern Reveal**
+
+When the burgundy hero book first settles, let the existing miniature arch motifs inside its ivory window catch light in a single wave from the centre outwards. Stagger the highlights by 35ms and finish within 450ms. Keep the printed pattern stationary. Clip the light to the window and coordinate it with the existing arch reveal.
+
+**A82 — Embossed SS Seal Press**
+
+On activation of “Peek inside folio”, briefly deepen the inner shadow of the existing SS seal and soften its raised edge, as if the seal were being pressed into the cover. Release over 160ms as the book opens. Keep the initials and gold rim aligned. Start the viewer immediately and preserve the existing controls.
+
+**A83 — Arched Portrait Reveal**
+
+When the About Me portrait first enters the viewport, reveal the photograph from the centre towards the curved shoulders of its existing burgundy arch. Use a soft arch-shaped mask over 480ms, synchronised with the existing frame animation. Keep the original portrait, crop and frame stationary. Remove the mask completely once revealed.
+
+**A84 — Project Folder Preview Fan**
+
+On hover or keyboard focus of an existing layered project folder, let up to two real gallery previews fan out by 3° and 6° behind its front cover. Settle them back on exit. Keep the fan inside the current thumbnail area and use it instead of a simultaneous image swap or tilt. Disable it while dragging and preserve one-tap opening on touch.
+
+**A85 — Animated Project Insertion Guide**
+
+During A79 reordering, let the existing insertion indicator grow from its centre into a fine burgundy line at the proposed drop position. Move it smoothly as the target changes, including during keyboard reordering. Match the current grid direction and filtered order. Retract it on drop or cancellation without changing card spacing.
+
+**A86 — Language Carousel Counter Roll**
+
+In “The World Speaks More Than English”, roll only the changing numeral in the existing “1 of 6” counter upward for Next and downward for Previous over 160ms. Support swipe and keyboard navigation. Keep “of 6”, the artwork and the controls stable. Announce the final slide number once and preserve manual navigation.
+
+**A87 — Tri-Fold Brochure Crease Shadows**
+
+When switching between “Outside” and “Inside” in “Spa & Wellness”, briefly deepen and release two soft paper shadows along the existing fold lines over 280ms. Use a temporary overlay aligned to the complete displayed sheet. Keep the sheet flat, intact and fully readable. Remove the shadows before zooming or panning.
+
+**A88 — Magazine Thumbnail Bookmark**
+
+In “Frosted Edge | March 2025”, glide the existing selection outline to the active thumbnail over 220ms as visitors turn pages or jump to Contents, Coffee & Walnut Cake or Back cover. Bring the chosen thumbnail into view without moving the whole page. Keep all 12 views intact and preserve the existing counter and natural aspect ratios.
+
+**A89 — Maaza Poster-to-Playback Transition**
+
+For “Maaza | Mango in Motion”, hold the supplied poster until the first video frame is ready after the visitor presses Play. Fade the poster away over 140ms to avoid a blank flash. Keep the native controls available throughout. Preserve the vertical frame, original audio, seek position and pause-on-close behaviour. Never autoplay or alter the video.
+
+**A90 — Focal Point Zoom**
+
+In existing image and document viewers with zoom controls, smoothly zoom towards the selected detail over 200ms while keeping that point under the pointer or touch position. For keyboard zoom, use the viewport centre. Keep pinch gestures and panning directly responsive. On reset, ease back to the complete original view without stretching the media or altering the viewer layout.
+
+**A91 — Displacement Map Image Transition**
+
+Use subtle displacement-based transitions between existing project images.
+
+**A92 — Pixel Sorting Reveal**
+
+Reveal suitable existing project artwork through a controlled pixel-sorting effect.
+
+**A93 — Shattered Image Reconstruction**
+
+Create a premium reconstruction effect using temporary image fragments. The original image must remain unchanged in its final state.
+
+**A94 — Mosaic Image Assembly**
+
+Reveal existing project artwork through an elegant grid-based assembly animation.
+
+**A95 — Curtain Reveal Animation**
+
+Reveal existing project images using two moving visual panels.
+
+**A96 — Image Liquid Ripple**
+
+Apply a temporary liquid ripple effect to suitable existing editorial photography.
+
+**A97 — Image Depth Parallax Layers**
+
+Create multi-layer depth movement within existing layered portfolio imagery.
+
+**A98 — 3D Image Plane Rotation**
+
+Add subtle perspective rotation to selected featured project visuals.
+
+**A99 — Animated Reflection Sweep**
+
+Create a realistic narrow reflection travelling across existing book covers and selected project artwork.
+
+**A100 — Image Perspective Folding**
+
+Create a controlled perspective-fold reveal for suitable existing case study previews.
+
+## CATEGORY C — INTERACTIVE & CREATIVE ANIMATIONS
+
+**A101 — Custom Cursor Morphing**
+
+Create contextual cursor shapes over interactive elements while maintaining a functional native cursor fallback.
+
+**A102 — Cursor Gravity Effect**
+
+Introduce subtle pointer attraction to existing primary buttons.
+
+**A103 — Magnetic Image Attraction**
+
+Allow suitable project previews to respond subtly to nearby pointer movement.
+
+**A104 — Interactive Spotlight Following**
+
+Create a soft pointer-following light effect on suitable existing background surfaces.
+
+**A105 — Physics-Based Floating Objects**
+
+Add restrained physics-inspired movement to existing decorative elements.
+
+**A106 — Gooey Blob Interaction**
+
+Use subtle organic SVG movement for existing decorative background elements.
+
+**A107 — Elastic SVG Interaction**
+
+Introduce responsive elastic movement to suitable existing SVG icons and illustrations.
+
+**A108 — Interactive 3D Object Rotation**
+
+Enhance the existing burgundy hero book with controlled pointer-responsive 3D rotation.
+
+**A109 — WebGL Shader Transition**
+
+Use lightweight shader-based transitions for suitable existing visual media, only if supported by the existing technology stack.
+
+**A110 — Mouse-Responsive Perspective**
+
+Introduce subtle pointer-responsive perspective to selected project cards.
+
+## CATEGORY D — PREMIUM SCROLL & NAVIGATION ANIMATIONS
+
+**A111 — Horizontal Text Conveyor**
+
+Add controlled horizontal movement to existing decorative typography strips.
+
+**A112 — Scroll-Driven 3D Rotation**
+
+Synchronise suitable existing project visuals with natural scroll progress.
+
+**A113 — Vertical-to-Horizontal Gallery Transition**
+
+Use a vertical-to-horizontal transition only for existing galleries where the current structure supports it. Do not change ordinary project grids.
+
+**A114 — Scroll-Triggered Background Morphing**
+
+Create subtle transitions between existing background surfaces while preserving the original colour palette.
+
+**A115 — Stacked Section Unfolding**
+
+Reveal existing portfolio chapters through elegant layered unfolding.
+
+**A116 — Scroll-Linked Image Rotation**
+
+Add restrained rotation to suitable existing project imagery during natural scrolling.
+
+**A117 — Animated Navigation Indicator Trail**
+
+Create a smooth moving indicator between existing navigation items.
+
+**A118 — Multi-Panel Curtain Transition**
+
+Use existing visual panels for sophisticated transitions where appropriate.
+
+**A119 — Depth-Based Section Transition**
+
+Create subtle foreground and background depth when moving between existing chapters.
+
+**A120 — Cinematic Scroll Storytelling**
+
+Coordinate existing images, typography, decorative elements and section reveals into a cohesive editorial storytelling experience.
+
+# 4. PROJECT SHOWCASE — FUNCTIONAL DRAG-AND-DROP UPGRADE
+
+This is a major priority.
+
+Upgrade the existing Project Showcase section into a premium interactive project gallery.
+
+### Drag-and-Drop Functionality
+
+1. Allow users to drag and rearrange existing project cards.
+2. Display a subtle floating lift when a card is picked up.
+3. Add realistic 3D perspective to the active card.
+4. Animate surrounding cards as the dragged card changes position.
+5. Use smooth spring-based movement.
+6. Display a subtle burgundy or gold insertion indicator.
+7. Animate the card into its new position.
+8. Preserve every original project image, title, description and link.
+9. Preserve existing project categories and filters.
+10. Maintain the original order on page refresh.
+11. Prevent accidental project opening during dragging.
+12. Keep normal card clicks functional.
+13. Support accessible keyboard-based reordering.
+14. Support touch interaction without interfering with vertical scrolling.
+15. Respect reduced-motion preferences.
+16. Prevent dragging from buttons, links and other interactive controls.
+17. Make reordering work correctly with filtered projects.
+18. Preserve existing responsive grid dimensions and breakpoints.
+
+### Visual Interaction
+
+- Idle state: existing card with a finished folder permanently visible.
+- Hover: subtle depth and shadow.
+- Drag start: card lifts smoothly.
+- During dragging: floating 3D perspective.
+- During movement: surrounding cards reposition smoothly.
+- Drop: elegant spring-based settling.
+- Drag cancellation: card returns to its original position.
+
+The drag-and-drop functionality must actually work. Do not implement a visual-only demonstration.
+
+# 5. ANIMATION IMPLEMENTATION RULES
+
+Use the existing animation libraries and dependencies wherever possible.
+
+Before installing anything, inspect the current project.
+
+Preferred technologies when compatible:
+
+- GSAP and ScrollTrigger — complex scroll and storytelling animations.
+- Motion for React — React transitions and layout animations.
+- CSS animations and Web Animations API — lightweight interactions.
+- Three.js — existing or suitable 3D experiences.
+- SVG — line drawing and morphing effects.
+- IntersectionObserver — scroll-triggered reveals.
+
+Do not install every animation library unnecessarily.
+
+Additional rules:
+
+1. Use smooth premium easing.
+2. Prefer transform and opacity animations.
+3. Avoid excessive blur and distortion.
+4. Avoid unnecessary continuous loops.
+5. Avoid multiple animation controllers on the same element.
+6. Cancel stale animations during rapid interactions.
+7. Clean up observers, timers and event listeners.
+8. Keep all content visible if an animation fails.
+9. Respect prefers-reduced-motion.
+10. Keep touch interactions functional.
+11. Preserve accessibility and keyboard navigation.
+12. Never delay user navigation for decorative animations.
+13. Avoid animations that negatively affect performance.
+14. Preserve the existing website at rest except for the required missing folder covers.
+
+# 6. RESPONSIVE IMPLEMENTATION
+
+Test the complete website at:
+
+- 1440px — Desktop.
+- 1024px — Laptop.
+- 390px — Mobile.
+- 360px — Small mobile.
+
+Desktop:
+- Enable appropriate pointer interactions.
+- Use subtle 3D depth and perspective.
+- Keep animations smooth and controlled.
+
+Mobile:
+- Disable hover-dependent effects.
+- Replace pointer interactions with suitable touch interactions.
+- Preserve drag-and-drop functionality.
+- Avoid accidental horizontal scrolling.
+- Keep navigation and project cards fully functional.
+- Reduce expensive visual effects.
+
+# 7. PERFORMANCE & ACCESSIBILITY
+
+- Follow prefers-reduced-motion.
+- Ensure all content remains accessible.
+- Preserve semantic headings.
+- Maintain keyboard focus visibility.
+- Support screen readers.
+- Avoid unnecessary DOM duplication.
+- Avoid excessive GPU-intensive effects.
+- Pause off-screen animations where appropriate.
+- Maintain smooth scrolling.
+- Keep animations lightweight.
+- Preserve existing loading behaviour.
+- Ensure all interactive elements remain usable during animation.
+
+SOURCE APPENDIX    /    IMPLEMENT THE FOLDERS EVEN WITHOUT A ZIP
+
+Choose the existing correct component if already available. Otherwise use the following source. Copy each file into the real component tree, adapt the imports and mount it in the live card. If the project uses another framework, port this geometry and the CSS to its existing component system. Do not replace the stack. Do not write the START or END delimiters into the code.
+
+Import in the real visual ProjectCard component. Adapt the variable names to the app's current schema. Keep its existing semantics, destination, content and drag logic. Use the component inside the existing media region. The outer card receives data-ss-card. Do not create a second link or add a second card.
+
+import ProjectFolder from './ProjectFolder.jsx'
+
+<article data-ss-card data-project-id={stableId} data-dragging={isDragging ? 'true' : 'false'}>
+  <a href={existingHref}>
+    <div className="existingMediaSlot">
+      <ProjectFolder
+        title={actualTitle}
+        category={actualCategory}
+        src={actualPreviewUrl}
+        ratio={actualPreviewWidth / actualPreviewHeight}
+        tone={toneForProject}
+        previews={readyAlternateThumbnailUrls}
+      />
+    </div>
+    <h3>{actualTitle}</h3>
+  </a>
+</article>
+
+Keep the real project title visible and accessible outside the decorative SVG. Pass a string image URL or undefined. Set ratio to a positive number for the print. It defaults to 1 and always preserves the image's natural proportions. Choose wine, ivory or espresso per project. For the optional preview fan pass an array of zero to two other approved thumbnail URLs from the same project, loaded only on intent or near visibility. Supply an empty array when using a different interaction like A127.
+
+Keep the parent slot's current size. Give an unsized slot inline-size:100% and aspect-ratio:4 / 3. Fit the whole graphic. If the project's thumbnail shape differs, retain that frame and centre the folder in it. Preserve labels, focus and first tap. Do not suppress navigation on a regular press. Use the existing app's base URL for all assets and verify after refresh, reordering and filters.
+
+----- START ProjectFolder.jsx -----
+import React, { useId, useState } from 'react'
+import { renderFolder } from './FolderArt.mjs'
+import './ProjectFolder.css'
+
+// Render in the real project's existing media slot. Keep its parent link and accessible name.
+export default function ProjectFolder({title, category, src, ratio, tone, previews=[]}) {
+  const uid = useId()
+  const [failed,setFailed] = useState(null)
+  return renderFolder(React.createElement,{
+    uid, title, category, src: failed === src ? undefined : src,
+    previews: [...new Set(previews)].filter(u=>typeof u==='string' && u && u!==src),
+    ratio, tone, onError:()=>setFailed(src)
+  })
+}
+----- END ProjectFolder.jsx -----
+
+----- START FolderArt.mjs -----
+// Reusable, dependency-free SVG geometry. Pass React.createElement as h.
+// A real card owns interaction, title, href and drag events. Artwork is decorative.
+const tones = {
+  wine:     ['#822C39','#590F1D','#400813','#FAEBD6','#E5B76D','#400C14'],
+  espresso: ['#62463B','#412D28','#2F1D19','#FFF0DB','#E3B87D','#341B17'],
+  ivory:    ['#FFF8EC','#F9ECD9','#F1DEC1','#561822','#9A6934','#591321']
+};
+function titleLayout(title) {
+  const rows=[], words=String(title||'').trim().split(/\s+/);
+  function width(s){return [...s].reduce((n,c)=>n+(/[jlI.,'’i !:]/.test(c)?.32:/[mwMW@%&]/.test(c)?.96:/[A-Z]/.test(c)?.75:.555),0)}
+  let line='';
+  for (const word of words) {
+    let next=line?line+' '+word:word;
+    if(line && width(next)>6.94){ rows.push(line); line=word }
+    else line=next;
+  }
+  if(line) rows.push(line);
+  const size=Math.min(68,Math.floor(378/Math.max(1,...rows.map(width))), Math.floor(227/Math.max(1,rows.length)/1.12));
+  return [rows,Math.max(1,size)]
+}
+export function renderFolder(h,{uid, title, category, src, ratio=1, tone='wine', onError, previews=[]}) {
+  const id='ssf'+String(uid).replace(/[^A-Za-z0-9_-]/g,'');
+  const [light,mid,dark,ink,foil,back]=tones[tone]||tones.wine;
+  const cream=tone==='ivory';
+  const path=(d,fill,p={})=>h('path',{d,fill,...p});
+  const stroke=(d,c,w=2,p={})=>path(d,'none',{stroke:c,strokeWidth:w,...p});
+  const rect=(x,y,width,height,fill,rx=0,p={})=>h('rect',{x,y,width,height,rx,fill,...p});
+  const circ=(cx,cy,r,fill,p={})=>h('circle',{cx,cy,r,fill,...p});
+  const g=(t,...kids)=>h('g',{transform:t},...kids);
+  const txt=(x,y,label,size,clr,extra={})=>h('text',{x,y,fill:clr,fontFamily:'Playfair Display, Georgia, serif',fontSize:size,...extra},label);
+  const url=key=>'url(#'+id+key+')';
+  const grad=(k,c)=>h('linearGradient',{id:id+k,x1:'0%',y1:'0%',x2:'98%',y2:'65%'},...c.map((a,i)=>h('stop',{key:i,offset:i/(c.length-1),stopColor:a})));
+  const label=String(category||'').toUpperCase();
+  const [rows,size]=titleLayout(title);
+  const ar=Number.isFinite(ratio)&&ratio>0?ratio:1;
+  const w=Math.round(Math.min(395,ar*460)), H=Math.round(w/ar);
+  const x=-w/2,y=-H/2;
+  const petals=Array.from({length:8},(_,i)=>h('path',{key:i,d:'M0 0 Q-10 -8 0 -20 Q10 -8 0 0',fill:'none',stroke:foil,strokeWidth:1.9,transform:'rotate('+45*i+')'}));
+  const medallion=g('translate(0 0)',...petals,circ(0,0,4,foil));
+  const arch='M-117 133 L-117 -15 C-117 -56 -85 -85 -58 -91 Q-10 -112 0 -144 Q10 -112 58 -91 C85 -85 117 -56 117 -15 L117 133 Z';
+  const lines=[];
+  for(let i=0;i<5;i++) lines.push(stroke(arch,foil,1.7,{key:i,transform:'scale('+(1-i*.075)+')',opacity:.88-i*.1}));
+  const empty=g('translate(704 398)',...lines,g('scale(2.45)',medallion));
+  const fan=previews.slice(0,2).map((u,i)=>h('g',{key:'fan'+i,className:'ss-fan ss-fan-'+i},
+    rect(-154,-194,308,388,'#FFFAF1',4,{stroke:'#BEA886',strokeWidth:2}),
+    h('image',{x:-145,y:-185,width:290,height:370,href:u,preserveAspectRatio:'xMidYMid meet',onError:e=>{e.currentTarget.parentNode.style.visibility='hidden'}})))
+  const artwork=g('translate(704 392) rotate(4)',
+    g('rotate(-9)',rect(x-13,y-8,w+34,H+35,'#210F0A',3,{opacity:.17}),rect(x-17,y-16,w+34,H+32,'#D1AE85',3),rect(x-14,y-14,w+28,H+28,'#FFF2DE',2)),
+    rect(x-7,y-4,w+32,H+38,'#260E08',6,{opacity:.14}),
+    rect(x-11,y-9,w+34,H+36,'#260E08',6,{opacity:.15}),
+    rect(x-16,y-16,w+32,H+32,'#FFFAF1',3),
+    rect(x-3,y-3,w+6,H+6,'none',0,{stroke:'#C6AD88',strokeWidth:1.2}),
+    src?h('image',{x,y,width:w,height:H,href:src,preserveAspectRatio:'xMidYMid meet',onError}):null,
+    h('g',{transform:'translate('+(x+w*.73)+' '+(y-19)+')'},h('g',{className:'ss-folder-clip'},
+      stroke('M-4 18 V3 C-4 -17 25 -17 25 4 V37 C25 51 6 51 6 37 V7', '#2F150C',6,{opacity:.28,transform:'translate(1 2)'}),
+      stroke('M-4 18 V3 C-4 -17 25 -17 25 4 V37 C25 51 6 51 6 37 V7',url('metal'),4.5,{strokeLinecap:'round'}))));
+  return h('svg',{xmlns:'http://www.w3.org/2000/svg',className:'ss-folder','data-ss-cover':src?'print':'arch',viewBox:'0 0 1000 750',width:'100%',height:'100%',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true',focusable:'false',style:{display:'block',overflow:'hidden'}},
+    h('defs',null,grad('bg',['#F9F1E6','#EBDCC8','#E2D0B7']),grad('panel',[light,mid,dark]),
+      grad('metal',['#946227','#E9C680','#BD8744','#F7D994','#91612D']),grad('tab',[cream?'#8D3643':mid,back])),
+    rect(0,0,1000,750,url('bg')),
+    h('ellipse',{cx:510,cy:681,rx:422,ry:22,fill:'#422319',opacity:.054}),
+    rect(62,191,889,503,'#512C16',26,{opacity:.065}),rect(64,181,880,505,'#512C16',21,{opacity:.108}),
+    h('g',{className:'ss-folder-back'},
+      path('M61 652 V104 Q61 78 87 78 H352 Q370 78 381 92 L412 130 Q422 141 441 141 H912 Q937 141 937 168 V652 Q937 676 914 676 H84 Q61 676 61 652Z',url('tab')),
+      stroke('M75 154 V106 Q75 92 90 92 H348 Q361 92 370 104 L396 136','#F3CB89',1.6,{opacity:.54}),
+      txt(102,140,label,Math.min(22,355/Math.max(1,label.length)),'#F5DEBC',{fontFamily:'Montserrat, Arial, sans-serif',fontWeight:700,letterSpacing:Math.min(2,22/Math.max(1,label.length))}),
+      g('rotate(-2 491 183)',rect(101,170,800,387,'#CFAE82',9),rect(101,173,800,381,'#FFF7EA',9)),
+      g('rotate(1.25 483 200)',rect(91,185,820,385,'#D7B68C',8),rect(91,188,820,380,'#F9E9D4',8)),
+      rect(84,198,828,375,'#FFFCF5',8),rect(70,215,860,439,'#34120D',9,{opacity:.21})),
+    h('g',{className:'ss-folder-face'},
+      rect(56,218,888,456, url('panel'),19),rect(56,220,888,456,'none',18,{stroke:cream?'#BD9163':back,strokeWidth:2}),
+      rect(73,235,854,423,'none',9,{stroke:foil,strokeWidth:1.7,opacity:.73}),
+      stroke('M78 243 h28 M82 238 v29 M917 624 v23 h-25',foil,2.2),
+      g('translate(133 289) scale(.97)',medallion),
+      stroke('M172 289 H265',foil,1.8),
+      ...rows.map((r,i)=>txt(110,427+size*.31+(i-(rows.length-1)*.5)*size*1.12,r,size,ink,{key:'t'+i,fontWeight:700,letterSpacing:-.8})),
+      h('g',{className:'ss-folder-seal',transform:'translate(148 590)'},circ(0,0,40,'none',{stroke:foil,strokeWidth:1.7}),circ(0,0,34,'none',{stroke:foil,strokeWidth:1}),
+        txt(-2,11,'SS',33,ink,{fontStyle:'italic',textAnchor:'middle',fontWeight:700,letterSpacing:-1})),
+      txt(205,598,'SHAGUN SINGHAL',17.5,ink,{fontFamily:'Montserrat, Arial, sans-serif',fontWeight:700,letterSpacing:2.2})),
+    fan.length?g('translate(704 392)',...fan):null,
+    h('g',{className:'ss-folder-print'},src?artwork:empty));
+}
+----- END FolderArt.mjs -----
+
+----- START ProjectFolder.css -----
+/* Attach data-ss-card to the real project card. Its link stays in control. */
+[data-ss-card] .ss-folder {
+  display:block; inline-size:100%; block-size:100%; pointer-events:none;
+  --print:translate(0) rotate(0); --flap:scaleY(1); --pin:rotate(0);
+  --f0:translate(0) rotate(0); --f1:translate(0) rotate(0); --fan:0;
+}
+[data-ss-card] .ss-fan {opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+  [data-ss-card] .ss-folder-print {transform-origin:70% 52%;transform:var(--print);transition:transform 440ms cubic-bezier(.22,.8,.2,1)}
+  [data-ss-card] .ss-folder-face {transform-origin:50% 91%;transform:var(--flap);transition:transform 320ms cubic-bezier(.22,.8,.2,1)}
+  [data-ss-card] .ss-folder-clip {transform-box:fill-box;transform-origin:50% 12%;transform:var(--pin);transition:transform 315ms cubic-bezier(.22,1.3,.38,1)}
+  [data-ss-card] .ss-fan {opacity:var(--fan);transition:transform 420ms cubic-bezier(.22,.8,.2,1),opacity 160ms}
+  [data-ss-card] .ss-fan-0 {transform:var(--f0)}
+  [data-ss-card] .ss-fan-1 {transform:var(--f1)}
+  [data-ss-card]:is(:focus-visible,:focus-within):not([data-dragging=true]) .ss-folder {
+    --print:translateY(-4%) rotate(-4deg); --flap:scaleY(.96); --pin:rotate(-17deg);
+    --f0:translate(-4%,-11%) rotate(-6deg); --f1:translate(6%,-9%) rotate(3deg); --fan:1;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  [data-ss-card]:hover:not([data-dragging=true]) .ss-folder {
+    --print:translateY(-4%) rotate(-4deg); --flap:scaleY(.96); --pin:rotate(-17deg);
+    --f0:translate(-4%,-11%) rotate(-6deg); --f1:translate(6%,-9%) rotate(3deg); --fan:1;
+  }
+}
+----- END ProjectFolder.css -----
+
+FINAL CHECKS AND HANDOVER
+
+Take the card appearance after completing the cover repair as the new rest state for that region only. Everywhere else match the approved design at rest. Use the opening timing of the original book, name and seal. The short A121 peek can finish immediately afterwards without holding up input. Never show a second intro, remove content on scroll or make the visitor wait. The project artwork should be recognizable even in a still screenshot.
+
+Give the new 20 interactions real visibility, using one recognisable action at a time. Test once on a fresh visit and again with a warm cache. Prefer locally scoped masks, transforms and opacity over large blur effects. Optimise real media and keep text sharp. Share a controller between A01/A108, A14/A84/A126, A68/T15/A117 and A128/T10. Avoid running a flip, fan, tilt and image swap on the same hover. Never repurpose a grid as a horizontally trapped page. Use A61 only for suitable existing narrative media without locking scrolling. Mobile tap actions and fast keyboard access win over decoration. For reduced motion, retain the same static covers, functional controls, order and visible content, with transitions skipped. Verify both settings, including changes while open.
+
+A79 requires a real reorder implementation. Keep interactive children tappable. If the entire card is an anchor, use an accessible grip outside the anchor in the existing card chrome. Provide pickup/drop with Space or Enter, arrow movement, Escape cancellation, a short accessible announcement, touch dragging on the grip and normal scrolling everywhere else. Reorder visible IDs within their original slots when filtered. Do not write to local storage or the backend. Save neither a user's new order nor broken filters on refresh. Turn off hover effects on pickup and restore them after drop. Confirm every one of the 18 checks above.
+
+For every route test normal and reduced motion at desktop 1440×900, tablet 1024×768, phone 390×844 and small phone 360×800. Verify native scrolling, phone menu visibility, keyboard focus, Escape, touch, drag cancellation, correct filters, immediate click, refresh, direct detail links and Back. Confirm the six language slides, both complete brochure sheets and all twelve magazine views stay in order if present. Open the three original PDFs. Confirm the 9:16 Maaza player still uses the original audio, poster, native controls and pause-on-close. Preserve current project-specific privacy and copy review notes off the interface. Test contact behaviour with mocks only. Run the existing build and tests, check console and missing asset requests, fix regressions and repeat affected checks.
+
+Provide a single private completion report. Give me the updated Projects screenshots first. Include a short motion capture or before, middle and after frames for the Home window and one folder opening if the environment supports it. Report the actual count of project cards and visible folders, IDs with fallback artwork, any unresolved missing covers, and each card's binding to the correct asset or generated folder. Keep screenshots and audit files out of public assets.
+
+Report every ID exactly once, grouped into A01–A20, T01–T20, A61–A120 and A121–A140. For each include its name, actual route and component, trigger, implementation status, observed result, an easy reproduction step and any limitations. Use Implemented, Already Present, Adapted, Skipped or Blocked for implementation and independently mark Verified, Failed or Unverified for preview evidence. Include the 18 drag checks individually. Do not count a function declaration, attribute, screenshot at rest or successful build as proof that an animation visibly ran. If testing is unavailable, identify the exact unrun checks. Report changed files, new dependencies, commands, build results and any remaining errors. If the report is long, put the full checklist in a private file outside the web root and provide a concise summary.
+
+Do not stop at a proposed solution. Complete the actual edits and verification in the existing project. Leave my website unpublished.
+
+
+

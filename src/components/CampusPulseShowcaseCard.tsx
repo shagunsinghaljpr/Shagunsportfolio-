@@ -40,6 +40,8 @@ export function CampusPulseShowcaseCard({
   return (
     <article
       ref={cardRef}
+      data-ss-card=""
+      data-project-id={project.id}
       data-project-card="campus-pulse-ai"
       data-project-slug={project.slug}
       style={{
@@ -79,19 +81,14 @@ export function CampusPulseShowcaseCard({
             <PortfolioFolderCover
               categoryLabel="AI & Web Platform"
               title={project.title}
+              src={logoUrl || undefined}
+              ratio={1}
+              tone="espresso"
+              projectKey={project.slug}
               aspectClass="aspect-[4/3]"
               hasAsset={Boolean(logoUrl)}
-              sheetTone="espresso"
               viewTransitionName={viewTransitionName}
-            >
-              <img
-                src={logoUrl}
-                alt={project.coverAlt}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-contain"
-              />
-            </PortfolioFolderCover>
+            />
           </a>
         </div>
 

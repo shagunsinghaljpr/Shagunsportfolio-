@@ -6,6 +6,8 @@ import {
   ExternalLink,
   Eye,
   Film,
+  GripVertical,
+  RotateCcw,
   Search,
   Sparkles,
   X,
@@ -27,7 +29,7 @@ import {
   getCategoryCounts,
   paginateProjects,
 } from '../utils/projectRegistry';
-import { MagneticActionWrap, ProjectCoverMedia } from './ProjectArtwork';
+import { MagneticActionWrap } from './ProjectArtwork';
 import { PortfolioFolderCover } from './PortfolioFolderCover';
 import { ProjectLightbox } from './ProjectLightbox';
 import { getSmmBrandProjectVideos } from '../data/smmBrandVideosSeries';
@@ -39,6 +41,15 @@ import {
   getSoftwarePdfPortfolioBySlug,
 } from '../data/softwarePdfPortfoliosData';
 import { resolveUploadedAsset } from '../utils/uploadedAssets';
+import { isReducedMotionPreferred } from '../utils/advancedMotion';
+import {
+  applyProjectOrder,
+  computeInsertionPlacement,
+  isOrderModified,
+  moveProjectInVisibleSubset,
+  normalizeProjectOrder,
+  reorderWithinVisibleSubset,
+} from '../utils/projectReorder';
 
 interface SelectedWorksSectionProps {
   projects: ProjectCaseStudy[];
@@ -56,6 +67,10 @@ interface SelectedWorksSectionProps {
   onOpenConcept?: (slug: string) => void;
   onLetsWorkTogether: () => void;
   activeTransitionSlug?: string | null;
+  /** A130: Slug of project returning from detail view to trigger brief burgundy bookmark ribbon. */
+  returnRibbonSlug?: string | null;
+  /** A124: Trigger local SS seal press indentation on first visible Projects card after Home CTA transfer. */
+  sealTransferTargetActive?: boolean;
 }
 
 /**
@@ -113,6 +128,8 @@ function InteractiveTiltCard({
   return (
     <article
       ref={cardRef}
+      data-ss-card=""
+      data-project-id={projectSlug}
       data-project-slug={projectSlug}
       style={{
         transitionDelay: revealed ? `${Math.min(delayMs, 200)}ms` : '0ms',
@@ -126,9 +143,48 @@ function InteractiveTiltCard({
   );
 }
 
-function projectHasRealCover(project: ProjectCaseStudy): boolean {
+function getProjectCoverUrl(project: ProjectCaseStudy): string | undefined {
   const uploaded = resolveUploadedAsset(project.coverAssetFileName);
-  return Boolean(uploaded.url ?? project.coverImageUrl);
+  const raw = uploaded.url ?? project.coverImageUrl;
+  if (!raw || /\.(mp4|webm|mov|pdf)(\?|#|$)/i.test(raw)) return undefined;
+  return raw;
+}
+
+function projectHasRealCover(project: ProjectCaseStudy): boolean {
+  return Boolean(getProjectCoverUrl(project));
+}
+
+/** A127: Designated multi-photo cards use 3 horizontal scrub zones instead of A84 preview fan. */
+const SCRUB_ENABLED_SLUGS = new Set(['vilasa-jaipur', 'hair-masters-salon']);
+
+function getProjectScrubImages(project: ProjectCaseStudy): string[] {
+  if (!SCRUB_ENABLED_SLUGS.has(project.slug)) return [];
+  const coverUrl = getProjectCoverUrl(project);
+  const urls: string[] = [];
+  if (coverUrl) urls.push(coverUrl);
+  for (const item of project.gallery) {
+    if (urls.length >= 3) break;
+    const rawUrl = resolveUploadedAsset(item.assetFileName).url ?? item.imageUrl ?? null;
+    if (!rawUrl || /\.(mp4|webm|mov|pdf)(\?|#|$)/i.test(rawUrl)) continue;
+    if (!urls.includes(rawUrl)) urls.push(rawUrl);
+  }
+  return urls.length >= 2 ? urls : [];
+}
+
+/** A84: Pull up to 2 real distinct gallery preview images (excluding video/PDF) for folder fan. */
+function getFanPreviews(project: ProjectCaseStudy): Array<{ src: string; alt: string }> {
+  if (SCRUB_ENABLED_SLUGS.has(project.slug)) return [];
+  const coverUrl = getProjectCoverUrl(project) ?? null;
+  const previews: Array<{ src: string; alt: string }> = [];
+  for (const item of project.gallery) {
+    if (previews.length >= 2) break;
+    const rawUrl = resolveUploadedAsset(item.assetFileName).url ?? item.imageUrl ?? null;
+    if (!rawUrl || rawUrl === coverUrl) continue;
+    if (/\.(mp4|webm|mov|pdf)(\?|#|$)/i.test(rawUrl)) continue;
+    if (previews.some((p) => p.src === rawUrl)) continue;
+    previews.push({ src: rawUrl, alt: item.title });
+  }
+  return previews;
 }
 
 export function SelectedWorksSection({
@@ -144,13 +200,84 @@ export function SelectedWorksSection({
   onOpenConcept,
   onLetsWorkTogether,
   activeTransitionSlug = null,
+  returnRibbonSlug = null,
+  sealTransferTargetActive = false,
 }: SelectedWorksSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const archiveAnchorRef = useRef<HTMLDivElement>(null);
 
+  // A125: Archive deals itself once on initial entry (never during filter/Back/drag/A124)
+  const [dealActive, setDealActive] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return true;
+  });
+  const hasPlayedInitialDealRef = useRef(false);
+  // A129: Filing by category tab rise pulse on category changes
+  const [filingPulse, setFilingPulse] = useState(false);
+  const prevCategoryRef = useRef(activeCategory);
+
+  useEffect(() => {
+    if (hasPlayedInitialDealRef.current) return;
+    if (returnRibbonSlug || sealTransferTargetActive || activeCategory !== 'All Projects') {
+      setDealActive(false);
+      hasPlayedInitialDealRef.current = true;
+      return;
+    }
+    hasPlayedInitialDealRef.current = true;
+    const timer = window.setTimeout(() => setDealActive(false), 620);
+    return () => window.clearTimeout(timer);
+  }, [returnRibbonSlug, sealTransferTargetActive, activeCategory]);
+
+  useEffect(() => {
+    if (prevCategoryRef.current === activeCategory) return;
+    prevCategoryRef.current = activeCategory;
+    if (typeof window === 'undefined' || isReducedMotionPreferred()) return;
+    setDealActive(false);
+    setFilingPulse(true);
+    const timer = window.setTimeout(() => setFilingPulse(false), 320);
+    return () => window.clearTimeout(timer);
+  }, [activeCategory]);
+
   const [quickPreviewProject, setQuickPreviewProject] = useState<ProjectCaseStudy | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  // Ephemeral per-visitor drag-and-drop project order (never persisted to localStorage)
+  const canonicalIds = useMemo(() => projects.map((p) => p.id), [projects]);
+  const [customOrderIds, setCustomOrderIds] = useState<string[]>(() => canonicalIds);
+  const [dragActiveId, setDragActiveId] = useState<string | null>(null);
+  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [dropTarget, setDropTarget] = useState<{
+    id: string;
+    placement: 'before' | 'after';
+  } | null>(null);
+  const [keyboardGrabbedId, setKeyboardGrabbedId] = useState<string | null>(null);
+  const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [lastSettledId, setLastSettledId] = useState<string | null>(null);
+
+  const dragSessionRef = useRef<{
+    id: string;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    moved: boolean;
+    preDragOrder: string[];
+  } | null>(null);
+  const preDragKeyboardOrderRef = useRef<string[] | null>(null);
+  const justDraggedRef = useRef(false);
+  const cardElMapRef = useRef<Map<string, HTMLElement>>(new Map());
+  const prevRectsRef = useRef<Map<string, DOMRect>>(new Map());
+  const gridContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setCustomOrderIds((prev) => normalizeProjectOrder(prev, canonicalIds));
+  }, [canonicalIds]);
+
+  const isCustomOrdered = useMemo(
+    () => isOrderModified(customOrderIds, canonicalIds),
+    [customOrderIds, canonicalIds],
+  );
 
   useProjectsSectionMotion(sectionRef, progressBarRef);
   const animatedProjectCount = useAnimatedCounter(projects.length, sectionRef);
@@ -187,15 +314,16 @@ export function SelectedWorksSection({
   // When unfiltered ("All Projects" + empty query), Curated Gallery below showcases remaining non-featured works
   // so Top 3 Featured and Curated Archive never produce duplicate visible cards on initial load.
   // When filtered by category or search, search spans ALL projects cleanly without duplicates.
+  // Apply ephemeral visitor reorder inside visible slots only (hidden projects remain pinned).
   const galleryPool = useMemo(() => {
-    if (isFiltered) {
-      return filterAndSearchProjects(projects, {
-        category: activeCategory,
-        query: searchQuery,
-      });
-    }
-    return projects.filter((p) => !featuredIds.has(p.id));
-  }, [projects, featuredIds, isFiltered, activeCategory, searchQuery]);
+    const basePool = isFiltered
+      ? filterAndSearchProjects(projects, {
+          category: activeCategory,
+          query: searchQuery,
+        })
+      : projects.filter((p) => !featuredIds.has(p.id));
+    return applyProjectOrder(basePool, customOrderIds);
+  }, [projects, featuredIds, isFiltered, activeCategory, searchQuery, customOrderIds]);
 
   const { visibleItems, hasMore, remainingCount } = useMemo(
     () =>
@@ -214,6 +342,284 @@ export function SelectedWorksSection({
     () => visibleItems.filter((p) => p.isTextOnlyConcept),
     [visibleItems],
   );
+
+  const visibleVisualIds = useMemo(() => visualItems.map((p) => p.id), [visualItems]);
+
+  // A80: FLIP spring settling after order updates (disabled on reduced motion)
+  const snapshotCardRects = () => {
+    const map = new Map<string, DOMRect>();
+    cardElMapRef.current.forEach((el, id) => {
+      if (el.isConnected) {
+        map.set(id, el.getBoundingClientRect());
+      }
+    });
+    prevRectsRef.current = map;
+  };
+
+  useEffect(() => {
+    if (isReducedMotionPreferred() || prevRectsRef.current.size === 0) {
+      prevRectsRef.current.clear();
+      return;
+    }
+    const prevMap = prevRectsRef.current;
+    prevRectsRef.current = new Map();
+    cardElMapRef.current.forEach((el, id) => {
+      if (!el.isConnected) return;
+      const prevRect = prevMap.get(id);
+      if (!prevRect) return;
+      const nextRect = el.getBoundingClientRect();
+      const dx = prevRect.left - nextRect.left;
+      const dy = prevRect.top - nextRect.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      if (typeof el.animate === 'function') {
+        el.animate(
+          [
+            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(1.01)` },
+            { transform: 'translate3d(0, 0, 0) scale(1)' },
+          ],
+          {
+            duration: 320,
+            easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.04)',
+          },
+        );
+      }
+    });
+  }, [customOrderIds]);
+
+  // Pointer drag helpers (mouse on card except interactive controls; touch only from drag handle)
+  const isSingleColumnGrid = () => {
+    if (typeof window === 'undefined') return true;
+    return window.innerWidth < 768;
+  };
+
+  const commitOrderChange = (nextOrder: string[], movedId?: string, message?: string) => {
+    snapshotCardRects();
+    setCustomOrderIds(nextOrder);
+    if (movedId) {
+      setLastSettledId(movedId);
+      window.setTimeout(() => {
+        setLastSettledId((prev) => (prev === movedId ? null : prev));
+      }, 360);
+    }
+    if (message) {
+      setLiveAnnouncement(message);
+    }
+  };
+
+  const resetCustomOrder = () => {
+    snapshotCardRects();
+    setCustomOrderIds(canonicalIds);
+    setKeyboardGrabbedId(null);
+    setDragActiveId(null);
+    setDropTarget(null);
+    setLiveAnnouncement('Project order reset to default.');
+  };
+
+  const beginPointerDrag = (
+    e: React.PointerEvent<HTMLElement>,
+    projectId: string,
+    fromHandle: boolean,
+  ) => {
+    if (visualItems.length < 2) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    // On touch, allow drag strictly from the dedicated grip handle so vertical page scroll works
+    if (!fromHandle) {
+      if (e.pointerType !== 'mouse') return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('button, a, input, select, textarea, [data-no-drag]')) {
+        return;
+      }
+    } else {
+      e.stopPropagation();
+    }
+
+    dragSessionRef.current = {
+      id: projectId,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      moved: false,
+      preDragOrder: customOrderIds.slice(),
+    };
+  };
+
+  useEffect(() => {
+    const onPointerMove = (e: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || e.pointerId !== session.pointerId) return;
+
+      const dx = e.clientX - session.startX;
+      const dy = e.clientY - session.startY;
+      if (!session.moved && Math.hypot(dx, dy) < 6) return;
+
+      if (!session.moved) {
+        session.moved = true;
+        setDragActiveId(session.id);
+        const projTitle = projects.find((p) => p.id === session.id)?.title ?? 'Project';
+        setLiveAnnouncement(`Dragging ${projTitle}. Release over another card to reorder, or press Escape to cancel.`);
+      }
+
+      setDragOffset({ x: dx, y: dy });
+
+      // Hit-test target card strictly among currently visible reorderable cards
+      const singleCol = isSingleColumnGrid();
+      let found: { id: string; placement: 'before' | 'after' } | null = null;
+      for (const candidateId of visibleVisualIds) {
+        if (candidateId === session.id) continue;
+        const el = cardElMapRef.current.get(candidateId);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (
+          e.clientX >= rect.left - 8 &&
+          e.clientX <= rect.right + 8 &&
+          e.clientY >= rect.top - 8 &&
+          e.clientY <= rect.bottom + 8
+        ) {
+          found = {
+            id: candidateId,
+            placement: computeInsertionPlacement(e.clientX, e.clientY, rect, singleCol),
+          };
+          break;
+        }
+      }
+      setDropTarget(found);
+    };
+
+    const finishDrag = (cancelled: boolean) => {
+      const session = dragSessionRef.current;
+      if (!session) return;
+      dragSessionRef.current = null;
+
+      if (!session.moved) {
+        setDragActiveId(null);
+        setDropTarget(null);
+        setDragOffset({ x: 0, y: 0 });
+        return;
+      }
+
+      justDraggedRef.current = true;
+      window.setTimeout(() => {
+        justDraggedRef.current = false;
+      }, 120);
+
+      if (cancelled) {
+        snapshotCardRects();
+        setCustomOrderIds(session.preDragOrder);
+        setLiveAnnouncement('Drag cancelled. Project order restored.');
+      } else if (dropTarget) {
+        const nextOrder = reorderWithinVisibleSubset(
+          customOrderIds,
+          visibleVisualIds,
+          session.id,
+          dropTarget.id,
+          dropTarget.placement,
+        );
+        const movedTitle = projects.find((p) => p.id === session.id)?.title ?? 'Project';
+        const targetTitle = projects.find((p) => p.id === dropTarget.id)?.title ?? 'project';
+        commitOrderChange(
+          nextOrder,
+          session.id,
+          `Moved ${movedTitle} ${dropTarget.placement} ${targetTitle}.`,
+        );
+      } else {
+        setLiveAnnouncement('Project returned to its previous position.');
+      }
+
+      setDragActiveId(null);
+      setDropTarget(null);
+      setDragOffset({ x: 0, y: 0 });
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || e.pointerId !== session.pointerId) return;
+      finishDrag(false);
+    };
+
+    const onPointerCancel = () => finishDrag(true);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && dragSessionRef.current?.moved) {
+        e.preventDefault();
+        finishDrag(true);
+      }
+    };
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerCancel);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [customOrderIds, dropTarget, projects, visibleVisualIds]);
+
+  const handleDragHandleKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    projectId: string,
+    projectTitle: string,
+  ) => {
+    if (visualItems.length < 2) return;
+
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (keyboardGrabbedId === projectId) {
+        setKeyboardGrabbedId(null);
+        preDragKeyboardOrderRef.current = null;
+        setLiveAnnouncement(`Dropped ${projectTitle} in position ${visibleVisualIds.indexOf(projectId) + 1} of ${visibleVisualIds.length}.`);
+      } else {
+        preDragKeyboardOrderRef.current = customOrderIds.slice();
+        setKeyboardGrabbedId(projectId);
+        setLiveAnnouncement(`Grabbed ${projectTitle}. Use arrow keys to move, Enter or Space to drop, Escape to cancel.`);
+      }
+      return;
+    }
+
+    if (e.key === 'Escape' && keyboardGrabbedId === projectId) {
+      e.preventDefault();
+      if (preDragKeyboardOrderRef.current) {
+        snapshotCardRects();
+        setCustomOrderIds(preDragKeyboardOrderRef.current);
+        preDragKeyboardOrderRef.current = null;
+      }
+      setKeyboardGrabbedId(null);
+      setLiveAnnouncement(`Cancelled reordering ${projectTitle}. Order restored.`);
+      return;
+    }
+
+    if (keyboardGrabbedId === projectId) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const nextOrder = moveProjectInVisibleSubset(
+          customOrderIds,
+          visibleVisualIds,
+          projectId,
+          'prev',
+        );
+        commitOrderChange(nextOrder, projectId, `Moved ${projectTitle} earlier in the list.`);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextOrder = moveProjectInVisibleSubset(
+          customOrderIds,
+          visibleVisualIds,
+          projectId,
+          'next',
+        );
+        commitOrderChange(nextOrder, projectId, `Moved ${projectTitle} later in the list.`);
+      }
+    }
+  };
+
+  const guardClickDuringDrag = (e: React.MouseEvent<HTMLElement>) => {
+    if (justDraggedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   const quickPreviewGallery = useMemo<ProjectGalleryItem[]>(() => {
     if (!quickPreviewProject) return [];
@@ -251,8 +657,14 @@ export function SelectedWorksSection({
       ref={sectionRef}
       id="section-projects"
       aria-labelledby="selected-works-heading"
+      data-spotlight-surface
       className="relative scroll-mt-20 border-b border-[#A3713E]/35 bg-[#F7EFE2]"
     >
+      {/* Screen-reader live region for drag-and-drop reordering announcements */}
+      <div aria-live="polite" className="sr-only" data-testid="reorder-live-region">
+        {liveAnnouncement}
+      </div>
+
       {/* Subtle Scroll Progress Indicator along Section Top Rule */}
       <div
         aria-hidden="true"
@@ -296,6 +708,7 @@ export function SelectedWorksSection({
 
             <h2
               id="selected-works-heading"
+              data-split-flap
               className="mt-2 font-serif text-4xl font-semibold tracking-tight text-[#3A1014] sm:text-5xl"
             >
               Selected Works
@@ -347,7 +760,7 @@ export function SelectedWorksSection({
                   <InteractiveTiltCard
                     key={project.id}
                     projectSlug={project.slug}
-                    className="flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
+                    className="featured-gradient-border flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
                     delayMs={(idx % 2) * 50}
                   >
                     <div>
@@ -360,16 +773,21 @@ export function SelectedWorksSection({
                         <PortfolioFolderCover
                           categoryLabel={project.primaryCategoryLabel}
                           title={project.title}
+                          src={getProjectCoverUrl(project)}
+                          ratioHint={project.aspectRatioHint}
+                          projectKey={project.slug}
                           aspectClass="aspect-[4/3]"
                           hasAsset={projectHasRealCover(project)}
+                          fanPreviews={getFanPreviews(project)}
+                          scrubImages={getProjectScrubImages(project)}
+                          showReturnRibbon={returnRibbonSlug === project.slug}
+                          sealPress={sealTransferTargetActive && idx === 0}
                           viewTransitionName={
                             activeTransitionSlug === project.slug
                               ? 'active-project-cover'
                               : undefined
                           }
-                        >
-                          <ProjectCoverMedia project={project} eager />
-                        </PortfolioFolderCover>
+                        />
                       </button>
                       <div className="p-6 sm:p-8">
                         <p className="text-xs font-semibold text-[#5C3924]">
@@ -426,7 +844,7 @@ export function SelectedWorksSection({
                 {leadFeatured && (
                   <InteractiveTiltCard
                     projectSlug={leadFeatured.slug}
-                    className="flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] lg:col-span-7"
+                    className="featured-gradient-border flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] lg:col-span-7"
                     delayMs={0}
                   >
                     <div>
@@ -439,16 +857,21 @@ export function SelectedWorksSection({
                         <PortfolioFolderCover
                           categoryLabel={leadFeatured.primaryCategoryLabel}
                           title={leadFeatured.title}
+                          src={getProjectCoverUrl(leadFeatured)}
+                          ratioHint={leadFeatured.aspectRatioHint}
+                          projectKey={leadFeatured.slug}
                           aspectClass="aspect-[4/3]"
                           hasAsset={projectHasRealCover(leadFeatured)}
+                          fanPreviews={getFanPreviews(leadFeatured)}
+                          scrubImages={getProjectScrubImages(leadFeatured)}
+                          showReturnRibbon={returnRibbonSlug === leadFeatured.slug}
+                          sealPress={sealTransferTargetActive}
                           viewTransitionName={
                             activeTransitionSlug === leadFeatured.slug
                               ? 'active-project-cover'
                               : undefined
                           }
-                        >
-                          <ProjectCoverMedia project={leadFeatured} eager />
-                        </PortfolioFolderCover>
+                        />
                       </button>
                       <div className="p-6 sm:p-8">
                         <p className="text-xs font-semibold text-[#5C3924]">
@@ -517,16 +940,20 @@ export function SelectedWorksSection({
                           <PortfolioFolderCover
                             categoryLabel={project.primaryCategoryLabel}
                             title={project.title}
+                            src={getProjectCoverUrl(project)}
+                            ratioHint={project.aspectRatioHint}
+                            projectKey={project.slug}
                             aspectClass="aspect-[4/3]"
                             hasAsset={projectHasRealCover(project)}
+                            fanPreviews={getFanPreviews(project)}
+                            scrubImages={getProjectScrubImages(project)}
+                            showReturnRibbon={returnRibbonSlug === project.slug}
                             viewTransitionName={
                               activeTransitionSlug === project.slug
                                 ? 'active-project-cover'
                                 : undefined
                             }
-                          >
-                            <ProjectCoverMedia project={project} eager />
-                          </PortfolioFolderCover>
+                          />
                         </button>
                         <div className="sm:col-span-7">
                           <p className="text-[11px] font-semibold text-[#5C3924]">
@@ -630,6 +1057,18 @@ export function SelectedWorksSection({
                 )}
               </div>
 
+              {isCustomOrdered && (
+                <button
+                  type="button"
+                  data-testid="reset-project-order"
+                  onClick={resetCustomOrder}
+                  className="btn-press inline-flex min-h-[44px] items-center gap-1.5 border border-[#5B0F1A]/45 bg-[#FBF6EE] px-4 py-2 text-xs font-semibold text-[#5B0F1A] hover:bg-[#EFE0C9] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reset order</span>
+                </button>
+              )}
+
               {isFiltered && (
                 <button
                   type="button"
@@ -682,7 +1121,11 @@ export function SelectedWorksSection({
         {visibleItems.length > 0 ? (
           <div key={`${activeCategory}-${searchQuery}`} data-archive-results>
             {visualItems.length > 0 && (
-              <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12">
+              <div
+                ref={gridContainerRef}
+                data-reorder-grid="true"
+                className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12"
+              >
                 {visualItems.map((project, index) => {
                   const hasOddLeadSpan = visualItems.length % 2 === 1 && index === 0;
                   const isSingleResult = visualItems.length === 1 || hasOddLeadSpan;
@@ -702,8 +1145,106 @@ export function SelectedWorksSection({
                   ? 'aspect-[16/10]'
                   : 'aspect-[4/3]';
 
+              const isDraggingThis = dragActiveId === project.id;
+              const isKeyboardGrabbedThis = keyboardGrabbedId === project.id;
+              const isSettledThis = lastSettledId === project.id;
+              const showBeforeGuide =
+                dropTarget?.id === project.id && dropTarget.placement === 'before';
+              const showAfterGuide =
+                dropTarget?.id === project.id && dropTarget.placement === 'after';
+
+              const wrapDraggable = (cardNode: React.ReactNode) => (
+                <div
+                  key={project.id}
+                  ref={(el) => {
+                    if (el) cardElMapRef.current.set(project.id, el);
+                    else cardElMapRef.current.delete(project.id);
+                  }}
+                  data-draggable-card={project.id}
+                  data-project-id={project.id}
+                  data-dragging={isDraggingThis ? 'true' : 'false'}
+                  data-drop-settled={isSettledThis ? 'true' : 'false'}
+                  data-ss-deal={dealActive && index < 3 && !isFiltered && !isDraggingThis ? 'true' : undefined}
+                  data-ss-filing={filingPulse ? 'true' : undefined}
+                  onPointerDown={(e) => beginPointerDrag(e, project.id, false)}
+                  onClickCapture={guardClickDuringDrag}
+                  style={
+                    isDraggingThis
+                      ? {
+                          transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0) scale(1.015) rotate(0.6deg)`,
+                          position: 'relative',
+                        }
+                      : dealActive && index < 3 && !isFiltered
+                        ? ({
+                            position: 'relative',
+                            animationDelay: `${index * 65}ms`,
+                            '--deal-x': `${index % 2 === 0 ? -22 : 22}px`,
+                            '--deal-rot': `${index % 2 === 0 ? -3 : 3}deg`,
+                          } as React.CSSProperties)
+                        : { position: 'relative' }
+                  }
+                  className={`flex flex-col ${colSpanClass} ${
+                    isKeyboardGrabbedThis ? 'ring-2 ring-[#5B0F1A] ring-offset-2 ring-offset-[#F7EFE2]' : ''
+                  }`}
+                >
+                  {/* A85: Animated burgundy insertion guide */}
+                  {showBeforeGuide && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        data-insertion-guide="before"
+                        className="dnd-insertion-bar-h pointer-events-none absolute -top-3.5 inset-x-0 z-50 h-[3px] rounded-full bg-[#5B0F1A] md:hidden"
+                      />
+                      <span
+                        aria-hidden="true"
+                        data-insertion-guide="before"
+                        className="dnd-insertion-bar-v pointer-events-none absolute -left-3.5 inset-y-0 z-50 hidden w-[3px] rounded-full bg-[#5B0F1A] md:block"
+                      />
+                    </>
+                  )}
+                  {showAfterGuide && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        data-insertion-guide="after"
+                        className="dnd-insertion-bar-h pointer-events-none absolute -bottom-3.5 inset-x-0 z-50 h-[3px] rounded-full bg-[#5B0F1A] md:hidden"
+                      />
+                      <span
+                        aria-hidden="true"
+                        data-insertion-guide="after"
+                        className="dnd-insertion-bar-v pointer-events-none absolute -right-3.5 inset-y-0 z-50 hidden w-[3px] rounded-full bg-[#5B0F1A] md:block"
+                      />
+                    </>
+                  )}
+
+                  {/* Compact accessible drag handle (touch-action:none ONLY on grip button) */}
+                  {visualItems.length > 1 && (
+                    <button
+                      type="button"
+                      data-drag-handle={project.id}
+                      data-no-drag="false"
+                      aria-label={`Reorder ${project.title}. Press Space or Enter to grab, arrow keys to move, Escape to cancel.`}
+                      aria-pressed={isKeyboardGrabbedThis}
+                      title="Drag or use arrow keys to reorder"
+                      onPointerDown={(e) => beginPointerDrag(e, project.id, true)}
+                      onKeyDown={(e) => handleDragHandleKeyDown(e, project.id, project.title)}
+                      style={{ touchAction: 'none' }}
+                      className={`absolute top-2 right-2 z-40 inline-flex h-8 w-8 cursor-grab items-center justify-center rounded-sm border bg-[#F7F3EE]/95 text-[#5B0F1A] shadow-sm transition-opacity active:cursor-grabbing focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B0F1A] ${
+                        isKeyboardGrabbedThis || isDraggingThis
+                          ? 'border-[#5B0F1A] bg-[#5B0F1A] text-[#F7F3EE] opacity-100'
+                          : 'border-[#B79E8C]/85 opacity-80 hover:opacity-100 hover:bg-[#EFE0C9]'
+                      }`}
+                    >
+                      <GripVertical className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
+
+                  {cardNode}
+                </div>
+              );
+
               if (project.slug === 'campus-pulse-ai') {
-                return (
+                return wrapDraggable(
                   <CampusPulseShowcaseCard
                     key={project.id}
                     project={project}
@@ -712,7 +1253,7 @@ export function SelectedWorksSection({
                     viewTransitionName={
                       activeTransitionSlug === project.slug ? 'active-project-cover' : undefined
                     }
-                  />
+                  />,
                 );
               }
 
@@ -722,12 +1263,12 @@ export function SelectedWorksSection({
                 const coverPage = getPortfolioCoverPage(softwarePdfPortfolio);
                 const previewSrc = buildPortfolioAssetUrl(coverPage.previewUrl);
                 const aspectClass = getPortfolioAspectClass(softwarePdfPortfolio.aspectRatio);
-                return (
+                return wrapDraggable(
                   <InteractiveTiltCard
                     key={project.id}
                     projectSlug={project.slug}
                     delayMs={(index % 2) * 50}
-                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
+                    className="flex h-full flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
                   >
                     <div>
                       <button
@@ -739,22 +1280,21 @@ export function SelectedWorksSection({
                         <PortfolioFolderCover
                           categoryLabel={softwarePdfPortfolio.softwareName}
                           title={softwarePdfPortfolio.title}
+                          src={previewSrc || undefined}
+                          ratioHint={softwarePdfPortfolio.aspectRatio}
+                          projectKey={project.slug}
                           tabMeta={`${softwarePdfPortfolio.totalPages}p PDF`}
                           aspectClass={aspectClass}
                           hasAsset={Boolean(previewSrc)}
-                          sheetTone="espresso"
+                          tone="espresso"
+                          isDragging={isDraggingThis}
+                          showReturnRibbon={returnRibbonSlug === project.slug}
                           viewTransitionName={
                             activeTransitionSlug === project.slug
                               ? 'active-project-cover'
                               : undefined
                           }
-                        >
-                          <img
-                            src={previewSrc}
-                            alt={coverPage.alt}
-                            className="h-full w-full object-contain"
-                          />
-                        </PortfolioFolderCover>
+                        />
                       </button>
 
                       <div className="p-6">
@@ -827,17 +1367,17 @@ export function SelectedWorksSection({
                         <span>Download PDF</span>
                       </a>
                     </div>
-                  </InteractiveTiltCard>
+                  </InteractiveTiltCard>,
                 );
               }
 
               if (project.slug === 'omasra-wellness-centre') {
-                return (
+                return wrapDraggable(
                   <InteractiveTiltCard
                     key={project.id}
                     projectSlug={project.slug}
                     delayMs={(index % 2) * 50}
-                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
+                    className="flex h-full flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
                   >
                     <div>
                       <button
@@ -850,9 +1390,13 @@ export function SelectedWorksSection({
                           categoryLabel={project.primaryCategoryLabel}
                           title={project.title}
                           tabMeta="2 Videos"
-                          aspectClass="aspect-[21/9]"
+                          ratio={16 / 9}
+                          projectKey={project.slug}
+                          aspectClass="aspect-[4/3]"
                           hasAsset={true}
-                          sheetTone="espresso"
+                          tone="espresso"
+                          isDragging={isDraggingThis}
+                          showReturnRibbon={returnRibbonSlug === project.slug}
                           viewTransitionName={
                             activeTransitionSlug === project.slug
                               ? 'active-project-cover'
@@ -943,7 +1487,7 @@ export function SelectedWorksSection({
                         </div>
                       </div>
                     </div>
-                  </InteractiveTiltCard>
+                  </InteractiveTiltCard>,
                 );
               }
 
@@ -972,12 +1516,12 @@ export function SelectedWorksSection({
                   ? `${import.meta.env.BASE_URL}?project=${encodeURIComponent(project.slug)}&video=${encodeURIComponent(leadVideo.slug)}`
                   : brandHref;
 
-                return (
+                return wrapDraggable(
                   <InteractiveTiltCard
                     key={project.id}
                     projectSlug={project.slug}
                     delayMs={(index % 2) * 50}
-                    className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
+                    className="flex h-full flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
                   >
                     <div>
                       <button
@@ -990,9 +1534,13 @@ export function SelectedWorksSection({
                           categoryLabel={project.primaryCategoryLabel}
                           title={project.title}
                           tabMeta={`${brandVideos.length} ${brandVideos.length === 1 ? 'Video' : 'Videos'}`}
+                          ratio={isFourByFive ? 4 / 5 : 9 / 16}
+                          projectKey={project.slug}
                           aspectClass="aspect-[4/3]"
                           hasAsset={Boolean(leadVideo)}
-                          sheetTone="espresso"
+                          tone="espresso"
+                          isDragging={isDraggingThis}
+                          showReturnRibbon={returnRibbonSlug === project.slug}
                           viewTransitionName={
                             activeTransitionSlug === project.slug
                               ? 'active-project-cover'
@@ -1001,7 +1549,7 @@ export function SelectedWorksSection({
                         >
                           {leadVideo && (
                             <div
-                              className={`h-full max-h-full overflow-hidden bg-black ${
+                              className={`h-full w-full overflow-hidden bg-black ${
                                 isFourByFive ? 'aspect-[4/5]' : 'aspect-[9/16]'
                               }`}
                             >
@@ -1187,19 +1735,19 @@ export function SelectedWorksSection({
                         </>
                       )}
                     </div>
-                  </InteractiveTiltCard>
+                  </InteractiveTiltCard>,
                 );
               }
 
               if (isSingleResult) {
                 const isPortrait45 = project.aspectRatioHint === '4:5';
-                return (
+                return wrapDraggable(
                   <InteractiveTiltCard
                     key={project.id}
                     projectSlug={project.slug}
                     delayMs={0}
                     festiveGlow={Boolean(project.festiveLightReveal)}
-                    className={`grid grid-cols-1 border border-[#B79E8C]/70 bg-[#FBF6EE] lg:grid-cols-12 ${colSpanClass}`}
+                    className="grid h-full grid-cols-1 border border-[#B79E8C]/70 bg-[#FBF6EE] lg:grid-cols-12"
                   >
                     <div className="relative flex w-full items-center justify-center overflow-hidden border-b border-[#B79E8C]/55 bg-[#EFE7DC] p-3 sm:p-5 lg:col-span-6 lg:border-r lg:border-b-0">
                       <button
@@ -1213,17 +1761,21 @@ export function SelectedWorksSection({
                         <PortfolioFolderCover
                           categoryLabel={project.primaryCategoryLabel}
                           title={project.title}
+                          src={getProjectCoverUrl(project)}
+                          ratioHint={project.aspectRatioHint}
+                          projectKey={project.slug}
                           aspectClass={isPortrait45 ? 'aspect-[4/5]' : aspectClass}
                           hasAsset={projectHasRealCover(project)}
-                          sheetTone={isPortrait45 ? 'espresso' : 'ivory'}
+                          fanPreviews={getFanPreviews(project)}
+                          scrubImages={getProjectScrubImages(project)}
+                          isDragging={isDraggingThis}
+                          showReturnRibbon={returnRibbonSlug === project.slug}
                           viewTransitionName={
                             activeTransitionSlug === project.slug
                               ? 'active-project-cover'
                               : undefined
                           }
-                        >
-                          <ProjectCoverMedia project={project} eager />
-                        </PortfolioFolderCover>
+                        />
                       </button>
                     </div>
 
@@ -1343,19 +1895,19 @@ export function SelectedWorksSection({
                         )}
                       </div>
                     </div>
-                  </InteractiveTiltCard>
+                  </InteractiveTiltCard>,
                 );
               }
 
               const isPortraitCard = project.aspectRatioHint === '4:5';
               const isSquareCard = project.aspectRatioHint === '1:1';
-              return (
+              return wrapDraggable(
                 <InteractiveTiltCard
                   key={project.id}
                   projectSlug={project.slug}
                   delayMs={(index % 2) * 50}
                   festiveGlow={Boolean(project.festiveLightReveal)}
-                  className={`flex flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE] ${colSpanClass}`}
+                  className="flex h-full flex-col justify-between border border-[#B79E8C]/70 bg-[#FBF6EE]"
                 >
                   <div>
                     <button
@@ -1367,23 +1919,21 @@ export function SelectedWorksSection({
                       <PortfolioFolderCover
                         categoryLabel={project.primaryCategoryLabel}
                         title={project.title}
-                        aspectClass={
-                          isSquareCard
-                            ? 'aspect-square'
-                            : isPortraitCard
-                              ? 'aspect-[4/5] max-h-[460px]'
-                              : aspectClass
-                        }
+                        src={getProjectCoverUrl(project)}
+                        ratioHint={project.aspectRatioHint}
+                        projectKey={project.slug}
+                        aspectClass="aspect-[4/3]"
                         hasAsset={projectHasRealCover(project)}
-                        sheetTone={isPortraitCard ? 'espresso' : 'ivory'}
+                        fanPreviews={getFanPreviews(project)}
+                        scrubImages={getProjectScrubImages(project)}
+                        isDragging={isDraggingThis}
+                        showReturnRibbon={returnRibbonSlug === project.slug}
                         viewTransitionName={
                           activeTransitionSlug === project.slug
                             ? 'active-project-cover'
                             : undefined
                         }
-                      >
-                        <ProjectCoverMedia project={project} eager />
-                      </PortfolioFolderCover>
+                      />
                     </button>
 
                     <div className="p-6">
@@ -1508,7 +2058,7 @@ export function SelectedWorksSection({
                       </button>
                     )}
                   </div>
-                </InteractiveTiltCard>
+                </InteractiveTiltCard>,
               );
             })}
               </div>

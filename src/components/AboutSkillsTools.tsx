@@ -24,6 +24,7 @@ export function AboutSkillsTools({
   const [selectedSkill, setSelectedSkill] = useState<DisciplineSkillItem | null>(
     SKILLS_BY_DISCIPLINE[0]?.skills[0] ?? null,
   );
+  const [archRevealDone, setArchRevealDone] = useState(false);
 
   const matchingProjects = useMemo(() => {
     if (!selectedSkill || projects.length === 0) return [];
@@ -45,9 +46,76 @@ export function AboutSkillsTools({
             {/* Left: Arched Portrait (P09) with guaranteed visibility and genuine fallback */}
             <div className="lg:col-span-5">
               {aboutPrimaryPortrait.available ? (
-                <div className="animate-portrait-arch relative mx-auto w-full max-w-[340px]">
-                  <div className="arch-frame overflow-hidden border border-[#A3713E]/60 bg-[#3A1014] p-3.5 shadow-lg">
-                    <div className="arch-frame overflow-hidden border border-[#E7CBA4]/35 bg-[#FBF6EE]">
+                <div
+                  data-arch-echo
+                  className="animate-portrait-arch relative mx-auto w-full max-w-[340px]"
+                >
+                  {/* A137: Jaipur afternoon jharokha lattice shadow sweeping across ivory margin beside arch */}
+                  <svg
+                    aria-hidden="true"
+                    data-testid="a137-jharokha-shadow"
+                    viewBox="0 0 120 340"
+                    className="animate-jharokha-shadow pointer-events-none absolute -right-10 top-6 -z-0 hidden h-[85%] w-24 text-[#5B0F1A] sm:block"
+                  >
+                    <g fill="currentColor" opacity="0.28">
+                      <path d="M10 30 Q60 0 110 30 V120 H10 Z" opacity="0.4" />
+                      <rect x="20" y="135" width="32" height="32" rx="16" />
+                      <rect x="64" y="135" width="32" height="32" rx="16" />
+                      <rect x="20" y="182" width="32" height="32" rx="16" />
+                      <rect x="64" y="182" width="32" height="32" rx="16" />
+                      <rect x="20" y="230" width="32" height="32" rx="16" />
+                      <rect x="64" y="230" width="32" height="32" rx="16" />
+                    </g>
+                  </svg>
+
+                  {/* A106: Subtle organic decorative SVG blob drift behind portrait */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 360 440"
+                    className="soft-blob-drift pointer-events-none absolute -inset-4 -z-0 h-[calc(100%+2rem)] w-[calc(100%+2rem)] opacity-35"
+                  >
+                    <path
+                      d="M180 18C268 18 338 92 342 198C346 304 282 406 186 418C90 430 18 352 16 238C14 124 92 18 180 18Z"
+                      fill="#E7CBA4"
+                    />
+                  </svg>
+
+                  {/* A65: Restrained orbital dots emblem tucked beside the arch shoulder */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 64 64"
+                    className="decorative-orbit-ring pointer-events-none absolute -right-5 -top-4 z-10 h-14 w-14 opacity-60 hidden sm:block"
+                  >
+                    <circle cx="32" cy="32" r="24" fill="none" stroke="#A3713E" strokeWidth="0.75" strokeDasharray="2 7" />
+                    <circle cx="32" cy="8" r="2.2" fill="#5B0F1A" />
+                    <circle cx="56" cy="32" r="1.6" fill="#A3713E" />
+                    <circle cx="32" cy="56" r="1.6" fill="#A3713E" />
+                  </svg>
+
+                  <div className="relative z-10 arch-frame overflow-hidden border border-[#A3713E]/60 bg-[#3A1014] p-3.5 shadow-lg">
+                    {/* A17 echo: subtle tonal burgundy arch stroke */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 340 480"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                    >
+                      <path
+                        d="M12 468 L12 170 A158 158 0 0 1 328 170 L328 468"
+                        fill="none"
+                        stroke="#5B0F1A"
+                        strokeWidth="3"
+                        strokeDasharray="1400"
+                        strokeDashoffset="1400"
+                        className="arch-echo-stroke"
+                      />
+                    </svg>
+                    <div
+                      onAnimationEnd={() => setArchRevealDone(true)}
+                      className={`arch-frame overflow-hidden border border-[#E7CBA4]/35 bg-[#FBF6EE] ${
+                        archRevealDone ? '' : 'animate-arched-portrait-reveal'
+                      }`}
+                    >
                       <PortraitMedia
                         primary={aboutPrimaryPortrait}
                         loading="eager"
@@ -57,7 +125,17 @@ export function AboutSkillsTools({
                   </div>
                 </div>
               ) : (
-                <JaipurArchMonogram />
+                <div className="relative">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 80 80"
+                    className="decorative-orbit-ring pointer-events-none absolute -right-2 -top-2 z-10 h-16 w-16 opacity-60"
+                  >
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#A3713E" strokeWidth="0.9" strokeDasharray="3 8" />
+                    <circle cx="40" cy="8" r="2.5" fill="#5B0F1A" />
+                  </svg>
+                  <JaipurArchMonogram />
+                </div>
               )}
             </div>
 
@@ -68,6 +146,7 @@ export function AboutSkillsTools({
               </p>
               <h2
                 id="about-heading"
+                data-split-flap
                 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
               >
                 Creative design, digital strategy &amp;{' '}
@@ -87,14 +166,19 @@ export function AboutSkillsTools({
               </p>
 
               {/* Supporting specialisations */}
-              <div className="mt-6 border-y border-[#A3713E]/30 py-3.5 text-xs sm:text-sm font-semibold text-[#3A1014] leading-relaxed">
+              <div
+                data-editorial-rule-draw
+                className="mt-6 border-y border-[#A3713E]/30 py-3.5 text-xs sm:text-sm font-semibold text-[#3A1014] leading-relaxed"
+              >
                 {PORTFOLIO_DATA.brand.supportingRoles.join('  ·  ')}
               </div>
 
               <dl className="mt-6 space-y-4">
-                {PORTFOLIO_DATA.about.credentials.map((item) => (
+                {PORTFOLIO_DATA.about.credentials.map((item, idx) => (
                   <div
                     key={item.label}
+                    data-education-item
+                    style={{ '--stagger-delay': `${idx * 60}ms` } as React.CSSProperties}
                     className="grid grid-cols-1 gap-1 sm:grid-cols-12 sm:gap-4"
                   >
                     <dt className="text-sm font-semibold text-[#3A1014] sm:col-span-3">
@@ -124,6 +208,7 @@ export function AboutSkillsTools({
             </p>
             <h2
               id="skills-heading"
+              data-split-flap
               className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
             >
               Grouped around how a{' '}
@@ -133,12 +218,21 @@ export function AboutSkillsTools({
 
           {/* 4-Column Campaign Workflow Architecture (Preserved) */}
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PORTFOLIO_DATA.skills.groups.map((group) => (
+            {PORTFOLIO_DATA.skills.groups.map((group, idx) => (
               <div
                 key={group.id}
-                className="flex flex-col justify-between border border-[#A3713E]/35 bg-[#FBF6EE] p-6"
+                data-workflow-card
+                style={{ '--stagger-delay': `${idx * 65}ms` } as React.CSSProperties}
+                className="flex flex-col justify-between border border-[#A3713E]/35 bg-[#FBF6EE] p-6 transition-colors hover:border-[#5B0F1A]/45"
               >
-                <div>
+                <div className="relative">
+                  {/* A138: Gold handoff rule gliding across Plan / Create / Engage / Measure */}
+                  <span
+                    aria-hidden="true"
+                    data-testid="a138-handoff-mark"
+                    style={{ animationDelay: `${idx * 180}ms` }}
+                    className="animate-workflow-handoff pointer-events-none absolute -top-2 left-0 h-[2px] w-full bg-gradient-to-r from-[#A3713E] via-[#E5B76D] to-transparent"
+                  />
                   <h3 className="font-serif text-2xl font-semibold text-[#3A1014]">
                     {group.title}
                   </h3>
@@ -159,7 +253,8 @@ export function AboutSkillsTools({
 
                 <a
                   href={group.targetHref}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
+                  data-svg-draw
+                  className="editorial-link-arrow elastic-icon-btn mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A1014] hover:underline underline-offset-4"
                 >
                   <span>{group.targetLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +319,7 @@ export function AboutSkillsTools({
             {selectedSkill && (
               <div
                 key={selectedSkill.id}
-                className="animate-perspective-fade mt-6 border border-[#A3713E]/45 bg-[#FBF6EE] p-5 sm:p-6"
+                className="animate-panel-fade mt-6 border border-[#A3713E]/45 bg-[#FBF6EE] p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A3713E]/25 pb-3">
                   <div>
@@ -240,12 +335,14 @@ export function AboutSkillsTools({
 
                 {matchingProjects.length > 0 ? (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {matchingProjects.map((match) =>
+                    {matchingProjects.map((match, mIdx) =>
                       match.isTextOnlyConcept ? (
                         <a
-                          key={match.id}
+                          key={`${selectedSkill.id}-${match.id}`}
                           href={`${import.meta.env.BASE_URL}?concept=${encodeURIComponent(match.slug)}`}
-                          className="btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors"
+                          className={`btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors ${
+                            mIdx === 0 ? 'animate-evidence-impression border-l-2 border-l-[#5B0F1A]' : ''
+                          }`}
                         >
                           <div className="min-w-0 pr-3">
                             <p className="truncate font-serif text-base font-semibold text-[#3A1014]">
@@ -262,10 +359,12 @@ export function AboutSkillsTools({
                         </a>
                       ) : (
                         <button
-                          key={match.id}
+                          key={`${selectedSkill.id}-${match.id}`}
                           type="button"
                           onClick={() => onOpenCaseStudy?.(match.slug)}
-                          className="btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors"
+                          className={`btn-press group flex items-center justify-between border border-[#A3713E]/35 bg-[#F7EFE2] px-4 py-3 text-left hover:border-[#3A1014] hover:bg-[#EFE0C9] transition-colors ${
+                            mIdx === 0 ? 'animate-evidence-impression border-l-2 border-l-[#5B0F1A]' : ''
+                          }`}
                         >
                           <div className="min-w-0 pr-3">
                             <p className="truncate font-serif text-base font-semibold text-[#3A1014]">
@@ -298,8 +397,13 @@ export function AboutSkillsTools({
               Working habits behind the posts
             </h3>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {PORTFOLIO_DATA.skills.workingHabits.map((item) => (
-                <div key={item.trait} className="space-y-1.5">
+              {PORTFOLIO_DATA.skills.workingHabits.map((item, idx) => (
+                <div
+                  key={item.trait}
+                  data-habit-item
+                  style={{ '--stagger-delay': `${idx * 45}ms` } as React.CSSProperties}
+                  className="space-y-1.5"
+                >
                   <h4 className="text-sm font-semibold text-[#3A1014]">{item.trait}</h4>
                   <p className="text-base leading-relaxed text-[#422515]">{item.habit}</p>
                 </div>
@@ -323,6 +427,7 @@ export function AboutSkillsTools({
               </p>
               <h2
                 id="tools-heading"
+                data-split-flap
                 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#3A1014]"
               >
                 Compact daily workflow
@@ -337,10 +442,12 @@ export function AboutSkillsTools({
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PORTFOLIO_DATA.tools.map((tool) => (
+            {PORTFOLIO_DATA.tools.map((tool, idx) => (
               <div
                 key={tool.name}
-                className="border border-[#A3713E]/30 bg-[#F7EFE2] px-5 py-4"
+                data-tool-wave
+                style={{ '--wave-delay': `${Math.min(180, (Math.floor(idx / 3) + (idx % 3)) * 45)}ms` } as React.CSSProperties}
+                className="border border-[#A3713E]/30 bg-[#F7EFE2] px-5 py-4 hover:border-[#5B0F1A]/45"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-serif text-lg font-semibold text-[#3A1014]">

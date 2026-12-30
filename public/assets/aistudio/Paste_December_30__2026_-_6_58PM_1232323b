@@ -1,0 +1,1309 @@
+SHAGUN SINGHAL  |  GOOGLE AI STUDIO
+ONE MASTER PROMPT  •  80 ANIMATIONS AND 20 TRANSITIONS  •  PRIVATE PREVIEW
+
+Read this complete file before editing. It contains the three original messages and all three source briefs. Treat them as one implementation request for my existing portfolio. All references to attached prompts refer to the text included below.
+
+Edit the actual project, verify the results in private preview, fix regressions and return one complete report. Keep the site unpublished. Do not deploy or push it.
+
+SCOPE AND VERSION PRIORITY
+
+• Implement the 20 baseline animations A01–A20, the 20 transitions T01–T20 and the 60 advanced animations A61–A120 wherever applicable. This makes 100 distinct IDs. Keep their exact numbers and names. Do not fill other number ranges or renumber effects.
+• Part I contains the complete baseline. Part II preserves the earlier advanced brief. Part III contains the completed advanced brief and takes precedence wherever the two versions differ. All requirements shared by Parts II and III apply once.
+• The old statement that specifications A81–A90 are absent applied only to Part II in isolation. Part III supplies those ten definitions. Implement and test each of them. Never mark an ID as blocked solely because it was missing in the earlier draft.
+• Retain all current content, artwork, project folders, filters, routes, multi-page boundaries, approved edits and functionality. When an effect references previously removed text, including the old homepage quote in A03, apply it to the remaining elements. Do not restore deleted content to make an animation work.
+• Give A79 and its 18 drag-and-drop requirements individual attention. Keep the saved project order intact. Reordering is temporary for the current visitor. Verify mouse, touch, keyboard, filtered reordering, cancellation, normal link activation and refresh.
+• Coordinate overlapping effects. For example, let A01 and A108 use the same hero book controller, and let A68, T15 and A117 use the existing navigation indicator. Preserve each intended behaviour and report each ID separately. Avoid duplicate handlers, competing animations or extra viewer instances.
+• Keep the original design at rest. Respect reduced motion and the existing responsive structure. Test at 1440px, 1024px, 390px and 360px. Run the current production build and available tests. Fix errors and rerun affected checks. Keep all private notes and reports out of the public interface.
+
+DELIVERY
+
+Provide one private report with 100 individually identifiable entries, grouped by A01–A20, T01–T20 and A61–A120. For each ID give its original name, real component or route, trigger, status, what was actually checked, how I can reproduce the effect and any adaptation or limitation. Use the status labels in the original briefs. Explain any unavailable target. Distinguish implemented code from verified behaviour. Also include the 18 drag-and-drop checks, changed files, dependencies, build and test results, viewport and accessibility checks, fixes, and everything still unverified.
+
+The following original messages and briefs are preserved in full. Apply the scope and version priority above throughout.
+
+════════════════════════════════════════════════════════
+
+ORIGINAL MESSAGE 1
+
+Read the entire attached final master prompt carefully.
+
+Implement all 60 animations from A61 to A120, including
+all drag-and-drop functionality, directly in my existing
+portfolio website.
+
+Follow every instruction exactly as provided.
+
+Preserve my existing website design, multi-page structure,
+content, projects, assets, colours, typography, functionality
+and previously implemented animations.
+
+Do not stop after providing a plan.
+
+Complete the implementation, test every applicable
+animation individually, fix errors and provide the
+complete verification report requested in the file.
+
+Do not publish or deploy my website. 
+
+════════════════════════════════════════════════════════
+
+ORIGINAL MESSAGE 2
+
+Read the entire attached master prompt carefully, from
+the first line to the last line.
+
+Implement every supplied requirement directly in my
+existing portfolio website.
+
+Do not skip, shorten, summarise or unnecessarily modify
+any instruction.
+
+Preserve all existing website content, page structure,
+navigation, colours, typography, projects, media,
+animations and functionality.
+
+Complete the actual implementation, verify every
+specified animation and interaction, fix any errors
+and provide the detailed implementation report
+requested in the attached prompt.
+
+Do not stop after providing a plan.
+
+Keep the website unpublished.
+
+════════════════════════════════════════════════════════
+
+ORIGINAL MESSAGE 3
+
+Read the attached master prompt completely and implement
+all 20 animations and 20 transitions in my EXISTING
+portfolio website wherever applicable.
+
+Do not simply explain, suggest or provide a plan.
+Actually modify the existing project code and implement
+the motion effects.
+
+Follow every instruction in the attached file.
+
+Preserve my existing website design, colours, typography,
+content, layout, assets, projects and functionality.
+
+Make the experience cinematic, premium, interactive,
+smooth and visually memorable.
+
+Ensure every applicable animation is visibly working.
+Adapt effects that would otherwise change my existing
+website structure.
+
+After implementation, test the complete website on
+desktop, tablet and mobile.
+
+Provide an individual verification report for all
+40 effects, mentioning their location, implementation
+status and how I can check them myself.
+
+Fix any issues discovered during testing.
+
+Do not publish or deploy the website.   
+
+════════════════════════════════════════════════════════
+
+PART I  |  BASELINE ANIMATIONS AND TRANSITIONS
+
+Update Shagun Singhal’s EXISTING portfolio in Google AI Studio. Edit the actual project files now, run the build, and verify the results in the private preview. Keep the site unpublished. Do not stop after a plan, give me a standalone demo or add a motion settings page.
+
+This is the complete motion brief. It incorporates the earlier 20-effect brief. If any effects are already in the project, keep or refine those implementations. Do not run an old and a new animation on the same element.
+
+CREATIVE DIRECTION
+
+The portfolio should feel like a beautifully bound book. The opening focal point is the existing burgundy folio. The name settles into place as the book turns towards the reader. A fine reflection travels up its gold Jaipur arch and across the SS seal. Later, the same movement follows the burgundy arch around my About Me portrait. Project covers should feel physically connected to the work they open.
+
+Make the opening, the portrait arch and the transition from cover to project the three strongest moments. Keep reading, navigation and forms quiet. Visitors can scroll, click and open work immediately.
+
+PRESERVE THE CURRENT WEBSITE
+
+1. Inspect the current components, routes, anchor links, book renderer, existing animation code, dependencies, filters, galleries, document viewers, mobile navigation and styles. Check the actual project before choosing selectors. Capture the current desktop and mobile layouts, including representative detail views and filtered states, for comparison.
+2. Keep all text, headings, fonts, line breaks, colour tokens, spacing, alignment, section order, card sizes, grids, breakpoints, image crops, logos, both portraits, PDF pages, videos, audio, certificates, project data and project ordering intact. Keep all links, SEO, accessibility, contact form, chat, analytics, backend and navigation behaviour. Do not clean up content, replace covers or regroup certificates in this task.
+3. Match the live design. Reference colours are burgundy #5B0F1A, ivory #F7F3EE, espresso #3B2A24, mocha #6B4E42 and taupe #B79E8C. Keep the existing gold on the book. Use the actual project variables if they differ. Retain the existing Playfair Display and Montserrat typography. Keep every resting state visually identical to the original.
+4. Implement all 40 items below wherever the corresponding components exist. Use the stated adaptations when the literal effect would change the design. If a target and its safe alternative are both missing, identify the missing component in your report and continue. Never create placeholder sections, fake numbers, new text, new controls or duplicate media to reach a count.
+5. These are motion behaviours across the site. Do not make them all run at once. Several IDs can describe one coordinated interaction. Use one animation controller per property on each element. User input takes priority over entrance effects.
+
+OPENING TIMING
+
+At 0ms show the real hero and working controls. Start A01 and A02 together. At 100ms begin A03. From 260–720ms trace the existing gold arch using A17. From 720–1050ms let one narrow reflection cross the SS seal. Finish the opening in about one second. Use A20 within this time only. Skip the intro on deep links, browser Back, restored scroll and return from a project. If the book begins below the fold on a phone, play its motion when it first becomes visible.
+
+20 ANIMATIONS
+
+A01 — 3D Book Rotation | Hero
+Start the original book 7° beyond its resting angle and 10px above its final position. Rotate around the spine and settle in 740ms. Adjust its existing shadow in sync. After settling, allow pointer movement within the book to add up to 3° yaw and 1.5° pitch. Ease back to neutral in 320ms. Preserve the camera, dimensions and original cover. Use half the entrance angle on mobile and disable pointer tracking there.
+
+A02 — Text Reveal Animation | Name and editorial headings
+Reveal “Shagun Singhal” through a baseline mask with 12px upward travel over 480ms. Let “Singhal” follow by 60ms if the current line wrapping is preserved. Else reveal the full heading together. Carry a smaller version into existing chapter headings. Keep real selectable text, accessible names, accents and descenders intact.
+
+A03 — Staggered Fade-In | Hero content
+Let “Creative Technologist”, the existing speciality line and the quote settle in their current reading order, 55ms apart, with 6px maximum movement. Keep the original role-changing logic and all buttons usable from first paint.
+
+A04 — Scroll-Triggered Reveal | Chapters and working habits
+Trigger each chapter once when its heading enters the viewport. Draw existing dividers from the left and bring in the section number with the heading. Apply a 45ms reading-order stagger to the six headings under “Working habits behind the posts”. Leave paragraphs readable and stationary. Include Strategy, Reporting, Blog and Contact where present. Never hide an entire section while waiting for a trigger.
+
+A05 — Parallax Scrolling | Existing decorative layers
+Move a separate decorative background up to 8px relative to its foreground during natural scroll. If there is no suitable background image, use the existing hero ground shadow with up to 4px movement after the opening. Keep portraits, text and project artwork fixed within their frames. Disable on mobile and while interacting with the book.
+
+A06 — Magnetic Cursor Effect | Primary buttons
+On fine pointers, let the inner label or arrow of “Explore My Work” and “Let’s Connect” respond to the pointer by at most 3px. Keep the button, native cursor and hit area fixed. Reset on leave, blur and activation. Keyboard users get the same emphasis through the existing focus treatment.
+
+A07 — 3D Card Tilt | Selected Works and project cards
+Tilt a flat project cover by at most 2.5° within its current frame on desktop hover. Keep the title and CTA still. Restore the original transform on leave. Exclude folder covers using A14. Touch must open the project in one tap.
+
+A08 — Image Mask Reveal | Project previews
+Reveal each ready cover inside its original frame using a short opening mask. Choose the existing silhouette. Preserve the full final crop and dimensions. Use T05 for the mask implementation. Never put a permanent mask on artwork or hide a slow-loading image behind a failed animation.
+
+A09 — Infinite Marquee | Skills and tools
+Keep continuous movement only on an existing moving strip with accessible pause and resume controls. Pause on hover, focus and off-screen. Keep duplicate visual copies hidden from assistive technology. For the current static Tools grid, adapt the travelling rhythm into one diagonal wave from Canva to VS Code. Delay each tile by 45ms × (row index + column index), capped at 180ms. Use real responsive columns. Leave all nine tools in place and readable.
+
+A10 — Number Counter Animation | Analytics and Reporting
+Animate only an existing standalone numeric KPI to its exact displayed value, once, over 550ms. Preserve formatting, units, decimals, signs and the original sample labels. Expose the final value once to screen readers. Never count dates, IDs, phone numbers, PDF indices, text within screenshots or skills percentages. If there are no real numeric widgets, leave the figures untouched.
+
+A11 — Floating Elements | Introduction photograph
+Give the small framed photo beside “INTRODUCTION · JAIPUR, INDIA” one floating entrance. Start 10px to the right with 1.5° rotation, then settle in 440ms like a print placed on a page. Move frame and photo together. No endless bobbing. Use a 5px vertical settle on narrow screens.
+
+A12 — Gradient Background Animation | Existing hero surface
+During the book turn, allow a single soft sweep of reflected light behind the book using a local, temporary ivory-to-transparent layer at 3–5% opacity. Fade it out completely. Keep the actual background colour and text contrast unchanged. Avoid moving the entire page background.
+
+A13 — Horizontal Scroll Animation | Existing galleries
+Enhance only an existing horizontal carousel, thumbnail rail or project track. Keep native swipe, arrow buttons, keyboard access and normal vertical page scrolling. Ease the selected thumbnail into view. If the work section is a grid, keep it a grid and use the existing viewer’s horizontal movement in T04. Never remap the mouse wheel or pin a section.
+
+A14 — 3D Flip Animation | Folder covers and campaign folio
+On existing layered folder covers, tip the front flap forward 5° on hover or focus, then close it on leave. Use a real front-to-back flip only for an existing two-sided control. For “Peek inside folio”, pivot the book cover from its spine into the current “One Scarf, Three Plans” viewer. If flat, use a brief whole-cover perspective change. No fabricated reverse face, new cover art or second viewer.
+
+A15 — Circular Text Rotation | SS seal
+If the seal has separate circular lettering, turn that ring up to 6° once and return it to rest. Keep the central SS upright. If the seal is embedded in an image, move the reflection around the existing rim instead. Do not rotate the entire logo or add lettering. Combine with the final glint of A17.
+
+A16 — Scroll Progress Animation | Navigation
+Use the current header’s bottom hairline for a temporary burgundy reading-progress accent while scrolling, drawing with scaleX from the left. Fade the accent back to the original line after 600ms of inactivity. Keep the header height fixed. If the header has no suitable rule, show progress through the active-section underline in T15.
+
+A17 — SVG Path Drawing | Book and About Me arches
+Trace the two sides of the existing gold arch from the lower corners to its crown. Follow with the brief SS reflection. When the large About Me portrait first enters, echo that path in tonal burgundy along its existing border for 600ms. Use a responsive, aligned stroke or clipped highlight. If exact alignment is impossible, use the existing frame edge. Never redraw the artwork, morph faces or replace the portrait.
+
+A18 — Blur-to-Focus Reveal | Editorial imagery
+Use a brief 2px-to-0 focus change on a ready editorial image, such as a blog thumbnail, over 240ms. Use it only where A08 is absent. Keep headings, biographies, documents, artwork containing text and the hero immediately sharp. On mobile use opacity only.
+
+A19 — Animated Timeline | Experience or Education
+Animate an existing timeline’s connecting line and entries in sequence. If the site uses the three education cards, preserve that grid. Let MCA, Diploma and BCA settle by 8px in their existing order at 60ms intervals. Wipe in the existing “Currently Pursuing” badge once. Do not add dates, a new timeline or status markers.
+
+A20 — Cinematic Preloader | First visit only
+Use the actual hero as the opening scene. If real asset loading already has a loading state, let its existing cover or logo dissolve directly into A01. Otherwise the coordinated name, book and seal entrance is the cinematic introduction. No waiting screen, invented percentage, extra overlay, scroll lock, minimum loading delay or requirement to finish watching.
+
+20 TRANSITIONS
+
+T01 — Smooth Page Transition | Internal navigation
+For a genuine route change, keep the shared header stable while the new content settles by 6px over 220ms. Use T10 instead when a matching project cover is available. Preserve browser history, scroll restoration and focus. For same-page anchors keep native navigation with the correct sticky-header offset.
+
+T02 — Fade Transition | Content changes
+On existing alternating Strategy, Reporting or Blog panels, fade the outgoing content over 100ms and bring in the new content over 160ms. If panels are static, use a one-time fade of the section label within A04. Never fade the whole page while reading.
+
+T03 — Slide-Up Transition | Skills & Expertise
+Bring “Plan”, “Create”, “Engage” and “Measure” up by 8px with 65ms spacing. Their existing internal rules unfold as the titles settle. On mobile trigger only visible cards. Preserve current heights and CTA alignment.
+
+T04 — Slide-Left / Right | Next, Previous and swipe
+On manual gallery navigation move the incoming image 10–14px from the correct side over 200ms. Reverse direction on Previous. Keep counters, captions and controls fixed. Avoid double movement with an existing track animation. Disable slide motion while zoomed or panning.
+
+T05 — Clip-Path Reveal | Cover mask
+Implement A08 with a temporary inset clip that opens to the existing rectangular or arched bounds in 360ms. Remove the clip after reveal. Use a simple opacity fallback. Preserve the final artwork and focus outlines.
+
+T06 — Circular Wipe Transition | Folio opening
+If the existing book and its viewer are both ready, expand a subtle circular reveal from the SS seal into the viewer’s media area. Keep the effect local and under 350ms. Pair it with A14 as one continuous action. Use this instead of T10 or T19 on that opening. Fall back to a crossfade if the seal is off-screen.
+
+T07 — Blur Transition | Existing overlay backdrop
+When an existing viewer opens, soften its backdrop very slightly during the transition, then restore the original backdrop. Never blur controls, the selected image or an entire scrolling page. Use a brief opacity change if blur is expensive or unsupported.
+
+T08 — Scale-In / Scale-Out | Certificate preview
+Open an existing certificate preview from 0.985 to 1 and reverse on close in 200ms. Use this as the scale component of T19 where applicable. Keep the whole certificate readable and untinted. Preserve original files, title associations and zoom.
+
+T09 — Morphing Transition | Selected skill chip
+Carry the burgundy selected state smoothly between existing buttons under “Interactive Skills by Discipline”. Match each button’s existing bounds over 160ms. When crossing rows or columns, crossfade the selected styles in place. Keep label contrast, keyboard focus and hit areas stable.
+
+T10 — Shared Element Transition | Project grid to detail
+When the same image exists at both ends, move the selected cover from its card into its detail position in 350–420ms. Reverse on Back when the source is present. Preserve aspect ratio, selected filters, scroll and focus. For different assets, deep links, missing geometry or video, use T11. Never mount a second player.
+
+T11 — Crossfade Transition | Media changes
+Dissolve between different ready images or PDF previews in 180–220ms where a directional slide is inappropriate. Keep the last successful image visible until the next one is ready. If loading fails, retain the existing fallback and original link. Preserve the ability to jump directly to any page.
+
+T12 — Elastic Transition | Buttons and links
+On activation, compress the visual button to 0.985 and return with a single soft spring in 180ms. Let existing directional arrows move up to 4px on hover or focus, including “Read more in About Me” and “Jump to Selected Works”. Suspend A06 during the press. No repeated bounce or delayed navigation.
+
+T13 — Accordion Transition | Existing expandable details
+Animate the actual content height of existing FAQ, case study or “Read more” disclosures over 220ms. Preserve expanded state, keyboard behaviour and ARIA attributes. If a “Read more” control is a normal link, keep it a link. Never collapse visible content to create an accordion.
+
+T14 — Drawer Transition | Mobile menu
+If the current mobile menu is a drawer, ease it in from its original edge in 240ms and out in 180ms. For a dropdown, keep its actual direction. Preserve its close button, Escape, focus return, navigation and scroll restoration. Do not replace the existing menu.
+
+T15 — Underline Slide Transition | Sticky navigation
+Animate the existing active underline between Projects, Work, About, Strategy, Reporting, Blog and Contact according to actual section or route state. Match its current position and width in 200ms. Fade in place if links wrap. Preserve keyboard focus and active-link semantics.
+
+T16 — Border Expand Transition | Project cards and tools
+Trace the existing border from one corner on interactive project-card hover or keyboard focus. On tool tiles, emphasise only the top edge during A09, then restore it. Use an inset effect so no box dimensions change. Keep informational tiles non-interactive.
+
+T17 — Image Zoom Transition | Photographic previews
+On hover or focus of an existing photographic preview, ease from 1 to at most 1.025 in 300ms if its current frame safely allows it. Restore on leave. Exclude documents, logos, posters with text, portrait crops and covers already using tilt or flip. If cropping would occur, use a small lift of the intact frame.
+
+T18 — Tab Switching Transition | Skills, project and certificate filters
+When a skill changes, update the “Projects demonstrating…” results and preserve the heading position. For all existing filters, use stable IDs to animate retained items into their new positions. Fade new items in with 6px travel and fade removed items out. Finish within 300ms. On rapid switches cancel stale transitions and display the latest selection. Keep counts, order, filter logic and links accurate.
+
+T19 — Modal Reveal Transition | Existing viewers
+For an existing modal without a shared cover or circular wipe, fade the backdrop and settle its panel by 8px over 220ms. Reverse on close. Preserve focus containment, Escape, close controls and focus return. Stop video on close according to current behaviour. Do not turn project pages into modals.
+
+T20 — Smooth Color Transition | Interactive states
+Transition existing background, text, border and icon colours over 150–200ms on hover, focus, active and selected states. Retain original contrast, validation cues and visible focus outlines. No new colour scheme, global theme switch or transition applied to every CSS property.
+
+IMPLEMENTATION RULES
+
+• Inspect the stack before installing anything. Reuse the current motion library. If present, use GSAP and ScrollTrigger for the book sequence or scroll work, Motion for React for keyed layout and presence, and Three.js only for an existing 3D scene. Keep one existing Lenis or React Lenis integration if already used. Preserve native scrolling otherwise. Reuse Lottie only for existing illustrations. Avoid installing the entire list or adding CDN dependencies. CSS, the Web Animations API and IntersectionObserver are sufficient for many effects.
+• Use one motion owner per element. Let A08 and T05 share one mask, A09 and T16 share one wave, A14 and T06 share one folio opening, and T08 and T19 share one certificate reveal. Use one primary transition per navigation action. For card hover, choose folder flip, flat-cover tilt or photo zoom by asset type.
+• Use a common entrance easing such as cubic-bezier(0.22, 1, 0.36, 1). Prefer transforms and opacity. Keep expensive masks, reflections and filters small and temporary. No permanent animation loops except an existing controllable marquee. Stop work when hidden or off-screen. Clean up timers, scroll handlers, observers and animation instances when components unmount.
+• Make all content visible by default. Limit entrance delays to 180ms for ordinary groups. Finish an entrance immediately when a visitor tabs into it, navigates by anchor or scrolls past quickly. Preserve normal scrolling, responsive layout and every interactive hit target.
+• Respect prefers-reduced-motion on load and when changed. Show settled content immediately. Disable travel, tilt, parallax, blur, looping, wipes and animated counting. Keep final numbers and all user controls available. On touch, avoid hover-only actions and keep every first tap functional.
+• Keep the language carousel’s six slides, both complete spa sheets and all 12 Frosted Edge views in source order wherever present. Keep the magazine spreads intact. Preserve PDF opening, zoom, pan, arrows, thumbnails and counters. Keep the Maaza player vertical, user-initiated and uncropped, with its original audio, seek, volume and fullscreen controls. Never animate the video content itself. Never insert missing projects or assets during this task.
+
+VERIFY BEFORE FINISHING
+
+Run the existing build and available tests. Open the private preview at 1440px, 1024px, 390px and 360px. Check the ordinary and reduced-motion versions. Compare before and after at rest with fonts loaded. Correct any unintended difference in colour, wrapping, size, order, cropping, alignment, spacing or scroll position.
+
+Check a normal first visit, immediate scrolling during the intro, deep links, mobile menu, fast repeated filter changes, pointer leave, first tap, keyboard navigation, Escape, project open and Back, PDF navigation, video controls, contact form focus and refresh. Do not send real messages or submit live forms. Check for missing content, horizontal overflow, duplicate animation handlers, new console errors or broken media. Fix regressions and rerun the affected checks.
+
+Give me a private completion report covering A01–A20 and T01–T20. For each ID, state the exact component, trigger, status and how I can see it. Use Implemented, Already present, Adapted, Skipped or Blocked. Explain every adaptation or skip. Distinguish code changes from effects actually observed in preview. Include files changed, dependencies added, build result, viewport checks and any unverified items. Report pre-existing content or certificate mismatches privately without editing them. Never claim a test passed unless it ran. Do not publish, deploy or push the project.
+
+════════════════════════════════════════════════════════
+
+PART II  |  EARLIER ADVANCED BRIEF  •  USE PART III FOR THE COMPLETED NUMBERING
+
+GOOGLE AI STUDIO  |  IMPLEMENTATION INSTRUCTIONS FOR SHAGUN SINGHAL’S PORTFOLIO
+
+Read the entire original brief below before editing. Apply it directly to the existing portfolio in private preview. Perform the implementation, run the checks and return the private report in this session. Keep this prompt and all review notes out of the public interface.
+
+Use the current project and the existing A01–A20 and T01–T20 baseline. Preserve the current routes, page boundaries, navigation and prior content edits. Do not restore removed copy or merge separate pages. Identify each effect by its original ID and name. Reuse working behaviour where it already meets the brief.
+
+Handle one numbering gap explicitly. The requested range A61–A120 contains 60 IDs. The supplied brief defines 50 animations across A61–A80 and A91–A120. Keep the original numbering. For each of A81–A90, enter “Blocked — specification absent from supplied brief” in the private checklist. Do not invent, renumber, remove or claim to have verified any missing effect. Leave any existing work under those IDs untouched. Continue with all 50 specified items and every other requirement. Report all 60 IDs individually and distinguish actual implementation from preview verification.
+
+Prioritise A79 and Section 4. Keep drag-and-drop changes local to the visitor’s current view. Use stable project IDs. When filtered, reorder only visible projects within their current slots. Preserve hidden projects and the original saved order. Verify that cancelling restores the pre-drag positions and refreshing restores the original order. Check all 18 requirements, including click, drag, keyboard, touch and filtering.
+
+Keep all ten original sections below as the project brief. If any check cannot run, give the specific reason and finish the remaining work. Do not publish, deploy or push.
+
+──────────────────── ORIGINAL BRIEF • VERBATIM ────────────────────
+
+# ULTIMATE PORTFOLIO UPGRADE — 60 ADVANCED ANIMATIONS (A61–A120)
+### Shagun Singhal | Creative Technologist Portfolio
+
+## PROJECT OBJECTIVE
+
+Upgrade my EXISTING portfolio website directly inside Google AI Studio by implementing 60 advanced, modern, premium animations and interactions.
+
+The goal is to transform my portfolio into a sophisticated, luxury editorial and interactive creative-technologist experience.
+
+Do not create a new website, standalone demo, separate animation playground or motion settings page.
+
+Work directly on my existing project files and preserve the current website.
+
+---
+
+# 1. CREATIVE DIRECTION & VISUAL IDENTITY
+
+Maintain the existing luxury editorial aesthetic.
+
+**Existing colour palette:**
+- Burgundy: #5B0F1A
+- Ivory: #F7F3EE
+- Espresso: #3B2A24
+- Mocha: #6B4E42
+- Taupe: #B79E8C
+- Existing gold accents.
+
+**Typography:**
+- Playfair Display
+- Montserrat
+
+The website should feel like a combination of:
+
+- Luxury editorial magazine.
+- Premium creative agency portfolio.
+- Interactive digital experience.
+- Modern 3D storytelling.
+- High-end personal branding.
+
+The existing burgundy book, golden Jaipur arch, SS seal and portrait must remain the central visual identity.
+
+The three strongest visual experiences should be:
+
+1. Interactive 3D hero book.
+2. Cinematic About Me portrait and arch reveal.
+3. Premium interactive Project Showcase.
+
+Avoid excessive animations that make the website look cluttered or distracting.
+
+# 2. PRESERVE THE EXISTING WEBSITE
+
+Before making changes, inspect the complete existing project.
+
+Preserve:
+
+1. All existing content, headings, paragraphs and descriptions.
+2. All images, videos, audio and PDF documents.
+3. All existing projects and certificates.
+4. Existing project ordering and categories.
+5. Existing fonts, colours and spacing.
+6. All navigation links and routes.
+7. Existing project filters and galleries.
+8. Existing PDF viewers and media controls.
+9. Existing contact form and chat functionality.
+10. Existing backend, analytics and integrations.
+11. Existing desktop and mobile layouts.
+12. Existing animations wherever they already work.
+
+Do not replace existing artwork, portraits, logos, book covers or project media.
+
+Keep the website unpublished.
+
+Use the previously specified A01–A20 animations and T01–T20 transitions as the existing motion baseline. Do not duplicate effects that are already implemented.
+
+# 3. IMPLEMENT 60 ADVANCED ANIMATIONS
+
+## CATEGORY A — HERO & TYPOGRAPHY ANIMATIONS
+
+**A61 — Scroll-Driven Pin & Release**
+
+Use controlled pinning for existing project storytelling sections. Preserve natural page scrolling and release sections smoothly.
+
+**A62 — Text on Motion Path**
+
+Allow selected existing hero typography or decorative text to follow an elegant motion path.
+
+**A63 — Split-Flap Typography**
+
+Create a premium split-flap reveal for existing section headings without changing the actual wording.
+
+**A64 — Variable Font Animation**
+
+Animate existing typography weight or width subtly while maintaining its original font identity.
+
+**A65 — 3D Orbiting Elements**
+
+Introduce restrained orbital movement around suitable existing decorative or skill elements. Keep all labels readable.
+
+**A66 — Animated SVG Line Icons**
+
+Animate existing SVG icons using elegant stroke-drawing effects when their sections become visible.
+
+**A67 — Drawing Line Animation**
+
+Animate existing decorative dividers and connecting lines through smooth drawing effects.
+
+**A68 — Spotlight Underline**
+
+Create a smooth moving spotlight underline for existing navigation items.
+
+**A69 — Multi-Layer Image Depth**
+
+Create realistic depth using existing project image layers without replacing artwork.
+
+**A70 — Scroll-Driven Image Crop**
+
+Reveal existing project images through controlled scroll-based cropping while preserving their final dimensions and original artwork.
+
+## CATEGORY B — ADVANCED IMAGE & VISUAL ANIMATIONS
+
+**A71 — 3D Rotating Project Carousel**
+
+Enhance existing carousels with subtle perspective and smooth rotation. Preserve existing swipe, arrow and keyboard controls. Do not convert ordinary grids into carousels.
+
+**A72 — Depth-of-Field Focus**
+
+Create subtle foreground and background focus effects for selected existing project previews.
+
+**A73 — Hover Image Swap**
+
+Transition between existing alternate project images on hover and keyboard focus. Never invent replacement images.
+
+**A74 — Fluid Cursor Trail**
+
+Add a lightweight pointer-following decorative trail on appropriate desktop sections. Disable it on touch devices.
+
+**A75 — Animated Gradient Border**
+
+Add a restrained moving gradient highlight to selected featured project borders without changing their dimensions.
+
+**A76 — Dynamic Page Shadow**
+
+Create realistic synchronized shadow movement around the existing hero book and folio.
+
+**A77 — Flexible Book Spine Animation**
+
+Add subtle realistic spine flexibility and perspective during the existing book interaction. Preserve its original design and dimensions.
+
+**A78 — Scroll-Synced Progress Dots**
+
+Introduce unobtrusive progress indicators for suitable existing long-form sections.
+
+**A79 — Drag-and-Drop Project Reordering**
+
+Upgrade the existing Project Showcase with fully functional drag-and-drop interactions. Follow the dedicated requirements in Section 4.
+
+**A80 — Spring Physics Interaction**
+
+Apply controlled spring physics to draggable project cards and their return positions. Avoid excessive bouncing.
+
+**A91 — Displacement Map Image Transition**
+
+Use subtle displacement-based transitions between existing project images.
+
+**A92 — Pixel Sorting Reveal**
+
+Reveal suitable existing project artwork through a controlled pixel-sorting effect.
+
+**A93 — Shattered Image Reconstruction**
+
+Create a premium reconstruction effect using temporary image fragments. The original image must remain unchanged in its final state.
+
+**A94 — Mosaic Image Assembly**
+
+Reveal existing project artwork through an elegant grid-based assembly animation.
+
+**A95 — Curtain Reveal Animation**
+
+Reveal existing project images using two moving visual panels.
+
+**A96 — Image Liquid Ripple**
+
+Apply a temporary liquid ripple effect to suitable existing editorial photography.
+
+**A97 — Image Depth Parallax Layers**
+
+Create multi-layer depth movement within existing layered portfolio imagery.
+
+**A98 — 3D Image Plane Rotation**
+
+Add subtle perspective rotation to selected featured project visuals.
+
+**A99 — Animated Reflection Sweep**
+
+Create a realistic narrow reflection travelling across existing book covers and selected project artwork.
+
+**A100 — Image Perspective Folding**
+
+Create a controlled perspective-fold reveal for suitable existing case study previews.
+
+## CATEGORY C — INTERACTIVE & CREATIVE ANIMATIONS
+
+**A101 — Custom Cursor Morphing**
+
+Create contextual cursor shapes over interactive elements while maintaining a functional native cursor fallback.
+
+**A102 — Cursor Gravity Effect**
+
+Introduce subtle pointer attraction to existing primary buttons.
+
+**A103 — Magnetic Image Attraction**
+
+Allow suitable project previews to respond subtly to nearby pointer movement.
+
+**A104 — Interactive Spotlight Following**
+
+Create a soft pointer-following light effect on suitable existing background surfaces.
+
+**A105 — Physics-Based Floating Objects**
+
+Add restrained physics-inspired movement to existing decorative elements.
+
+**A106 — Gooey Blob Interaction**
+
+Use subtle organic SVG movement for existing decorative background elements.
+
+**A107 — Elastic SVG Interaction**
+
+Introduce responsive elastic movement to suitable existing SVG icons and illustrations.
+
+**A108 — Interactive 3D Object Rotation**
+
+Enhance the existing burgundy hero book with controlled pointer-responsive 3D rotation.
+
+**A109 — WebGL Shader Transition**
+
+Use lightweight shader-based transitions for suitable existing visual media, only if supported by the existing technology stack.
+
+**A110 — Mouse-Responsive Perspective**
+
+Introduce subtle pointer-responsive perspective to selected project cards.
+
+## CATEGORY D — PREMIUM SCROLL & NAVIGATION ANIMATIONS
+
+**A111 — Horizontal Text Conveyor**
+
+Add controlled horizontal movement to existing decorative typography strips.
+
+**A112 — Scroll-Driven 3D Rotation**
+
+Synchronise suitable existing project visuals with natural scroll progress.
+
+**A113 — Vertical-to-Horizontal Gallery Transition**
+
+Use a vertical-to-horizontal transition only for existing galleries where the current structure supports it. Do not change ordinary project grids.
+
+**A114 — Scroll-Triggered Background Morphing**
+
+Create subtle transitions between existing background surfaces while preserving the original colour palette.
+
+**A115 — Stacked Section Unfolding**
+
+Reveal existing portfolio chapters through elegant layered unfolding.
+
+**A116 — Scroll-Linked Image Rotation**
+
+Add restrained rotation to suitable existing project imagery during natural scrolling.
+
+**A117 — Animated Navigation Indicator Trail**
+
+Create a smooth moving indicator between existing navigation items.
+
+**A118 — Multi-Panel Curtain Transition**
+
+Use existing visual panels for sophisticated transitions where appropriate.
+
+**A119 — Depth-Based Section Transition**
+
+Create subtle foreground and background depth when moving between existing chapters.
+
+**A120 — Cinematic Scroll Storytelling**
+
+Coordinate existing images, typography, decorative elements and section reveals into a cohesive editorial storytelling experience.
+
+# 4. PROJECT SHOWCASE — FUNCTIONAL DRAG-AND-DROP UPGRADE
+
+This is a major priority.
+
+Upgrade the existing Project Showcase section into a premium interactive project gallery.
+
+### Drag-and-Drop Functionality
+
+1. Allow users to drag and rearrange existing project cards.
+2. Display a subtle floating lift when a card is picked up.
+3. Add realistic 3D perspective to the active card.
+4. Animate surrounding cards as the dragged card changes position.
+5. Use smooth spring-based movement.
+6. Display a subtle burgundy or gold insertion indicator.
+7. Animate the card into its new position.
+8. Preserve every original project image, title, description and link.
+9. Preserve existing project categories and filters.
+10. Maintain the original order on page refresh.
+11. Prevent accidental project opening during dragging.
+12. Keep normal card clicks functional.
+13. Support accessible keyboard-based reordering.
+14. Support touch interaction without interfering with vertical scrolling.
+15. Respect reduced-motion preferences.
+16. Prevent dragging from buttons, links and other interactive controls.
+17. Make reordering work correctly with filtered projects.
+18. Preserve existing responsive grid dimensions and breakpoints.
+
+### Visual Interaction
+
+- Idle state: original project card appearance.
+- Hover: subtle depth and shadow.
+- Drag start: card lifts smoothly.
+- During dragging: floating 3D perspective.
+- During movement: surrounding cards reposition smoothly.
+- Drop: elegant spring-based settling.
+- Drag cancellation: card returns to its original position.
+
+The drag-and-drop functionality must actually work. Do not implement a visual-only demonstration.
+
+# 5. ANIMATION IMPLEMENTATION RULES
+
+Use the existing animation libraries and dependencies wherever possible.
+
+Before installing anything, inspect the current project.
+
+Preferred technologies when compatible:
+
+- GSAP and ScrollTrigger — complex scroll and storytelling animations.
+- Motion for React — React transitions and layout animations.
+- CSS animations and Web Animations API — lightweight interactions.
+- Three.js — existing or suitable 3D experiences.
+- SVG — line drawing and morphing effects.
+- IntersectionObserver — scroll-triggered reveals.
+
+Do not install every animation library unnecessarily.
+
+Additional rules:
+
+1. Use smooth premium easing.
+2. Prefer transform and opacity animations.
+3. Avoid excessive blur and distortion.
+4. Avoid unnecessary continuous loops.
+5. Avoid multiple animation controllers on the same element.
+6. Cancel stale animations during rapid interactions.
+7. Clean up observers, timers and event listeners.
+8. Keep all content visible if an animation fails.
+9. Respect prefers-reduced-motion.
+10. Keep touch interactions functional.
+11. Preserve accessibility and keyboard navigation.
+12. Never delay user navigation for decorative animations.
+13. Avoid animations that negatively affect performance.
+14. Keep the original website visually identical in its resting state.
+
+# 6. RESPONSIVE IMPLEMENTATION
+
+Test the complete website at:
+
+- 1440px — Desktop.
+- 1024px — Laptop.
+- 390px — Mobile.
+- 360px — Small mobile.
+
+Desktop:
+- Enable appropriate pointer interactions.
+- Use subtle 3D depth and perspective.
+- Keep animations smooth and controlled.
+
+Mobile:
+- Disable hover-dependent effects.
+- Replace pointer interactions with suitable touch interactions.
+- Preserve drag-and-drop functionality.
+- Avoid accidental horizontal scrolling.
+- Keep navigation and project cards fully functional.
+- Reduce expensive visual effects.
+
+# 7. PERFORMANCE & ACCESSIBILITY
+
+- Follow prefers-reduced-motion.
+- Ensure all content remains accessible.
+- Preserve semantic headings.
+- Maintain keyboard focus visibility.
+- Support screen readers.
+- Avoid unnecessary DOM duplication.
+- Avoid excessive GPU-intensive effects.
+- Pause off-screen animations where appropriate.
+- Maintain smooth scrolling.
+- Keep animations lightweight.
+- Preserve existing loading behaviour.
+- Ensure all interactive elements remain usable during animation.
+
+# 8. TESTING & VERIFICATION
+
+After implementation:
+
+1. Run the existing production build.
+2. Run all available tests.
+3. Verify all 60 animation IDs individually.
+4. Verify the existing hero book interaction.
+5. Verify the About Me portrait and arch animation.
+6. Verify the Project Showcase.
+7. Test drag-and-drop reordering.
+8. Test keyboard reordering.
+9. Test touch interactions.
+10. Test project filters before and after reordering.
+11. Test all project links.
+12. Test existing navigation and browser Back.
+13. Test all PDF and image viewers.
+14. Test video and audio controls.
+15. Test the contact form without submitting real messages.
+16. Test reduced-motion mode.
+17. Check for horizontal overflow.
+18. Check browser console errors.
+19. Compare original and upgraded layouts.
+20. Fix all regressions and rerun affected tests.
+
+# 9. FINAL IMPLEMENTATION REPORT
+
+Provide a detailed private report for all 60 animations (A61–A120).
+
+For every animation include:
+
+- Animation ID.
+- Animation name.
+- Exact existing component.
+- Trigger or interaction.
+- Implementation status.
+- How to observe it in the preview.
+- Any limitations or adaptations.
+
+Use these statuses:
+
+- Implemented
+- Already Present
+- Adapted
+- Skipped
+- Blocked
+
+Also report:
+
+- Files modified.
+- Dependencies added.
+- Production build result.
+- Test results.
+- Desktop verification.
+- Mobile verification.
+- Reduced-motion verification.
+- Drag-and-drop verification.
+- Any unverified interactions.
+
+Do not claim an animation or test passed unless it was actually implemented and checked.
+
+# 10. FINAL INSTRUCTION
+
+Work directly on the existing portfolio project.
+
+Do not stop after providing a plan.
+
+Do not create a separate demo.
+
+Do not create new sections or placeholder content.
+
+Do not replace original images, project artwork, portraits, videos, PDFs or certificates.
+
+Do not redesign the website.
+
+Do not publish, deploy or push the project.
+
+The final result should look and feel like a premium, award-worthy, luxury editorial portfolio with sophisticated motion, realistic depth, meaningful interactions and exceptional usability.
+
+**Make the existing portfolio more impressive without losing its original identity.**
+
+════════════════════════════════════════════════════════
+
+PART III  |  COMPLETE ADVANCED BRIEF  •  INCLUDES A81–A90
+
+GOOGLE AI STUDIO  |  IMPLEMENTATION INSTRUCTIONS FOR SHAGUN SINGHAL’S PORTFOLIO
+
+Read the entire original brief below before editing. Apply it directly to the existing portfolio in private preview. Perform the implementation, run the checks and return the private report in this session. Keep this prompt and all review notes out of the public interface.
+
+Use the current project and the existing A01–A20 and T01–T20 baseline. Preserve the current routes, page boundaries, navigation and prior content edits. Do not restore removed copy or merge separate pages. Identify each effect by its original ID and name. Reuse working behaviour where it already meets the brief.
+
+The brief now specifies all 60 animations from A61 through A120, including A81–A90. Keep the original numbering. Report all 60 IDs individually and distinguish actual implementation from preview verification. If a referenced project or component is unavailable, report the exact limitation for that ID and continue with the remaining work.
+
+Prioritise A79 and Section 4. Keep drag-and-drop changes local to the visitor’s current view. Use stable project IDs. When filtered, reorder only visible projects within their current slots. Preserve hidden projects and the original saved order. Verify that cancelling restores the pre-drag positions and refreshing restores the original order. Check all 18 requirements, including click, drag, keyboard, touch and filtering.
+
+Keep all ten original sections below as the project brief. If any check cannot run, give the specific reason and finish the remaining work. Do not publish, deploy or push.
+
+──────────────────── COMPLETE BRIEF • A61–A120 ────────────────────
+
+# ULTIMATE PORTFOLIO UPGRADE — 60 ADVANCED ANIMATIONS (A61–A120)
+### Shagun Singhal | Creative Technologist Portfolio
+
+## PROJECT OBJECTIVE
+
+Upgrade my EXISTING portfolio website directly inside Google AI Studio by implementing 60 advanced, modern, premium animations and interactions.
+
+The goal is to transform my portfolio into a sophisticated, luxury editorial and interactive creative-technologist experience.
+
+Do not create a new website, standalone demo, separate animation playground or motion settings page.
+
+Work directly on my existing project files and preserve the current website.
+
+---
+
+# 1. CREATIVE DIRECTION & VISUAL IDENTITY
+
+Maintain the existing luxury editorial aesthetic.
+
+**Existing colour palette:**
+- Burgundy: #5B0F1A
+- Ivory: #F7F3EE
+- Espresso: #3B2A24
+- Mocha: #6B4E42
+- Taupe: #B79E8C
+- Existing gold accents.
+
+**Typography:**
+- Playfair Display
+- Montserrat
+
+The website should feel like a combination of:
+
+- Luxury editorial magazine.
+- Premium creative agency portfolio.
+- Interactive digital experience.
+- Modern 3D storytelling.
+- High-end personal branding.
+
+The existing burgundy book, golden Jaipur arch, SS seal and portrait must remain the central visual identity.
+
+The three strongest visual experiences should be:
+
+1. Interactive 3D hero book.
+2. Cinematic About Me portrait and arch reveal.
+3. Premium interactive Project Showcase.
+
+Avoid excessive animations that make the website look cluttered or distracting.
+
+# 2. PRESERVE THE EXISTING WEBSITE
+
+Before making changes, inspect the complete existing project.
+
+Preserve:
+
+1. All existing content, headings, paragraphs and descriptions.
+2. All images, videos, audio and PDF documents.
+3. All existing projects and certificates.
+4. Existing project ordering and categories.
+5. Existing fonts, colours and spacing.
+6. All navigation links and routes.
+7. Existing project filters and galleries.
+8. Existing PDF viewers and media controls.
+9. Existing contact form and chat functionality.
+10. Existing backend, analytics and integrations.
+11. Existing desktop and mobile layouts.
+12. Existing animations wherever they already work.
+
+Do not replace existing artwork, portraits, logos, book covers or project media.
+
+Keep the website unpublished.
+
+Use the previously specified A01–A20 animations and T01–T20 transitions as the existing motion baseline. Do not duplicate effects that are already implemented.
+
+# 3. IMPLEMENT 60 ADVANCED ANIMATIONS
+
+## CATEGORY A — HERO & TYPOGRAPHY ANIMATIONS
+
+**A61 — Scroll-Driven Pin & Release**
+
+Use controlled pinning for existing project storytelling sections. Preserve natural page scrolling and release sections smoothly.
+
+**A62 — Text on Motion Path**
+
+Allow selected existing hero typography or decorative text to follow an elegant motion path.
+
+**A63 — Split-Flap Typography**
+
+Create a premium split-flap reveal for existing section headings without changing the actual wording.
+
+**A64 — Variable Font Animation**
+
+Animate existing typography weight or width subtly while maintaining its original font identity.
+
+**A65 — 3D Orbiting Elements**
+
+Introduce restrained orbital movement around suitable existing decorative or skill elements. Keep all labels readable.
+
+**A66 — Animated SVG Line Icons**
+
+Animate existing SVG icons using elegant stroke-drawing effects when their sections become visible.
+
+**A67 — Drawing Line Animation**
+
+Animate existing decorative dividers and connecting lines through smooth drawing effects.
+
+**A68 — Spotlight Underline**
+
+Create a smooth moving spotlight underline for existing navigation items.
+
+**A69 — Multi-Layer Image Depth**
+
+Create realistic depth using existing project image layers without replacing artwork.
+
+**A70 — Scroll-Driven Image Crop**
+
+Reveal existing project images through controlled scroll-based cropping while preserving their final dimensions and original artwork.
+
+## CATEGORY B — ADVANCED IMAGE & VISUAL ANIMATIONS
+
+**A71 — 3D Rotating Project Carousel**
+
+Enhance existing carousels with subtle perspective and smooth rotation. Preserve existing swipe, arrow and keyboard controls. Do not convert ordinary grids into carousels.
+
+**A72 — Depth-of-Field Focus**
+
+Create subtle foreground and background focus effects for selected existing project previews.
+
+**A73 — Hover Image Swap**
+
+Transition between existing alternate project images on hover and keyboard focus. Never invent replacement images.
+
+**A74 — Fluid Cursor Trail**
+
+Add a lightweight pointer-following decorative trail on appropriate desktop sections. Disable it on touch devices.
+
+**A75 — Animated Gradient Border**
+
+Add a restrained moving gradient highlight to selected featured project borders without changing their dimensions.
+
+**A76 — Dynamic Page Shadow**
+
+Create realistic synchronized shadow movement around the existing hero book and folio.
+
+**A77 — Flexible Book Spine Animation**
+
+Add subtle realistic spine flexibility and perspective during the existing book interaction. Preserve its original design and dimensions.
+
+**A78 — Scroll-Synced Progress Dots**
+
+Introduce unobtrusive progress indicators for suitable existing long-form sections.
+
+**A79 — Drag-and-Drop Project Reordering**
+
+Upgrade the existing Project Showcase with fully functional drag-and-drop interactions. Follow the dedicated requirements in Section 4.
+
+**A80 — Spring Physics Interaction**
+
+Apply controlled spring physics to draggable project cards and their return positions. Avoid excessive bouncing.
+
+**A81 — Jaipur Jharokha Pattern Reveal**
+
+When the burgundy hero book first settles, let the existing miniature arch motifs inside its ivory window catch light in a single wave from the centre outwards. Stagger the highlights by 35ms and finish within 450ms. Keep the printed pattern stationary. Clip the light to the window and coordinate it with the existing arch reveal.
+
+**A82 — Embossed SS Seal Press**
+
+On activation of “Peek inside folio”, briefly deepen the inner shadow of the existing SS seal and soften its raised edge, as if the seal were being pressed into the cover. Release over 160ms as the book opens. Keep the initials and gold rim aligned. Start the viewer immediately and preserve the existing controls.
+
+**A83 — Arched Portrait Reveal**
+
+When the About Me portrait first enters the viewport, reveal the photograph from the centre towards the curved shoulders of its existing burgundy arch. Use a soft arch-shaped mask over 480ms, synchronised with the existing frame animation. Keep the original portrait, crop and frame stationary. Remove the mask completely once revealed.
+
+**A84 — Project Folder Preview Fan**
+
+On hover or keyboard focus of an existing layered project folder, let up to two real gallery previews fan out by 3° and 6° behind its front cover. Settle them back on exit. Keep the fan inside the current thumbnail area and use it instead of a simultaneous image swap or tilt. Disable it while dragging and preserve one-tap opening on touch.
+
+**A85 — Animated Project Insertion Guide**
+
+During A79 reordering, let the existing insertion indicator grow from its centre into a fine burgundy line at the proposed drop position. Move it smoothly as the target changes, including during keyboard reordering. Match the current grid direction and filtered order. Retract it on drop or cancellation without changing card spacing.
+
+**A86 — Language Carousel Counter Roll**
+
+In “The World Speaks More Than English”, roll only the changing numeral in the existing “1 of 6” counter upward for Next and downward for Previous over 160ms. Support swipe and keyboard navigation. Keep “of 6”, the artwork and the controls stable. Announce the final slide number once and preserve manual navigation.
+
+**A87 — Tri-Fold Brochure Crease Shadows**
+
+When switching between “Outside” and “Inside” in “Spa & Wellness”, briefly deepen and release two soft paper shadows along the existing fold lines over 280ms. Use a temporary overlay aligned to the complete displayed sheet. Keep the sheet flat, intact and fully readable. Remove the shadows before zooming or panning.
+
+**A88 — Magazine Thumbnail Bookmark**
+
+In “Frosted Edge | March 2025”, glide the existing selection outline to the active thumbnail over 220ms as visitors turn pages or jump to Contents, Coffee & Walnut Cake or Back cover. Bring the chosen thumbnail into view without moving the whole page. Keep all 12 views intact and preserve the existing counter and natural aspect ratios.
+
+**A89 — Maaza Poster-to-Playback Transition**
+
+For “Maaza | Mango in Motion”, hold the supplied poster until the first video frame is ready after the visitor presses Play. Fade the poster away over 140ms to avoid a blank flash. Keep the native controls available throughout. Preserve the vertical frame, original audio, seek position and pause-on-close behaviour. Never autoplay or alter the video.
+
+**A90 — Focal Point Zoom**
+
+In existing image and document viewers with zoom controls, smoothly zoom towards the selected detail over 200ms while keeping that point under the pointer or touch position. For keyboard zoom, use the viewport centre. Keep pinch gestures and panning directly responsive. On reset, ease back to the complete original view without stretching the media or altering the viewer layout.
+
+**A91 — Displacement Map Image Transition**
+
+Use subtle displacement-based transitions between existing project images.
+
+**A92 — Pixel Sorting Reveal**
+
+Reveal suitable existing project artwork through a controlled pixel-sorting effect.
+
+**A93 — Shattered Image Reconstruction**
+
+Create a premium reconstruction effect using temporary image fragments. The original image must remain unchanged in its final state.
+
+**A94 — Mosaic Image Assembly**
+
+Reveal existing project artwork through an elegant grid-based assembly animation.
+
+**A95 — Curtain Reveal Animation**
+
+Reveal existing project images using two moving visual panels.
+
+**A96 — Image Liquid Ripple**
+
+Apply a temporary liquid ripple effect to suitable existing editorial photography.
+
+**A97 — Image Depth Parallax Layers**
+
+Create multi-layer depth movement within existing layered portfolio imagery.
+
+**A98 — 3D Image Plane Rotation**
+
+Add subtle perspective rotation to selected featured project visuals.
+
+**A99 — Animated Reflection Sweep**
+
+Create a realistic narrow reflection travelling across existing book covers and selected project artwork.
+
+**A100 — Image Perspective Folding**
+
+Create a controlled perspective-fold reveal for suitable existing case study previews.
+
+## CATEGORY C — INTERACTIVE & CREATIVE ANIMATIONS
+
+**A101 — Custom Cursor Morphing**
+
+Create contextual cursor shapes over interactive elements while maintaining a functional native cursor fallback.
+
+**A102 — Cursor Gravity Effect**
+
+Introduce subtle pointer attraction to existing primary buttons.
+
+**A103 — Magnetic Image Attraction**
+
+Allow suitable project previews to respond subtly to nearby pointer movement.
+
+**A104 — Interactive Spotlight Following**
+
+Create a soft pointer-following light effect on suitable existing background surfaces.
+
+**A105 — Physics-Based Floating Objects**
+
+Add restrained physics-inspired movement to existing decorative elements.
+
+**A106 — Gooey Blob Interaction**
+
+Use subtle organic SVG movement for existing decorative background elements.
+
+**A107 — Elastic SVG Interaction**
+
+Introduce responsive elastic movement to suitable existing SVG icons and illustrations.
+
+**A108 — Interactive 3D Object Rotation**
+
+Enhance the existing burgundy hero book with controlled pointer-responsive 3D rotation.
+
+**A109 — WebGL Shader Transition**
+
+Use lightweight shader-based transitions for suitable existing visual media, only if supported by the existing technology stack.
+
+**A110 — Mouse-Responsive Perspective**
+
+Introduce subtle pointer-responsive perspective to selected project cards.
+
+## CATEGORY D — PREMIUM SCROLL & NAVIGATION ANIMATIONS
+
+**A111 — Horizontal Text Conveyor**
+
+Add controlled horizontal movement to existing decorative typography strips.
+
+**A112 — Scroll-Driven 3D Rotation**
+
+Synchronise suitable existing project visuals with natural scroll progress.
+
+**A113 — Vertical-to-Horizontal Gallery Transition**
+
+Use a vertical-to-horizontal transition only for existing galleries where the current structure supports it. Do not change ordinary project grids.
+
+**A114 — Scroll-Triggered Background Morphing**
+
+Create subtle transitions between existing background surfaces while preserving the original colour palette.
+
+**A115 — Stacked Section Unfolding**
+
+Reveal existing portfolio chapters through elegant layered unfolding.
+
+**A116 — Scroll-Linked Image Rotation**
+
+Add restrained rotation to suitable existing project imagery during natural scrolling.
+
+**A117 — Animated Navigation Indicator Trail**
+
+Create a smooth moving indicator between existing navigation items.
+
+**A118 — Multi-Panel Curtain Transition**
+
+Use existing visual panels for sophisticated transitions where appropriate.
+
+**A119 — Depth-Based Section Transition**
+
+Create subtle foreground and background depth when moving between existing chapters.
+
+**A120 — Cinematic Scroll Storytelling**
+
+Coordinate existing images, typography, decorative elements and section reveals into a cohesive editorial storytelling experience.
+
+# 4. PROJECT SHOWCASE — FUNCTIONAL DRAG-AND-DROP UPGRADE
+
+This is a major priority.
+
+Upgrade the existing Project Showcase section into a premium interactive project gallery.
+
+### Drag-and-Drop Functionality
+
+1. Allow users to drag and rearrange existing project cards.
+2. Display a subtle floating lift when a card is picked up.
+3. Add realistic 3D perspective to the active card.
+4. Animate surrounding cards as the dragged card changes position.
+5. Use smooth spring-based movement.
+6. Display a subtle burgundy or gold insertion indicator.
+7. Animate the card into its new position.
+8. Preserve every original project image, title, description and link.
+9. Preserve existing project categories and filters.
+10. Maintain the original order on page refresh.
+11. Prevent accidental project opening during dragging.
+12. Keep normal card clicks functional.
+13. Support accessible keyboard-based reordering.
+14. Support touch interaction without interfering with vertical scrolling.
+15. Respect reduced-motion preferences.
+16. Prevent dragging from buttons, links and other interactive controls.
+17. Make reordering work correctly with filtered projects.
+18. Preserve existing responsive grid dimensions and breakpoints.
+
+### Visual Interaction
+
+- Idle state: original project card appearance.
+- Hover: subtle depth and shadow.
+- Drag start: card lifts smoothly.
+- During dragging: floating 3D perspective.
+- During movement: surrounding cards reposition smoothly.
+- Drop: elegant spring-based settling.
+- Drag cancellation: card returns to its original position.
+
+The drag-and-drop functionality must actually work. Do not implement a visual-only demonstration.
+
+# 5. ANIMATION IMPLEMENTATION RULES
+
+Use the existing animation libraries and dependencies wherever possible.
+
+Before installing anything, inspect the current project.
+
+Preferred technologies when compatible:
+
+- GSAP and ScrollTrigger — complex scroll and storytelling animations.
+- Motion for React — React transitions and layout animations.
+- CSS animations and Web Animations API — lightweight interactions.
+- Three.js — existing or suitable 3D experiences.
+- SVG — line drawing and morphing effects.
+- IntersectionObserver — scroll-triggered reveals.
+
+Do not install every animation library unnecessarily.
+
+Additional rules:
+
+1. Use smooth premium easing.
+2. Prefer transform and opacity animations.
+3. Avoid excessive blur and distortion.
+4. Avoid unnecessary continuous loops.
+5. Avoid multiple animation controllers on the same element.
+6. Cancel stale animations during rapid interactions.
+7. Clean up observers, timers and event listeners.
+8. Keep all content visible if an animation fails.
+9. Respect prefers-reduced-motion.
+10. Keep touch interactions functional.
+11. Preserve accessibility and keyboard navigation.
+12. Never delay user navigation for decorative animations.
+13. Avoid animations that negatively affect performance.
+14. Keep the original website visually identical in its resting state.
+
+# 6. RESPONSIVE IMPLEMENTATION
+
+Test the complete website at:
+
+- 1440px — Desktop.
+- 1024px — Laptop.
+- 390px — Mobile.
+- 360px — Small mobile.
+
+Desktop:
+- Enable appropriate pointer interactions.
+- Use subtle 3D depth and perspective.
+- Keep animations smooth and controlled.
+
+Mobile:
+- Disable hover-dependent effects.
+- Replace pointer interactions with suitable touch interactions.
+- Preserve drag-and-drop functionality.
+- Avoid accidental horizontal scrolling.
+- Keep navigation and project cards fully functional.
+- Reduce expensive visual effects.
+
+# 7. PERFORMANCE & ACCESSIBILITY
+
+- Follow prefers-reduced-motion.
+- Ensure all content remains accessible.
+- Preserve semantic headings.
+- Maintain keyboard focus visibility.
+- Support screen readers.
+- Avoid unnecessary DOM duplication.
+- Avoid excessive GPU-intensive effects.
+- Pause off-screen animations where appropriate.
+- Maintain smooth scrolling.
+- Keep animations lightweight.
+- Preserve existing loading behaviour.
+- Ensure all interactive elements remain usable during animation.
+
+# 8. TESTING & VERIFICATION
+
+After implementation:
+
+1. Run the existing production build.
+2. Run all available tests.
+3. Verify all 60 animation IDs individually.
+4. Verify the existing hero book interaction.
+5. Verify the About Me portrait and arch animation.
+6. Verify the Project Showcase.
+7. Test drag-and-drop reordering.
+8. Test keyboard reordering.
+9. Test touch interactions.
+10. Test project filters before and after reordering.
+11. Test all project links.
+12. Test existing navigation and browser Back.
+13. Test all PDF and image viewers.
+14. Test video and audio controls.
+15. Test the contact form without submitting real messages.
+16. Test reduced-motion mode.
+17. Check for horizontal overflow.
+18. Check browser console errors.
+19. Compare original and upgraded layouts.
+20. Fix all regressions and rerun affected tests.
+
+# 9. FINAL IMPLEMENTATION REPORT
+
+Provide a detailed private report for all 60 animations (A61–A120).
+
+For every animation include:
+
+- Animation ID.
+- Animation name.
+- Exact existing component.
+- Trigger or interaction.
+- Implementation status.
+- How to observe it in the preview.
+- Any limitations or adaptations.
+
+Use these statuses:
+
+- Implemented
+- Already Present
+- Adapted
+- Skipped
+- Blocked
+
+Also report:
+
+- Files modified.
+- Dependencies added.
+- Production build result.
+- Test results.
+- Desktop verification.
+- Mobile verification.
+- Reduced-motion verification.
+- Drag-and-drop verification.
+- Any unverified interactions.
+
+Do not claim an animation or test passed unless it was actually implemented and checked.
+
+# 10. FINAL INSTRUCTION
+
+Work directly on the existing portfolio project.
+
+Do not stop after providing a plan.
+
+Do not create a separate demo.
+
+Do not create new sections or placeholder content.
+
+Do not replace original images, project artwork, portraits, videos, PDFs or certificates.
+
+Do not redesign the website.
+
+Do not publish, deploy or push the project.
+
+The final result should look and feel like a premium, award-worthy, luxury editorial portfolio with sophisticated motion, realistic depth, meaningful interactions and exceptional usability.
+
+**Make the existing portfolio more impressive without losing its original identity.**
+
+════════════════════════════════════════════════════════
+
+END OF THE THREE BRIEFS
+
+Now complete this single implementation in the existing project. Use Part III for A81–A90. Verify all 100 distinct IDs and the full drag-and-drop interaction, then provide the private report described above. Keep the site unpublished.
+
+
+

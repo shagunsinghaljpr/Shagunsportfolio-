@@ -23,16 +23,21 @@ export function BlogPreviewSection({
     <section
       id="section-blog"
       aria-labelledby="blog-preview-heading"
+      data-spotlight-surface
       className="scroll-mt-20 border-b border-[#A3713E]/30 bg-[#FBF6EE]"
     >
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          data-editorial-rule-draw
+          className="flex flex-col gap-4 border-b border-[#A3713E]/35 pb-6 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div>
             <p className="text-sm font-semibold tracking-wide text-[#5C3924]">
               {BLOG_COPY.editorialLine}
             </p>
             <h2
               id="blog-preview-heading"
+              data-split-flap
               className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#3A1014]"
             >
               {BLOG_COPY.navTitle}
@@ -61,7 +66,10 @@ export function BlogPreviewSection({
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Featured Story */}
-          <article className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#F7EFE2] p-6 sm:p-8 lg:col-span-7">
+          <article
+            data-blur-reveal
+            className="flex flex-col justify-between border border-[#A3713E]/45 bg-[#F7EFE2] p-6 sm:p-8 lg:col-span-7"
+          >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#5C3924]">
                 <span className="border border-[#A3713E]/45 bg-[#FBF6EE] px-2.5 py-0.5 text-[#3A1014]">
@@ -130,6 +138,7 @@ export function BlogPreviewSection({
               return (
                 <article
                   key={post.slug}
+                  data-blur-reveal
                   className="flex flex-1 flex-col justify-between border border-[#A3713E]/40 bg-[#F7EFE2] p-6"
                 >
                   <div>
